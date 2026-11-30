@@ -1,28 +1,14 @@
-# site 待补版本登记表：三路搜索员补齐 26 项逐项分 + 证据后，
-# 迁入打分输入 YAML（cars:）并重跑 python scoring/sitegen.py，占位页自动转正。
+# site 待补版本登记表：三路搜索员补齐逐项分 + 证据后，
+# 迁入打分输入 YAML（scoring/site-batch-inputs.yaml cars:）并重跑 python scoring/sitegen.py，占位页自动转正。
+# 第1批（A线 2026-11-30）已转正：Lafa5 2027款×5（560Pro/560Max/640Pro/640Max/630Ultra）、N70 Max、N90 探索版。
 pending:
   - series: galaxy-tt
     name: 银河TT 640尊贵
     slug: galaxy-tt-640zungui
-    note: 指导 15.59 万；尊贵版起才有 H5+激光雷达+城市 NOA
+    note: 指导 15.59 万；尊贵版起才有 H5+激光雷达+城市 NOA（C线，下批灌入）
     source: data/evidence/2026-11/line-b-new-car-config-check-rwd-suspension-20261114.md
   - series: galaxy-tt
     name: 银河TT 640旗舰
     slug: galaxy-tt-640qijian
-    note: 指导 16.99 万；CCD-AI 魔毯选装项目待核
+    note: 指导 16.99 万；CCD-AI 魔毯选装项目待核（C线，下批灌入）
     source: data/evidence/2026-11/line-b-new-car-config-check-rwd-suspension-20261114.md
-  - series: n70
-    name: 小米澎程N70 Max
-    slug: n70-max
-    note: 23.99 万；与在池 Pro 版的配置差（空悬/400V 级口径）待核
-    source: reports/v3.4/index.html（车系价格带）
-  - series: n90
-    name: 小米澎程N90 探索版
-    slug: n90-tansuoban
-    note: 29.99 万；探索版增量配置待核
-    source: reports/v3.4/index.html（车系价格带）
-  - series: lafa5
-    name: 零跑Lafa5 2027款（800V 新版）
-    slug: lafa5-2027-800v
-    note: 2026-11-27 已上市，价格与配置待核；在池 515Max 为清库行
-    source: reports/v3.4/index.html（Lafa5 行备注）

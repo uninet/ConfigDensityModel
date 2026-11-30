@@ -44,7 +44,7 @@ from score import load_weights, score_car, DIM_ORDER, DIM_NAMES  # noqa: E402
 SITE_DEFAULT = REPO / "site"
 DOMAIN = "cdm.lessgo.top"
 REPO_URL = "https://github.com/uninet/config-density-model"
-DATA_POINT = "2026-11-10 ~ 11-28"
+DATA_POINT = "2026-11-10 ~ 11-30"
 
 # ─────────────────────────── 车系登记表（slug → 名称/品牌） ───────────────────────────
 SERIES = {
@@ -156,6 +156,9 @@ TRIMS = {
 }
 
 # ───────────────────────── 车系级证据底稿（保守收录，逐系可查） ─────────────────────────
+LINE_A_FILE = "shared/官网车系全在售版本参数卡_20万+档12车系与零跑Lafa5_并行搜索员A_20261130.md（A线第1批参数卡）"
+LINE_A_SERIES = ["lafa5", "zeekr-007", "titan7", "gwm-h10", "n70", "xiaomi-su7", "xiaomi-yu7",
+                 "datangev", "lixiang-i6", "lixiang-l6", "model-3", "n90", "model-y"]
 EVIDENCE_SERIES = {
     "lingke20": ["scoring/cars.example.yaml（26 项逐项分底稿）",
                  "data/evidence/2026-11/lingke20-unified-spec.md",
@@ -214,22 +217,14 @@ EVIDENCE_SERIES = {
 }
 
 # ───────────────────── 待补版本占位（三路搜索员补齐后转为正式页） ─────────────────────
+# 第1批（A线）已转正：Lafa5 2027款×5、N70 Max、N90 探索版；仍在收集中：
 PENDING_DEFAULT = [
     {"series": "galaxy-tt", "name": "银河TT 640尊贵", "slug": "galaxy-tt-640zungui",
-     "note": "指导 15.59 万；尊贵版起才有 H5+激光雷达+城市 NOA",
+     "note": "指导 15.59 万；尊贵版起才有 H5+激光雷达+城市 NOA（C线，下批灌入）",
      "source": "data/evidence/2026-11/line-b-new-car-config-check-rwd-suspension-20261114.md"},
     {"series": "galaxy-tt", "name": "银河TT 640旗舰", "slug": "galaxy-tt-640qijian",
-     "note": "指导 16.99 万；CCD-AI 魔毯选装项目待核",
+     "note": "指导 16.99 万；CCD-AI 魔毯选装项目待核（C线，下批灌入）",
      "source": "data/evidence/2026-11/line-b-new-car-config-check-rwd-suspension-20261114.md"},
-    {"series": "n70", "name": "小米澎程N70 Max", "slug": "n70-max",
-     "note": "23.99 万；与在池 Pro 版的配置差（空悬/400V 级口径）待核",
-     "source": "reports/v3.4/index.html（车系价格带）"},
-    {"series": "n90", "name": "小米澎程N90 探索版", "slug": "n90-tansuoban",
-     "note": "29.99 万；探索版增量配置待核",
-     "source": "reports/v3.4/index.html（车系价格带）"},
-    {"series": "lafa5", "name": "零跑Lafa5 2027款（800V 新版）", "slug": "lafa5-2027-800v",
-     "note": "2026-11-27 已上市，价格与配置待核；在池 515Max 为清库行",
-     "source": "reports/v3.4/index.html（Lafa5 行备注）"},
 ]
 
 # ─────────────────────────────────── 共享样式 ───────────────────────────────────
@@ -280,6 +275,7 @@ CSS = """
   td.note{font-size:11.5px;color:#475569;min-width:240px;max-width:320px;line-height:1.45}
   tr.failrow td{background:#fef7f7 !important}
   tr.refrow td{background:#f8fafc !important;color:var(--muted)}
+  tr.newrow td{background:#f4faff !important}
   .ok,.warn,.no{display:inline-block;font-weight:800;font-size:12px;padding:1px 7px;border-radius:6px}
   .ok{background:#ecfdf5;color:var(--green)} .warn{background:#fffbeb;color:var(--amber)} .no{background:#fef2f2;color:var(--red)}
   .R1{color:var(--green);font-weight:800}.R2{color:var(--blue);font-weight:800}.R3{color:var(--gray);font-weight:800}
@@ -521,7 +517,7 @@ def dim_bars_html(dims, weights) -> str:
 
 
 def items_section_html(weights, items: dict, depth: int) -> str:
-    """26 项参数卡：有逐项分则点亮数值+进度条，否则渲染「待补△」占位卡。"""
+    """逐项参数卡：有逐项分则点亮数值+进度条，否则渲染「待补△」占位卡。"""
     parts = []
     dim_members = {}
     for code, meta in weights["items"].items():
@@ -546,27 +542,32 @@ def items_section_html(weights, items: dict, depth: int) -> str:
                     f'<div class="w">权重 {w:g}%</div><div class="sc">待补△</div></div>')
         parts.append(f'<h3 class="dimh">{d} · {DIM_NAMES[d]}（维度权重 {dw}%）</h3>'
                      f'<div class="icards">{"".join(cards)}</div>')
-    tip = ""
+    n_total = len(weights["items"])
     if filled == 0:
-        tip = ('<span class="todo-tag">⏳ 26 项逐项分待证据补齐——三路搜索员按 <code>scoring/cars.example.yaml</code> '
+        tip = ('<span class="todo-tag">⏳ 逐项分待证据补齐——三路搜索员按 <code>scoring/cars.example.yaml</code> '
                '格式回填后，本卡自动点亮</span>')
-    elif filled < 26:
-        tip = f'<span class="todo-tag">△ 已有 {filled}/26 项逐项分，其余待证据补齐</span>'
+    elif filled < n_total:
+        tip = f'<span class="todo-tag">△ 已有 {filled}/{n_total} 项逐项分，其余待证据补齐</span>'
     else:
-        tip = '<span class="todo-tag" style="background:#f0fdf4;border-color:#bbf7d0;color:#059669">✅ 26 项逐项分齐全（证据底稿同源）</span>'
+        tip = f'<span class="todo-tag" style="background:#f0fdf4;border-color:#bbf7d0;color:#059669">✅ {n_total} 项逐项分齐全（证据底稿同源）</span>'
     return f"<div>{tip}{''.join(parts)}</div>"
 
 
-def evidence_html(series_slug: str, depth: int) -> str:
+def evidence_html(series_slug: str, depth: int, ev_lines=None) -> str:
     lis = [
         "<li><code>reports/v3.4/index.html</code>　v3.4 终榜报告（本页分数与备注的展示口径）</li>",
         "<li><code>scoring/verification/v3.4-top50-inputs.yaml</code>　50 款复算输入（本页分数同源）</li>",
-        "<li><code>scoring/weights/v3.4.yaml</code>　8 维 26 项权重表</li>",
+        "<li><code>scoring/site-batch-inputs.yaml</code>　官网版本库打分输入（逐项分＋证据级＋P0＋时间戳）</li>",
+        "<li><code>scoring/weights/v3.4.yaml</code>　8 维逐项权重表</li>",
         "<li><code>docs/model-spec.md</code>　模型规格 / 打分锚点 / 价格口径</li>",
         "<li><code>scoring/k-rules.yaml</code>　K 系数条款（可申诉可解除）</li>",
     ]
+    if series_slug in LINE_A_SERIES:
+        lis.append(f"<li><code>{esc(LINE_A_FILE)}</code></li>")
     for p in EVIDENCE_SERIES.get(series_slug, []):
         lis.append(f"<li><code>{esc(p)}</code>　车系级证据底稿</li>")
+    for p in (ev_lines or []):
+        lis.append(f"<li>{esc(p)}　版本级检索来源（带时间戳）</li>")
     return ('<ul class="evlist">' + "".join(lis) + "</ul>"
             f'<p class="lead" style="margin-top:8px">路径均为仓库内相对路径，可于 '
             f'<a href="{REPO_URL}" target="_blank" rel="noopener">GitHub 仓库</a> 逐份核对。</p>')
@@ -580,8 +581,13 @@ def render_trim_page(ctx: dict) -> str:
     name = t["display"]
     series_slug = t["series"]
     series_name, brand = SERIES[series_slug]
-    rank_badge = (f'v3.4 总榜第 {t["rank"]} 名' if t["rank"] else "门槛外参考行（❌ 不计推荐席）")
-    newtag = "🆕 " if t["is_new"] else ""
+    if t["rank"]:
+        rank_badge = f'v3.4 总榜第 {t["rank"]} 名'
+    elif t.get("is_new_trim"):
+        rank_badge = '官网版本库新增版本（不占 v3.4 推荐席名次，重排随 v3.5）'
+    else:
+        rank_badge = "门槛外参考行（❌ 不计推荐席）"
+    newtag = "🆕 " if t.get("is_new_trim") else ""
     dens_w = min(100.0, t["density"] / 0.489 * 100)
 
     # K 系数卡
@@ -622,6 +628,21 @@ def render_trim_page(ctx: dict) -> str:
                               f"<td>{f3(float(ev)) if key != 'r' else f2(float(ev))}</td>"
                               f"<td>{dev:.4f} {ok}</td></tr>")
 
+    # 口径警示与冲突标注（conf/ann，来自搜索员交叉核验）
+    warn_html = ""
+    if t.get("conf") or t.get("ann"):
+        items_w = "".join(f"<li>⚠️ {esc(c)}</li>" for c in (t.get("conf") or []))
+        ann_html = (f'<blockquote style="border-left-color:#d97706;background:#fffbeb">{esc(t["ann"])}</blockquote>'
+                    if t.get("ann") else "")
+        warn_html = (f'<div class="card" style="border-color:#fcd34d;background:#fffdf5">'
+                     f'<h2 style="border-left-color:#d97706"><span class="no" style="color:#d97706">CALIBRATION ⚠</span>'
+                     f'口径警示 · 冲突项取径与待核标注（均标△，不静默改口径）</h2>'
+                     f'{ann_html}<ul style="margin:6px 0 0 20px;font-size:13px;color:#78350f">{items_w}</ul>'
+                     f'<p class="lead" style="margin-top:8px">冲突项按证据等级取口径：官方/多源一致（A）＞单源（B）＞推定（△）；'
+                     f'正式重估口径以 v3.5 全量重算为准。</p></div>')
+
+    new_line = f'<span>🆕 {esc(t["line"])}新增版本</span>' if (t.get("is_new_trim") and t.get("line")) else ""
+
     body = f"""
 <div class="wrap">
   <div class="crumbs"><a href="{rel(depth, '')}">首页</a> › <a href="{rel(depth, 'series/')}">车系目录</a> ›
@@ -634,7 +655,7 @@ def render_trim_page(ctx: dict) -> str:
     <div class="meta">
       <span>{energy_chip(t['energy'])}</span><span>档位 {esc(t['band'] or "—")}</span>
       <span>门槛 {gate_badge(t['gate'])}</span><span>P0 官方指导价口径</span>
-      <span>分数由 score.py 公式链复算</span>
+      <span>分数由 score.py 公式链复算</span>{new_line}
     </div>
   </div>
 
@@ -659,14 +680,17 @@ def render_trim_page(ctx: dict) -> str:
   </div>
 
   <div class="card">
-    <h2><span class="no">26-ITEM BREAKDOWN</span>26 项参数卡 · 逐项打分明细</h2>
+    <h2><span class="no">ITEM BREAKDOWN</span>全项参数卡 · 逐项打分明细</h2>
     <p class="lead">逐项分 0–5（锚点见 docs/model-spec.md）；推定项标 △，缺证据不赋分。</p>
     {items_section_html(t['weights'], t.get('items') or {}, depth)}
   </div>
 
+  {warn_html}
+
   <div class="card">
     <h2><span class="no">VERDICT NOTES</span>优缺点备注 · 源自 v3.4 报告</h2>
     <blockquote>{esc(t['note'])}</blockquote>
+    {f'<blockquote style="border-left-color:#10b981;background:#f0fdf4"><b style="color:#059669">版本专属亮点：</b>{esc(t["trim_note"])}</blockquote>' if t.get("trim_note") else ''}
     {seg_html}
     <p class="lead" style="margin-top:8px">分段沿用报告「一句备注（优｜劣）」列口径机械拆分，未做语义改写；完整口径警示见报告折叠区。</p>
   </div>
@@ -681,7 +705,7 @@ def render_trim_page(ctx: dict) -> str:
 
   <div class="card">
     <h2><span class="no">EVIDENCE</span>证据引用 · 可查可申诉</h2>
-    {evidence_html(series_slug, depth)}
+    {evidence_html(series_slug, depth, t.get("ev_lines"))}
   </div>
 
   <div class="card" style="background:#fbfdff">
@@ -741,9 +765,10 @@ def render_series_page(ctx: dict) -> str:
 
     rows = []
     for t in s["trims"]:
-        row_cls = ' class="refrow"' if t["ref"] else ""
+        row_cls = ' class="refrow"' if t["ref"] else (' class="newrow"' if t.get("is_new_trim") else "")
+        rank_cell = t["rank"] or ("＋" if t.get("is_new_trim") else "参")
         rows.append(
-            f'<tr{row_cls}><td class="ctr rank">{t["rank"] or "参"}</td>'
+            f'<tr{row_cls}><td class="ctr rank">{rank_cell}</td>'
             f'<td class="carmodel"><b><a href="{rel(depth, "trim/" + t["slug"] + "/")}">{esc(t["display"])}</a></b>'
             f'<br><span class="price">{esc(t["price"] or f2(t["p0"]) + "万")}</span></td>'
             f'<td class="num">{f2(t["dims"]["S"])}</td><td class="num">{f2(t["dims"]["D"])}</td>'
@@ -782,7 +807,7 @@ def render_series_page(ctx: dict) -> str:
 
   <div class="card">
     <h2><span class="no">TRIMS · 全版本</span>该系全部已打分版本 · 分数列表</h2>
-    <p class="lead">点击车款名进入版本详情页（七维分 + 26 项参数卡 + 备注与证据）；「参」＝门槛外参考行，不占推荐席位次。</p>
+    <p class="lead">点击车款名进入版本详情页（七维分 + 全项参数卡 + 备注与证据）；「参」＝门槛外参考行（❌ 不占推荐席位次）；「＋」＝分线检索新增在售版本（官网版本库，重排随 v3.5）。</p>
     <div class="tbl-wrap" style="max-height:none">
       <table class="rank">
         <tr><th>#</th><th class="lft">车款 / 版本 / P0</th><th>S</th><th>D</th><th>A</th><th>C</th><th>T</th><th>P</th><th>F</th>
@@ -845,7 +870,23 @@ def render_home(ctx: dict) -> str:
         for d in DIM_ORDER)
 
     rows = []
+    new_rows = []
     for t in ctx["trims"]:
+        if t.get("is_new_trim"):
+            row_cls = ""
+            new_rows.append(
+                f'<tr{row_cls}><td class="carmodel"><b><a href="trim/{t["slug"]}/">{esc(t["display"])}</a></b>'
+                f'<br><span class="price">{esc(t["price"] or f2(t["p0"]) + "万")}</span></td>'
+                f'<td class="num">{f2(t["dims"]["S"])}</td><td class="num">{f2(t["dims"]["D"])}</td>'
+                f'<td class="num">{f2(t["dims"]["A"])}</td><td class="num">{f2(t["dims"]["C"])}</td>'
+                f'<td class="num">{f2(t["dims"]["T"])}</td><td class="num">{f2(t["dims"]["P"])}</td>'
+                f'<td class="num">{f2(t["dims"]["F"])}</td>'
+                f'<td class="num">{f3(t["equivalent"])}</td>'
+                f'<td class="num"><b>{f3(t["density"])}</b><span class="mini"><i style="width:{min(100.0, t["density"] / 0.489 * 100):.1f}%"></i></span></td>'
+                f'<td class="num"><span class="{r_class(t["r"])}">{f2(t["r"])}</span></td>'
+                f'<td class="ctr">{gate_badge(t["gate"])}</td><td class="ctr"><span class="band">{esc(t["band"] or "—")}</span></td>'
+                f'<td class="note">{esc(t["note"])}</td></tr>')
+            continue
         row_cls = ' class="refrow"' if t["ref"] else ""
         dens_w = min(100.0, t["density"] / 0.489 * 100)
         newtag = "🆕 " if t["is_new"] else ""
@@ -914,7 +955,7 @@ def render_home(ctx: dict) -> str:
   </div>
 
   <div class="card">
-    <h2><span class="no">RANKING · 50</span>v3.4 总榜 · 50 款（点车款名进版本详情页）</h2>
+    <h2><span class="no">RANKING · 50</span>v3.4 总榜 · {len(rows)} 款（点车款名进版本详情页）</h2>
     <p class="lead">七维分（S安全/D驾控/A智驾/C三电/T座舱/P空间/F舒适）→ 当量 → ×K → 修正密度 → R指数。「参」＝门槛外参考行（❌），不占推荐席位次。</p>
     <div class="legend" style="display:flex;gap:14px;font-size:12px;color:var(--muted);margin:6px 0 10px;flex-wrap:wrap">
       <b>门槛：</b><span class="ok">✅</span>达标　<span class="warn">⚠️</span>半达标　<span class="no">❌</span>不达标
@@ -926,6 +967,20 @@ def render_home(ctx: dict) -> str:
           <th>S<br>19%</th><th>D<br>21%</th><th>A<br>6%</th><th>C<br>27%</th><th>T<br>7%</th><th>P<br>11%</th><th>F<br>9%</th>
           <th>当量</th><th>修正密度</th><th>R</th><th>门槛</th><th>档位</th><th class="lft">一句备注（优｜劣）</th></tr>
         {''.join(rows)}
+      </table>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:#bfdbfe;background:#fbfdff">
+    <h2 style="border-left-color:#10b981"><span class="no" style="color:#059669">NEW TRIMS · 官网版本库</span>分线检索新增在售版本 · {len(new_rows)} 款（点车款名进版本详情页）</h2>
+    <p class="lead">v3.4 终榜 50 款之外的全在售版本（分批灌入：当前 <b>A 线第 1 批</b>＝20万+档 12 车系＋零跑 Lafa5；B/C 线留待下批）。
+      分数由锚点规则逐项落分（K=1.0、证据级与冲突项标△见各版本页），不占 v3.4 推荐席名次，全量重排随 v3.5。</p>
+    <div class="tbl-wrap">
+      <table class="rank">
+        <tr><th class="lft">车款 / 版本 / P0价格</th>
+          <th>S<br>19%</th><th>D<br>21%</th><th>A<br>6%</th><th>C<br>27%</th><th>T<br>7%</th><th>P<br>11%</th><th>F<br>9%</th>
+          <th>当量</th><th>修正密度</th><th>R</th><th>门槛</th><th>档位</th><th class="lft">一句备注（优｜劣）</th></tr>
+        {''.join(new_rows)}
       </table>
     </div>
   </div>
@@ -1032,34 +1087,55 @@ def main() -> int:
 
     # ① 批量多版本打分：同一车系多版本并行落分（逐款独立计算）
     trims = []
+    n_skip = 0
     for car in data["cars"]:
         res = score_car(car, weights)
         key = car.get("rank") if car.get("rank") is not None else norm_name(car["name"])
         meta = TRIMS.get(key)
         if meta is None:
-            print(f"  ⚠️ 未登记版本元数据，跳过站点页：{car['name']}（key={key}）", file=sys.stderr)
-            continue
-        slug, series_slug, energy = meta
-        if car.get("series"):
-            series_slug = car["series"]
-        if car.get("trim_slug"):
-            slug = car["trim_slug"]
+            # 分线新增版本：输入自带 series + trim_slug 即接受（slug/energy 来自输入行）
+            if car.get("series") and car.get("trim_slug"):
+                if car["series"] not in SERIES:
+                    print(f"  ⚠️ 未登记车系，跳过站点页：{car['name']}（series={car['series']}）", file=sys.stderr)
+                    n_skip += 1
+                    continue
+                slug, series_slug, energy = car["trim_slug"], car["series"], (car.get("energy") or "纯电")
+            else:
+                print(f"  ⚠️ 未登记版本元数据，跳过站点页：{car['name']}（key={key}）", file=sys.stderr)
+                n_skip += 1
+                continue
+        else:
+            slug, series_slug, energy = meta
+            if car.get("series"):
+                series_slug = car["series"]
+            if car.get("trim_slug"):
+                slug = car["trim_slug"]
         rep = report.get(key) or {}
         items = example_items if "领克20" in car["name"] else (car.get("items") or {})
+        is_new_trim = not rep and car.get("rank") is None  # 分线新增版本（报告 v3.4 榜外）
         trims.append({
             "slug": slug, "series": series_slug, "energy": car.get("energy") or energy,
-            "rank": car.get("rank"), "ref": car.get("rank") is None,
-            "display": rep.get("name") or norm_name(car["name"]),
-            "price": rep.get("price", ""), "band": rep.get("band", ""),
-            "note": rep.get("note") or car.get("note", ""),
-            "is_new": rep.get("is_new", False),
+            "rank": car.get("rank"), "ref": bool(rep.get("ref")) and not is_new_trim,
+            "display": car.get("display") or rep.get("name") or car["name"],
+            "price": car.get("price_note") or rep.get("price", ""),
+            "band": rep.get("band", "") or car.get("band", ""),
+            "note": (car.get("note") if car.get("display") else None) or rep.get("note") or car.get("note", ""),
+            "trim_note": car.get("trim_note", ""),
+            "is_new": rep.get("is_new", False),      # v3.4 报告 newrow（11月新车上榜标记）
+            "is_new_trim": is_new_trim,               # 分线检索新增在售版本（官网版本库）
+            "line": car.get("source_line", ""),
+            "ev_lines": car.get("evidence") or [],
+            "conf": car.get("conf") or [], "ann": car.get("ann", ""),
             "p0": res["p0"], "k": res["k"], "gate": res["gate"],
             "dims": res["dims"], "equivalent": res["equivalent"],
             "density": res["density"], "paper_density": res["paper_density"], "r": res["r"],
             "expected": car.get("expected") or {}, "items": items,
             "weights": weights, "clauses": clauses,
         })
-    print(f"✔ 批量落分 {len(trims)} 款（权重 {weights['version']}，同车系多版本并行）")
+    if n_skip:
+        print(f"  ⚠️ {n_skip} 款因缺登记被跳过", file=sys.stderr)
+    print(f"✔ 批量落分 {len(trims)} 款（权重 {weights['version']}，同车系多版本并行；"
+          f"其中分线新增版本 {sum(1 for t in trims if t.get('is_new_trim'))} 款）")
 
     # ② 版本页（全量再生成）
     for t in trims:
