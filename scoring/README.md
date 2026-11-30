@@ -6,7 +6,9 @@
 
 | 文件 | 说明 |
 |---|---|
-| `score.py` | 打分主脚本：项分→维度分→当量→密度→R 全流水线 |
+| `score.py` | 打分主脚本：项分→维度分→当量→密度→R 全流水线（`--json` 可导出机器可读结果） |
+| `sitegen.py` | 静态官网生成器：批量多版本落分 → `site/` 首页/车系页/版本页 + CNAME |
+| `site-trims-pending.yaml` | 官网待补版本登记表（在售未入池版本 → 自动生成占位页） |
 | `weights/v3.0~v3.4.yaml` | 各版本机器可读权重表（v3.4 为主用；历史版仅供复现） |
 | `k-rules.yaml` | K 系数条款机器可读化（在用条款与挂账项分列） |
 | `cars.example.yaml` | 打分输入示例：单车 26 项参数卡 |
@@ -23,9 +25,23 @@ python score.py --input cars.example.yaml
 # v3.4 终榜复算验证（50 款，与 reports/v3.4/index.html 同源对齐）
 python score.py --input verification/v3.4-top50-inputs.yaml --verify
 
+# 打分结果导出 JSON（供下游管线使用）
+python score.py --input verification/v3.4-top50-inputs.yaml --json out.json
+
+# 生成/更新静态官网（批量多版本打分 → site/，含车系占位页）
+python sitegen.py
+
 # 历史口径复现（如 v3.1）
 python score.py --input my.yaml --weights weights/v3.1.yaml
 ```
+
+### 官网生成（sitegen.py）
+
+- **批量多版本**：同一车系多版本写进同一输入 YAML 即并行落分，自动归组到 `/series/<车系>/` 页；
+- **URL 约定**：`/series/lafa5/`、`/trim/lafa5-515max/`；车系 slug 需在 `sitegen.py` 的 `SERIES` 表登记；
+- **版本页内容**：七维分条 + 当量/密度/R 卡 + 26 项参数卡（有 `items` 即点亮，否则渲染「待补△」占位）+ 报告备注优｜劣分段 + K 条款卡 + 复算对齐表 + 证据引用；
+- **占位机制**：`site-trims-pending.yaml` 登记在售未打分版本 → 生成 `/trim/<slug>/` 占位页并在车系页挂 ⏳；补齐后迁入打分输入 YAML 重跑即自动转正；
+- **自检**：生成后自动校验站内链接完整性（断裂即退出码 1），`--check-only` 可单独执行。
 
 ## 复算声明与对齐结果
 

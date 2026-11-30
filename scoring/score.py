@@ -79,6 +79,8 @@ def main() -> int:
     ap.add_argument("--input", required=True, help="打分输入 YAML")
     ap.add_argument("--weights", default=str(DEFAULT_WEIGHTS), help="权重表 YAML（缺省 v3.4）")
     ap.add_argument("--verify", action="store_true", help="对 expected 值做对齐校验")
+    ap.add_argument("--json", default=None, help="额外导出机器可读结果 JSON 到指定路径"
+                    "（批量多版本输入同样支持，供 sitegen 等下游管线使用）")
     ap.add_argument("--tol-density", type=float, default=0.001)
     ap.add_argument("--tol-r", type=float, default=0.01)
     args = ap.parse_args()
@@ -125,6 +127,15 @@ def main() -> int:
                       if ok else
                       f"  {flag} {res['name']} {label}: 偏差 {diff:.4f} 超容差 {tol}")
     print(f"\n复算 {len(results)} 款" + (f"，对齐校验失败 {n_fail} 项" if (args.verify or any(r['expected'] for r in results)) else ""))
+    if args.json:
+        import json
+        out = [{"name": r["name"], "p0": r["p0"], "k": r["k"], "gate": r["gate"],
+                "dims": r["dims"], "equivalent": round(r["equivalent"], 4),
+                "paper_density": round(r["paper_density"], 5),
+                "density": round(r["density"], 5), "r": round(r["r"], 4)}
+               for r in results]
+        Path(args.json).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"已导出 JSON → {args.json}")
     return 1 if n_fail else 0
 
 
