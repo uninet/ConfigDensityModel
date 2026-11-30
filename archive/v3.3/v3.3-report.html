@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>配置密度模型 v3.3 · 舒适配置价值重估与36款全量重估评估报告</title>
+<style>
+  :root{
+    --navy1:#0f2027;--navy2:#203a43;--navy3:#2c5364;
+    --blue:#2563eb;--green:#059669;--amber:#d97706;--red:#dc2626;--gray:#64748b;
+    --ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--bg:#f5f7fa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:15px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px 60px}
+  /* ---------- header ---------- */
+  .hero{background:linear-gradient(135deg,var(--navy1),var(--navy2) 55%,var(--navy3));color:#fff;border-radius:0 0 22px 22px;padding:42px 40px 34px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.06)}
+  .hero .kicker{letter-spacing:.35em;font-size:12px;opacity:.75;text-transform:uppercase}
+  .hero h1{font-size:30px;font-weight:800;margin:10px 0 6px;letter-spacing:.02em}
+  .hero .sub{font-size:14.5px;opacity:.88;max-width:900px}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .hero .meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);padding:4px 12px;border-radius:999px;font-size:12.5px}
+  /* ---------- generic ---------- */
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin-top:26px;box-shadow:0 1px 3px rgba(15,32,39,.06)}
+  h2{font-size:21px;font-weight:800;padding-left:14px;border-left:5px solid var(--blue);margin-bottom:6px}
+  h2 .no{color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.15em;display:block;margin-bottom:2px}
+  h3{font-size:16.5px;font-weight:800;margin:20px 0 10px;color:var(--navy2)}
+  p.lead{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+  .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-right:6px;vertical-align:middle}
+  .tag.b{background:#eff6ff;color:var(--blue)} .tag.g{background:#ecfdf5;color:var(--green)}
+  .tag.a{background:#fffbeb;color:var(--amber)} .tag.r{background:#fef2f2;color:var(--red)}
+  .tag.gr{background:#f1f5f9;color:var(--gray)}
+  .pill{display:inline-block;background:#eef2ff;color:#4338ca;font-size:12px;font-weight:700;padding:3px 12px;border-radius:999px;margin:0 8px 8px 0}
+  blockquote{border-left:4px solid var(--blue);background:#f8faff;padding:12px 16px;border-radius:0 10px 10px 0;color:#334155;font-size:14px;margin:12px 0}
+  /* ---------- tables ---------- */
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+  th{background:var(--navy2);color:#fff;font-weight:700;padding:8px 9px;text-align:left;white-space:nowrap;position:sticky;top:0}
+  td{padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tr:nth-child(even) td{background:#fafcfe}
+  tr:hover td{background:#f0f6ff}
+  .num{font-variant-numeric:tabular-nums;text-align:center}
+  .ctr{text-align:center}
+  .grp td{background:#e8eef5 !important;font-weight:800;color:var(--navy2);font-size:12.5px;letter-spacing:.06em}
+  .tbl-scroll{overflow:auto;max-height:640px;border:1px solid var(--line);border-radius:10px}
+  /* ---------- badges ---------- */
+  .ok,.warn,.no{display:inline-block;font-weight:800;font-size:12px;padding:2px 8px;border-radius:6px}
+  .ok{background:#ecfdf5;color:var(--green)} .warn{background:#fffbeb;color:var(--amber)} .no{background:#fef2f2;color:var(--red)}
+  .kcode{display:inline-block;background:#fef3c7;color:#92400e;font-size:11px;font-weight:800;padding:1px 7px;border-radius:5px;margin-left:4px}
+  /* ---------- R colors ---------- */
+  .R1{color:var(--green);font-weight:800} .R2{color:var(--blue);font-weight:800}
+  .R3{color:var(--gray);font-weight:800} .R4{color:var(--amber);font-weight:800} .R5{color:var(--red);font-weight:800}
+  /* ---------- bar chart ---------- */
+  .chart{margin:14px 0}
+  .crow{display:flex;align-items:center;gap:10px;margin:7px 0}
+  .crow .lbl{width:220px;min-width:220px;font-size:12.5px;font-weight:700;color:#334155;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .crow .track{flex:1;position:relative;height:20px;background:#eef2f7;border-radius:6px}
+  .crow .bar{position:absolute;left:0;top:0;height:20px;border-radius:6px;background:linear-gradient(90deg,#3b82f6,#2563eb);display:flex;align-items:center}
+  .crow .bar.ghost{background:repeating-linear-gradient(45deg,#cbd5e1,#cbd5e1 5px,#e2e8f0 5px,#e2e8f0 10px);opacity:.85}
+  .crow .val{position:absolute;right:6px;top:0;line-height:20px;font-size:11.5px;font-weight:800;color:#0f172a;white-space:nowrap}
+  .crow .bar .inval{color:#fff;font-size:11px;font-weight:800;padding-left:8px;line-height:20px;white-space:nowrap}
+  .legend{display:flex;gap:18px;font-size:12px;color:var(--muted);margin:8px 0 2px;flex-wrap:wrap}
+  .legend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  /* ---------- stat cards ---------- */
+  .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0}
+  .stat{background:linear-gradient(160deg,#f8faff,#eef4ff);border:1px solid #dbe7f8;border-radius:12px;padding:16px 18px}
+  .stat .t{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.05em}
+  .stat .v{font-size:26px;font-weight:900;color:var(--navy2);margin-top:2px}
+  .stat .d{font-size:12px;color:var(--muted);margin-top:2px}
+  /* ---------- warn cards ---------- */
+  .warncard{border:1px solid #fde68a;background:#fffbeb;border-radius:12px;padding:14px 16px;margin:10px 0;font-size:13.5px}
+  .warncard b:first-child{color:var(--amber)}
+  .okcard{border:1px solid #a7f3d0;background:#f0fdf4;border-radius:12px;padding:14px 16px;margin:10px 0;font-size:13.5px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:900px){.grid2{grid-template-columns:1fr}.crow .lbl{width:150px;min-width:150px}}
+  /* ---------- dual ruler ---------- */
+  .dual{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+  .dual .box{border-radius:12px;padding:16px 18px;font-size:13.5px}
+  .dual .box.eq{background:#f5f3ff;border:1px solid #ddd6fe}
+  .dual .box.den{background:#f0fdf4;border:1px solid #a7f3d0}
+  .dual h4{font-size:14.5px;margin-bottom:8px}
+  .dual ol{padding-left:18px}
+  .dual li{margin:4px 0}
+  footer{margin-top:34px;color:var(--muted);font-size:12px;text-align:center;line-height:1.8}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .toc a{color:#dbeafe;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);font-size:12px;padding:4px 12px;border-radius:999px;text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="kicker">CONFIG-DENSITY MODEL · V3.3</div>
+  <h1>配置密度模型 v3.3 · 舒适配置价值重估与36款全量重估</h1>
+  <div class="sub">F舒适维按「付费意愿×价位带边际价值」重构上调（7%→9%，腾挪自智驾/座舱各1%）｜v3.2原16款F维重算 ＋ 新增20款全项打分 ｜ 三档价位榜＋总榜（K系数修正×R指数）｜36款打分与已验收要点速览完全同源、未重算</div>
+  <div class="meta">
+    <span>数据时点 2026-11-07 ~ 11-28</span><span>权重合计 100%（脚本验算✅）</span><span>候选池 36 款</span><span>素材：B线付费意愿调研 ＋ A线懂车帝10月榜/10款统一口径 ＋ C线15-25万舒适实况/补齐口径 ＋ v3.2底稿</span><span>R基准 0.27（与v3.2同锚可直比）</span>
+  </div>
+  <div class="toc">
+    <a href="#s1">① 权重体系</a><a href="#s2">② 36款明细与榜单</a><a href="#s3">③ 舒适价值专项解读</a><a href="#s4">④ 硬门槛三态</a><a href="#s5">⑤ 口径警示卡</a><a href="#s6">⑥ 敏感性与局限</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ============ 执行摘要 ============ -->
+<div class="card">
+  <h2><span class="no">EXECUTIVE SUMMARY</span>执行摘要</h2>
+  <div class="statgrid">
+    <div class="stat"><div class="t">总榜密度王（清库行）</div><div class="v">Lafa5 0.333</div><div class="d">R1.23 ｜ 9.78万·2027款已上市⏳</div></div>
+    <div class="stat"><div class="t">A级在售可买王座</div><div class="v">领克20 0.328</div><div class="d">R1.22 ｜ 11.88万，王座纹丝不动</div></div>
+    <div class="stat"><div class="t">总榜新晋第3</div><div class="v">海豹06EV 0.327</div><div class="d">R1.21 ｜ 10.98万，800V+云辇-C+9气囊</div></div>
+    <div class="stat"><div class="t">20万+档密度王</div><div class="v">极氪007 0.204</div><div class="d">R0.75 ｜ 900V+CCD+激光智驾全系</div></div>
+    <div class="stat"><div class="t">F维重构</div><div class="v">7% → 9%</div><div class="d">腾挪：A智驾−1 ＋ T座舱−1</div></div>
+    <div class="stat"><div class="t">硬门槛（20款新车）</div><div class="v">18✅ / 1⚠️ / 1❌</div><div class="d">T6并线待核；E8入门L2雷达选装</div></div>
+  </div>
+  <blockquote><b>一句话总览：</b>本轮把「看不见的舒适配置」按<b>真实付费意愿</b>计入了价格——实证舒适满配车上行（海豹06EV冲至总榜第3、MG4/E5/A06激光耀享普涨），舒适裸奔车下行（S05 −0.010全场最大跌幅）；同时20万+七款全落R 0.49~0.75低密度区——<b>「低价车买密度、高价车买体验」首次被模型量化证实</b>。</blockquote>
+</div>
+
+<!-- ============ ① 权重体系 ============ -->
+<div class="card" id="s1">
+  <h2><span class="no">SECTION 01</span>① v3.3 权重体系：8维26项完整权重表（合计100%）</h2>
+  <p class="lead">维度层：A智驾−1、T座舱−1、F舒适+2，其余五维全部不动（S/D/C/P为维护组核心关注维，全部保全）；项层：A2 NOA 2→1.5、A3泊车1.5→1.0、T1芯片3→2.5、T2屏幕2.5→2.0、F维重构为四子项。</p>
+
+  <table>
+    <tr><th>维度</th><th>v3.2</th><th>v3.3</th><th>变动</th><th>腾挪说明与依据</th></tr>
+    <tr><td><b>S 安全</b></td><td class="ctr">19%</td><td class="ctr">19%</td><td class="ctr">0</td><td>不动（被动结构7 / AEB 8 / 电池安全4）</td></tr>
+    <tr><td><b>D 驾控底盘</b></td><td class="ctr">21%</td><td class="ctr">21%</td><td class="ctr">0</td><td>不动（悬架5 / 簧下3 / 电控2.5 / NVH2.5 / 操稳3 / D6底盘调教5）</td></tr>
+    <tr><td><b>A 智驾</b></td><td class="ctr">7%</td><td class="ctr"><b style="color:#dc2626">6%</b></td><td class="ctr">−1</td><td>A1「ACC+并线」硬门槛基础项3.5不动；NOA 2→1.5、泊车1.5→1.0。依据：智驾订阅率约5%、42%用户拒付（麦肯锡2025）＋维护组「智驾成熟度没那么高」指令延续</td></tr>
+    <tr><td><b>C 三电</b></td><td class="ctr">27%</td><td class="ctr">27%</td><td class="ctr">0</td><td>不动（维护组三电核心关注维：宁德6 / 800V3 / 集成3 / 实测能耗5 / 补能4 / V2L4 / 轻量化2）</td></tr>
+    <tr><td><b>T 座舱</b></td><td class="ctr">8%</td><td class="ctr"><b style="color:#dc2626">7%</b></td><td class="ctr">−1</td><td>芯片3→2.5、屏幕2.5→2.0、生态2.5不动。依据：20万+座舱AI搭载率超90%成基盘（中汽中心2026.11），芯片差异化价值走低；音响/氛围灯等体验项移入F维按付费意愿计价</td></tr>
+    <tr><td><b>P 空间</b></td><td class="ctr">11%</td><td class="ctr">11%</td><td class="ctr">0</td><td>不动（床车刚需P3=4%为维护组锚点）</td></tr>
+    <tr><td><b>F 舒适</b></td><td class="ctr">7%</td><td class="ctr"><b style="color:#059669">9%</b></td><td class="ctr">+2</td><td><b>本轮核心重构</b>：F1座椅三件套4.5 ＋ F2音响2 ＋ F3氛围灯1 ＋ F4做工1.5（细则见下）</td></tr>
+    <tr style="background:#f8faff"><td><b>合计</b></td><td class="ctr"><b>100%</b></td><td class="ctr"><b>100%</b></td><td class="ctr">—</td><td><b>腾挪守恒：A智驾−1 ＋ T座舱−1 → F舒适+2 ✅（脚本验算通过）</b></td></tr>
+  </table>
+
+  <h3>1.1 F维四子项计分规则（本轮核心重构）</h3>
+  <p><span class="pill">F1 座椅三件套 4.5%</span><span class="pill">F2 音响 2%</span><span class="pill">F3 氛围灯 1%</span><span class="pill">F4 做工用料 1.5%</span></p>
+  <blockquote><b>F1 ＝ 加热分×0.45 ＋ 通风分×0.35 ＋ 按摩分×0.20</b>——三项内权即B线付费意愿实锤：座椅加热选配意愿&gt;40%、通风≈35%、按摩≈20%（盖世调研/中邮证券）。</blockquote>
+
+  <table>
+    <tr><th>子项</th><th>档位</th><th class="ctr">得分</th><th>依据</th></tr>
+    <tr><td rowspan="4"><b>加热</b></td><td>标配（10-15万带）</td><td class="ctr"><b>4.5</b></td><td rowspan="8">①付费意愿阶梯（盖世：加热&gt;40%/通风≈35%/按摩≈20%）②价位带标配率：20万+前排加热80%/通风75%（国元证券2024-25）、氛围灯20万+超80%/15-20万64.5%/15万以下24.2%③维护组指令：高价车舒适增配的边际价值需合理计价</td></tr>
+    <tr><td>标配（15万+带·行业基准线）</td><td class="ctr"><b>3.0</b></td></tr>
+    <tr><td>选装/分版本未证实△</td><td class="ctr">2.5</td></tr>
+    <tr><td>无</td><td class="ctr">1.5</td></tr>
+    <tr><td rowspan="4"><b>通风</b></td><td>标配（10-15万带）</td><td class="ctr"><b>4.5</b></td></tr>
+    <tr><td>标配（15万+带·行业基准线）</td><td class="ctr"><b>3.0</b></td></tr>
+    <tr><td>选装/未证实△</td><td class="ctr">2.5</td></tr>
+    <tr><td>无</td><td class="ctr">1.0</td></tr>
+    <tr><td rowspan="4"><b>按摩</b></td><td>四座/全车按摩标配</td><td class="ctr"><b>4.8</b></td><td>20-30万三功能齐标渗透率5.5%已超30万+（盖世2025H1）——按摩仍是真实稀缺项，保留增量计价</td></tr>
+    <tr><td>前排按摩标配</td><td class="ctr"><b>4.0</b></td></tr>
+    <tr><td>选装/零重力推定△</td><td class="ctr">2.5-3.5</td></tr>
+    <tr><td>无</td><td class="ctr">1.0</td></tr>
+  </table>
+
+  <div class="okcard"><b>★ 价位带基准线（边际价值规则）：</b>15万+价位带「加热/通风标配」属行业基准线（20万+标配率80%/75%），按<b>3.0中性档</b>计——防「高价堆料虚胖」；10-15万带因实证稀缺（15万以下氛围灯标配率仅24.2%作参照），标配按<b>满档4.5</b>计——奖励「配置平权」下探。高价车的舒适增量分只给按摩/四座/零重力等真实稀缺项。</div>
+
+  <table>
+    <tr><th>子项</th><th>计分锚点</th><th>依据</th></tr>
+    <tr><td><b>F2 音响（2%）</b></td><td>20+扬品牌7.1.4全景声（帝瓦雷/Flyme Sound/NEVO/雅马哈调音/杜比）=4.8｜16-20扬自研高端/杜比=3.8｜12-15扬=3.0｜8-9扬=2.0</td><td>音响决策权重<b>7.8/10</b>（产业世界2025）；16颗以上扬声器前装224.97万辆、同比+51.77%；改装付费主流500-2000元</td></tr>
+    <tr><td><b>F3 氛围灯（1%）</b></td><td>256色律动/环抱灯带=4.5｜256色基础=3.5｜64色=3.0｜多色基础=2.5｜无=1.5</td><td>60%愿付溢价（保留）；装备率梯度三层；⚠️NPS洼地警示——灯光满意度8.25/10居各维度末位→权重压至1%保守计价</td></tr>
+    <tr><td><b>F4 做工用料（1.5%）</b></td><td>NPS第一=4.6｜无实锤=3.5△｜硬塑+投诉=2.0-2.8</td><td>沿用v3.2锚点，与V1做工否决线联动</td></tr>
+  </table>
+
+  <div class="warncard"><b>冗余压缩条款：</b>车载冰箱（真实使用率仅<b>5%</b>，智己/深蓝双口径一致）、后排娱乐屏（年使用≤10次，CCRT周度使用不足25%）、车载KTV、手势识别、变色天幕、大灯投影（CCRT点名「感知价值弱」）——<b>不设子项、不计权重</b>，仅作F1/F2档内佐证材料。中汽中心：2025年新车配置冗余度高达150%、用户真实使用率不足60%——「消费者可以不用，车企不能没有」的堆料游戏在本模型中不再兑换成密度分。</div>
+</div>
+
+<!-- ============ ② 36款明细与榜单 ============ -->
+<div class="card" id="s2">
+  <h2><span class="no">SECTION 02</span>② 36款评分明细矩阵 ＋ 三档价位榜 ＋ 总榜</h2>
+  <p class="lead">口径：P0＝官方指导价/官方限时价（主分母，带时效戳）；修正密度＝纸面密度×K总（K1a×0.90 / K1b×0.95 / K2b×0.92 / K2c×0.98）；R＝修正密度÷0.27。旧16款S/D/C/P沿用v3.2底稿、A/T沿用底稿（重加权波动±0.1以内），F维全部重算；新增20款全项打分。</p>
+
+  <h3>2.1 36款评分明细矩阵（S/D/A/C/T/P/F 七维分）</h3>
+  <div class="tbl-scroll">
+  <table>
+    <tr><th>#</th><th>车款（P0口径）</th><th class="ctr">S 19%</th><th class="ctr">D 21%</th><th class="ctr">A 6%</th><th class="ctr">C 27%</th><th class="ctr">T 7%</th><th class="ctr">P 11%</th><th class="ctr">F 9%</th><th class="ctr">当量</th><th class="ctr">纸面</th><th class="ctr">K</th><th class="ctr">修正密度</th><th class="ctr">R</th><th>门槛·K·注记</th></tr>
+    <tr class="grp"><td colspan="14">批次一：v3.2原16款（F维重算，S/D/C/P沿用底稿）</td></tr>
+    <tr><td>1</td><td>星愿410中配 △ 7.58万</td><td class="ctr">2.65</td><td class="ctr">2.82</td><td class="ctr">1.29</td><td class="ctr">2.91</td><td class="ctr">2.99</td><td class="ctr">2.76</td><td class="ctr"><b>1.79</b></td><td class="ctr">2.63</td><td class="ctr">0.347</td><td class="ctr">1.0</td><td class="ctr">0.347</td><td class="ctr"><span class="R1">1.29</span></td><td><span class="no">❌</span>无ACC·B级·参考行</td></tr>
+    <tr><td>2</td><td>Lafa5 515Max 9.78万⏳</td><td class="ctr">3.53</td><td class="ctr">3.54</td><td class="ctr">3.69</td><td class="ctr">2.71</td><td class="ctr">3.95</td><td class="ctr">3.04</td><td class="ctr"><b>3.07</b></td><td class="ctr">3.25</td><td class="ctr">0.333</td><td class="ctr">1.0</td><td class="ctr"><b>0.333</b></td><td class="ctr"><span class="R2">1.23</span></td><td><span class="ok">✅</span>清库行（2027款11-27已上市）</td></tr>
+    <tr><td>3</td><td>领克20 545Pro 11.88万</td><td class="ctr">4.39</td><td class="ctr">3.67</td><td class="ctr">4.80</td><td class="ctr">3.90</td><td class="ctr">4.15</td><td class="ctr">3.45</td><td class="ctr"><b>3.13</b></td><td class="ctr">3.90</td><td class="ctr">0.328</td><td class="ctr">1.0</td><td class="ctr"><b>0.328</b></td><td class="ctr"><span class="R2">1.22</span></td><td><span class="ok">✅</span>A级在售可买王座</td></tr>
+    <tr><td>4</td><td>MG4 437智趣 8.98万</td><td class="ctr">3.34</td><td class="ctr">2.58</td><td class="ctr">3.64</td><td class="ctr">2.82</td><td class="ctr">2.99</td><td class="ctr">3.05</td><td class="ctr"><b>3.25</b></td><td class="ctr">2.99</td><td class="ctr">0.333</td><td class="ctr">0.95</td><td class="ctr"><b>0.316</b></td><td class="ctr"><span class="R2">1.17</span></td><td><span class="ok">✅</span><span class="kcode">K1b</span>通风按摩有实证，F上行</td></tr>
+    <tr><td>5</td><td>MG4X 610智享 10.98万</td><td class="ctr">3.34</td><td class="ctr">3.66</td><td class="ctr">3.64</td><td class="ctr">3.46</td><td class="ctr">3.06</td><td class="ctr">3.09</td><td class="ctr"><b>3.07</b></td><td class="ctr">3.39</td><td class="ctr">0.309</td><td class="ctr">1.0</td><td class="ctr"><b>0.309</b></td><td class="ctr"><span class="R2">1.14</span></td><td><span class="ok">✅</span></td></tr>
+    <tr><td>6</td><td>深蓝L06 560Max 11.49万权益</td><td class="ctr">3.67</td><td class="ctr">3.29</td><td class="ctr">3.83</td><td class="ctr">3.49</td><td class="ctr">3.38</td><td class="ctr">3.55</td><td class="ctr"><b>3.00</b></td><td class="ctr">3.46</td><td class="ctr">0.301</td><td class="ctr">1.0</td><td class="ctr"><b>0.301</b></td><td class="ctr"><span class="R2">1.11</span></td><td><span class="ok">✅</span>宁德+11.4优秀电耗</td></tr>
+    <tr><td>7</td><td>A06 630舒享 11.69万</td><td class="ctr">3.72</td><td class="ctr">4.43</td><td class="ctr">2.85</td><td class="ctr">4.13</td><td class="ctr">3.95</td><td class="ctr">4.13</td><td class="ctr"><b>1.80</b></td><td class="ctr">3.82</td><td class="ctr">0.327</td><td class="ctr">0.90</td><td class="ctr"><b>0.294</b></td><td class="ctr"><span class="R3">1.09</span></td><td><span class="warn">⚠️</span><span class="kcode">K1a</span>无加热通风按摩实证，F低位</td></tr>
+    <tr><td>8</td><td>深蓝S05 520智行 11.39万权益</td><td class="ctr">3.83</td><td class="ctr">3.63</td><td class="ctr">3.64</td><td class="ctr">3.42</td><td class="ctr">3.31</td><td class="ctr">4.07</td><td class="ctr"><b>1.76</b></td><td class="ctr">3.47</td><td class="ctr">0.305</td><td class="ctr">0.95</td><td class="ctr"><b>0.289</b></td><td class="ctr"><span class="R3">1.07</span></td><td><span class="ok">✅</span><span class="kcode">K1b</span>F跌幅全场最大−0.010</td></tr>
+    <tr><td>9</td><td>银河E5 550激光 12.78万先享</td><td class="ctr">3.99</td><td class="ctr">3.54</td><td class="ctr">4.44</td><td class="ctr">4.04</td><td class="ctr">3.44</td><td class="ctr">3.55</td><td class="ctr"><b>3.94</b></td><td class="ctr">3.84</td><td class="ctr">0.301</td><td class="ctr">1.0</td><td class="ctr"><b>0.301</b></td><td class="ctr"><span class="R2">1.11</span></td><td><span class="ok">✅</span>加热通风有实证+23扬限时权益△</td></tr>
+    <tr><td>10</td><td>AION i60 520宁德激光 11.88万</td><td class="ctr">4.01</td><td class="ctr">3.28</td><td class="ctr">4.44</td><td class="ctr">3.19</td><td class="ctr">3.20</td><td class="ctr">3.23</td><td class="ctr"><b>3.07</b></td><td class="ctr">3.43</td><td class="ctr">0.289</td><td class="ctr">1.0</td><td class="ctr"><b>0.289</b></td><td class="ctr"><span class="R3">1.07</span></td><td><span class="ok">✅</span></td></tr>
+    <tr><td>11</td><td>萤火虫420自在 11.98万</td><td class="ctr">4.33</td><td class="ctr">3.69</td><td class="ctr">4.15</td><td class="ctr">2.82</td><td class="ctr">3.22</td><td class="ctr">2.91</td><td class="ctr"><b>3.16</b></td><td class="ctr">3.44</td><td class="ctr">0.287</td><td class="ctr">0.98</td><td class="ctr"><b>0.281</b></td><td class="ctr"><span class="R3">1.04</span></td><td><span class="ok">✅</span><span class="kcode">K2c</span>加热全系/无通风按摩</td></tr>
+    <tr><td>12</td><td>Q06 602智享 14.59万</td><td class="ctr">4.09</td><td class="ctr">4.41</td><td class="ctr">4.23</td><td class="ctr">3.82</td><td class="ctr">3.86</td><td class="ctr">4.69</td><td class="ctr"><b>3.49</b></td><td class="ctr">4.09</td><td class="ctr">0.280</td><td class="ctr">1.0</td><td class="ctr"><b>0.280</b></td><td class="ctr"><span class="R3">1.04</span></td><td><span class="ok">✅</span>床车线仍第一（P=4.69）</td></tr>
+    <tr><td>13</td><td>A06 630激光耀享 13.69万</td><td class="ctr">3.84</td><td class="ctr">4.43</td><td class="ctr">4.20</td><td class="ctr">4.13</td><td class="ctr">3.95</td><td class="ctr">4.38</td><td class="ctr"><b>4.36</b></td><td class="ctr">4.18</td><td class="ctr">0.305</td><td class="ctr">0.90</td><td class="ctr"><b>0.275</b></td><td class="ctr"><span class="R3">1.02</span></td><td><span class="ok">✅</span><span class="kcode">K1a</span><b>F维全场第一</b>（14点按摩+20扬+256色+前后排加热通风实证）</td></tr>
+    <tr><td>14</td><td>海豚420活力 9.98万</td><td class="ctr">3.28</td><td class="ctr">2.13</td><td class="ctr">2.06</td><td class="ctr">2.77</td><td class="ctr">2.99</td><td class="ctr">2.85</td><td class="ctr"><b>2.19</b></td><td class="ctr">2.66</td><td class="ctr">0.267</td><td class="ctr">1.0</td><td class="ctr">0.267</td><td class="ctr"><span class="R3">0.99</span></td><td><span class="no">❌</span>无ACC·不入推荐席</td></tr>
+    <tr><td>15</td><td>MG07 610激光 12.39万限时</td><td class="ctr">4.02</td><td class="ctr">3.57</td><td class="ctr">3.87</td><td class="ctr">3.24</td><td class="ctr">3.44</td><td class="ctr">3.71</td><td class="ctr"><b>3.00</b></td><td class="ctr">3.54</td><td class="ctr">0.286</td><td class="ctr">0.90</td><td class="ctr"><b>0.257</b></td><td class="ctr"><span class="R3">0.95</span></td><td><span class="ok">✅</span><span class="kcode">K1a</span>挂账</td></tr>
+    <tr><td>16</td><td>零跑C10 660智享 13.28万</td><td class="ctr">3.64</td><td class="ctr">3.56</td><td class="ctr">2.74</td><td class="ctr">3.10</td><td class="ctr">3.31</td><td class="ctr">3.89</td><td class="ctr"><b>3.17</b></td><td class="ctr">3.39</td><td class="ctr">0.255</td><td class="ctr">1.0</td><td class="ctr">0.255</td><td class="ctr"><span class="R4">0.94</span></td><td><span class="warn">⚠️</span>并线仅激光版标配</td></tr>
+    <tr class="grp"><td colspan="14">批次二：新增A线10款（懂车帝10月热销·全项打分）</td></tr>
+    <tr><td>17</td><td>小米SU7 标准版 21.99万</td><td class="ctr">4.02</td><td class="ctr">3.40</td><td class="ctr">4.73</td><td class="ctr">3.99</td><td class="ctr">4.41</td><td class="ctr">3.65</td><td class="ctr">3.02</td><td class="ctr">3.82</td><td class="ctr">0.174</td><td class="ctr">1.0</td><td class="ctr"><b>0.174</b></td><td class="ctr"><span class="R5">0.64</span></td><td><span class="ok">✅</span>10月12,954辆·全系800V+激光雷达</td></tr>
+    <tr><td>18</td><td>小米YU7 标准版 23.35万</td><td class="ctr">4.02</td><td class="ctr">3.86</td><td class="ctr">4.73</td><td class="ctr">4.09</td><td class="ctr">4.47</td><td class="ctr">4.31</td><td class="ctr">3.29</td><td class="ctr">4.05</td><td class="ctr">0.173</td><td class="ctr">1.0</td><td class="ctr"><b>0.173</b></td><td class="ctr"><span class="R5">0.64</span></td><td><span class="ok">✅</span>10,037辆·CDC+V2L 6.6kW+1758L</td></tr>
+    <tr><td>19</td><td>钛7EV 675后驱 19.98万</td><td class="ctr">3.92</td><td class="ctr">3.76</td><td class="ctr">4.23</td><td class="ctr">3.93</td><td class="ctr">4.09</td><td class="ctr">4.25</td><td class="ctr">3.53</td><td class="ctr">3.92</td><td class="ctr">0.196</td><td class="ctr">1.0</td><td class="ctr"><b>0.196</b></td><td class="ctr"><span class="R5">0.73</span></td><td><span class="ok">✅</span>12,152辆·<b>1000V按满分口径△</b>·云辇-C全系</td></tr>
+    <tr><td>20</td><td>大唐EV 800尊荣 23.99万</td><td class="ctr">4.17</td><td class="ctr">4.14</td><td class="ctr">4.78</td><td class="ctr">3.99</td><td class="ctr">4.17</td><td class="ctr">4.53</td><td class="ctr">3.47</td><td class="ctr">4.13</td><td class="ctr">0.172</td><td class="ctr">1.0</td><td class="ctr"><b>0.172</b></td><td class="ctr"><span class="R5">0.64</span></td><td><span class="ok">✅</span>11,658辆·<b>1000V△</b>·全系天神之眼B</td></tr>
+    <tr><td>21</td><td>海狮06EV 605领航 15.99万</td><td class="ctr">4.06</td><td class="ctr">3.69</td><td class="ctr">4.27</td><td class="ctr">4.10</td><td class="ctr">3.66</td><td class="ctr">3.85</td><td class="ctr">2.99</td><td class="ctr">3.86</td><td class="ctr">0.241</td><td class="ctr">1.0</td><td class="ctr"><b>0.241</b></td><td class="ctr"><span class="R4">0.89</span></td><td><span class="ok">✅</span>11,085辆·800V+12合1+6kW</td></tr>
+    <tr><td>22</td><td>银河TT 640尊享 13.99万</td><td class="ctr">4.12</td><td class="ctr">3.97</td><td class="ctr">4.13</td><td class="ctr">4.15</td><td class="ctr">4.07</td><td class="ctr">3.60</td><td class="ctr">3.57</td><td class="ctr">3.99</td><td class="ctr">0.285</td><td class="ctr">1.0</td><td class="ctr"><b>0.285</b></td><td class="ctr"><span class="R3">1.06</span></td><td><span class="ok">✅</span>10,483辆·16合1 SiC 93.8%·先享12.99时效戳</td></tr>
+    <tr><td>23</td><td>宋Ultra EV 605领先 15.19万</td><td class="ctr">4.06</td><td class="ctr">3.72</td><td class="ctr">4.23</td><td class="ctr">3.95</td><td class="ctr">3.80</td><td class="ctr">4.15</td><td class="ctr">3.26</td><td class="ctr">3.89</td><td class="ctr">0.256</td><td class="ctr">1.0</td><td class="ctr"><b>0.256</b></td><td class="ctr"><span class="R3">0.95</span></td><td><span class="ok">✅</span>EV单口径8,436辆·已与DM-i拆分</td></tr>
+    <tr><td>24</td><td>小鹏MONA L03 550Plus 12.38万</td><td class="ctr">3.87</td><td class="ctr">3.66</td><td class="ctr">4.43</td><td class="ctr">3.52</td><td class="ctr">3.97</td><td class="ctr">4.27</td><td class="ctr">3.31</td><td class="ctr">3.77</td><td class="ctr">0.305</td><td class="ctr">1.0</td><td class="ctr"><b>0.305</b></td><td class="ctr"><span class="R2">1.13</span></td><td><span class="ok">✅</span><b>16,563辆为纯电+增程合榜△</b>·1.8×1.5m大床</td></tr>
+    <tr><td>25</td><td>大众ID.AURA T6 540Pro 12.99万</td><td class="ctr">3.91</td><td class="ctr">3.28</td><td class="ctr">2.84</td><td class="ctr">3.53</td><td class="ctr">4.11</td><td class="ctr">4.00</td><td class="ctr">2.93</td><td class="ctr">3.55</td><td class="ctr">0.273</td><td class="ctr">1.0</td><td class="ctr"><b>0.273</b></td><td class="ctr"><span class="R3">1.01</span></td><td><span class="warn">⚠️</span>并线待核·800V但快充22min</td></tr>
+    <tr><td>26</td><td>元PLUS三代 540领先 11.99万</td><td class="ctr">4.06</td><td class="ctr">3.47</td><td class="ctr">4.27</td><td class="ctr">3.87</td><td class="ctr">3.74</td><td class="ctr">3.36</td><td class="ctr">2.99</td><td class="ctr">3.70</td><td class="ctr">0.309</td><td class="ctr">1.0</td><td class="ctr"><b>0.309</b></td><td class="ctr"><span class="R2">1.14</span></td><td><span class="ok">✅</span>11,954辆·12万级唯一全系800V闪充</td></tr>
+    <tr class="grp"><td colspan="14">批次三：新增C线10款（15-25万热销·全项打分）</td></tr>
+    <tr><td>27</td><td>MONA M03 540Plus 11.98万</td><td class="ctr">3.99</td><td class="ctr">2.74</td><td class="ctr">3.55</td><td class="ctr">3.21</td><td class="ctr">3.87</td><td class="ctr">3.78</td><td class="ctr">2.38</td><td class="ctr">3.31</td><td class="ctr">0.276</td><td class="ctr">1.0</td><td class="ctr"><b>0.276</b></td><td class="ctr"><span class="R3">1.02</span></td><td><span class="ok">✅</span>7,160辆·后扭力梁·冬测45%</td></tr>
+    <tr><td>28</td><td>海豹06EV 470尊荣 10.98万</td><td class="ctr">4.25</td><td class="ctr">3.60</td><td class="ctr">4.23</td><td class="ctr">3.39</td><td class="ctr">3.61</td><td class="ctr">2.85</td><td class="ctr">3.21</td><td class="ctr">3.59</td><td class="ctr">0.327</td><td class="ctr">1.0</td><td class="ctr"><b>0.327</b></td><td class="ctr"><span class="R2">1.21</span></td><td><span class="ok">✅</span>10万级800V+云辇-C+9气囊·加热通风全系（10-15万带满档）</td></tr>
+    <tr><td>29</td><td>深蓝L07 670智行AI激光 14.99万限时</td><td class="ctr">4.31</td><td class="ctr">3.83</td><td class="ctr">4.78</td><td class="ctr">4.10</td><td class="ctr">4.27</td><td class="ctr">4.02</td><td class="ctr">3.49</td><td class="ctr">4.07</td><td class="ctr">0.272</td><td class="ctr">1.0</td><td class="ctr"><b>0.272</b></td><td class="ctr"><span class="R3">1.01</span></td><td><span class="ok">✅</span>指导15.59·宁德+800V+6C+全系激光智驾</td></tr>
+    <tr><td>30</td><td>深蓝S07 600智行AI激光 14.99万限时</td><td class="ctr">4.31</td><td class="ctr">3.99</td><td class="ctr">4.78</td><td class="ctr">4.05</td><td class="ctr">4.26</td><td class="ctr">4.53</td><td class="ctr">3.41</td><td class="ctr">4.14</td><td class="ctr">0.276</td><td class="ctr">0.92</td><td class="ctr"><b>0.254</b></td><td class="ctr"><span class="R4">0.94</span></td><td><span class="ok">✅</span><span class="kcode">K2b</span>品牌智驾故障潮档案（3个月清洁可解除）</td></tr>
+    <tr><td>31</td><td>银河E8 两驱龙腾 16.58万</td><td class="ctr">3.43</td><td class="ctr">3.39</td><td class="ctr">1.63</td><td class="ctr">2.84</td><td class="ctr">4.16</td><td class="ctr">3.58</td><td class="ctr">2.59</td><td class="ctr">3.15</td><td class="ctr">0.190</td><td class="ctr">0.95</td><td class="ctr">0.181</td><td class="ctr"><span class="R5">0.67</span></td><td><span class="no">❌</span><span class="kcode">K1b</span>入门L2毫米波雷达需选装·800V宣传vs入门400V实况</td></tr>
+    <tr><td>32</td><td>汉EV 506尊贵 17.98万</td><td class="ctr">4.25</td><td class="ctr">3.52</td><td class="ctr">4.03</td><td class="ctr">2.66</td><td class="ctr">3.73</td><td class="ctr">2.96</td><td class="ctr">2.86</td><td class="ctr">3.35</td><td class="ctr">0.186</td><td class="ctr">1.0</td><td class="ctr"><b>0.186</b></td><td class="ctr"><span class="R5">0.69</span></td><td><span class="ok">✅</span>入门506版400V△·前驱·不放倒三扣</td></tr>
+    <tr><td>33</td><td>小鹏P7+ 长续航Max 18.68万</td><td class="ctr">4.25</td><td class="ctr">3.90</td><td class="ctr">4.78</td><td class="ctr">3.82</td><td class="ctr">4.00</td><td class="ctr">4.45</td><td class="ctr">3.92</td><td class="ctr">4.07</td><td class="ctr">0.218</td><td class="ctr">1.0</td><td class="ctr"><b>0.218</b></td><td class="ctr"><span class="R4">0.81</span></td><td><span class="ok">✅</span>四座加热通风按摩全系·一体式铝压铸</td></tr>
+    <tr><td>34</td><td>Model 3 后驱 23.55万</td><td class="ctr">4.06</td><td class="ctr">3.74</td><td class="ctr">3.37</td><td class="ctr">3.04</td><td class="ctr">3.60</td><td class="ctr">3.58</td><td class="ctr">3.02</td><td class="ctr">3.50</td><td class="ctr">0.149</td><td class="ctr">1.0</td><td class="ctr"><b>0.149</b></td><td class="ctr"><span class="R5">0.55</span></td><td><span class="ok">✅</span>400V·<b>无V2L硬计1.0</b></td></tr>
+    <tr><td>35</td><td>极氪007 75后驱 20.39万</td><td class="ctr">4.39</td><td class="ctr">4.29</td><td class="ctr">4.78</td><td class="ctr">3.96</td><td class="ctr">4.24</td><td class="ctr">3.80</td><td class="ctr">3.82</td><td class="ctr">4.15</td><td class="ctr">0.204</td><td class="ctr">1.0</td><td class="ctr"><b>0.204</b></td><td class="ctr"><span class="R5">0.75</span></td><td><span class="ok">✅</span>权益19.39·900V+CCD全系+激光智驾+23扬</td></tr>
+    <tr><td>36</td><td>Model Y 后驱 26.35万</td><td class="ctr">4.06</td><td class="ctr">3.69</td><td class="ctr">3.37</td><td class="ctr">2.89</td><td class="ctr">3.60</td><td class="ctr">4.49</td><td class="ctr">2.61</td><td class="ctr">3.51</td><td class="ctr">0.133</td><td class="ctr">1.0</td><td class="ctr"><b>0.133</b></td><td class="ctr"><span class="R5">0.49</span></td><td><span class="ok">✅</span><b>无V2L</b>·2022L电动放倒（P3=5.0全场最高）</td></tr>
+  </table>
+  </div>
+  <p style="font-size:12px;color:var(--muted)">R五档分色：<span class="R1">≥1.25 超值</span>｜<span class="R2">1.10~1.25 优秀</span>｜<span class="R3">0.95~1.10 正常</span>｜<span class="R4">0.80~0.95 偏低</span>｜<span class="R5">&lt;0.80 低配感</span>（基准锚0.27＝8-12万在役车密度中位数，与v3.2同锚可直比）</p>
+
+  <h3>2.2 总榜条形图（推荐席TOP20 ＋ v3.2虚线对照）</h3>
+  <div class="legend"><span><i style="background:linear-gradient(90deg,#3b82f6,#2563eb)"></i>v3.3 修正密度</span><span><i style="background:repeating-linear-gradient(45deg,#cbd5e1,#cbd5e1 5px,#e2e8f0 5px,#e2e8f0 10px)"></i>v3.2 对照（旧16款）</span></div>
+  <div class="chart">
+    <div class="crow"><div class="lbl">Lafa5 515Max ⏳清库</div><div class="track"><div class="bar" style="width:97.9%"><span class="inval">0.333</span></div><div class="bar ghost" style="width:98.5%;height:6px;top:14px"></div></div><div class="val" style="right:auto;left:99%">R1.23</div></div>
+    <div class="crow"><div class="lbl">领克20 545Pro</div><div class="track"><div class="bar" style="width:96.5%"><span class="inval">0.328</span></div><div class="bar ghost" style="width:97.1%;height:6px;top:14px"></div></div><div class="val" style="right:auto;left:97%">R1.22</div></div>
+    <div class="crow"><div class="lbl">海豹06EV 470尊荣 🆕</div><div class="track"><div class="bar" style="width:96.2%;background:linear-gradient(90deg,#10b981,#059669)"><span class="inval">0.327</span></div></div><div class="val" style="right:auto;left:96%">R1.21</div></div>
+    <div class="crow"><div class="lbl">MG4 437智趣 K1b</div><div class="track"><div class="bar" style="width:92.9%"><span class="inval">0.316</span></div><div class="bar ghost" style="width:91.8%;height:6px;top:14px"></div></div><div class="val" style="right:auto;left:93%">R1.17</div></div>
+    <div class="crow"><div class="lbl">MG4X 610智享</div><div class="track"><div class="bar" style="width:90.9%"><span class="inval">0.309</span></div><div class="bar ghost" style="width:90.6%;height:6px;top:14px"></div></div><div class="val" style="right:auto;left:91%">R1.14</div></div>
+    <div class="crow"><div class="lbl">元PLUS三代 540领先 🆕</div><div class="track"><div class="bar" style="width:90.9%;background:linear-gradient(90deg,#10b981,#059669)"><span class="inval">0.309</span></div></div><div class="val" style="right:auto;left:91%">R1.14</div></div>
+    <div class="crow"><div class="lbl">MONA L03 550Plus 🆕</div><div class="track"><div class="bar" style="width:89.7%;background:linear-gradient(90deg,#10b981,#059669)"><span class="inval">0.305</span></div></div><div class="val" style="right:auto;left:90%">R1.13</div></div>
+    <div class="crow"><div class="lbl">深蓝L06 560Max</div><div class="track"><div class="bar" style="width:88.5%"><span class="inval">0.301</span></div><div class="bar ghost" style="width:88.8%;height:6px;top:14px"></div></div><div class="val" style="right:auto;left:89%">R1.11</div></div>
+    <div class="crow"><div class="lbl">银河E5 550激光</div><div class="track"><div class="bar" style="width:88.5%"><span class="inval">0.301</span></div><div class="bar ghost" style="width:87.6%;height:6px;top:14px"></div></div><div class="val" style="right:auto;left:89%">R1.11</div></div>
+    <div class="crow"><div class="lbl">A06 630舒享 ⚠️K1a</div><div class="track"><div class="bar" style="width:86.5%"><span class="inval">0.294</span></div><div class="bar ghost" style="width:88.2%;height:6px;top:14px"></div></div><div class="val" style="right:auto;left:87%">R1.09</div></div>
+    <div class="crow"><div class="lbl">深蓝S05 520智行 K1b</div><div class="track"><div class="bar" style="width:85.0%"><span class="inval">0.289</span></div><div class="bar ghost" style="width:87.9%;height:6px;top:14px"></div></div><div class="val" style="right:auto;left:85%">R1.07</div></div>
+    <div class="crow"><div class="lbl">AION i60 520宁德激光</div><div class="track"><div class="bar" style="width:85.0%"><span class="inval">0.289</span></div><div class="bar ghost" style="width:85.3%;height:6px;top:14px"></div></div><div class="val" style="right:auto;left:85%">R1.07</div></div>
+    <div class="crow"><div class="lbl">银河TT 640尊享 🆕</div><div class="track"><div class="bar" style="width:83.8%;background:linear-gradient(90deg,#10b981,#059669)"><span class="inval">0.285</span></div></div><div class="val" style="right:auto;left:84%">R1.06</div></div>
+    <div class="crow"><div class="lbl">萤火虫420自在 ×0.98</div><div class="track"><div class="bar" style="width:82.6%"><span class="inval">0.281</span></div><div class="bar ghost" style="width:83.8%;height:6px;top:14px"></div></div><div class="val" style="right:auto;left:83%">R1.04</div></div>
+    <div class="crow"><div class="lbl">Q06 602智享</div><div class="track"><div class="bar" style="width:82.4%"><span class="inval">0.280</span></div><div class="bar ghost" style="width:82.1%;height:6px;top:14px"></div></div><div class="val" style="right:auto;left:82%">R1.04</div></div>
+    <div class="crow"><div class="lbl">MONA M03 540Plus 🆕</div><div class="track"><div class="bar" style="width:81.2%;background:linear-gradient(90deg,#10b981,#059669)"><span class="inval">0.276</span></div></div><div class="val" style="right:auto;left:81%">R1.02</div></div>
+    <div class="crow"><div class="lbl">A06 630激光耀享 K1a</div><div class="track"><div class="bar" style="width:80.9%"><span class="inval">0.275</span></div><div class="bar ghost" style="width:79.7%;height:6px;top:14px"></div></div><div class="val" style="right:auto;left:81%">R1.02</div></div>
+    <div class="crow"><div class="lbl">ID.AURA T6 540Pro 🆕⚠️</div><div class="track"><div class="bar" style="width:80.3%;background:linear-gradient(90deg,#10b981,#059669)"><span class="inval">0.273</span></div></div><div class="val" style="right:auto;left:80%">R1.01</div></div>
+    <div class="crow"><div class="lbl">深蓝L07 670智行 🆕</div><div class="track"><div class="bar" style="width:80.0%;background:linear-gradient(90deg,#10b981,#059669)"><span class="inval">0.272</span></div></div><div class="val" style="right:auto;left:80%">R1.01</div></div>
+    <div class="crow"><div class="lbl">海豚420活力 ❌门槛</div><div class="track"><div class="bar" style="width:78.5%;background:linear-gradient(90deg,#f87171,#dc2626)"><span class="inval">0.267</span></div></div><div class="val" style="right:auto;left:79%">R0.99</div></div>
+  </div>
+  <p style="font-size:12px;color:var(--muted)">注：条宽按 密度÷0.34 归一；🆕=本轮新增车（无v3.2对照条）；红色=❌硬门槛不过不入推荐席，仅示意位。参考行星愿0.347△（B级推定+❌）不入图。</p>
+
+  <h3>2.3 三档价位榜</h3>
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">🔟 10-15万档（含10万以下延伸段）</h3>
+      <table>
+        <tr><th>#</th><th>车款</th><th class="ctr">P0</th><th class="ctr">密度</th><th class="ctr">R</th></tr>
+        <tr><td>1</td><td>Lafa5 515Max</td><td class="ctr">9.78万</td><td class="ctr"><b>0.333</b></td><td class="ctr"><span class="R2">1.23</span></td></tr>
+        <tr><td>2</td><td>领克20 545Pro</td><td class="ctr">11.88万</td><td class="ctr"><b>0.328</b></td><td class="ctr"><span class="R2">1.22</span></td></tr>
+        <tr><td>3</td><td>海豹06EV 470尊荣</td><td class="ctr">10.98万</td><td class="ctr"><b>0.327</b></td><td class="ctr"><span class="R2">1.21</span></td></tr>
+        <tr><td>4</td><td>MG4 437智趣</td><td class="ctr">8.98万</td><td class="ctr">0.316</td><td class="ctr"><span class="R2">1.17</span></td></tr>
+        <tr><td>5</td><td>MG4X 610智享 ＝ 元PLUS 540领先</td><td class="ctr">10.98/11.99万</td><td class="ctr">0.309</td><td class="ctr"><span class="R2">1.14</span></td></tr>
+        <tr><td>7</td><td>MONA L03 550Plus</td><td class="ctr">12.38万</td><td class="ctr">0.305</td><td class="ctr"><span class="R2">1.13</span></td></tr>
+        <tr><td>8</td><td>深蓝L06 560Max ＝ 银河E5 550激光</td><td class="ctr">11.49/12.78万</td><td class="ctr">0.301</td><td class="ctr"><span class="R2">1.11</span></td></tr>
+        <tr><td>10</td><td>A06 630舒享 <span class="warn">⚠️</span></td><td class="ctr">11.69万</td><td class="ctr">0.294</td><td class="ctr"><span class="R3">1.09</span></td></tr>
+        <tr><td>11</td><td>深蓝S05 520智行 ＝ AION i60 520宁德激光</td><td class="ctr">11.39/11.88万</td><td class="ctr">0.289</td><td class="ctr"><span class="R3">1.07</span></td></tr>
+        <tr><td>13</td><td>银河TT 640尊享</td><td class="ctr">13.99万</td><td class="ctr">0.285</td><td class="ctr"><span class="R3">1.06</span></td></tr>
+        <tr><td>14</td><td>萤火虫420自在</td><td class="ctr">11.98万</td><td class="ctr">0.281</td><td class="ctr"><span class="R3">1.04</span></td></tr>
+        <tr><td>15</td><td>Q06 602智享</td><td class="ctr">14.59万</td><td class="ctr">0.280</td><td class="ctr"><span class="R3">1.04</span></td></tr>
+        <tr><td>16</td><td>MONA M03 540Plus</td><td class="ctr">11.98万</td><td class="ctr">0.276</td><td class="ctr"><span class="R3">1.02</span></td></tr>
+        <tr><td>17</td><td>A06 630激光耀享</td><td class="ctr">13.69万</td><td class="ctr">0.275</td><td class="ctr"><span class="R3">1.02</span></td></tr>
+        <tr><td>18</td><td>ID.AURA T6 540Pro <span class="warn">⚠️</span></td><td class="ctr">12.99万</td><td class="ctr">0.273</td><td class="ctr"><span class="R3">1.01</span></td></tr>
+        <tr><td>19</td><td>MG07 610激光</td><td class="ctr">12.39万</td><td class="ctr">0.257</td><td class="ctr"><span class="R3">0.95</span></td></tr>
+        <tr><td>20</td><td>零跑C10 660智享 <span class="warn">⚠️</span></td><td class="ctr">13.28万</td><td class="ctr">0.255</td><td class="ctr"><span class="R4">0.94</span></td></tr>
+        <tr><td>—</td><td>海豚420活力 <span class="no">❌</span></td><td class="ctr">9.98万</td><td class="ctr">0.267</td><td class="ctr"><span class="R3">0.99</span></td></tr>
+        <tr><td>—</td><td>星愿410中配 <span class="no">❌</span>（参考行△）</td><td class="ctr">7.58万</td><td class="ctr">0.347△</td><td class="ctr"><span class="R1">1.29</span></td></tr>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:0">🎯 15-20万档 ＆ 💎 20万+档</h3>
+      <table>
+        <tr><th>#</th><th>15-20万档</th><th class="ctr">P0</th><th class="ctr">密度</th><th class="ctr">R</th></tr>
+        <tr><td>1</td><td>深蓝L07 670智行AI激光</td><td class="ctr">14.99万限时</td><td class="ctr"><b>0.272</b></td><td class="ctr"><span class="R3">1.01</span></td></tr>
+        <tr><td>2</td><td>宋Ultra EV 605领先</td><td class="ctr">15.19万</td><td class="ctr">0.256</td><td class="ctr"><span class="R3">0.95</span></td></tr>
+        <tr><td>3</td><td>深蓝S07 600智行AI激光</td><td class="ctr">14.99万限时</td><td class="ctr">0.254</td><td class="ctr"><span class="R4">0.94</span></td></tr>
+        <tr><td>4</td><td>海狮06EV 605领航</td><td class="ctr">15.99万</td><td class="ctr">0.241</td><td class="ctr"><span class="R4">0.89</span></td></tr>
+        <tr><td>5</td><td>小鹏P7+ 长续航Max</td><td class="ctr">18.68万</td><td class="ctr">0.218</td><td class="ctr"><span class="R4">0.81</span></td></tr>
+        <tr><td>6</td><td>汉EV 506尊贵</td><td class="ctr">17.98万</td><td class="ctr">0.186</td><td class="ctr"><span class="R5">0.69</span></td></tr>
+        <tr><td>—</td><td>银河E8 龙腾 <span class="no">❌</span></td><td class="ctr">16.58万</td><td class="ctr">0.181</td><td class="ctr"><span class="R5">0.67</span></td></tr>
+      </table>
+      <table>
+        <tr><th>#</th><th>20万+档</th><th class="ctr">P0</th><th class="ctr">密度</th><th class="ctr">R</th></tr>
+        <tr><td>1</td><td><b>极氪007 75后驱</b></td><td class="ctr">20.39万</td><td class="ctr"><b>0.204</b></td><td class="ctr"><span class="R5">0.75</span></td></tr>
+        <tr><td>2</td><td>钛7EV 675后驱（1000V△）</td><td class="ctr">19.98万</td><td class="ctr">0.196</td><td class="ctr"><span class="R5">0.73</span></td></tr>
+        <tr><td>3</td><td>小米SU7 标准版</td><td class="ctr">21.99万</td><td class="ctr">0.174</td><td class="ctr"><span class="R5">0.64</span></td></tr>
+        <tr><td>3</td><td>小米YU7 标准版</td><td class="ctr">23.35万</td><td class="ctr">0.173</td><td class="ctr"><span class="R5">0.64</span></td></tr>
+        <tr><td>5</td><td>大唐EV 800尊荣（1000V△）</td><td class="ctr">23.99万</td><td class="ctr">0.172</td><td class="ctr"><span class="R5">0.64</span></td></tr>
+        <tr><td>6</td><td>Model 3 后驱</td><td class="ctr">23.55万</td><td class="ctr">0.149</td><td class="ctr"><span class="R5">0.55</span></td></tr>
+        <tr><td>7</td><td>Model Y 后驱</td><td class="ctr">26.35万</td><td class="ctr">0.133</td><td class="ctr"><span class="R5">0.49</span></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ③ 舒适价值专项解读 ============ -->
+<div class="card" id="s3">
+  <h2><span class="no">SECTION 03</span>③ 舒适配置价值权重专项解读</h2>
+
+  <h3>3.1 高价车舒适增配的边际价值如何计价</h3>
+  <p>核心机制＝<b>「付费意愿×行业标配率」双锚</b>：同样一套「前排加热+通风」，在10万级是稀缺平权配置（按满档4.5计），在20万+级是行业基准线（标配率80%/75%，按3.0中性档计）——<b>同一配置在不同价位带的「每万元边际价值」不同，模型如实折价</b>。典型案例对照：</p>
+  <table>
+    <tr><th>对照</th><th>车款/价位</th><th>加热通风配置</th><th class="ctr">F1计分档</th><th>解读</th></tr>
+    <tr><td rowspan="2">同配置<br>不同价位</td><td>海豹06EV（10.98万）</td><td>前排加热+通风全系实证</td><td class="ctr"><b>4.5满档</b></td><td>10万级给到20万级舒适基配＝真实增量，F1=3.8助力其冲至总榜第3</td></tr>
+    <tr><td>极氪007（20.39万）</td><td>前排加热+通风+按摩标配</td><td class="ctr">3.0/3.0基准档<br>+按摩4.0</td><td>加热通风在20万+已是行业标配，只有「按摩」这类意愿20%的稀缺项才计增量——<b>堆料不再虚胖</b></td></tr>
+  </table>
+
+  <h3>3.2 冰箱等冗余项的压缩逻辑</h3>
+  <p><b>证据链</b>：车载冰箱真实使用率仅5%（智己刘杰+深蓝邓承浩两处独立口径一致）；后排娱乐屏年使用≤10次、周度使用不足25%、15.1%用户从未使用（CCRT）；手势识别/变色天幕/大灯投影被CCRT点名「用户实际感知价值弱」；中汽中心测算2025年新车配置冗余度150%、真实使用率不足60%。<b>处理</b>：这些高成本低使用配置不设子项、不计权重——钛7EV的4.5L冷暖冰箱、大唐EV的11L冰箱、SU7的压缩机冰箱均不为其F维加分，其F分只来自座椅三件套/音响/氛围灯/做工四个「高频刚需」子项（中宏院李子文口径：座椅通风加热/隔音/语音才是值得买单的第一类高频刚需配置）。</p>
+
+  <h3>3.3 「低价买密度、高价买体验」的量化结论</h3>
+  <div class="dual">
+    <div class="box eq">
+      <h4>📐 绝对体验尺（当量TOP8）——「买到了什么」</h4>
+      <ol>
+        <li>A06 630激光耀享 <b>4.18</b>（F维4.36全场第一）</li>
+        <li>极氪007 <b>4.15</b>（900V+CCD+激光智驾+23扬）</li>
+        <li>深蓝S07 600智行 <b>4.14</b>（床车最强梯队+零重力）</li>
+        <li>大唐EV 800尊荣 <b>4.13</b>（252L前备箱+双零重力+全系天神之眼B）</li>
+        <li>Q06 602智享 <b>4.09</b>（空间4.69全场最高）</li>
+        <li>深蓝L07 / 小鹏P7+ <b>4.07</b></li>
+        <li>小米YU7 <b>4.05</b>（CDC+6.6kW+1758L）</li>
+      </ol>
+      <p style="font-size:12.5px;color:var(--muted)">→ 20万+车占6席：绝对体验确实随价位增长</p>
+    </div>
+    <div class="box den">
+      <h4>💰 性价比尺（修正密度TOP8）——「每万元买到多少」</h4>
+      <ol>
+        <li>Lafa5 515Max <b>0.333</b>（清库行）</li>
+        <li>领克20 545Pro <b>0.328</b></li>
+        <li>海豹06EV 470尊荣 <b>0.327</b></li>
+        <li>MG4 437智趣 <b>0.316</b></li>
+        <li>MG4X 610智享 / 元PLUS 540领先 <b>0.309</b></li>
+        <li>MONA L03 550Plus <b>0.305</b></li>
+        <li>深蓝L06 / 银河E5激光 <b>0.301</b></li>
+      </ol>
+      <p style="font-size:12.5px;color:var(--muted)">→ 全部≤15万：与当量TOP8零交集</p>
+    </div>
+  </div>
+  <table>
+    <tr><th>价位带</th><th class="ctr">档内平均当量（绝对体验）</th><th class="ctr">档内平均修正密度（性价比）</th><th>双尺结论</th></tr>
+    <tr><td><b>10-15万档</b>（推荐席20款）</td><td class="ctr">3.61</td><td class="ctr"><b>0.294</b></td><td>密度最高——每万元买到最多</td></tr>
+    <tr><td><b>15-20万档</b>（推荐席6款）</td><td class="ctr">3.90（+8%）</td><td class="ctr">0.238（−19%）</td><td>体验+、性价比−19%</td></tr>
+    <tr><td><b>20万+档</b>（推荐席7款）</td><td class="ctr">3.87（+7%）</td><td class="ctr">0.172（−42%）</td><td>体验+、性价比−42%——为品牌/尺寸/空悬/性能付溢价</td></tr>
+  </table>
+  <blockquote><b>裁决</b>：F权重上调后，高价车的舒适堆料不再兑换成虚胖密度分，但真实稀缺增量（按摩/四座/零重力/CCD级底盘舒适）仍被计价——<b>预算锚8-15万的维护组应继续用密度尺主攻10-15万档（前三强绞杀差距仅0.006，并列级）；若上探20万+，请切换画像尺读绝对体验（极氪007/大唐EV/S07当量4.13-4.15为全场最高梯队），密度尺仅作同档横比。</b></blockquote>
+</div>
+
+<!-- ============ ④ 硬门槛三态 ============ -->
+<div class="card" id="s4">
+  <h2><span class="no">SECTION 04</span>④ 硬门槛三态过滤（高速ACC＋并线辅助，维护组决议）</h2>
+  <p class="lead">门槛在密度计算之外作为推荐席准入过滤——密度再高，门槛不过不进推荐席。全池36款总账：✅26款 / ⚠️3款 / ❌3款（另E5入门530经典版❌未入榜）。</p>
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0"><span class="ok">✅ 达标 · 新增20款中18款</span></h3>
+      <p style="font-size:13.5px">小米SU7、小米YU7（全系激光雷达+HAD三件套不阉割）｜钛7EV（天神之眼C含ACC/ILCA/AEB/BSD全系）｜<b>大唐EV（全系天神之眼B激光版——10款中唯一入门即激光+城区NOA）</b>｜海狮06EV（天神之眼C含ILCA拨杆变道）｜银河TT（入门千里浩瀚H5含ACC+并线，AEB 130km/h）｜宋Ultra EV（基础DiPilot ACC/AEB/BSD）｜MONA L03（VLA 2.0全系+三件套入门标配）｜元PLUS（天神之眼C）｜MONA M03（ACC/BSD/AEB标配）｜海豹06EV（天神之眼C）｜深蓝L07、深蓝S07（AI激光版全系激光+城区高速领航）｜汉EV（天神之眼C ACC/AEB/并线）｜小鹏P7+（全系免费高阶智驾）｜Model 3、Model Y（ACC+AEB+盲点碰撞预警）｜极氪007（126线激光+Thor-U全系）</p>
+      <h3>旧16款沿用：✅8款</h3>
+      <p style="font-size:13.5px">领克20、Lafa5、MG4智趣、MG4X、深蓝L06、深蓝S05、MG07 610激光、银河E5 550激光</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0"><span class="warn">⚠️ 半达标 · 3款（到店核实前不进前排）</span></h3>
+      <div class="warncard"><b>ID.AURA T6 540Pro</b>：Pro版基础L2（ACC/AEB/车道居中✅），并线辅助未见官方标注△——德系入门惯例，到店核实</div>
+      <div class="warncard"><b>A06 630舒享</b>：ACC✅AEB✅并线辅助未见标注（v3.2遗留）</div>
+      <div class="warncard"><b>零跑C10 660智享</b>：ACC/AEB齐，并线辅助仅激光版标配</div>
+      <h3><span class="no">❌ 不达标 · 3款（剔除推荐席）</span></h3>
+      <div class="warncard" style="border-color:#fca5a5;background:#fef2f2"><b>银河E8 两驱龙腾版</b>：入门仅定速巡航，L2所需毫米波雷达为选装件、主动安全较老款减配——<b>本批唯一智驾减配案例</b>；K1b×0.95（800V宣传vs入门400V实况）</div>
+      <div class="warncard" style="border-color:#fca5a5;background:#fef2f2"><b>星愿410中配</b>（B级参考行）、<b>海豚420活力</b>：无ACC实锤——密度再高不进推荐席</div>
+      <p style="font-size:12.5px;color:var(--muted)">隐藏门槛成本提示：MG4需+1.5万上智趣版才达标；E5入门530全球经典版（9.78万先享）仅定速巡航❌——看入门E5注意，<b>激光版不受影响</b>。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ⑤ 口径警示卡 ============ -->
+<div class="card" id="s5">
+  <h2><span class="no">SECTION 05</span>⑤ 口径警示专项卡（维护组指令逐条落地）</h2>
+  <div class="warncard"><b>① 钛7EV / 大唐EV＝1000V全域闪充平台</b>（优于800V）→ C2按800V项<b>满分口径5.0</b>处理并标△注「1000V按满分口径」，不另设加分项；两者均配5分钟10%→70%闪充，C5=5.0为36款最快。</div>
+  <div class="warncard"><b>② MONA L03合榜拆分</b>：10月16,563辆为<b>纯电+超级增程合榜</b>，纯电拆分未公开——打分仅纯电口径（550Plus 12.38万），榜单销量栏已标注「合榜△」。</div>
+  <div class="warncard"><b>③ 宋Ultra EV与DM-i严格拆分</b>：纯电口径605/605/710/710四款15.19-17.99万，懂车帝EV单口径销量8,436辆；DM-i（12.99-15.99万）不入榜。</div>
+  <div class="warncard"><b>④ 整备质量待核项（7款△）</b>：小米SU7/YU7、钛7EV EV版、大唐EV、宋Ultra EV、元PLUS三代、MONA L03、ID.AURA T6官方未披露→C7按△推定，<b>建议统一从懂车帝参数页回填后触发重算</b>。</div>
+  <div class="warncard"><b>⑤ 汉EV冬测口径隔离</b>：懂车帝64.6%为<b>−5℃城市低速温和口径</b>，未与−10℃综合口径混用；C4按车主冬季高速达成率49-56%、电耗23-28kWh负反馈计2.6。</div>
+  <div class="warncard"><b>⑥ 特斯拉双车无V2L</b>（国内在售版，北美Powershare未引入）→ C6=1.0硬计——Model 3/Y的露营场景直接出局级扣分，是其密度垫底的重要构成。</div>
+  <div class="warncard"><b>⑦ 银河E8电压口径</b>：官方「全栈800V」宣传 vs 入门62kWh版实测快充仅150kW（400V实况）→ C2按入门实况1.8计＋K1b×0.95宣传口径折价。</div>
+  <div class="warncard"><b>⑧ 深蓝S07品牌档案</b>：2026H1智驾故障潮+SOC跳变投诉档案在案（AI激光版为新款无新投诉样本）→ K2b×0.92，新款上市满3个月无同类投诉可申请解除。</div>
+</div>
+
+<!-- ============ ⑥ 敏感性与局限 ============ -->
+<div class="card" id="s6">
+  <h2><span class="no">SECTION 06</span>⑥ 敏感性自检与局限声明</h2>
+  <h3>6.1 敏感性自检（三项扰动，王座组零颠覆）</h3>
+  <table>
+    <tr><th>扰动</th><th>方案</th><th>检验结果</th></tr>
+    <tr><td><b>T1</b></td><td>F维9%→11%（A/T各再−1）</td><td>Top3组成不变（Lafa5/领克20/海豹06EV），领克20与海豹06EV进入并列级（0.333/0.333），A06激光耀享升至第9档——F高配车受益方向符合设计意图，无颠覆</td></tr>
+    <tr><td><b>T2</b></td><td>取消价位带基准线（20万+加热通风也按满档）</td><td>20万+车当量普涨+0.08~0.10、密度普涨0.004-0.005（钛7EV 0.201/极氪007 0.213/SU7 0.180）——座次不变，20万+档仍整体后段，证明低价密度优势是分母结构性结果而非F规则偏置</td></tr>
+    <tr><td><b>T3</b></td><td>R基准0.27→0.26</td><td>全榜R+0.01~0.02、五档分色部分上移一档，座次零变化</td></tr>
+  </table>
+
+  <h3>6.2 局限声明（八条）</h3>
+  <ol style="padding-left:20px;font-size:13.5px;color:#334155">
+    <li><b>F维是本轮数据缺口最大维度</b>：旧16款中9款（领克20/Lafa5/MG4X/L06/i60/MG07/C10/星愿/海豚）座椅三件套无逐项实证，按中性3.0△或低价常识档计入；新车中TT/宋Ultra/元PLUS座椅配置未详——建议懂车帝参数页批量回填后重估。</li>
+    <li><b>旧16款A/T维沿用v3.2底稿</b>：本轮A/T子项权重下调后理论波动±0.1以内，后续版本将全量复算校准。</li>
+    <li><b>新车D6底盘调教多为单源或无源</b>：SU7/YU7/钛7EV/大唐EV/海狮06EV/TT/宋Ultra/元PLUS/L03/T6/E8/007按硬件锚点封顶3.5△，待口碑放量重估。</li>
+    <li><b>C4实测能耗缺口</b>：13款无权威冬测，按△中性或车主单源计；汉EV口径隔离已严格执行。</li>
+    <li><b>价格时效</b>：L07/S07（11-27限时）、TT先享、E8先享、极氪007权益价均带时效戳，过期密度回落；MG4/Lafa5清库口径按「清库尾期数字」阅读。</li>
+    <li><b>20万+档低密度是模型如实反映</b>：分母效应＋边际价值基准线双作用——高价位车应切换画像尺读绝对体验，密度尺仅用于同档横比。</li>
+    <li><b>深蓝S07 K2b×0.92可解除</b>：AI激光版上市满3个月无同类投诉即可申请解除。</li>
+    <li><b>氛围灯NPS洼地</b>：60%愿付溢价与满意度8.25/10末位并存，F3按1%保守计价——「愿付费」不等于「用了爽」。</li>
+  </ol>
+
+  <h3>6.3 下一步</h3>
+  <p style="font-size:13.5px">① <b>参数回填清单</b>：懂车帝参数页补F1座椅三件套（旧16款9款＋TT/宋Ultra/元PLUS）＋C7整备质量（7款新车）＋T6并线辅助核实——回填后触发重算；② 维护组可调口径已预置敏感性：F1按摩意愿权重（0.20→0.25）、价位带基准线边界（15万→18万）、A2 NOA回权至2%——声明即可重算；③ 若维护组要按个人画像权重（如空间→14%）出「画像定制版」，另行安排。</p>
+</div>
+
+<footer>
+  配置密度模型 v3.3 · 评估报告 v1.0 ｜ 维护组 ｜ 2026-11-28<br>
+  数据来源：B线《舒适配置价值权重评估依据_要点清单_2025-2026》＋A线《懂车帝销量榜2026年10月_候选纯电新车清单》《10款候选新车v3.2统一口径参数清单》＋C线《15-25万热销纯电车型舒适配置实况调研》《15-25万热销纯电v3.2补齐口径》＋v3.2报告与模型说明文档<br>
+  本报告与已验收要点速览完全同源、未重算；权重合计100%经脚本验算；密度高≠综合最优——画像尺与实车复验双重把关后方可下单
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>九参数增补终榜 v2.1</title>
+<style>
+  :root{
+    --navy:#0f1c33; --ink:#22303f; --muted:#6b7a8c;
+    --accent:#e8590c; --accent-soft:#fff1e8;
+    --red:#c62828; --red-soft:#fdeeee;
+    --green:#1e7a34; --green-soft:#e9f7ec;
+    --gold:#c9971c; --bg:#f4f6f9; --card:#ffffff; --line:#e4e9f0;
+    --blue:#2c5f8a; --blue-soft:#eaf2fb;
+    --amber:#b45309; --amber-soft:#fef7ec;
+    --purple:#5b3a8e; --purple-soft:#f1ecfa;
+    --teal:#0f766e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.7; font-size:14px;}
+  .wrap{max-width:1140px; margin:0 auto; padding:28px 20px 60px;}
+
+  .hero{background:linear-gradient(135deg,#0f1c33 0%,#1e3a5f 55%,#274b73 100%); color:#fff;
+    border-radius:18px; padding:36px 32px; margin-bottom:22px; position:relative; overflow:hidden;}
+  .hero::after{content:""; position:absolute; right:-60px; top:-60px; width:280px; height:280px;
+    background:radial-gradient(circle,rgba(232,89,12,.28),transparent 65%); border-radius:50%;}
+  .tag{display:inline-block; font-size:11px; letter-spacing:2.5px; color:#7dd8cf; border:1px solid rgba(125,216,207,.45);
+    padding:4px 12px; border-radius:999px; margin-bottom:14px;}
+  .hero h1{font-size:29px; letter-spacing:1px; margin-bottom:10px;}
+  .hero p{color:#c9d6e6; font-size:13.5px; max-width:960px;}
+  .hero b{color:#ffd8a8;}
+  .verdict-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-top:20px;}
+  .verdict-badge{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
+    border-radius:12px; padding:12px 14px; font-size:13px;}
+  .verdict-badge b{display:block; font-size:15px; color:#fff; margin-bottom:3px;}
+  .verdict-badge span{color:#9fb3c8; font-size:11.5px;}
+  .meta{margin-top:18px; display:flex; flex-wrap:wrap; gap:8px; font-size:11.5px; color:#9fb3c8;}
+  .meta span{background:rgba(255,255,255,.06); border-radius:8px; padding:4px 10px;}
+
+  .tldr{display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:14px; margin-bottom:26px;}
+  .tldr-card{background:var(--card); border-radius:14px; padding:18px 20px; border:1px solid var(--line); box-shadow:0 2px 10px rgba(15,28,51,.05);}
+  .tldr-main{border-left:4px solid var(--accent);}
+  .tldr-card h3{font-size:15px; margin-bottom:8px; color:var(--navy);}
+  .tldr-card h4{font-size:13.5px; margin-bottom:6px; color:var(--navy);}
+  .tldr-card .sm{font-size:12px; color:var(--muted);}
+  .tldr-card p{font-size:13px;}
+
+  section{margin-bottom:30px;}
+  .sec-head{display:flex; align-items:center; gap:12px; margin-bottom:12px;}
+  .sec-num{width:32px; height:32px; border-radius:9px; background:var(--navy); color:#fff; display:flex;
+    align-items:center; justify-content:center; font-weight:700; flex-shrink:0;}
+  .sec-head h2{font-size:19px; color:var(--navy);}
+  .sec-head .sub{font-size:12px; color:var(--muted); margin-left:auto; text-align:right;}
+  .card{background:var(--card); border-radius:14px; padding:20px 22px; border:1px solid var(--line);
+    box-shadow:0 2px 10px rgba(15,28,51,.05); margin-bottom:14px;}
+  .card.tight{padding:8px 12px;}
+  .formula{background:var(--accent-soft); border-radius:10px; padding:12px 16px; font-size:13.5px; margin-bottom:12px;}
+  .adv{background:#f2f6fb; border-radius:10px; padding:12px 16px; font-size:13px; margin-top:12px;}
+  .adv.blue{background:var(--blue-soft);} .adv.warn{background:var(--amber-soft);} .adv.red{background:var(--red-soft);} .adv.green{background:var(--green-soft);} .adv.purple{background:var(--purple-soft);}
+  blockquote{border-left:3px solid var(--gold); background:#fbf7ec; padding:10px 16px; border-radius:0 10px 10px 0;
+    font-size:13px; margin:12px 0;}
+
+  table{width:100%; border-collapse:collapse; font-size:12.6px;}
+  th{background:var(--navy); color:#fff; padding:7px 8px; text-align:left; font-weight:600; font-size:11.8px;}
+  td{padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tr:nth-child(even) td{background:#fafbfd;}
+  .num{font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap;}
+  th.num{text-align:right;}
+  .pill{display:inline-block; font-size:10.5px; padding:2px 8px; border-radius:999px; white-space:nowrap; font-weight:600;}
+  .pill-star{background:var(--accent-soft); color:var(--accent);}
+  .pill-win{background:var(--green-soft); color:var(--green);}
+  .pill-out{background:#eef1f6; color:#8a95a5;}
+  .pill-warn{background:var(--amber-soft); color:var(--amber);}
+  .pill-risk{background:var(--red-soft); color:var(--red);}
+  .pill-rule{background:var(--purple-soft); color:var(--purple);}
+  .pill-blue{background:var(--blue-soft); color:var(--blue);}
+  .pill-new{background:#e6f5f3; color:var(--teal);}
+
+  tr.crown td{background:linear-gradient(90deg,#fff7ef,#fffdfb); border-top:2px solid var(--accent); border-bottom:2px solid var(--accent);}
+  tr.out-row td{color:#9aa4b2; background:#f6f7f9;}
+  tr.out-row td b{color:#7d8898;}
+  tr.spec-row td{background:#fffdf4;}
+  .up{color:var(--green); font-weight:700;} .down{color:var(--red); font-weight:700;} .flat{color:#8a95a5;}
+
+  .chart{margin-top:14px;}
+  .ch-row{display:grid; grid-template-columns:225px 1fr 150px; align-items:center; gap:10px; margin-bottom:7px;}
+  .ch-label{font-size:12px; text-align:right; line-height:1.35;}
+  .ch-label small{display:block; color:var(--muted); font-size:10.5px;}
+  .ch-track{background:#edf1f6; border-radius:8px; height:22px; overflow:hidden;}
+  .ch-fill{height:100%; border-radius:8px; color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; padding-left:8px; min-width:40px;}
+  .ch-score{font-size:12.5px; font-weight:700;}
+  .ch-score small{display:block; color:var(--muted); font-weight:400; font-size:10.5px;}
+  .f-king{background:linear-gradient(90deg,#b45309,#e8590c);}
+  .f-orange{background:linear-gradient(90deg,#b45309,#e8590c);}
+  .f-blue{background:linear-gradient(90deg,#2c5f8a,#4a83b5);}
+  .f-teal{background:linear-gradient(90deg,#0f766e,#14b8a6);}
+  .f-grey{background:linear-gradient(90deg,#8a95a5,#b3bcc9);}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  .dcard{background:var(--card); border-radius:14px; padding:16px 18px; border:1px solid var(--line); border-top:3px solid var(--line);
+    box-shadow:0 2px 8px rgba(15,28,51,.04);}
+  .dcard h4{font-size:14px; color:var(--navy); margin-bottom:8px;}
+  .dcard .why{font-size:12.6px; color:#3c4a5a;}
+  .dcard .foot{margin-top:10px; font-size:11.8px; color:var(--muted); border-top:1px dashed var(--line); padding-top:8px;}
+  .dcard.a{border-top-color:var(--accent);} .dcard.g{border-top-color:var(--green);}
+  .dcard.r{border-top-color:var(--red);} .dcard.b{border-top-color:var(--blue);}
+  .dcard.p{border-top-color:var(--purple);} .dcard.z{border-top-color:var(--teal);}
+  .dcard.gold{border-top-color:var(--gold);}
+
+  /* 数据卡 */
+  .car-card{background:var(--card); border-radius:14px; border:1px solid var(--line); margin-bottom:14px;
+    box-shadow:0 2px 8px rgba(15,28,51,.04); overflow:hidden;}
+  .car-head{display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:11px 18px;
+    background:linear-gradient(90deg,#f8fafc,#fff); border-bottom:1px solid var(--line);}
+  .car-head h4{font-size:14.5px; color:var(--navy);}
+  .car-badge{margin-left:auto; display:flex; gap:6px; flex-wrap:wrap;}
+  .car-body{padding:12px 18px;}
+  .mini{width:100%; border-collapse:collapse; font-size:12.2px;}
+  .mini th{background:#eef2f7; color:var(--navy); font-size:11px; padding:4px 8px; width:92px;}
+  .mini td{padding:5px 8px; border-bottom:1px solid #eef1f5;}
+  .mini tr:nth-child(even) td{background:#fff;}
+  .ok{color:var(--green); font-weight:700;} .no{color:#98a2b0;} .warn{color:var(--amber); font-weight:700;} .bad{color:var(--red); font-weight:700;}
+
+  .check{list-style:none;}
+  .check li{padding:8px 0 8px 34px; position:relative; border-bottom:1px dashed var(--line); font-size:13px;}
+  .check li::before{content:"✓"; position:absolute; left:6px; top:7px; width:20px; height:20px; border-radius:6px;
+    background:var(--accent-soft); color:var(--accent); font-weight:700; display:flex; align-items:center; justify-content:center; font-size:12px;}
+  .check li b{color:var(--navy);}
+
+  .legend{display:flex; flex-wrap:wrap; gap:14px; font-size:12px; color:var(--muted); margin-bottom:8px;}
+  .legend .dot{display:inline-block; width:14px; height:8px; border-radius:4px; margin-right:5px; vertical-align:middle;}
+  .r5{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:middle;}
+  .r5.v5{background:#e8590c;} .r5.v4{background:#f59f00;} .r5.v3{background:#4a83b5;} .r5.v2{background:#b197fc;} .r5.v1{background:#adb5bd;}
+
+  .rec{background:var(--card); border-radius:14px; border:1px solid var(--line); margin-bottom:14px; box-shadow:0 2px 8px rgba(15,28,51,.04); overflow:hidden;}
+  .rec-head{padding:13px 18px; color:#fff; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .rec-head h4{font-size:15px;}
+  .rec-body{padding:14px 18px; font-size:13px;}
+  .rec.king .rec-head{background:linear-gradient(90deg,#b45309,#e8590c);}
+  .rec.s1 .rec-head{background:linear-gradient(90deg,#2c5f8a,#4a83b5);}
+  .rec.s2 .rec-head{background:linear-gradient(90deg,#0f766e,#14b8a6);}
+  .rec.s3 .rec-head{background:linear-gradient(90deg,#5b3a8e,#8a63c9);}
+  .rec.s4 .rec-head{background:linear-gradient(90deg,#1e7a34,#37a24d);}
+
+  footer{margin-top:26px; padding-top:16px; border-top:1px solid var(--line); font-size:11.5px; color:var(--muted); line-height:1.8;}
+  @media (max-width:860px){
+    .tldr{grid-template-columns:1fr;} .grid2,.grid3{grid-template-columns:1fr;}
+    .ch-row{grid-template-columns:120px 1fr 100px;} .hero{padding:26px 20px;}
+    th,td{font-size:11px; padding:5px 5px;}
+  }
+  @media print{ body{background:#fff;} .card,.dcard,.car-card,.rec{box-shadow:none;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="tag">V2.1 FINAL RANKING · 9 NEW PARAMETERS ENFORCED</div>
+    <h1>九参数增补终榜</h1>
+    <p>任务：将维护组新增的<b>9条购车参数</b>（前备箱 / 800V / 放倒平整度 / 三电电耗 / 露营模式 / 拒三厢形态 / 纯电 / 热泵 / 车身安全）转译为 <b>V6纯电 + V7非三厢双硬门槛</b>与<b>D1~D8权重再平衡 + 6+2档当量</b>，对形态保留名单<b>14+1款</b>逐车重打分、重算密度，落锤v2.1主榜、单项王与场景终荐。零新增检索：全部证据取自项目协作中归档（v2.0全量重估 + 三路7项参数清单A/B/C + L60勘误与03T速览），重算时点 <b>2026-11-10</b>。</p>
+    <div class="verdict-row">
+      <div class="verdict-badge"><b>👑 81.5分 / 0.393 · 领克20 545Pro 双冠卫冕</b><span>画像A−全榜唯一80+ · 密度R1.40全场唯一超值档 · 9参数兑现8项</span></div>
+      <div class="verdict-badge"><b>🚪 主榜37行 → 12行</b><span>三厢轿车线12款全灭进出局区留档 · 在役座次全部上浮 · 钛3+24位最大升幅</span></div>
+      <div class="verdict-badge"><b>🔍 七大勘误全部落地</b><span>L60无前备箱（80L系误传）但成安全王 · Lafa5在售实为400V · C16新款纯电全域800V</span></div>
+      <div class="verdict-badge"><b>🏆 六大单项王 + 四场景终荐</b><span>前备箱S05 159L · 露营V23超级 · 800V王06GT · 安全王L60/C11 · 必验清单10条</span></div>
+    </div>
+    <div class="meta">
+      <span>📐 v2.1密度 =（六维当量 + P7补能档 + P8露营储物档）÷ P0 × K总</span>
+      <span>🏷 R基准重标 = 0.28（v2.1在役12行中位）· 新旧榜数值不可直比</span>
+      <span>🚧 触V6/V7不发密度不入榜 · 缺数据按档位50%缺省计+标△</span>
+      <span>📅 2026-11-10 · 终榜版v1.0</span>
+    </div>
+  </div>
+
+  <!-- ================= TLDR ================= -->
+  <div class="tldr">
+    <div class="tldr-card tldr-main">
+      <h3>一句话结论</h3>
+      <p><b>领克20 545Pro 双冠卫冕，且优势比v2.0更大</b>——新增9参数几乎是给它的定制加试题：全系800V+6C（460kW）、热泵、离车不下电+露营模式24h保电、放倒纯平1410L、79.74%高强钢+2000MPa、官方125L前备箱（版本冲突待核），9参数兑现8项。密度从0.355抬升到<b>0.393（R1.40）</b>，画像从78.5抬到<b>81.5（A−）</b>。真正的故事是榜面重构：<b>三厢轿车线12款全军覆没</b>（v2.0密度前四中三席阵亡），MG4X升密度榜眼、Lafa5/06GT杀入前四；画像榜两大黑马是<b>钛3（65→73.5）</b>与<b>深蓝S05（64→72.5）</b>，最大输家是<b>Lafa5（70→66.5）</b>——在售款被勘误为400V。特例栏乐道L60凭「中保研史上首款全优+C-NCAP五星89.2%」加冕安全王，画像77.5与06GT/C11并列第2集团。</p>
+    </div>
+    <div class="tldr-card side">
+      <h4>王座裁决书</h4>
+      <b>👑 领克20 545Pro = 0.393（R1.40）</b><br>
+      <span class="sm">P0=11.88（v2.0锚定）· 若按dongchedi 12.38口径→0.377，<b>仍第1</b>（结论对分母稳健）</span><br><br>
+      <b>🥈 MG4X 610智享 = 0.339（R1.21）</b><br>
+      <span class="sm">后驱五连杆+6.6kW全场第一放电；露营模式为0分短板</span><br><br>
+      <b>🥉 Lafa5 Pro = 0.312（R1.11）</b><br>
+      <span class="sm">⏳T1倒计时11-27 · 在售400V勘误后仍凭低价登台</span>
+    </div>
+    <div class="tldr-card side">
+      <h4>新体系三大机制效应</h4>
+      <b>① 门槛清榜</b><br><span class="sm">V6纯电+V7非三厢：MG07系5行、A06、TT双行、B01、EZ-6、S5、L07、07二代、SL03、eπ007、A07、C16增程共18行出榜留档，主榜37→12行</span><br>
+      <b>② 加试题洗牌</b><br><span class="sm">800V+热泵+露营+前备箱四档落地：零跑系全家/比亚迪系吃满，MG双星吃瘪（无露营、MG4X自由版无热泵）</span><br>
+      <b>③ 勘误修榜</b><br><span class="sm">Lafa5 800V→400V、L60前备箱80L→无、C16新款800V、钛3全系闪充——四个版本级勘误直接改写座次</span>
+    </div>
+  </div>
+
+  <!-- ================= 1. 体系增补摘要 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <h2>v2.1 规则落地：9参数 → 2门槛 + 7计分 + 6+2档</h2>
+      <div class="sub">详见《体系增补速报v2.1》· 本节为终榜执行口径公示</div>
+    </div>
+    <div class="card">
+      <div class="formula">
+        <b>v2.1 唯一发布口径：密度 =（六维当量 + P7补能档 + P8露营储物档）÷ P0 × K总</b>（K总继承v2.0条款，下限×0.80）；<b>R = v2.1密度 ÷ 0.28</b>（在役12行中位重标）。画像分按D1~D8新权重重校准：<b>D1 22 / D2 22 / D3 12 / D4 18 / D5 8 / D6 6 / D7 8 / D8 4 = 100</b>。
+      </div>
+      <div class="adv blue"><b>硬门槛（触发即不发密度不入榜，出局区留档）：</b>①<b>V6 纯电门槛</b>——仅BEV入围，增程/插混出局（车系内按版本判，纯电版可单独入榜）；②<b>V7 形态门槛</b>——三厢轿车出局，SUV/两厢/掀背/猎装/旅行通过；「后备箱开口大」进D4计分不设门槛线；掀背尾门三厢默认出局留申诉。</div>
+      <div class="adv blue"><b>计分归属：</b>800V→D2.2补能平台（5分档）｜热泵→D2.3冬季保障（3分档）｜三电/电耗→D2.1主干（12分档）｜前备箱→D4.2（≥160L=4 / 100~159L=3 / 有但&lt;100L=2 / 无=0）｜放倒平整度→D4.3（纯平3 / 小坡2 / 台阶1.5 / 无数据1△）｜开口→D4.4（掀背大开口2 / 上掀常规1.5 / 侧开1）｜安全结构→D4.5（实测全优3 / 五星+高用料2.5 / 五星2.2 / 无实测高用料1.5~1.8）｜露营模式→D7.2（原生离车不下电3 / 支持△2 / 无数据1 / 无0）。</div>
+      <div class="adv blue"><b>密度当量6+2档：</b>P7补能档——800V/900V=+0.15、热泵=+0.10；P8露营储物档——原生露营模式（离车不下电）=+0.15、前备箱≥100L=+0.10；口径冲突/缺数据按档位值50%计入并强制标△（下限保护，补证后升降）。v2.0六维当量（智驾/车机/放电/电池续航/悬架/舒适）不重复计入新参数。</div>
+      <div class="adv warn"><b>置信度旗标：</b>△=口径冲突/单源/车主口径未实锤；所有入门版气囊、官方纯平未实测项、海外口径前备箱均按△处理；<b>本文所有密度可按「当量÷P0×K」复算</b>。</div>
+    </div>
+  </section>
+
+  <!-- ================= 2. 七大勘误 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <h2>七大勘误与新发现（三路数据交叉验证）</h2>
+      <div class="sub">直接改写座次的版本级事实 · 逐条已回填数据卡</div>
+    </div>
+    <div class="grid2">
+      <div class="dcard r"><h4>① L60「前备箱80L」系误传</h4><div class="why">网上车市实拍/新出行车主文/易车图解多源实锤：<b>2024款L60无前备箱</b>（仅玻璃水加注口），80L系smzdm试驾稿与L80的240L前备箱混淆。前备箱档记0，D4.2=0。<b>连带修正v2.0数据卡。</b></div></div>
+      <div class="dcard g"><h4>② L60加冕碰撞安全王</h4><div class="why"><b>C-NCAP 2024版五星89.2%</b>（首款五星纯电）+ <b>中保研C-IASI史上首款全优高分纯电</b>（乘员G+/行人G+/辅助G+/耐撞G）+ C-GCAP五星——测试车即2024款，直接适用于二手场景；钢铝86%+7气囊含43L双腔远端气囊。</div></div>
+      <div class="dcard a"><h4>③ B10 电压分版本</h4><div class="why">官网一手：<b>610km悦享/激光雷达版=全域800V SiC；540km舒享/悦享/激光雷达版=400V</b>。主口径540悦享不计800V档；要800V+露营双全请看610版（11.58万起）。</div></div>
+      <div class="dcard a"><h4>④ Lafa5在售款=400V</h4><div class="why">上市通稿「全系800V」与官网参数页（含Ultra无800V字段）+海外规格库（400V/峰值168-174kW）矛盾，<b>以官网为准判400V</b>；2027款实车已到店待上市（800V+3C、660km）。v2.1画像回落主因。</div></div>
+      <div class="dcard g"><h4>⑤ C16新款纯电已升全域800V</h4><div class="why">新款纯电630系列=<b>全域800V SiC</b>（81.9kWh、30-80%约16分钟）；老款2024纯电520km为400V——年款陷阱警示。中保研G·G+·G·A+六气囊贯穿三排气帘。</div></div>
+      <div class="dcard g"><h4>⑥ 钛3在售全为800V闪充版</h4><div class="why">在售3款（510/620后驱、565四驱）均为二代刀片+800V闪充（10-70%约5分钟）；2025款501km为400V已过渡。主口径重锚：<b>620后驱闪充版14.38万</b>；注意后备箱容积官方未公布（媒体520~550L口径不一）。</div></div>
+      <div class="dcard warn" style="grid-column:1/-1"><h4>⑦ 领克20前备箱口径冲突（全榜唯一未决项）</h4><div class="why">官方宣传<b>125L电动前备箱</b>（5种开启+12V电源+排水口）vs 两篇545Pro专项实测稿明确「<b>该版本没有前备厢</b>」，dongchedi 545Pro配置表为"-"——判断125L为高配标配或选装项、<b>545Pro无前备箱概率大</b>。按缺省规则记半档（+0.05当量/D4.2=1.5△），<b>必验清单第1条</b>；另一面：全系800V+6C+激光雷达无争议，37.5L前备箱冰柜全系可选装。</div></div>
+    </div>
+  </section>
+
+  <!-- ================= 3. v2.1主榜 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <h2>v2.1 主榜：画像分 × 密度双尺对照（12行）</h2>
+      <div class="sub">画像分=A−/B+/B…·七档；R五档：<i class="r5 v5"></i>超值≥1.25 <i class="r5 v4"></i>优秀1.10~1.25 <i class="r5 v3"></i>正常0.95~1.10 <i class="r5 v2"></i>偏低0.80~0.95 <i class="r5 v1"></i>低配感＜0.80</div>
+    </div>
+    <div class="card tight">
+      <table>
+        <tr>
+          <th style="width:26px">#</th><th style="width:168px">车型 · 版本</th><th style="width:44px">形态</th><th class="num" style="width:50px">P0(万)</th>
+          <th class="num" style="width:52px">画像分</th><th class="num" style="width:48px">当量</th><th class="num" style="width:52px">v2.1密度</th><th class="num" style="width:42px">R</th>
+          <th style="width:80px">K条款</th><th style="width:76px">密度座次<br>v2.0→v2.1</th><th>新参数兑现亮点 · 备注</th>
+        </tr>
+        <tr class="crown">
+          <td class="num">1</td><td><b>👑 领克20 545Pro</b></td><td>SUV</td><td class="num">11.88</td>
+          <td class="num"><b style="color:var(--accent)">81.5 A−</b></td><td class="num">4.67</td><td class="num"><b style="color:var(--accent)">0.393</b></td><td class="num"><b>1.40</b></td><td>无触发</td><td><span class="up">1→1 →</span></td>
+          <td><span class="pill pill-star">双冠王</span> 800V+6C·460kW / 热泵 / 离车不下电24h保电 / 纯平放倒1410L / 79.74%+2000MPa / 前备箱125L⚠️冲突半档 / V2L 6kW；TCO-H 4.5%黄</td>
+        </tr>
+        <tr>
+          <td class="num">2</td><td><b>MG4X 610智享版</b></td><td>SUV</td><td class="num">10.98</td>
+          <td class="num">71.5 B</td><td class="num">3.72</td><td class="num"><b>0.339</b></td><td class="num">1.21</td><td>无触发</td><td><span class="up">3→2 ↑1</span></td>
+          <td><span class="pill pill-win">放电王</span> V2L 6.6kW全场第一+后驱五连杆+热泵（智享标配）；短板：无露营模式/无前备箱/无实测；610自由版无热泵不加分→0.311不变；TCO-H 5.2%黄</td>
+        </tr>
+        <tr class="spec-row">
+          <td class="num">3</td><td><b>零跑Lafa5 Pro</b></td><td>两厢</td><td class="num">9.78</td>
+          <td class="num">66.5 B−</td><td class="num">3.06</td><td class="num">0.312</td><td class="num">1.11</td><td>无触发△</td><td><span class="up">8→3 ↑5</span></td>
+          <td><span class="pill pill-warn">⏳T1倒计时11-27</span> 掀背大开口+全系热泵；<b>在售400V勘误</b>扣D2.2；露营仅Ultra确认（Pro记△半档）；画像70→66.5回落主因；2027款将升800V+3C/660km</td>
+        </tr>
+        <tr>
+          <td class="num">4</td><td><b>海豹06GT 520海浪</b></td><td>两厢</td><td class="num">12.89</td>
+          <td class="num">77.5 B+</td><td class="num">4.09</td><td class="num">0.301</td><td class="num">1.08</td><td>K2c ×0.95</td><td><span class="up">13→4 ↑9</span></td>
+          <td><span class="pill pill-win">800V速度王</span> e平台3.0 Evo全系800V闪充（10→97%约9分钟）+云辇-C+66L前备箱全系实锤+6kW；短板：放倒小台阶需填充件、开口评价两极、无实测；TCO-H 5.5%黄</td>
+        </tr>
+        <tr>
+          <td class="num">5</td><td><b>零跑B10 540悦享</b></td><td>SUV</td><td class="num">10.98</td>
+          <td class="num">70.5 B</td><td class="num">3.21</td><td class="num">0.292</td><td class="num">1.04</td><td>无触发△</td><td><span class="up">14→5 ↑9</span></td>
+          <td><span class="pill pill-win">均衡水桶</span> 全系露营模式+热泵+Euro NCAP 2025五星（成人93%）+557→1704L；540版=400V△（610版才800V）；前备箱25L海外口径△；TCO-H 4.5%黄</td>
+        </tr>
+        <tr>
+          <td class="num">6</td><td><b>零跑C10改款 660智享</b></td><td>SUV</td><td class="num">12.58</td>
+          <td class="num">72.5 B</td><td class="num">3.84</td><td class="num">0.290</td><td class="num">1.04</td><td>K2c ×0.95</td><td><span class="up">17→6 ↑11</span></td>
+          <td>全域800V SiC+660km+放倒1809L全场第二+Euro NCAP 2024五星；短板：无前备箱、放倒小坡（车主：需垫垫）、无C-NCAP独立成绩；TCO-H 4.8%黄</td>
+        </tr>
+        <tr>
+          <td class="num">7</td><td><b>零跑C11 640激光雷达版</b></td><td>SUV</td><td class="num">13.88</td>
+          <td class="num">77.5 B+</td><td class="num">4.28</td><td class="num">0.278</td><td class="num">0.99</td><td>K1a ×0.90</td><td><span class="up">18→7 ↑11</span></td>
+          <td><span class="pill pill-win">主榜安全王</span> C-NCAP五星+中保研G·A·G·M双实测+81.9%高强钢+双叉臂五连杆FSD+800V+热泵+露营+52L前备箱；OTA降功率+召回32.26万档案挂账；画像+5分最大受益者之一</td>
+        </tr>
+        <tr>
+          <td class="num">8</td><td><b>深蓝S05 520Plus</b></td><td>SUV</td><td class="num">11.59</td>
+          <td class="num">72.5 B</td><td class="num">3.43</td><td class="num">0.266</td><td class="num">0.95</td><td>K1a ×0.90</td><td><span class="up">24→8 ↑16</span></td>
+          <td><span class="pill pill-new">画像黑马+8.5</span> <b>159L全场最大前备箱</b>+掀背开口+4/6官方纯平+露营模式+宠物模式（离车保空调）+热泵+6kW；400V 3C；7700T一体压铸；实测复核项：放倒纯平为官方口径△；TCO-H 5.3%黄</td>
+        </tr>
+        <tr>
+          <td class="num">9</td><td><b>iCAR V23 超级运动</b></td><td>SUV</td><td class="num">11.28</td>
+          <td class="num">64.5 C+</td><td class="num">3.35</td><td class="num">0.260</td><td class="num">0.93</td><td>K2b+K4b</td><td><span class="up">23→9 ↑14</span></td>
+          <td><span class="pill pill-win">露营模式王</span> 离车用电保持+露营模式+<b>车内220V</b>+6kW（8h实测仅耗电7%）+50:50纯平+东盟NCAP五星99%；短板：电耗19-22度（K4b）+跑偏通病（K2b）+400V；前备箱仅四驱67L单源△</td>
+        </tr>
+        <tr>
+          <td class="num">10</td><td><b>MG4 437智趣版</b></td><td>两厢</td><td class="num">8.98</td>
+          <td class="num">59.5 C</td><td class="num">2.32</td><td class="num">0.245</td><td class="num">0.88</td><td>K1b ×0.95</td><td><span class="up">25→10 ↑15</span></td>
+          <td><span class="pill pill-blue">预算门槛答案</span> 8.98万=全系热泵+高速NOA（J6e）+掀背大开口+1.87㎡纯平大床+Euro NCAP五星背书；短板：前驱扭力梁（D1垫底）、无露营、无前备箱、车机慢K1b挂账</td>
+        </tr>
+        <tr>
+          <td class="num">11</td><td><b>方程豹钛3 620后驱闪充版</b></td><td>SUV</td><td class="num">14.38</td>
+          <td class="num">73.5 B</td><td class="num">3.66</td><td class="num">0.217</td><td class="num">0.78</td><td>K1a+K4b</td><td><span class="up">35→11 ↑24</span></td>
+          <td><span class="pill pill-new">最大升幅+24位</span> 151L<b>电动</b>前备箱（同级唯一）+800V闪充（10-70%约5分钟）+热泵+做工口碑第一（D3满分档）；拖累：电耗15-16度+PDI造假案+高强钢占比口径分歧（60~62%vs78%）+容积官方未公布；TCO-H 6.9%黄</td>
+        </tr>
+        <tr>
+          <td class="num">12</td><td><b>iCAR 03T</b></td><td>SUV</td><td class="num">11.98</td>
+          <td class="num">57 C</td><td class="num">2.81</td><td class="num">0.215</td><td class="num">0.77</td><td>K2b ×0.92</td><td><span class="up">32→12 ↑20</span></td>
+          <td>全铝笼式31812N·m/°+1.6t拖挂资质+3.3kW；热泵口径冲突（多源标配vs dongchedi缺失→半档△）、露营无公开数据（半档△）、400V 85kW慢充+侧开尾门+清库尾期；摆臂异响K2b</td>
+        </tr>
+      </table>
+    </div>
+    <div class="adv warn"><b>读表三则：</b>① 密度列=修正后口径（含K总），R按0.28重标——<b>与v2.0的R值不可直比，座次变动列可直读</b>；② 「密度座次」为v2.0主榜37行名次→v2.1主榜12行名次（v2.0同名次车型已出局），座次上浮全部来自轿车线清榜腾位，并非相对位次提升的完整表述；③ 同系落选版本并入数据卡备注（MG4X 610自由0.311 / S05 620激光0.256 / MG4其余4版本等），不占主榜行。</div>
+
+    <div class="chart card" style="margin-top:0">
+      <h4 style="color:var(--navy);margin-bottom:10px">v2.1 密度榜全景（12行同刻度）</h4>
+      <div class="ch-row"><div class="ch-label">👑 领克20 545Pro<small>11.88万 · 当量4.67 · R1.40超值</small></div><div class="ch-track"><div class="ch-fill f-king" style="width:100%">0.393</div></div><div class="ch-score">第1 →<small>双冠卫冕</small></div></div>
+      <div class="ch-row"><div class="ch-label">MG4X 610智享<small>10.98万 · R1.21优秀</small></div><div class="ch-track"><div class="ch-fill f-orange" style="width:86%">0.339</div></div><div class="ch-score">第2 ↑1<small>放电王</small></div></div>
+      <div class="ch-row"><div class="ch-label">零跑Lafa5 Pro<small>9.78万 · R1.11优秀 · ⏳11-27</small></div><div class="ch-track"><div class="ch-fill f-orange" style="width:79%">0.312</div></div><div class="ch-score">第3 ↑5<small>400V勘误仍登台</small></div></div>
+      <div class="ch-row"><div class="ch-label">海豹06GT 520海浪<small>12.89万 · R1.08正常</small></div><div class="ch-track"><div class="ch-fill f-blue" style="width:77%">0.301</div></div><div class="ch-score">第4 ↑9<small>800V确认回升</small></div></div>
+      <div class="ch-row"><div class="ch-label">零跑B10 540悦享<small>10.98万 · R1.04正常</small></div><div class="ch-track"><div class="ch-fill f-blue" style="width:74%">0.292</div></div><div class="ch-score">第5 ↑9<small>均衡水桶</small></div></div>
+      <div class="ch-row"><div class="ch-label">零跑C10改款 660智享<small>12.58万 · R1.04正常</small></div><div class="ch-track"><div class="ch-fill f-blue" style="width:74%">0.290</div></div><div class="ch-score">第6 ↑11<small>全域800V</small></div></div>
+      <div class="ch-row"><div class="ch-label">零跑C11 640激光雷达<small>13.88万 · R0.99正常</small></div><div class="ch-track"><div class="ch-fill f-teal" style="width:71%">0.278</div></div><div class="ch-score">第7 ↑11<small>主榜安全王</small></div></div>
+      <div class="ch-row"><div class="ch-label">深蓝S05 520Plus<small>11.59万 · R0.95正常</small></div><div class="ch-track"><div class="ch-fill f-teal" style="width:68%">0.266</div></div><div class="ch-score">第8 ↑16<small>前备箱王</small></div></div>
+      <div class="ch-row"><div class="ch-label">iCAR V23 超级运动<small>11.28万 · R0.93偏低</small></div><div class="ch-track"><div class="ch-fill f-teal" style="width:66%">0.260</div></div><div class="ch-score">第9 ↑14<small>露营模式王</small></div></div>
+      <div class="ch-row"><div class="ch-label">MG4 437智趣<small>8.98万 · R0.88偏低</small></div><div class="ch-track"><div class="ch-fill f-teal" style="width:62%">0.245</div></div><div class="ch-score">第10 ↑15<small>预算答案</small></div></div>
+      <div class="ch-row"><div class="ch-label">方程豹钛3 620闪充<small>14.38万 · R0.78低配感</small></div><div class="ch-track"><div class="ch-fill f-grey" style="width:55%">0.217</div></div><div class="ch-score">第11 ↑24<small>升幅之王</small></div></div>
+      <div class="ch-row"><div class="ch-label">iCAR 03T<small>11.98万 · R0.77低配感</small></div><div class="ch-track"><div class="ch-fill f-grey" style="width:55%">0.215</div></div><div class="ch-score">第12 ↑20<small>清库尾期</small></div></div>
+      <div class="adv" style="margin-top:10px"><b>特例栏（不入主榜排名）：</b>乐道L60 2024二手BaaS——v2.1当量3.93（+900V·热泵·离车不下电0.40档）×K4a 0.90÷9.6万 = <b>0.368（R1.31）</b>，数值上位列全场第2；因二手+租电双特例结构（TCO-H红档14~16%）维持隔离发布。<b>压线待核：</b>C16纯电630尊享——P0缺失（估15.18万档，落地或越15.5红线），暂发画像73 / 密度≈0.207△，<b>P0核实前不发榜</b>。</div>
+    </div>
+
+    <div class="chart card" style="margin-top:14px">
+      <h4 style="color:var(--navy);margin-bottom:10px">v2.1 画像榜TOP10（新权重D1~D8重校准）</h4>
+      <div class="ch-row"><div class="ch-label">👑 领克20 545Pro<small>81.5 A− · 全榜唯一80+</small></div><div class="ch-track"><div class="ch-fill f-king" style="width:100%">81.5</div></div><div class="ch-score">第1 →<small>9参数兑现8项</small></div></div>
+      <div class="ch-row"><div class="ch-label">海豹06GT 520海浪<small>77.5 B+ · 同分密度占优</small></div><div class="ch-track"><div class="ch-fill f-orange" style="width:95%">77.5</div></div><div class="ch-score">第2 ↑<small>并列第2·密度胜出</small></div></div>
+      <div class="ch-row"><div class="ch-label">零跑C11 640激光雷达<small>77.5 B+ · 双实测背书</small></div><div class="ch-track"><div class="ch-fill f-orange" style="width:95%">77.5</div></div><div class="ch-score">第3 →<small>72.5→77.5</small></div></div>
+      <div class="ch-row"><div class="ch-label">方程豹钛3 620闪充<small>73.5 B · 四连击黑马</small></div><div class="ch-track"><div class="ch-fill f-blue" style="width:90%">73.5</div></div><div class="ch-score">第4 ↑2<small>65→73.5</small></div></div>
+      <div class="ch-row"><div class="ch-label">零跑C10改款 660智享<small>72.5 B · 同分密度占优</small></div><div class="ch-track"><div class="ch-fill f-blue" style="width:89%">72.5</div></div><div class="ch-score">第5 →<small>并列·密度胜出</small></div></div>
+      <div class="ch-row"><div class="ch-label">深蓝S05 520Plus<small>72.5 B · 前备箱+掀背+露营</small></div><div class="ch-track"><div class="ch-fill f-blue" style="width:89%">72.5</div></div><div class="ch-score">第6 ↑2<small>64→72.5</small></div></div>
+      <div class="ch-row"><div class="ch-label">MG4X 610智享<small>71.5 B · D1/D7两极</small></div><div class="ch-track"><div class="ch-fill f-teal" style="width:88%">71.5</div></div><div class="ch-score">第7 ↓<small>70→71.5</small></div></div>
+      <div class="ch-row"><div class="ch-label">零跑B10 540悦享<small>70.5 B · 无明显短板</small></div><div class="ch-track"><div class="ch-fill f-teal" style="width:86%">70.5</div></div><div class="ch-score">第8 ↓<small>70→70.5</small></div></div>
+      <div class="ch-row"><div class="ch-label">零跑Lafa5 Pro<small>66.5 B− · 400V勘误回落</small></div><div class="ch-track"><div class="ch-fill f-teal" style="width:82%">66.5</div></div><div class="ch-score">第9 ↓3<small>70→66.5</small></div></div>
+      <div class="ch-row"><div class="ch-label">iCAR V23 超级运动<small>64.5 C+ · 露营满分电耗垫底</small></div><div class="ch-track"><div class="ch-fill f-teal" style="width:79%">64.5</div></div><div class="ch-score">第10 →<small>64→64.5</small></div></div>
+    </div>
+  </section>
+
+  <!-- ================= 4. 新参数数据卡 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <h2>新参数数据卡（14款逐车 · 6项全覆盖）</h2>
+      <div class="sub">热泵 / 露营模式（离车不下电）/ 前备箱 / 放倒平整度 / 800V / 碰撞安全 · △=低置信待核</div>
+    </div>
+
+    <div class="car-card">
+      <div class="car-head"><h4>① 领克20 545Pro（SUV · 11.88万）</h4><div class="car-badge"><span class="pill pill-star">双冠王</span><span class="pill pill-warn">前备箱冲突△</span></div></div>
+      <div class="car-body"><table class="mini">
+        <tr><th>前备箱</th><td class="warn">⚠️官方125L电动（5种开启+12V电源+排水口）vs 545Pro实测稿称「无」——按半档缺省计入，到店必验；37.5L车规冰柜全系可选装</td></tr>
+        <tr><th>放倒/开口</th><td>4/6放倒<b class="ok">纯平</b>（Z20同结构车主实测近2米大床），450→1410L；上掀式尾门，<b class="warn">电动/感应尾门为3000元选装</b>，宽度无公开数据</td></tr>
+        <tr><th>热泵</th><td class="ok">标配（热泵管理系统，-30℃稳定运行、官方称冬季衰减仅2-5%）；PTC未单列</td></tr>
+        <tr><th>露营模式</th><td class="ok">双入口：「离车不下电」+「露营模式」情景，24h保电；限制：电量&lt;20%自动断电、设定时长到退出；VTOL <b>6kW</b>全系标配</td></tr>
+        <tr><th>800V</th><td class="ok"><b>全系800V SiC + 6C</b>，峰值460kW，10-80%约12分钟（官方口径：20万内唯一全系800V+激光雷达）</td></tr>
+        <tr><th>碰撞安全</th><td class="warn">高强材料79.74%+多处2000MPa热成型钢+笼式车身；<b>7气囊（官方通稿）vs dongchedi表列6项（疑未录远端气囊）</b>；无C-NCAP/中保研实测（上市3个月未送测，仅有自办飞坡挑战2.0）；激光雷达召回关联风险留档</td></tr>
+      </table></div>
+    </div>
+
+    <div class="car-card">
+      <div class="car-head"><h4>② MG4X 610智享版（SUV · 10.98万）</h4><div class="car-badge"><span class="pill pill-win">放电王6.6kW</span><span class="pill pill-out">无露营模式</span></div></div>
+      <div class="car-body"><table class="mini">
+        <tr><th>前备箱</th><td class="no">无（官网/懂车帝均无此项）</td></tr>
+        <tr><th>放倒/开口</th><td>40:60放倒，坡度无官方角度数据（媒体称较平整+双层置物板）；463→1423L；上掀式，电动尾门智享标配</td></tr>
+        <tr><th>热泵</th><td class="warn">610智享版<b>标配</b>；<b>610自由版无</b>（版本陷阱：自由版不获热泵档，v2.1密度维持0.311不变）</td></tr>
+        <tr><th>露营模式</th><td class="no">无官方露营/离车保电功能（仅「休憩模式」=车内留人场景）；但VTOL对外放电<b>6.6kW全系</b>为全场第一，锁车可持续对外供电</td></tr>
+        <tr><th>800V</th><td class="no">400V级（3C快充，610版30-80%约16分钟，宁德64.2kWh）</td></tr>
+        <tr><th>碰撞安全</th><td>80%高强度钢+笼式车身+标配6气囊（含侧气帘）；<b>无任何碰撞实测成绩</b>（2026年5月新车）；宁德LFP IP67/IP69K；座椅通风为限时权益口径△（D3复验前提）</td></tr>
+      </table></div>
+    </div>
+
+    <div class="car-card">
+      <div class="car-head"><h4>③ 零跑Lafa5 Pro（两厢掀背 · 9.78万）</h4><div class="car-badge"><span class="pill pill-warn">⏳T1倒计时11-27</span><span class="pill pill-risk">在售400V勘误</span></div></div>
+      <div class="car-body"><table class="mini">
+        <tr><th>前备箱</th><td class="no">无（海外规格库B05明确无Frunk+国内官网无字段）</td></tr>
+        <tr><th>放倒/开口</th><td>4:6放倒，<b class="warn">坡度无公开角度数据</b>（下沉式收纳设计，待实车验证）；435→1400L；<b class="ok">官网明示「5门5座掀背车」=掀背大开口实锤</b>（车主：取放不用斜着塞）</td></tr>
+        <tr><th>热泵</th><td class="ok">全系标配（超宽温域热泵，-30~55℃）</td></tr>
+        <tr><th>露营模式</th><td class="warn">Ultra版官网标配；<b>Pro等普通版官网未单列</b>（同款Leapmotor OS 4.0 Plus大概率支持，按半档△计，门店确认）；V2L 3.3kW全系（放电枪需另购）</td></tr>
+        <tr><th>800V</th><td class="bad"><b>在售2026款=400V</b>（官网无800V字段+海外库400V/峰值约168-174kW；上市通稿"800V"与官网矛盾，以官网为准）；<b>2027款到店待上市：800V+3C、660km</b>——不急可等</td></tr>
+        <tr><th>碰撞安全</th><td class="warn">高强钢77.5%+9横7纵笼式+2000MPa+CTC2.0 Plus；<b>无任何碰撞实测</b>（2025.11上市太新）；6气囊（Pro起）/<b>515Plus无气帘=4气囊</b>；605Pro电池趴窝个案K2c观察</td></tr>
+      </table></div>
+    </div>
+
+    <div class="car-card">
+      <div class="car-head"><h4>④ 海豹06GT 520海浪（两厢掀背 · 12.89万）</h4><div class="car-badge"><span class="pill pill-win">800V速度王</span><span class="pill pill-star">前备箱全系实锤</span></div></div>
+      <div class="car-body"><table class="mini">
+        <tr><th>前备箱</th><td class="ok"><b>66L全系标配</b>（dongchedi四版本一致+官网电解锁口径，敲击感应/翼子板按键/App开启）——两厢车稀有配置；槽点：需连拉两次拉手、关闭费力</td></tr>
+        <tr><th>放倒/开口</th><td class="warn">4/6放倒<b>非纯平：小台阶/小坡</b>（车主实测需200-300元填充件填平）；380→1058L；掀背式尾门，车主实测开口宽约1060mm——<b>评价两极</b>（另有媒体口径开口偏小，以实车为准）</td></tr>
+        <tr><th>热泵</th><td class="ok">热泵管理系统全系标配（四版本dongchedi一致）</td></tr>
+        <tr><th>露营模式</th><td class="ok">DiLink「露营模式」：语音/情景开启→锁车后空调持续恒温、车门外部打不开、车机熄屏语音可响应（建议SOC&gt;25%）；VTOL <b>6kW全系标配</b>；GT版入口建议实车演示确认△</td></tr>
+        <tr><th>800V</th><td class="ok"><b>e平台3.0 Evo 800V全系</b>+二代刀片闪充：10-70%约5分钟、<b>10-97%约9分钟</b>（全场最快补能），首任车主赠1年闪充权益</td></tr>
+        <tr><th>碰撞安全</th><td class="warn">CTB电池车身一体化+高强钢&gt;70%含1500MPa级+3H笼式；<b>气囊口径陷阱：入门520海浪=6气囊、Plus三款=9气囊，宣传「全系11」不符</b>；无实测（车质网确认未送测）</td></tr>
+      </table></div>
+    </div>
+
+    <div class="car-card">
+      <div class="car-head"><h4>⑤ 零跑B10 540悦享（SUV · 10.98万）</h4><div class="car-badge"><span class="pill pill-win">均衡水桶</span><span class="pill pill-warn">540版=400V</span></div></div>
+      <div class="car-body"><table class="mini">
+        <tr><th>前备箱</th><td class="warn">有但极小：<b>约25L</b>（新西兰官方规格页+德国媒体口径；国内官网未单列，不到100L计分档，门店复核△）</td></tr>
+        <tr><th>放倒/开口</th><td>4:6分体放倒全系，<b class="warn">坡度无公开实测数据</b>（纯电平台+CTC，不臆造）；557→1704L；上掀尾门，540舒享手动/其余电动</td></tr>
+        <tr><th>热泵</th><td class="ok">全系标配（官网●+Stellantis UK"Heat Pump standard"）</td></tr>
+        <tr><th>露营模式</th><td class="ok"><b>官网参数表「露营模式」全系标配</b>+V2L 3.3kW（锁车不下电+驻车空调；车主口径电量约20%以下不可开启）</td></tr>
+        <tr><th>800V</th><td class="warn"><b>分版本——610km悦享/激光雷达版=全域800V SiC；540km版=400V</b>（官网一手）；主口径540悦享不计800V档，要800V看610版（11.58万起，30-80%约16分钟）</td></tr>
+        <tr><th>碰撞安全</th><td class="ok"><b>Euro NCAP 2025五星</b>（成人93%/儿童93%）+高强钢79%+热成型钢28%+9横7纵笼式+CTC2.0；<b>6气囊但540舒享版无侧气帘=4气囊</b>△；国内C-NCAP无独立成绩</td></tr>
+      </table></div>
+    </div>
+
+    <div class="car-card">
+      <div class="car-head"><h4>⑥ 零跑C10改款 660智享（SUV · 12.58万）</h4><div class="car-badge"><span class="pill pill-win">全域800V平价款</span></div></div>
+      <div class="car-body"><table class="mini">
+        <tr><th>前备箱</th><td class="no">无（汽车之家实拍明确「全新C10没有提供前备箱」）</td></tr>
+        <tr><th>放倒/开口</th><td class="warn">4:6放倒<b>小坡非绝对纯平</b>（多位车主：需垫垫子找平）；510→<b>1809L</b>全场第二；上掀电动尾门全系，口碑称开口比深蓝S7宽8cm（偏大）</td></tr>
+        <tr><th>热泵</th><td class="ok">全系标配（热泵+PTC组合，热泵转换效率2.0官方口径）</td></tr>
+        <tr><th>露营模式</th><td class="ok">官网「露营模式」全系标配+V2L 3.3kW（放电枪另购）；电量约20%以下不可开启（车主口径）</td></tr>
+        <tr><th>800V</th><td class="ok"><b>全域800V高压碳化硅平台全系标配</b>（官网一手字段+通稿），30-80%约16分钟，660km/81.9kWh</td></tr>
+        <tr><th>碰撞安全</th><td class="warn">九横三纵笼式+含铝高性能材料73.6%+2000MPa热成型钢+CTC2.0 Plus；<b>Euro NCAP 2024五星</b>（官方「中欧澳三大五星」口径）；<b>国内C-NCAP无独立公开成绩</b>；6气囊气帘全系；失动力单例K2c挂账</td></tr>
+      </table></div>
+    </div>
+
+    <div class="car-card">
+      <div class="car-head"><h4>⑦ 零跑C11 640激光雷达版（SUV · 13.88万）</h4><div class="car-badge"><span class="pill pill-win">主榜碰撞安全王</span><span class="pill pill-star">画像+5分</span></div></div>
+      <div class="car-body"><table class="mini">
+        <tr><th>前备箱</th><td class="ok">有，<b>约52L</b>（2026款解析文+2027款车主实拍「机盖前有储物格」；官方参数表未单列△）</td></tr>
+        <tr><th>放倒/开口</th><td class="ok">4:6放倒<b>接近纯平</b>（车主实测仅衔接处细微接缝，纵深2010mm）；537→1203L；上掀电动尾门全系，车主称「开口大、地台平整」</td></tr>
+        <tr><th>热泵</th><td class="ok">全系标配（热泵+PTC组合）</td></tr>
+        <tr><th>露营模式</th><td class="ok">官网「露营模式」全系标配+V2L 3.3kW；锁车不下电+驻车空调+App远程</td></tr>
+        <tr><th>800V</th><td class="ok"><b>全域800V SiC全系标配</b>（官网一手），峰值约250kW、30-80%约16分钟</td></tr>
+        <tr><th>碰撞安全</th><td class="ok"><b>C-NCAP五星</b>（2021款所测，乘员保护87.96%）+<b>中保研G·A·G·M</b>+高强钢81.9%+2000MPa热成型23.37%+TWB+CTC2.0 Plus；6气囊气帘全系；OTA动力降32.5%+召回32.26万辆（低烈度）K1a挂账</td></tr>
+      </table></div>
+    </div>
+
+    <div class="car-card">
+      <div class="car-head"><h4>⑧ 深蓝S05 520Plus（SUV · 11.59万）</h4><div class="car-badge"><span class="pill pill-new">画像黑马+8.5</span><span class="pill pill-star">前备箱王159L</span></div></div>
+      <div class="car-body"><table class="mini">
+        <tr><th>前备箱</th><td class="ok"><b>159L · 全场最大实锤</b>（官方配置表+dongchedi一致）</td></tr>
+        <tr><th>放倒/开口</th><td class="ok">4/6<b>官方口径纯平</b>（角度未量化△待实测）；492→约1440L；<b>掀背式尾门</b>（全场唯一掀背SUV口径），520智臻起电动+位置记忆</td></tr>
+        <tr><th>热泵</th><td class="ok">纯电款全系标配（增程版无——V6出局不涉及）</td></tr>
+        <tr><th>露营模式</th><td class="ok">深蓝情景「露营模式」（空调恒温+外循环+车窗留缝+座椅放平联动）+<b>「宠物模式」锁车离车空调持续=离车不下电</b>+恒温座舱SOC下限可自设低至10%；VTOL <b>6kW</b></td></tr>
+        <tr><th>800V</th><td class="no">400V级+3C超充（30-80%约15分钟，EPA1平台效率93.1%）</td></tr>
+        <tr><th>碰撞安全</th><td class="warn">78%高强钢铝混合+<b>7700T一体压铸</b>+CTV电池车身一体化+35000N·m/°；6气囊（侧气帘6秒保压）；<b>无C-NCAP/中保研实测</b>；OTA锁电已官方回滚（K1a解除条件跟踪）</td></tr>
+      </table></div>
+    </div>
+
+    <div class="car-card">
+      <div class="car-head"><h4>⑨ iCAR V23 超级运动（SUV · 11.28万）</h4><div class="car-badge"><span class="pill pill-win">露营模式王</span><span class="pill pill-risk">电耗K4b+跑偏K2b</span></div></div>
+      <div class="car-body"><table class="mini">
+        <tr><th>前备箱</th><td class="warn">两驱版无；<b>四驱版（V23S）配67L电动前备箱</b>（易车经销商稿单一来源△，不到100L档，到店核实）</td></tr>
+        <tr><th>放倒/开口</th><td class="ok">50:50放倒<b>官方「与后备箱地板0°齐平」=纯平</b>（前排亦可放平成大床）；234→1366L；<b>侧开式尾门+外挂小书包</b>，尾门玻璃可单独开启（装大件取放不便）</td></tr>
+        <tr><th>热泵</th><td class="ok">全系标配（dongchedi实锤）</td></tr>
+        <tr><th>露营模式</th><td class="ok"><b>官方5大场景：露营模式+「离车用电保持」（离车不下电官方功能名）</b>——锁车后持续供电+热泵恒温，<b>实测8小时约耗电7%</b>；超级V23全系<b>6kW+车内220V插座</b>（老款V23仅3.3kW）</td></tr>
+        <tr><th>800V</th><td class="no">400V级（160kW快充，30-80%约20分钟）</td></tr>
+        <tr><th>碰撞安全</th><td class="warn">磐石笼式11横11纵+高强钢铝76.5%+34130N·m/°；<b>东盟NCAP五星（成人保护99%）</b>+6气囊全系不减配；<b>无国内实测</b>；跑偏通病+预警失效撞柱个案K2b挂账；电耗19-22度K4b</td></tr>
+      </table></div>
+    </div>
+
+    <div class="car-card">
+      <div class="car-head"><h4>⑩ MG4 437智趣版（两厢掀背 · 8.98万）</h4><div class="car-badge"><span class="pill pill-blue">预算门槛答案</span><span class="pill pill-out">D1前驱扭力梁</span></div></div>
+      <div class="car-body"><table class="mini">
+        <tr><th>前备箱</th><td class="no">无（两厢掀背车）</td></tr>
+        <tr><th>放倒/开口</th><td class="ok">40:60放倒，<b>官方宣传1.87㎡纯平大床</b>；471L+98L下沉格→1362L；<b>掀背大开口</b>+电动尾门标配（随心版手动）</td></tr>
+        <tr><th>热泵</th><td class="ok"><b>全系标配</b>（六源双模宽域热泵）——8万级罕见</td></tr>
+        <tr><th>露营模式</th><td class="no">无官方露营/离车保电功能（2026.1 OTA仅新增哨兵/离车泊车/停车拍照）；VTOL 3.3kW全系</td></tr>
+        <tr><th>800V</th><td class="no">400V级（E3架构+CTB；437版30-80%约20分钟）</td></tr>
+        <tr><th>碰撞安全</th><td class="warn">75%高强钢+笼式+CTB+31000N·m/°，A/B柱1500MPa；<b>主销款6气囊/入门随心版4气囊</b>；<b>Euro NCAP五星背书</b>（2022老款Mulan实测+2025欧洲版新测）；国内无实测；车机慢/无CarPlay/异味K1b挂账</td></tr>
+      </table></div>
+    </div>
+
+    <div class="car-card">
+      <div class="car-head"><h4>⑪ 方程豹钛3 620后驱闪充版（SUV · 14.38万）</h4><div class="car-badge"><span class="pill pill-new">升幅之王+24位</span><span class="pill pill-risk">PDI造假案K1a</span></div></div>
+      <div class="car-body"><table class="mini">
+        <tr><th>前备箱</th><td class="ok"><b>151L电动前备箱（同级唯一电动开合）</b>——漏斗式结构可容纳20寸行李箱，前舱开口离地仅90cm</td></tr>
+        <tr><th>放倒/开口</th><td class="warn">4/6+一键放倒，<b>约5cm落差小坡</b>（媒体实测需垫子找平），纵深约167cm；<b>后备箱容积官方未公布</b>（媒体520~550L口径不一△）；侧开式尾门+28L外挂书包</td></tr>
+        <tr><th>热泵</th><td class="ok">全系标配（智能宽温域高效热泵）</td></tr>
+        <tr><th>露营模式</th><td class="warn">DiLink「露营模式」（P挡+关车门开启：空调恒温+低功耗供电）——<b>「离车不下电」无独立功能名公开，按车内留人档半档△计</b>；6kW外放电锁车可持续V2L</td></tr>
+        <tr><th>800V</th><td class="ok"><b>在售3款全为800V闪充版</b>（二代刀片：620版10-70%约5分钟、10-97%约9分钟）；⚠️2025款501km为400V一代刀片已过渡（年款陷阱）</td></tr>
+        <tr><th>碰撞安全</th><td class="bad">CTB+三横两纵笼式；<b>高强度钢占比口径分歧：60~62%（懂车帝/官方）vs 78%（太平洋）</b>——以实车资料为准；6气囊+超长侧气帘（媒体8-9气囊口径分歧）；<b>无实测</b>；PDI造假案+刹车CST档案K1a在案</td></tr>
+      </table></div>
+    </div>
+
+    <div class="car-card">
+      <div class="car-head"><h4>⑫ iCAR 03T（SUV · 11.98万清库）</h4><div class="car-badge"><span class="pill pill-out">低配感段</span><span class="pill pill-warn">热泵口径冲突△</span></div></div>
+      <div class="car-body"><table class="mini">
+        <tr><th>前备箱</th><td class="no">无（方盒子SUV）</td></tr>
+        <tr><th>放倒/开口</th><td class="warn">40:60放倒「基本平整」（易车口径，无台阶/角度官方数据△）；410→1238L；<b>侧开式尾门+外挂小书包备胎</b>（装大件不便）</td></tr>
+        <tr><th>热泵</th><td class="warn"><b>口径冲突</b>：太平洋/iCAR品牌稿「全系热泵」vs dongchedi字段"-"——综合判有（<b>中等置信度，按半档△计</b>），实车核实</td></tr>
+        <tr><th>露营模式</th><td class="warn">无公开数据（iCAR车机情景模式未见公开资料，按半档△计）；实锤：3.3kW外放电全系+<b>1.6吨拖挂牵引资质</b>（全场唯一）</td></tr>
+        <tr><th>800V</th><td class="no">400V确认（85kW级快充，30-80%约30分钟——全场最慢档）</td></tr>
+        <tr><th>碰撞安全</th><td class="warn"><b>全铝多腔笼式车身</b>（白车身230kg减重30%+、31812N·m/°）+3500t一体压铸塔顶；6气囊；<b>无任何实测</b>（「按五星标准设计」仅为声明）；摆臂异响K2b挂账</td></tr>
+      </table></div>
+    </div>
+
+    <div class="car-card">
+      <div class="car-head"><h4>⑬ 乐道L60 2024二手+BaaS（SUV · ≈9.6万+599/月）【特例栏】</h4><div class="car-badge"><span class="pill pill-star">碰撞安全王</span><span class="pill pill-warn">租电TCO-H红档</span></div></div>
+      <div class="car-body"><table class="mini">
+        <tr><th>前备箱</th><td class="bad"><b>无前备箱（勘误实锤）</b>——网上车市/新出行/易车多源：仅玻璃水+刹车油加注口；<b>此前清单「约80L」系误传</b>（与L80的240L混淆），前备箱档记0</td></tr>
+        <tr><th>放倒/开口</th><td class="ok">40:60<b>电动放倒纯平</b>——三车横评（vs小鹏G6/领克08）平整度最优、「完全纯平无凸起」，进深2.3米；495L+139L下沉暗格→1505L；上掀电动尾门，<b>开口偏高</b>（搬重物需先放倒座椅）</td></tr>
+        <tr><th>热泵</th><td class="ok">标配（NT3.0全域900V架构覆盖热泵/PTC/OBC/DCDC）</td></tr>
+        <tr><th>露营模式</th><td class="ok">「离车不下电」（乐享空间入口）+语音「露营模式」+守卫模式（室外连开5天仅掉电约40km）；电量&lt;20%自动提醒/退出；VTOL 3.3kW</td></tr>
+        <tr><th>900V</th><td class="ok"><b>900V口径核实属实非虚标</b>（dongchedi字段+官方发布会+媒体拆解三源一致）；2.7C、峰值约180kW+<b>3分钟换电</b>（BaaS场景核心优势）</td></tr>
+        <tr><th>碰撞安全</th><td class="ok"><b>三重认证王</b>：C-NCAP 2024五星89.2%（首款五星纯电）+<b>中保研史上首款全优</b>（乘员G+/行人G+/辅助G+/耐撞G）+C-GCAP五星；钢铝混合86%+7处2000MPa+<b>7气囊含43L双腔远端气囊</b>——测试车即2024款，直接适用二手</td></tr>
+      </table></div>
+    </div>
+
+    <div class="car-card">
+      <div class="car-head"><h4>⑭ 零跑C16纯电 630尊享（SUV · P0待核≈15.18万档）【压线待核】</h4><div class="car-badge"><span class="pill pill-warn">落地或越15.5红线</span><span class="pill pill-win">中保研全优</span></div></div>
+      <div class="car-body"><table class="mini">
+        <tr><th>前备箱</th><td class="no">无（官方配置表无此项）</td></tr>
+        <tr><th>放倒/开口</th><td class="ok">五座40:60<b>电动放倒标配</b>，媒体实测<b>倾角约3°接近纯平</b>（六座版有台阶起伏）；<b>五座582→2077L全场最大</b>；电动尾门全系</td></tr>
+        <tr><th>热泵</th><td class="ok">纯电版全系标配（增程版无——已V6出局）</td></tr>
+        <tr><th>露营模式</th><td class="ok">零跑情景<b>三模式全家桶：露营模式+「离车供电模式」（车不上锁空调音乐继续）+守护模式</b>（电量&lt;20%自动关闭）；V2L 3.3kW</td></tr>
+        <tr><th>800V</th><td class="ok"><b>新款纯电=全域800V SiC</b>（81.9kWh、30-80%约16分钟）；⚠️老款2024纯电520km=400V——认准新款年款</td></tr>
+        <tr><th>碰撞安全</th><td class="ok"><b>中保研C-IASI：乘员G·行人G+·辅助G·耐撞A</b>+九横三纵环状笼式+75%高强钢铝+2000MPa+CTC2.0；<b>6气囊贯穿三排侧气帘全系</b>；媒体口径C-NCAP五星（弱源△）；压线原因：P0官方未归档，按增程尊享+0.75万惯例估15.18万档→落地≈15.8或触V2，<b>核实前不发榜</b></td></tr>
+      </table></div>
+    </div>
+
+    <div class="adv blue"><b>预售观察（不计分）：</b>埃安Ray 7——SUV纯电+华为乾崑+后驱画像契合，未上市未定价，上市后按本体系补算入榜。</div>
+  </section>
+
+  <!-- ================= 5. 单项王 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">5</div>
+      <h2>新参数六单项王</h2>
+      <div class="sub">9参数中可量化排行的6项 · 门槛项（纯电/形态）不设王</div>
+    </div>
+    <div class="grid3">
+      <div class="dcard a"><h4>📦 前备箱容积王：深蓝S05 159L</h4><div class="why">S05 <b>159L</b> 🏆 ＞ 钛3 <b>151L</b>（唯一电动开合）＞ 领克20 125L⚠️冲突 ＞ 06GT <b>66L全系实锤</b>（两厢稀有）＞ C11 52L ＞ B10 25L；<b>7款无前备箱</b>（MG4X/MG4/C10/Lafa5/V23两驱/03T/L60——L60为勘误实锤）。V23S 67L单源待核。</div></div>
+      <div class="dcard g"><h4>🛏 放倒最平整王：L60（特例）/ 领克20（主榜）</h4><div class="why">特例王 <b>L60纯平</b>（三车横评最优+2.3m贯通床）；主榜王 <b>领克20纯平+1410L</b>；纯平档并列：MG4（1.87㎡官方）、V23（0°齐平官方）、C11（接近纯平实测）、S05（官方纯平△）；小坡档：B01出局区5°、C16五座3°、C10/钛3约5cm；台阶档：06GT（需填充件）；无数据△：B10/Lafa5/03T/MG4X。</div></div>
+      <div class="dcard b"><h4>❄️ 热泵普惠度王：零跑系（4/4全系）</h4><div class="why">14款中<b>12款确认标配</b>；零跑C11/C10/B10/Lafa5全系+PTC组合（官网一手●实锤）为最普惠阵营；比亚迪系（06GT/钛3）+深蓝S05+V23+MG4全系标配；<b>版本陷阱：MG4X自由版无热泵</b>；口径冲突：03T（半档△）；PTC未单列：领克20。</div></div>
+      <div class="dcard z"><h4>🏕 露营模式支持榜：V23超级夺魁</h4><div class="why">🏆 <b>V23超级</b>：离车用电保持+露营模式+<b>车内220V</b>+6kW（8h仅耗电7%实测）＝功能最完整；T1梯队：领克20（双入口+24h保电）、C16纯电（三模式）、C11/C10/B10（官网全系标配）、S05（+宠物模式离车保空调）、L60（离车不下电+守卫）、06GT（DiLink）；T2△：钛3（车内留人档）、Lafa5（Pro未单列）、03T（无数据）；<b>T3无：MG4X、MG4</b>——MG双星在新体系最大失分点。</div></div>
+      <div class="dcard p"><h4>⚡ 800V阵营：7款全系 + 2款分版本</h4><div class="why">全系800V：领克20（6C·460kW规格王）、<b>06GT（10→97%约9分钟·速度王）</b>、C11、C10、C16新款、钛3闪充（10-70%约5分钟）、出局区B01；分版本：B10（610版才800V）、出局区S5；<b>400V阵营6款：MG4X/MG4/S05/V23/03T/Lafa5在售</b>（03T 85kW全场最慢）。</div></div>
+      <div class="dcard gold"><h4>🛡 碰撞安全榜：L60三重认证（特例）/ C11双实测（主榜）</h4><div class="why">🏆特例王 <b>L60</b>：中保研史上首款全优+C-NCAP 89.2%+C-GCAP五星；主榜王 <b>C11</b>：C-NCAP五星+中保研G·A·G·M；次席：C16纯电（中保研G·G+·G·A）、B10（Euro 2025五星93%）、C10（Euro 2024五星）、V23（东盟五星99%）、MG4（Euro五星背书）；<b>无实测7款</b>：领克20/06GT/钛3/03T/MG4X/Lafa5/S05（均为年内新车未送测，非安全缺陷，D4.5按用料给1.5~1.8档）。</div></div>
+    </div>
+  </section>
+
+  <!-- ================= 6. 最终推荐 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">6</div>
+      <h2>最终推荐：总冠军 + 四场景终荐</h2>
+      <div class="sub">按维护组九参数画像收敛 · 每个场景只给最优解+次优解</div>
+    </div>
+
+    <div class="rec king">
+      <div class="rec-head"><h4>🏆 总冠军：领克20 545Pro（11.88万）——双冠卫冕</h4><span class="pill pill-star" style="background:rgba(255,255,255,.2);color:#fff">画像81.5 A− · 密度0.393 R1.40</span></div>
+      <div class="rec-body"><b>推荐理由：</b>九参数兑现8项——①全系800V+6C（460kW/12分钟）②热泵标配③离车不下电+露营模式24h保电④放倒纯平1410L⑤79.74%高强钢+2000MPa⑥纯电⑦SUV形态⑧电耗同级优（官方-30℃衰减2-5%）⑨激光雷达智驾全系；唯一存疑=前备箱125L口径冲突。<b>必验两件事</b>：545Pro实车前备箱有无、CCD悬架有无（D1±2分）。<b>谁能挑战：</b>预算紧1万看MG4X 610智享（0.339），要补能极限看06GT（9分钟闪充），两者均无露营模式。</div>
+    </div>
+
+    <div class="grid2">
+      <div class="rec s1">
+        <div class="rec-head"><h4>⚡ 场景一：800V刚需</h4></div>
+        <div class="rec-body"><b>首选：领克20 545Pro</b>（6C+460kW，12分钟10-80%，补能规格全场第一）。<br>
+        <b>平价款：零跑C10改款660智享 12.58万</b>（全域800V SiC+660km+1809L放倒，唯一12字头全域800V SUV；接受放倒小坡）。<br>
+        <b>补能极速党：海豹06GT 520海浪 12.89万</b>（10→97%约9分钟全场最快+云辇-C操控加成；接受放倒台阶+开口两极口碑）。<br>
+        <span class="sm" style="color:var(--muted)">⚠️400V勿入提醒：S05/MG4X/MG4/V23/03T/Lafa5在售全部400V；B10认准610版（11.58万）才800V。</span></div>
+      </div>
+      <div class="rec s2">
+        <div class="rec-head"><h4>🏕 场景二：露营刚需（离车不下电）</h4></div>
+        <div class="rec-body"><b>功能王：iCAR V23超级运动 11.28万</b>（离车用电保持+车内220V+6kW，8h耗电7%实测；接受电耗19-22度+跑偏档案+侧开门）。<br>
+        <b>全能型：领克20 545Pro</b>（离车不下电双入口+24h保电+6kW+纯平床车+800V回血快）。<br>
+        <b>床车大空间：C16纯电630尊享</b>（三模式+3°纯平+2077L全场最大——P0核实前观望）。<br>
+        <b>平价之选：零跑B10 540悦享 10.98万</b>（全系露营模式+热泵+Euro五星，400V无妨——露营场景充电桩多为慢充）。</div>
+      </div>
+      <div class="rec s3">
+        <div class="rec-head"><h4>🛡 场景三：安全优先</h4></div>
+        <div class="rec-body"><b>天花板：乐道L60 2024二手+BaaS（特例栏）</b>——中保研史上首款全优+C-NCAP 89.2%+钢铝86%+7气囊；接受：租电月费599元、TCO-H红档14~16%、二手质检流程。<br>
+        <b>主榜首选：零跑C11 640激光雷达 13.88万</b>（C-NCAP五星+中保研双实测+81.9%高强钢+6气囊气帘全系，空间/底盘/800V全齐）。<br>
+        <b>大六座家庭：C16纯电630尊享</b>（中保研G·G+·G·A+贯穿三排气帘——压线待核）。<br>
+        <span class="sm" style="color:var(--muted)">⚠️所有入门版下单前核对气帘/中央气囊（领克20官方7vs表列6、S05、MG4随心4气囊、B10舒享4气囊、Lafa5 Plus 4气囊）。</span></div>
+      </div>
+      <div class="rec s4">
+        <div class="rec-head"><h4>💰 场景四：预算优先（≤10万）</h4></div>
+        <div class="rec-body"><b>首选：MG4 437智趣 8.98万</b>——预算内唯一「全系热泵+高速NOA+掀背纯平大床+Euro五星背书」四合一；接受：前驱扭力梁、无露营模式、无前备箱、车机慢K1b。<br>
+        <b>次选：零跑Lafa5 Pro 9.78万</b>——掀背大开口+宽域热泵+后驱画像契合（结构待复核△）；注意：在售400V+⏳11-27 T1戳（官宣后转清库口径重估）+605趴窝个案。<br>
+        <b>备选：零跑B10 540舒享 9.98万</b>——全系露营模式+Euro五星底子；注意：400V+手动尾门+舒享版无气帘4气囊。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 7. 出局区留档 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">7</div>
+      <h2>出局区留档（18行 · 触V6/V7不发密度不再计分）</h2>
+      <div class="sub">v2.0密度仅作历史留档 · 翻案通道：车型换代/形态申诉/维护组特赦</div>
+    </div>
+    <div class="card tight">
+      <table>
+        <tr><th style="width:190px">车型 · 版本</th><th style="width:80px">触线</th><th style="width:90px">v2.0留档密度</th><th>出局归因</th></tr>
+        <tr class="out-row"><td><b>MG07 混动245激光雷达版</b></td><td>V6+V7</td><td>0.334（前王座）</td><td>插混（V6）+三厢轿跑（V7）双杀——v2.0榜眼阵亡</td></tr>
+        <tr class="out-row"><td><b>MG07 纯电610激光/610旗舰/845激光/650舒享/245舒享</b></td><td>V7</td><td>0.312/0.302/0.275/0.225/0.242</td><td>全系三厢轿跑——MG07系7行全灭</td></tr>
+        <tr class="out-row"><td><b>启源A06 2027款</b></td><td>V7</td><td>0.303</td><td>三厢轿跑（V5预警连带失效）</td></tr>
+        <tr class="out-row"><td><b>银河TT 640尊贵/尊享</b></td><td>V7</td><td>0.293/0.282</td><td>三厢（前双叉臂+800V/6C规格顶，可惜形态）</td></tr>
+        <tr class="out-row"><td><b>启源A07 增程豪华</b></td><td>V6+V7</td><td>0.279</td><td>增程+三厢双杀</td></tr>
+        <tr class="out-row"><td><b>零跑B01 670悦享</b></td><td>V7</td><td>0.260</td><td>三厢（2027款已升全域800V+热泵，可惜形态；电耗同级最优留档）</td></tr>
+        <tr class="out-row"><td><b>马自达EZ-6 增程130Air</b></td><td>V6+V7</td><td>0.260</td><td>增程+三厢双杀</td></tr>
+        <tr class="out-row"><td><b>极狐S5 720神行</b></td><td>V7</td><td>0.249</td><td>三厢（2027款预售新增148L前备箱，仍三厢）</td></tr>
+        <tr class="out-row"><td><b>深蓝L07 限时</b></td><td>V7</td><td>0.247</td><td>三厢（纯电550Max同样三厢）</td></tr>
+        <tr class="out-row"><td><b>海豹07二代 尊享</b></td><td>V7</td><td>0.244</td><td>三厢（云辇-M规格留档）</td></tr>
+        <tr class="out-row"><td><b>深蓝SL03</b></td><td>V7</td><td>0.222</td><td>三厢</td></tr>
+        <tr class="out-row"><td><b>东风eπ007</b></td><td>V7</td><td>0.219</td><td>三厢</td></tr>
+        <tr class="out-row"><td><b>零跑C16 增程280尊享</b></td><td>V6</td><td>0.192</td><td>增程——v2.0系内独苗取消；C16系仅剩纯电版压线待核</td></tr>
+      </table>
+    </div>
+    <div class="adv red"><b>待补区连坐除名3款：</b>天工05 / 昊铂GT / 星海S7均三厢，免补证除名（昊铂GT掀背尾门留申诉通道：若认定全尺寸掀背且开口≥车宽60%可复议）。<b>出局区维持原判：</b>L06（V3+V7）/S07/Q05/MG4周年版（V1）/845旗舰（V2+V7）/smart#1/L80（V2）/ID.3（V1，两厢但做工否决）/极氪X。</div>
+  </section>
+
+  <!-- ================= 8. 猎装备注 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">8</div>
+      <h2>猎装形态备注：极氪001是否恢复评估？</h2>
+      <div class="sub">请维护组定夺 · 本榜暂不收录</div>
+    </div>
+    <div class="card">
+      <blockquote><b>事实陈述：</b>V7形态门槛明确放行<b>猎装/旅行</b>，而当前候选池内猎装/旅行车为空——唯一强候选是<b>极氪001</b>（2024款起全域800V+猎装车身+放倒纯平，形态契合度满分），但其此前已由维护组书面指令清除（依据：《极氪001质量口碑与二手购买风险调研》+《二手最佳年限推荐》，风险点含车机/口碑/二手行情波动）。</blockquote>
+      <div class="adv warn"><b>三个选项请维护组定夺：</b>①<b>维持清除</b>——猎装位继续空缺，本榜不受影响；②<b>恢复评估</b>——按v2.0已建的二手分榜机制复评（K条款+二手质检方案先行，注意其2024款才上800V、老款400V勿混）；③<b>降级观察</b>——仅挂「猎装形态参照系」不入主榜。在维护组表态前，本榜猎装位保持空缺。</div>
+    </div>
+  </section>
+
+  <!-- ================= 9. 下单前必验清单 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">9</div>
+      <h2>下单前必验清单（新参数相关10条）</h2>
+      <div class="sub">展厅30分钟可完成 · 验一项消一面△旗</div>
+    </div>
+    <div class="card">
+      <ul class="check">
+        <li><b>领克20 545Pro前备箱实车验证</b>——官方125L vs 实测稿「无」的口径冲突是全榜唯一未决项；顺带确认电动前备箱是否在选装清单内。</li>
+        <li><b>领克20 CCD悬架复验</b>——官方通稿口径，实车确认；若无CCD，D1下修2分（王座仍稳，但画像优势收窄）。</li>
+        <li><b>入门版气囊逐一核对</b>——气帘+中央/远端气囊：领克20（官方7vs表列6）、MG4随心（4气囊）、B10舒享（4气囊）、Lafa5 Plus（4气囊）、06GT入门（6vs宣传11）、钛3（气囊数口径分歧）。</li>
+        <li><b>露营模式实车演示+电量阈值</b>——06GT的GT版DiLink入口、Lafa5普通版是否开放、钛3锁车后是否持续保电；三家20%电量阈值为车主口径，官方无文档。</li>
+        <li><b>放倒角度实测</b>——B10/Lafa5/03T放倒坡度无公开数据、S05「纯平」为官方口径：带一把卷尺+硬纸板到店放倒实测；C16认准五座（六座有台阶）。</li>
+        <li><b>小前备箱复核</b>——B10 25L（海外规格国内版未单列）、V23S四驱67L（单源）、C11 52L（官方表未单列）。</li>
+        <li><b>钛3两项实测</b>——后备箱容积（官方未公布，媒体520~550L口径不一）+高强钢占比（60~62% vs 78%口径矛盾）。</li>
+        <li><b>年款电压陷阱三连查</b>——C16认准新款纯电（老款400V）、B10认准610版（540版400V）、钛3认准闪充版（2025款501为400V）；Lafa5在售400V，不急可等2027款800V+3C。</li>
+        <li><b>L60二手三查</b>——换电权益是否随车、BaaS租电月费与保险实价（TCO-H红档主因）、电池健康度（首任权益与二手过户条款）。</li>
+        <li><b>MG4X限时权益锁定</b>——座椅通风为限时权益口径（D3复验前提）+610自由版确认无热泵（北方用户慎选自由版）。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <b>方法论与归档：</b>① 体系口径见《体系增补速报v2.1》（2026-11-10 12:41群消息）：V6纯电/V7非三厢硬门槛 + D1~D8权重再平衡（22/22/12/18/8/6/8/4=100）+ 密度当量6+2档 + R基准重标0.28 + 缺省分（档位50%）规则；② 打分底座：v2.0画像总分为锚，按新权重结构换算后对新参数子项显式加减，逐车D分可回溯；③ 密度底座：v2.0六维当量（智驾/车机/放电/电池续航/悬架/舒适）+P7/P8增量档，K总条款全部继承v2.0（K1a/K1b/K2b/K2c/K4a/K4b），无一新增拍数；④ 数据来源归档：《领克20_海豹06GT_阿尔法S5_零跑B01_七项购车参数清单_20261110》《零跑4款车_7项购车参数_C11_C10_B10_Lafa5》《6款车7项配置对比清单_20261110》《乐道L60_2024款七项参数清单_iCAR03T速览_20261110》及v2.0全量重估归档，全部为2026-11-10当日可检索公开信息，dongchedi-cli specs+官网一手+媒体交叉三源校验；⑤ 置信度：△=口径冲突/单源/车主口径，半档缺省计入，补证后升降并可申诉。<br>
+    <b>免责与边界：</b>本榜为决策辅助工具而非交易依据；所有价格为P0官方口径（个别限时价带戳），落地价以门店实报为准；碰撞成绩缺失=未送测而非不安全；T1触发器（Lafa5 11-27）与V2压线车（C16纯电）状态可能随时变化，下单前以项目协作中最新追报为准。<br>
+    维护组 · V2.1终榜版v1.0 · 2026-11-10 · 供维护组决策参考
+  </footer>
+</div>
+</body>
+</html>

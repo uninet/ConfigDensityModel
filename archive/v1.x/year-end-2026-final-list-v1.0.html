@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 年终选车总榜 · 31 款横评终局</title>
+<style>
+  :root{
+    --navy:#0f1c33; --navy2:#1a2b4a; --ink:#22303f; --muted:#6b7a8c;
+    --accent:#e8590c; --accent-soft:#fff1e8;
+    --red:#c62828; --red-soft:#fdeeee;
+    --green:#1e7a34; --green-soft:#e9f7ec;
+    --gold:#c9971c; --bg:#f4f6f9; --card:#ffffff; --line:#e4e9f0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.7; font-size:14px;}
+  .wrap{max-width:1040px; margin:0 auto; padding:28px 20px 60px;}
+
+  .hero{background:linear-gradient(135deg,#0f1c33 0%,#1a2b4a 55%,#27406b 100%);
+    border-radius:16px; padding:42px 40px 36px; color:#fff; position:relative; overflow:hidden;
+    box-shadow:0 10px 30px rgba(15,28,51,.25);}
+  .hero::after{content:""; position:absolute; right:-80px; top:-80px; width:320px; height:320px;
+    border-radius:50%; background:radial-gradient(circle,rgba(232,89,12,.35),transparent 65%);}
+  .hero .tag{display:inline-block; font-size:12px; letter-spacing:3px; color:#ffb37e;
+    border:1px solid rgba(255,179,126,.45); padding:4px 14px; border-radius:20px; margin-bottom:14px;}
+  .hero h1{font-size:29px; font-weight:700; letter-spacing:.5px; margin-bottom:8px;}
+  .hero p{color:#c3cede; font-size:13.5px; max-width:760px;}
+  .verdict-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; position:relative; z-index:1;}
+  .verdict-badge{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16);
+    border-radius:12px; padding:12px 20px; text-align:center; min-width:118px;}
+  .verdict-badge b{display:block; font-size:23px; line-height:1.2;}
+  .verdict-badge span{font-size:11px; color:#9fb0c8; letter-spacing:1px;}
+  .hero .meta{margin-top:20px; display:flex; flex-wrap:wrap; gap:8px;}
+  .hero .meta span{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+    padding:4px 12px; border-radius:8px; font-size:11.5px; color:#c3cede;}
+
+  .tldr{display:grid; grid-template-columns:2.2fr 1fr 1fr; gap:12px; margin-top:16px;}
+  .tldr-card{border-radius:12px; padding:16px 18px; font-size:13px;}
+  .tldr-main{background:linear-gradient(135deg,#0f2c15,#1e7a34); color:#fff;}
+  .tldr-main h3{font-size:16px; margin-bottom:6px;}
+  .tldr-card.side{background:var(--card); border:1px solid var(--line); box-shadow:0 2px 10px rgba(20,35,60,.05);}
+  .tldr-card.side h4{font-size:12px; color:var(--muted); letter-spacing:1px; margin-bottom:6px;}
+  .tldr-card.side b{font-size:14.5px; color:var(--navy);}
+
+  section{margin-top:34px;}
+  .sec-head{display:flex; align-items:center; gap:12px; margin-bottom:14px;}
+  .sec-num{width:32px; height:32px; border-radius:9px; background:var(--navy); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; flex-shrink:0;}
+  .sec-head h2{font-size:19px; color:var(--navy); letter-spacing:.5px;}
+  .sec-head .sub{font-size:12px; color:var(--muted); margin-left:auto; text-align:right;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; box-shadow:0 2px 10px rgba(20,35,60,.05);}
+  .card.tight{padding:0; overflow:hidden;}
+
+  table{width:100%; border-collapse:collapse; font-size:12.8px;}
+  th{background:var(--navy); color:#fff; font-weight:600; padding:8px 10px; text-align:left; font-size:11.8px; letter-spacing:.4px;}
+  td{padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tr:nth-child(even) td{background:#fafbfd;}
+  tr:last-child td{border-bottom:none;}
+  .num{font-weight:700; font-variant-numeric:tabular-nums;}
+
+  .pill{display:inline-block; padding:2px 10px; border-radius:12px; font-size:11px; font-weight:700; white-space:nowrap;}
+  .pill-live{background:var(--green-soft); color:var(--green);}
+  .pill-out{background:var(--red-soft); color:var(--red);}
+  .pill-warn{background:#fff8e1; color:#a37200;}
+  .rk{display:inline-flex; align-items:center; justify-content:center; min-width:26px; height:26px; border-radius:8px;
+    font-weight:800; font-size:13px; color:#fff;}
+  .rk1{background:#c9971c;} .rk2{background:#8c9bab;} .rk3{background:#a0622d;}
+  .rk4{background:#3b5e97;} .rko{background:#b91c1c;}
+
+  .chart{display:flex; flex-direction:column; gap:9px;}
+  .ch-row{display:grid; grid-template-columns:210px 1fr 150px; align-items:center; gap:10px;}
+  .ch-label{font-size:12.5px; font-weight:600; color:var(--navy2); text-align:right;}
+  .ch-label small{display:block; font-weight:400; color:var(--muted); font-size:10px;}
+  .ch-track{height:24px; background:#eef1f6; border-radius:6px; overflow:hidden; position:relative;}
+  .ch-fill{height:100%; border-radius:6px; display:flex; align-items:center; justify-content:flex-end; padding-right:8px;
+    color:#fff; font-size:10.5px; font-weight:700; min-width:34px;}
+  .ch-fill.live{background:linear-gradient(90deg,#1e7a34,#4c9a3f);}
+  .ch-score{font-size:13.5px; font-weight:700; color:var(--navy2); font-variant-numeric:tabular-nums;}
+  .ch-score small{display:block; font-size:10px; color:var(--muted); font-weight:400;}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .dcard{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; box-shadow:0 2px 8px rgba(20,35,60,.05);}
+  .dcard h4{font-size:13px; color:var(--navy); margin-bottom:6px;}
+  .dcard .winner{font-size:14.5px; font-weight:800; color:var(--accent);}
+  .dcard .why{font-size:11.8px; color:#4a5866; margin-top:4px;}
+  .dcard .foot{font-size:10.8px; color:var(--muted); margin-top:6px; border-top:1px dashed var(--line); padding-top:5px;}
+
+  .adv{border-left:4px solid var(--green); background:var(--green-soft); border-radius:0 10px 10px 0; padding:12px 16px; margin-top:10px; font-size:13px; color:#20512c;}
+  .adv b{color:var(--green);}
+  .adv.warn{border-color:var(--gold); background:#fffaef; color:#6e5514;}
+  .adv.warn b{color:#8a6a10;}
+  .adv.red{border-color:var(--red); background:var(--red-soft); color:#7a2222;}
+  .adv.red b{color:var(--red);}
+  ol.adv-list{margin:10px 0 0 20px; font-size:13px;}
+  ol.adv-list li{margin-bottom:8px;}
+
+  blockquote{border-left:4px solid var(--accent); background:var(--accent-soft); padding:11px 16px; border-radius:0 10px 10px 0; font-size:12.8px; color:#7c4a1e; margin:14px 0;}
+  blockquote b{color:var(--accent);}
+
+  .pico{display:inline-block; width:9px; height:9px; border-radius:3px; margin:0 3px 0 1px;}
+  .p-g{background:linear-gradient(135deg,#1e7a34,#4c9a3f);} .p-o{background:linear-gradient(135deg,#b45309,#d97706);}
+  .p-r{background:linear-gradient(135deg,#8e1414,#c62828);} .p-y{background:linear-gradient(135deg,#c9971c,#e0b23e);}
+  .heat{font-weight:700; font-variant-numeric:tabular-nums;}
+  .heat-hi{color:#1e7a34;} .heat-md{color:#b45309;} .heat-lo{color:#c62828;}
+
+  footer{margin-top:44px; text-align:center; font-size:11.5px; color:#9aa7b5; border-top:1px solid var(--line); padding-top:16px;}
+  footer b{color:var(--navy2);}
+
+  @media (max-width:760px){
+    .tldr{grid-template-columns:1fr;}
+    .grid2{grid-template-columns:1fr;}
+    .ch-row{grid-template-columns:110px 1fr 92px;}
+    .hero{padding:30px 24px;}
+  }
+  @media print{ body{background:#fff;} .card,.dcard{box-shadow:none;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="tag">FINAL RANKING · 31 VEHICLES · YEAR-END MASTERBOARD</div>
+    <h1>2026 年终选车总榜</h1>
+    <p>合并终榜：历史 9 车总报告（10 款含 MG4 周年版实车否决留档）+ 本轮新测 21 款（第一批 11 款 + 第二批 10 款，含 smart精灵#1 出局档），共 <b style="color:#ffb37e">31 款</b> 全部纳入，尺度统一锚定《维护组 专属购车打分体系 v1.0》（8 维度 / 21 子项 / 100 分 + 5 条否决线 + 6 条全局扣分）。本轮零新增检索、零重复打分——所有分数均取自项目协作中已归档的正式评测与两批打分速报。</p>
+    <div class="verdict-row">
+      <div class="verdict-badge"><b>23 / 8</b><span>在役 / 否决出局</span></div>
+      <div class="verdict-badge"><b>领克20 · 78.5</b><span>年度总冠军（B+）</span></div>
+      <div class="verdict-badge"><b>4 款</b><span>B+ 推荐级（≥75 分）</span></div>
+      <div class="verdict-badge"><b>V2×4 · V1×3 · V3×2</b><span>出局触线分布</span></div>
+    </div>
+    <div class="meta">
+      <span>📐 体系：维护组 打分体系 v1.0</span>
+      <span>🗂 数据源：9 车总报告 + 两批新打分速报（全部项目协作中素材）</span>
+      <span>📅 2026-11-07 · 终榜归档版 v1.0</span>
+    </div>
+  </div>
+
+  <!-- ================= TLDR ================= -->
+  <div class="tldr">
+    <div class="tldr-card tldr-main">
+      <h3>一句话总结论</h3>
+      31 款同尺过秤，终榜格局三句话：<b>① 领克20（78.5）是全场唯一"五大画像全命中且无硬伤红线"的车</b>——后驱五连杆+CCD、做工 12/15 全场第一、智驾 8/8 满分、6kW 放电、12.6 万落地甜蜜区，唯一代价是后排（D4=6.5）；<b>② 75.5 分并列出三个挑战者</b>：银河TT（机械规格天花板）、海豹06GT（云辇-C+路面预瞄，限 504/520 款）、启源A06（全铝双叉臂硬件新王，但 V5 强预警未消化）；<b>③ 出局 8 款中 4 款死于一根红线</b>——L80 产品力第 5 却被 V2 预算线斩落，L06 硬件虽强被 V3 安全线不网开。体系逻辑再次自证：<b>预算红线管"能不能买"，维度打分管"值不值得买"，顺序不可颠倒。</b>
+    </div>
+    <div class="tldr-card side">
+      <h4>年度总冠军</h4>
+      <b>领克20 · 78.5 · B+</b><br>
+      <span style="font-size:11.5px;color:var(--muted)">三前提：激光雷达批次书面确认 + CCD 核实 + 后排实乘自评</span>
+    </div>
+    <div class="tldr-card side">
+      <h4>终榜最大变量</h4>
+      <b>D3 做工临界带 = 6 款车</b><br>
+      <span style="font-size:11.5px;color:var(--muted)">MG4X / S05 / L60 / A06 / B10 / EZ-6 全部卡在 9.0–9.5，实车复验是分数生效前提</span>
+    </div>
+  </div>
+
+  <!-- ================= 1. TOP10 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <h2>终榜 TOP 10（在役车优先）</h2>
+      <div class="sub">出局车无论总分一律不入 TOP10<br>产品力分保留于出局名单作参照</div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="chart">
+        <div class="ch-row"><div class="ch-label">🥇 领克20<small>2027款 · 限时11.88万起 · 落地≈12.6万</small></div><div class="ch-track"><div class="ch-fill live" style="width:78.5%">78.5 · B+ 推荐</div></div><div class="ch-score">78.5<small>冠军 · 五画像全命中</small></div></div>
+        <div class="ch-row"><div class="ch-label">🥈 海豹06GT<small>2026款 · 限504/520款在役</small></div><div class="ch-track"><div class="ch-fill live" style="width:75.5%">75.5 · B+（并列）</div></div><div class="ch-score">75.5<small>云辇-C · 驾控硬件批首</small></div></div>
+        <div class="ch-row"><div class="ch-label">🥈 银河TT<small>640尊贵 · 13.99万（11月优惠1万）</small></div><div class="ch-track"><div class="ch-fill live" style="width:75.5%">75.5 · B+（并列）</div></div><div class="ch-score">75.5<small>V5 诚信预警挂账</small></div></div>
+        <div class="ch-row"><div class="ch-label">🥈 启源A06<small>2027款 · 限时11.69万起</small></div><div class="ch-track"><div class="ch-fill live" style="width:75.5%">75.5 · B+（并列）</div></div><div class="ch-score">75.5<small>D1 新王 24/25 · V5 强预警</small></div></div>
+        <div class="ch-row"><div class="ch-label">5 · 海豹07 EV二代<small>775系 · 置换14.59万起</small></div><div class="ch-track"><div class="ch-fill live" style="width:73.5%">73.5 · B（低置信度）</div></div><div class="ch-score">73.5<small>云辇-M · 全分推定</small></div></div>
+        <div class="ch-row"><div class="ch-label">6 · 零跑C11 2026款<small>裸车13.88万起 · 激光版落地15.2-15.8万</small></div><div class="ch-track"><div class="ch-fill live" style="width:72.5%">72.5 · B（并列）</div></div><div class="ch-score">72.5<small>三预警挂账</small></div></div>
+        <div class="ch-row"><div class="ch-label">6 · 银河E8<small>575启航 · 惠14.18万</small></div><div class="ch-track"><div class="ch-fill live" style="width:72.5%">72.5 · B（并列）</div></div><div class="ch-score">72.5<small>个案档案 + V5 预警</small></div></div>
+        <div class="ch-row"><div class="ch-label">8 · 极狐阿尔法S5<small>630版落地12.85万 / 720版15.48万</small></div><div class="ch-track"><div class="ch-fill live" style="width:72%">72 · B</div></div><div class="ch-score">72<small>城区NOA标配 · V1 预警</small></div></div>
+        <div class="ch-row"><div class="ch-label">9 · 乐道L60（二手+BaaS）<small>9.6万车价 + 599/月租</small></div><div class="ch-track"><div class="ch-fill live" style="width:71.5%">71.5 · B（并列）</div></div><div class="ch-score">71.5<small>D2 王牌 · D3 压线 9.0</small></div></div>
+        <div class="ch-row"><div class="ch-label">9 · 零跑B01<small>促销8.98万起 · 全系9.58-11.98万</small></div><div class="ch-track"><div class="ch-fill live" style="width:71.5%">71.5 · B（并列）</div></div><div class="ch-score">71.5<small>D2=15 本批能耗最优</small></div></div>
+      </div>
+    </div>
+
+    <div class="card tight">
+      <table>
+        <tr><th style="width:56px">名次</th><th style="width:170px">车型</th><th style="width:62px">总分</th><th style="width:52px">评级</th><th>D1/25</th><th>D2/20</th><th>D3/15</th><th>D4/12</th><th>D5/10</th><th>D6/8</th><th>D7/6</th><th>D8/4</th><th style="width:130px">状态标签</th></tr>
+        <tr><td><span class="rk rk1">1</span></td><td><b>领克20</b></td><td class="num" style="font-size:14px">78.5</td><td><b style="color:var(--green)">B+</b></td><td class="num">22</td><td class="num">14</td><td class="num" style="color:var(--green)">12</td><td class="num" style="color:var(--red)">6.5</td><td class="num">8</td><td class="num" style="color:var(--green)">8</td><td class="num">4</td><td class="num">4</td><td><span class="pill pill-live">在役 · 推荐</span></td></tr>
+        <tr><td><span class="rk rk2">2</span></td><td><b>海豹06GT</b> <span style="font-size:10px;color:var(--muted)">限504/520</span></td><td class="num">75.5</td><td><b style="color:var(--green)">B+</b></td><td class="num" style="color:var(--green)">23</td><td class="num">13.5</td><td class="num">9.5</td><td class="num">7.5</td><td class="num">7.5</td><td class="num">5.5</td><td class="num">5</td><td class="num">4</td><td><span class="pill pill-live">在役 · 分款</span></td></tr>
+        <tr><td><span class="rk rk2">2</span></td><td><b>银河TT</b></td><td class="num">75.5</td><td><b style="color:var(--green)">B+</b></td><td class="num" style="color:var(--green)">23</td><td class="num" style="color:var(--red)">10.5</td><td class="num" style="color:var(--green)">11</td><td class="num">8</td><td class="num">8</td><td class="num" style="color:var(--green)">8</td><td class="num">4</td><td class="num">3</td><td><span class="pill pill-warn">在役 · V5预警</span></td></tr>
+        <tr><td><span class="rk rk2">2</span></td><td><b>启源A06</b></td><td class="num">75.5</td><td><b style="color:var(--green)">B+</b></td><td class="num" style="color:var(--green)">24</td><td class="num">14.5</td><td class="num" style="color:#b45309">9</td><td class="num">8.5</td><td class="num">7.5</td><td class="num" style="color:var(--red)">3.5</td><td class="num">5</td><td class="num">3.5</td><td><span class="pill pill-warn">在役 · V5强预警</span></td></tr>
+        <tr><td><span class="rk rk4">5</span></td><td><b>海豹07 EV二代</b> <span style="font-size:10px;color:var(--muted)">775系</span></td><td class="num">73.5</td><td><b style="color:var(--gold)">B</b></td><td class="num" style="color:var(--green)">23</td><td class="num">12</td><td class="num" style="color:#b45309">9</td><td class="num">8.5</td><td class="num">8</td><td class="num">4.5</td><td class="num">5</td><td class="num">3.5</td><td><span class="pill pill-warn">在役 · 低置信度</span></td></tr>
+        <tr><td><span class="rk rk4">6</span></td><td><b>零跑C11</b> <span style="font-size:10px;color:var(--muted)">2026款</span></td><td class="num">72.5</td><td><b style="color:var(--gold)">B</b></td><td class="num">22</td><td class="num">12</td><td class="num" style="color:#b45309">9</td><td class="num" style="color:var(--green)">9.5</td><td class="num">6</td><td class="num">7</td><td class="num">3.5</td><td class="num">3.5</td><td><span class="pill pill-warn">在役 · 三预警</span></td></tr>
+        <tr><td><span class="rk rk4">6</span></td><td><b>银河E8</b></td><td class="num">72.5</td><td><b style="color:var(--gold)">B</b></td><td class="num">21</td><td class="num">14.5</td><td class="num">9.5</td><td class="num">8.5</td><td class="num">7</td><td class="num">5</td><td class="num">3</td><td class="num">3.5</td><td><span class="pill pill-warn">在役 · 预警</span></td></tr>
+        <tr><td><span class="rk rk4">8</span></td><td><b>极狐阿尔法S5</b> <span style="font-size:10px;color:var(--muted)">2026款</span></td><td class="num">72</td><td><b style="color:var(--gold)">B</b></td><td class="num">20.5</td><td class="num">14.5</td><td class="num" style="color:#b45309">9</td><td class="num">8</td><td class="num">6.5</td><td class="num">7</td><td class="num">3.5</td><td class="num">3</td><td><span class="pill pill-warn">在役 · V1预警</span></td></tr>
+        <tr><td><span class="rk rk4">9</span></td><td><b>乐道L60</b> <span style="font-size:10px;color:var(--muted)">二手+BaaS</span></td><td class="num">71.5</td><td><b style="color:var(--gold)">B</b></td><td class="num">19</td><td class="num" style="color:var(--green)">15</td><td class="num" style="color:#b45309">9.0</td><td class="num">8</td><td class="num">6.5</td><td class="num">7</td><td class="num">3</td><td class="num">4</td><td><span class="pill pill-warn">在役 · 观望</span></td></tr>
+        <tr><td><span class="rk rk4">9</span></td><td><b>零跑B01</b></td><td class="num">71.5</td><td><b style="color:var(--gold)">B</b></td><td class="num">21</td><td class="num" style="color:var(--green)">15</td><td class="num">9.5</td><td class="num">8</td><td class="num">5.5</td><td class="num">5.5</td><td class="num">3</td><td class="num">4</td><td><span class="pill pill-live">在役</span></td></tr>
+      </table>
+    </div>
+
+    <blockquote><b>同分并列处理说明（终榜裁量规则）：</b>① 同分并列同名次，展示顺序按「风险/预警更少者在前」——如 75.5 三车：海豹06GT（无预警，仅分款限制）→ 银河TT（V5 预警挂账、诚信折扣已计入分数）→ 启源A06（V5 强预警：NOA 未兑现实锤+曾居投诉榜第一，须书面确认后才算数）；72.5 两车：C11（召回系低烈度+厂家主动）→ E8（三电失控个案+拒出报告+品牌续航前科）。② 风险相当或难分高下时，历史 9 车总报告在先（经更长时间检验）——71.5：L60二手 → B01；70 三车：MG4X → Lafa5 → B10；64：S05 → V23。③ 71 分四车全为新测，按风险烈度排：SL03（五线全净）→ A07（历史批次已结案不追诉新款）→ C10（失去动力个案在案）→ L07（家充桩起火档案+尾门锁共性）。④ 海豹06GT 按「分款处理」：504/520 在役入榜、620 款触 V2 出局不影响本榜。⑤ E8 以速报总分 72.5 为准（分项加总 72.0，0.5 分系原始速报口径差，如实标注）。⑥ 出局车不占在役名次，详见第 3 节出局名单。</blockquote>
+  </section>
+
+  <!-- ================= 2. 全景总榜 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <h2>在役 23 款全景总榜（D1–D8 全维度矩阵）</h2>
+      <div class="sub">绿=该维度批内领先 · 橙=临界带 · 红=短板<br>一格看全每款车输赢在哪</div>
+    </div>
+    <div class="card tight">
+      <table style="font-size:11.6px;">
+        <tr><th style="width:46px">名次</th><th style="width:150px">车型 · 价格口径</th><th>总分</th><th>评级</th><th>D1/25</th><th>D2/20</th><th>D3/15</th><th>D4/12</th><th>D5/10</th><th>D6/8</th><th>D7/6</th><th>D8/4</th><th style="width:118px">状态</th></tr>
+        <tr><td><span class="rk rk1">1</span></td><td><b>领克20</b> · 11.88万起</td><td class="num">78.5</td><td><b style="color:var(--green)">B+</b></td><td class="num">22</td><td class="num">14</td><td class="num heat heat-hi">12</td><td class="num heat heat-lo">6.5</td><td class="num">8</td><td class="num heat heat-hi">8</td><td class="num">4</td><td class="num heat heat-hi">4</td><td><span class="pill pill-live">推荐</span></td></tr>
+        <tr><td><span class="rk rk2">2</span></td><td><b>海豹06GT</b> · 限504/520</td><td class="num">75.5</td><td><b style="color:var(--green)">B+</b></td><td class="num heat heat-hi">23</td><td class="num">13.5</td><td class="num">9.5</td><td class="num">7.5</td><td class="num">7.5</td><td class="num">5.5</td><td class="num">5</td><td class="num heat heat-hi">4</td><td><span class="pill pill-live">分款在役</span></td></tr>
+        <tr><td><span class="rk rk2">2</span></td><td><b>银河TT</b> · 13.99万</td><td class="num">75.5</td><td><b style="color:var(--green)">B+</b></td><td class="num heat heat-hi">23</td><td class="num heat heat-lo">10.5</td><td class="num heat heat-hi">11</td><td class="num">8</td><td class="num">8</td><td class="num heat heat-hi">8</td><td class="num">4</td><td class="num">3</td><td><span class="pill pill-warn">V5预警</span></td></tr>
+        <tr><td><span class="rk rk2">2</span></td><td><b>启源A06</b> · 11.69万起</td><td class="num">75.5</td><td><b style="color:var(--green)">B+</b></td><td class="num heat heat-hi">24</td><td class="num">14.5</td><td class="num heat heat-md">9</td><td class="num">8.5</td><td class="num">7.5</td><td class="num heat heat-lo">3.5</td><td class="num">5</td><td class="num">3.5</td><td><span class="pill pill-warn">V5强预警</span></td></tr>
+        <tr><td><span class="rk rk4">5</span></td><td><b>海豹07二代</b> · 置换14.59万起</td><td class="num">73.5</td><td><b style="color:var(--gold)">B</b></td><td class="num heat heat-hi">23</td><td class="num">12</td><td class="num heat heat-md">9</td><td class="num">8.5</td><td class="num">8</td><td class="num">4.5</td><td class="num">5</td><td class="num">3.5</td><td><span class="pill pill-warn">低置信度</span></td></tr>
+        <tr><td><span class="rk rk4">6</span></td><td><b>零跑C11</b> · 13.88万起</td><td class="num">72.5</td><td><b style="color:var(--gold)">B</b></td><td class="num">22</td><td class="num">12</td><td class="num heat heat-md">9</td><td class="num heat heat-hi">9.5</td><td class="num">6</td><td class="num">7</td><td class="num">3.5</td><td class="num">3.5</td><td><span class="pill pill-warn">三预警挂账</span></td></tr>
+        <tr><td><span class="rk rk4">6</span></td><td><b>银河E8</b> · 惠14.18万</td><td class="num">72.5</td><td><b style="color:var(--gold)">B</b></td><td class="num">21</td><td class="num">14.5</td><td class="num">9.5</td><td class="num">8.5</td><td class="num">7</td><td class="num">5</td><td class="num">3</td><td class="num">3.5</td><td><span class="pill pill-warn">预警</span></td></tr>
+        <tr><td><span class="rk rk4">8</span></td><td><b>极狐阿尔法S5</b> · 12.85万起</td><td class="num">72</td><td><b style="color:var(--gold)">B</b></td><td class="num">20.5</td><td class="num">14.5</td><td class="num heat heat-md">9</td><td class="num">8</td><td class="num">6.5</td><td class="num">7</td><td class="num">3.5</td><td class="num">3</td><td><span class="pill pill-warn">V1预警</span></td></tr>
+        <tr><td><span class="rk rk4">9</span></td><td><b>乐道L60二手</b> · 9.6万+599/月</td><td class="num">71.5</td><td><b style="color:var(--gold)">B</b></td><td class="num">19</td><td class="num heat heat-hi">15</td><td class="num heat heat-md">9.0</td><td class="num">8</td><td class="num">6.5</td><td class="num">7</td><td class="num">3</td><td class="num heat heat-hi">4</td><td><span class="pill pill-warn">观望</span></td></tr>
+        <tr><td><span class="rk rk4">9</span></td><td><b>零跑B01</b> · 8.98万起</td><td class="num">71.5</td><td><b style="color:var(--gold)">B</b></td><td class="num">21</td><td class="num heat heat-hi">15</td><td class="num">9.5</td><td class="num">8</td><td class="num">5.5</td><td class="num">5.5</td><td class="num">3</td><td class="num heat heat-hi">4</td><td><span class="pill pill-live">在役</span></td></tr>
+        <tr><td><span class="rk rk4">11</span></td><td><b>深蓝SL03</b> · 12.99万起</td><td class="num">71</td><td><b style="color:var(--gold)">B</b></td><td class="num">21</td><td class="num">12</td><td class="num heat heat-md">9</td><td class="num">8</td><td class="num">7.5</td><td class="num">4.5</td><td class="num">5</td><td class="num heat heat-hi">4</td><td><span class="pill pill-live">五线全净</span></td></tr>
+        <tr><td><span class="rk rk4">11</span></td><td><b>启源A07</b> · 优惠11.09万起</td><td class="num">71</td><td><b style="color:var(--gold)">B</b></td><td class="num">20.5</td><td class="num">13</td><td class="num heat heat-md">9</td><td class="num heat heat-hi">9</td><td class="num">6</td><td class="num">4.5</td><td class="num">5</td><td class="num heat heat-hi">4</td><td><span class="pill pill-live">在役</span></td></tr>
+        <tr><td><span class="rk rk4">11</span></td><td><b>零跑C10改款</b> · 12.58万起</td><td class="num">71</td><td><b style="color:var(--gold)">B</b></td><td class="num">20</td><td class="num">13</td><td class="num heat heat-md">9</td><td class="num heat heat-hi">9</td><td class="num">7</td><td class="num">5.5</td><td class="num">3.5</td><td class="num heat heat-hi">4</td><td><span class="pill pill-live">个案档案</span></td></tr>
+        <tr><td><span class="rk rk4">11</span></td><td><b>深蓝L07</b> · 限时13.59万起</td><td class="num">71</td><td><b style="color:var(--gold)">B</b></td><td class="num">21</td><td class="num">12</td><td class="num heat heat-md">9</td><td class="num">8</td><td class="num">6.5</td><td class="num">6</td><td class="num">5</td><td class="num">3.5</td><td><span class="pill pill-live">起火档案</span></td></tr>
+        <tr><td><span class="rk rk4">15</span></td><td><b>马自达EZ-6</b> · 10.78万起</td><td class="num">70.5</td><td><b style="color:var(--gold)">B</b></td><td class="num">21.5</td><td class="num">12.5</td><td class="num heat heat-md">9</td><td class="num">8.5</td><td class="num">7.5</td><td class="num heat heat-lo">4</td><td class="num">3.5</td><td class="num heat heat-hi">4</td><td><span class="pill pill-warn">双预警</span></td></tr>
+        <tr><td><span class="rk rk4">16</span></td><td><b>MG4X</b> · 9.28-10.98万</td><td class="num">70</td><td><b style="color:var(--gold)">B</b></td><td class="num">19</td><td class="num">14</td><td class="num heat heat-md">9.5</td><td class="num heat heat-lo">6.5</td><td class="num">6.5</td><td class="num">6.5</td><td class="num heat heat-hi">4</td><td class="num heat heat-hi">4</td><td><span class="pill pill-warn">复验前提</span></td></tr>
+        <tr><td><span class="rk rk4">16</span></td><td><b>零跑Lafa5</b> · 8.88万起</td><td class="num">70</td><td><b style="color:var(--gold)">B</b></td><td class="num">17</td><td class="num heat heat-hi">15.5</td><td class="num">10</td><td class="num heat heat-lo">6.5</td><td class="num">8</td><td class="num">6</td><td class="num">3</td><td class="num heat heat-hi">4</td><td><span class="pill pill-warn">换代窗口</span></td></tr>
+        <tr><td><span class="rk rk4">16</span></td><td><b>零跑B10</b> · 9.98万起</td><td class="num">70</td><td><b style="color:var(--gold)">B</b></td><td class="num">21</td><td class="num">13</td><td class="num heat heat-md">9</td><td class="num heat heat-hi">9</td><td class="num heat heat-lo">5</td><td class="num">6</td><td class="num">3</td><td class="num heat heat-hi">4</td><td><span class="pill pill-warn">V1预警</span></td></tr>
+        <tr><td><span class="rk rk4">19</span></td><td><b>方程豹钛3</b> · 14.38万</td><td class="num">65</td><td><b style="color:#d97706">C</b></td><td class="num">19</td><td class="num heat heat-lo">9</td><td class="num heat heat-hi">10</td><td class="num">8</td><td class="num">6</td><td class="num">4.5</td><td class="num">5.5</td><td class="num">3</td><td><span class="pill pill-warn">预警挂账</span></td></tr>
+        <tr><td><span class="rk rk4">20</span></td><td><b>东风eπ007</b> · 11.59万起</td><td class="num">64.5</td><td><b style="color:#d97706">C</b></td><td class="num">20</td><td class="num heat heat-lo">9.5</td><td class="num heat heat-md">9</td><td class="num">8</td><td class="num">7</td><td class="num">4.5</td><td class="num">3</td><td class="num">3.5</td><td><span class="pill pill-warn">低优先</span></td></tr>
+        <tr><td><span class="rk rk4">21</span></td><td><b>深蓝S05</b> · 激光版≈14.59万</td><td class="num">64</td><td><b style="color:#d97706">C</b></td><td class="num">19</td><td class="num heat heat-lo">10</td><td class="num heat heat-md">9.5</td><td class="num">8</td><td class="num">6</td><td class="num">6</td><td class="num">4</td><td class="num heat heat-lo">1.5</td><td><span class="pill pill-warn">可上修3-5分</span></td></tr>
+        <tr><td><span class="rk rk4">21</span></td><td><b>iCAR V23</b> · V23S贴线15万</td><td class="num">64</td><td><b style="color:#d97706">C</b></td><td class="num">19</td><td class="num heat heat-lo">8</td><td class="num heat heat-md">9</td><td class="num">8</td><td class="num">7</td><td class="num">4.5</td><td class="num heat heat-hi">5.5</td><td class="num">3</td><td><span class="pill pill-warn">V5预警</span></td></tr>
+        <tr><td><span class="rk rk4">23</span></td><td><b>iCAR 03T</b> · 官降11.98万起</td><td class="num">57.5</td><td><b style="color:#d97706">C-</b></td><td class="num heat heat-lo">16</td><td class="num heat heat-lo">8.5</td><td class="num heat heat-md">9</td><td class="num">8</td><td class="num heat heat-lo">4</td><td class="num heat heat-lo">4</td><td class="num">4.5</td><td class="num">3.5</td><td><span class="pill pill-warn">建议回避</span></td></tr>
+      </table>
+    </div>
+    <blockquote><b>读表要点：</b>① D3（做工）9 分为 V1 联动否决线——23 款在役车中 <b>10 款恰好压在 9.0–9.5 临界带</b>，这一分之差全部悬在「实车复验」上；② D8 预算契合是 31 款里分化最小的维度（在役 23 款中 11 款满分），说明漏网扫描的「后驱+独立悬架+预算内」前置筛已把价格雷排干净；③ 在役尾部三车（钛3/eπ007/V23）全部死于 D2 能耗与诚信项——方盒子风阻、二线电芯、标定虚高，物理账没有情怀豁免。</blockquote>
+  </section>
+
+  <!-- ================= 3. 出局名单 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <h2>出局名单（8 款 · 触线原因归档）</h2>
+      <div class="sub">产品力分保留作参照 · 附翻案条件<br>好车 ≠ 能买的车</div>
+    </div>
+    <div class="card tight">
+      <table>
+        <tr><th style="width:60px">序</th><th style="width:168px">车型</th><th style="width:70px">产品力分</th><th style="width:96px">触发否决线</th><th>触线原因（证据链）</th><th style="width:190px">翻案条件</th></tr>
+        <tr>
+          <td><span class="rk rko">1</span></td><td><b>乐道 L80</b><br><span style="font-size:11px;color:var(--muted)">BaaS 15.68万起</span></td>
+          <td class="num">73.5</td><td><span class="pill pill-out">⛔ V2 预算</span></td>
+          <td>最低版本 BaaS 车价 15.68 万已越 15.5 万红线（落地更高 + 月租 899 长期义务）。产品力本身过硬：D4=10/12、D7 官方露营生态满分配套。</td>
+          <td>预算上限上修至 16 万+且月租 899 现金流可接受，方可重启评估</td>
+        </tr>
+        <tr>
+          <td><span class="rk rko">2</span></td><td><b>深蓝 L06</b><br><span style="font-size:11px;color:var(--muted)">2027款 11.49万起</span></td>
+          <td class="num">73.5</td><td><span class="pill pill-out">⛔ V3 安全质量</span></td>
+          <td>2026款 146 例投诉 + 满意度仅 2.1 分 + 「激光雷达未预警致事故」3 起 + 库存车纠纷 16+ 起——安全功能批量失效，证据链达 Q05-IBCU 级。</td>
+          <td>厂家统一召回/整改落地 + 满意度回升</td>
+        </tr>
+        <tr>
+          <td><span class="rk rko">3</span></td><td><b>极氪X</b><br><span style="font-size:11px;color:var(--muted)">2026款 全款落地≈16.3万</span></td>
+          <td class="num">69.5</td><td><span class="pill pill-out">⛔ V2 预算</span></td>
+          <td>全款落地约 16.3 万 &gt; 15.5 万（同 L80 判例：硬线不网开）。D3=11 本批做工最强、驾趣口碑好，但无激光雷达无高速 NOA（D6=4）。</td>
+          <td>终端现金优惠 ≥1 万使落地入线</td>
+        </tr>
+        <tr>
+          <td><span class="rk rko">4</span></td><td><b>smart精灵#1 全新一代</b><br><span style="font-size:11px;color:var(--muted)">Max 限时14.99万 落地≈15.9万</span></td>
+          <td class="num">67.5</td><td><span class="pill pill-out">⛔ V2 预算</span></td>
+          <td>落地 15.9 万微超红线 0.4 万（硬线不网开）。奔驰软包 D3=10.5 前二、800V+激光雷达升级明显，但疑似无 V2L（配置表无条目）+老款电池衰减拒出 SOH 报告（V4 预警）。</td>
+          <td>终端再优惠 ≥0.5 万 + 实车核实 V2L，两者同时满足可复议</td>
+        </tr>
+        <tr>
+          <td><span class="rk rko">5</span></td><td><b>大众 ID.3</b><br><span style="font-size:11px;color:var(--muted)">2026款 落地12.58万起</span></td>
+          <td class="num">63.8</td><td><span class="pill pill-out">⛔ V1 做工质感</span></td>
+          <td>触碰区硬塑廉价感为公认短板，与 MG4 周年版实车否决同型；且全系无 V2L（D7=0.5）双撞露营画像；老 MEB 平台无改款升级预期。</td>
+          <td>实车复验做工超预期 + 接受无 V2L（概率低）</td>
+        </tr>
+        <tr>
+          <td><span class="rk rko">6</span></td><td><b>深蓝 S07</b><br><span style="font-size:11px;color:var(--muted)">2026款 落地15.5-18万</span></td>
+          <td class="num">56.5</td><td><span class="pill pill-out">⛔ V2+V3+V1</span></td>
+          <td>三线齐触：V2 落地超线；V3 = SOC 跳变（行驶中 52%→0% 动力中断、多例同型、已提交召回网评估）；V1 联动 = 前门板脱胶普遍性通病（D3=7&lt;9）。另有 G6 智驾故障潮 −2。</td>
+          <td>SOC 定性+脱胶方案落地+价格入线，三者缺一不可</td>
+        </tr>
+        <tr>
+          <td><span class="rk rko">7</span></td><td><b>启源 Q05</b><br><span style="font-size:11px;color:var(--muted)">2027款 7.99万起</span></td>
+          <td class="num">45</td><td><span class="pill pill-out">⛔ V1+V3</span></td>
+          <td>沿用既有裁决：V3 = 2026款 IBCU 刹车总泵批次故障（200+ 车主、无统一召回）；V1 = 大面积硬塑+异味半月（D3=6.5）。便宜恰省在画像最在乎的三样东西上。</td>
+          <td>只看2027款 + 书面确认 IBCU 批次 + 实车做工五查全过</td>
+        </tr>
+        <tr>
+          <td><span class="rk rko">8</span></td><td><b>MG4 周年版</b><br><span style="font-size:11px;color:var(--muted)">两厢 · 已退场</span></td>
+          <td class="num">—</td><td><span class="pill pill-out">⛔ V1 实车否决</span></td>
+          <td>车主实车试驾判「做工廉价」——打分体系 V1 线的立法来源案例，教训已流程化为《做工五查》，直接指导 MG4X 复验清单。无总分、无翻案窗口。</td>
+          <td>无（同款车现状未变，永久留档）</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 4. 冠军深度推荐 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <h2>年度冠军深度推荐 · 领克20（78.5 / B+）</h2>
+      <div class="sub">唯一「五大画像全命中且无硬伤红线」<br>成交三前提未完成前，推荐状态是「有条件的」</div>
+    </div>
+
+    <div class="card">
+      <table>
+        <tr><th style="width:150px">画像命中项</th><th style="width:66px">判定</th><th>证据（全部取自已归档评测）</th></tr>
+        <tr><td><b>玩车 · 底盘硬件</b></td><td><b style="color:var(--green)">✓ 强命中</b></td><td>D1=22/25：全系后驱 245kW/320N·m + 前麦弗逊后五连杆 + 全框式副车架 + CCD 连续可变阻尼（口径待核）+ 麋鹿级操控口碑「十几万少见操控小钢炮」；零百 6.4s、极速 201km/h（D5=8）。</td></tr>
+        <tr><td><b>做工 · 一票否决线</b></td><td><b style="color:var(--green)">✓ 全场第一</b></td><td>D3=12/15 为 31 款最高：车主「软包多、无廉价塑料感」+「做工精细」，上市月余零装配投诉——31 款中唯一远离 9 分联动线的头部车。</td></tr>
+        <tr><td><b>露营 / V2L</b></td><td><b style="color:var(--green)">✓ 命中</b></td><td>D7=4/6：6kW V2L + 6kW VTOV 车对车（同级第一档）+ 450→1410L 扩展 + 125L 前备箱 + 37.5L 车载冰仓。</td></tr>
+        <tr><td><b>预算 8–15 万</b></td><td><b style="color:var(--green)">✓ 甜蜜区</b></td><td>D8=4/4：545Pro 限时 11.88 万、545Max 12.88 万，落地约 12.6–13.5 万；上市月余部分经销商现金优惠已达 1.5 万（天津 545Pro 低至 10.88 万）——议价窗口开着。</td></tr>
+        <tr><td><b>智能 · 长期不过时</b></td><td><b style="color:var(--green)">✓ 满分</b></td><td>D6=8/8：龍鹰6P 4nm+Flyme Auto 2.5+超级Eva；全系 192 线激光雷达+征程6M 128TOPS=城市 NOA+高快 NOA+泊车，终身免费 NOA 权益（D2D 待 2027Q1 OTA）。</td></tr>
+        <tr><td><b>家用 · 后排空间</b></td><td><b style="color:var(--red)">✗ 唯一短板</b></td><td>D4=6.5/12 全场后段：认证车主后排实评 3/5「局促、满载三人挤、腿部支撑短」——「开着爽 vs 坐得紧」的取舍只有实乘后自己拍板。若家用满载是高频场景，银河TT（2920mm 轴距）或零跑C11（2930mm）是对位替补。</td></tr>
+        <tr><td><b>长期持有</b></td><td><b style="color:#b45309">△ 中性</b></td><td>D2=14/20：能耗 9/10（车主实测春秋 10–11kWh）+ 限时三电终身质保 4/5；但 D2.3 保值 1/5——新车系保有量小，长期折旧敞口是持有侧唯一暗坑。</td></tr>
+      </table>
+
+      <div class="adv" style="margin-top:14px;"><b>推荐理由（一段话版）：</b>在 31 款候选里，领克20 是唯一在「后驱五连杆底盘、做工质感、露营 V2L、预算甜蜜区、智能化冗余」五个画像维度上同时拿到绿档、且没有任何一条否决线或临界项压身的车——第二名梯队（TT/06GT/A06）各有一根预警或分款限制挂在头上，而它的全部短板只有一个可量化、可实乘验证的 D4=6.5。对「玩车+家用双修」的画像而言，它不完美，但是确定性与契合度的最优交集。</div>
+
+      <div class="adv warn"><b>风险提示（下单前知情）：</b>① <b>激光雷达批次关联风险</b>——吉利 2026-08 因激光雷达 IC 缺陷召回 74037 辆领克07/08，领克20 虽不在召回名单，但全系激光雷达，批次风险必须书面排除；② <b>CCD 配置口径分歧</b>——官方通稿称全系 CCD，个别媒体称仅高配，直接影响 D1=22 的成色；③ <b>保值 1/5</b>——新车系保有量小，按持有 5 年+测算折旧敞口大于 MG4X（终身质保+保有量逻辑）；④ <b>价格松动快</b>——上市月余优惠已达 1.5 万，对买方是议价利好、对残值是先行指标；⑤ <b>城市 NOA 的 D2D 功能要等 2027Q1 OTA</b>，提车时功能清单以实车版本为准。</div>
+
+      <div class="adv red"><b>下单前必须验证清单（5 项，缺一不锁单）：</b>
+      <ol class="adv-list">
+        <li><b>激光雷达批次书面确认</b>——向门店索取本批次激光雷达供应商与 IC 版本书面说明，确认不在 2026-08 召回缺陷批次序列；</li>
+        <li><b>CCD 配置实车核实</b>——配置单+实车底盘对照，确认目标版本是否搭载连续可变阻尼；</li>
+        <li><b>后排实乘自评</b>——全家满载坐 15 分钟（D4=6.5 的唯一裁决方式），不达标即刻切换银河TT/零跑C11 对照线；</li>
+        <li><b>做工五查流程执行</b>——虽 D3 全场第一，仍按体系流程走完触碰区/缝隙/异味/异响/漆面五查（15 分钟）；</li>
+        <li><b>终身质保权益书面化</b>——限时权益中的「三电终身质保」条款、OTA 承诺与 NOA 终身免费权益写入合同附件，并同步谈定落地总价（用优惠 1.5 万行情压价）。</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- ================= 5. 分项冠军 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">5</div>
+      <h2>分项冠军速览（D1–D8 各维度最强车）</h2>
+      <div class="sub">在役车优先 · 出局车夺魁时双标注<br>看清每一分的江山归属</div>
+    </div>
+    <div class="grid2">
+      <div class="dcard">
+        <h4>D1 底盘硬件与驾控（/25）· 玩车之魂</h4>
+        <div class="winner">🥇 启源A06 · 24 分</div>
+        <div class="why">后驱+全铝双叉臂+后五连杆同级唯一+800V/6C——硬件天花板易主，超越上届冠军银河TT（23）。</div>
+        <div class="foot">⚠ A06 挂 V5 强预警（NOA 未兑现），硬件归硬件、诚信归诚信｜23 分档：银河TT／海豹06GT／海豹07二代；22 分档：领克20／零跑C11</div>
+      </div>
+      <div class="dcard">
+        <h4>D2 能耗与长期持有成本（/20）</h4>
+        <div class="winner">🥇 零跑Lafa5 · 15.5 分（卫冕）</div>
+        <div class="why">151 人众测市区接近 1:1 + 整车/三电终身质保双满分——上届冠军成功防守。</div>
+        <div class="foot">追兵：零跑B01（15，市区 10.0–12.2 本轮最优实测）、乐道L60二手（15，保值 5/5+换电兜底）</div>
+      </div>
+      <div class="dcard">
+        <h4>D3 做工与质感（/15）· V1 联动线 9 分</h4>
+        <div class="winner">🥇 领克20 · 12 分（卫冕）</div>
+        <div class="why">软包多无廉价感+零装配投诉——31 款中唯一摆脱临界带纠缠的头部车。</div>
+        <div class="foot">身后：银河TT 11（出局车极氪X 11、smart#1 10.5 不计座次）；在役临界带大军压在 9.0–9.5</div>
+      </div>
+      <div class="dcard">
+        <h4>D4 家用实用性（/12）</h4>
+        <div class="winner">🥇 零跑C11 · 9.5 分</div>
+        <div class="why">2930mm 轴距空间越级+激光雷达版双零重力座椅——在役家用之王。</div>
+        <div class="foot">总榜口径：乐道L80 10/12 仍是 31 款天花板（⛔V2 出局，降为参照）；9 分档：B10／A07／C10</div>
+      </div>
+      <div class="dcard">
+        <h4>D5 动力性能与驾趣（/10）</h4>
+        <div class="winner">🥇 四车并列 8 分：领克20／银河TT／Lafa5／海豹07二代</div>
+        <div class="why">6.4s+201km/h ／ 双叉臂+吉尼斯漂移纪录 ／ 弹射+声浪 ／ 云辇-M+5.5s——四种玩法，殊途同归。</div>
+        <div class="foot">总榜口径：乐道L80 9/10 出局降为参照（空悬+4D 路面预瞄）</div>
+      </div>
+      <div class="dcard">
+        <h4>D6 智能化（/8）</h4>
+        <div class="winner">🥇 双满分：领克20 ／ 银河TT</div>
+        <div class="why">领克20=192线激光雷达+征程6M 城市NOA+终身免费；TT=龍鹰6P+H5/H7 双方案+唯一 CarPlay/HiCar/CarLink 三通。</div>
+        <div class="foot">追兵：零跑C11／极狐S5（7，城区 NOA 标配）；A06 的 3.5 分是 75.5 梯队最大暗坑</div>
+      </div>
+      <div class="dcard">
+        <h4>D7 露营 / V2L（/6）</h4>
+        <div class="winner">🥇 并列 5.5 分：iCAR V23 ／ 方程豹钛3</div>
+        <div class="why">6kW 放电+方盒子露营调性天然契合；V23 另有 1.6 吨拖挂资质（03T 同款）。</div>
+        <div class="foot">总榜口径：乐道L80 5/6（官方露营生态 3/3 满分）出局降为参照；6kW 第一档还有领克20/TT/06GT/海豹07二代/L07/A07/SL03/S05</div>
+      </div>
+      <div class="dcard">
+        <h4>D8 预算契合（/4）</h4>
+        <div class="winner">🥇 11 款在役并列满分（4/4）</div>
+        <div class="why">代表车：Lafa5（8.88 万最低门槛）、MG4X（9.28–10.98 万全覆盖）、零跑B01（促销 8.98 万起）、EZ-6（10.78 万最便宜合资）、L60二手（落地 10.3 万）。</div>
+        <div class="foot">出局侧反例：L80/S07/Q05 之外的出局车全部死于 V2——预算分不是小分，是生死线</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. 下一步行动建议 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">6</div>
+      <h2>下一步行动建议（从榜单到订单）</h2>
+      <div class="sub">三线并行 · D3 临界带批量复验 · 观察名单不动钱</div>
+    </div>
+
+    <div class="card">
+      <div class="adv"><b>第一优先 · 主攻线（本周可约）：</b>领克20 到店执行「下单前必须验证清单 5 项」。五项全过 → 利用优惠 1.5 万行情窗口当场谈落地价锁单；D4 后排实乘不达标 → 无缝切换对照线。</div>
+      <div class="adv"><b>同店对照线：</b>银河TT（640 尊贵 13.99 万，11 月现金优惠 1 万 → 12.99 万级+购置税/保险权益）。重点验：方向盘滚轮按键松散、黑色内饰版塑料件、5 米溜背的 180cm+ 头部空间实乘——它接住领克20 流失的家庭满载需求，也用 2920mm 轴距完成 D4 补位。</div>
+      <div class="adv warn"><b>持币待验线：</b>乐道L60 二手（9.6 万 + BaaS 599/月）——执行挂起的「过户验车五核清单」（座椅塌陷／A 柱扬声器滴答声／天幕斑马纹／漆面／试驾电机异响）+ 向蔚来书面确认租电权益继承。注意：车系 2026-06 已换代（老款退市），行情存在松动空间，9.6 万可再砍；验车不过 = D3 跌破 9 = V1 联动出局，一分钱都不要交。</div>
+      <div class="adv warn"><b>D3 临界带批量复验（一场跑完，任何一车不过即移出候选池）：</b>
+      <ol class="adv-list">
+        <li><b>MG4X</b>（D3=9.5 踩线）——A/B 柱+后排门板硬塑、假碳纤、低配织布座椅，按智享版口径复验（周年版教训的精确复刻路径）；</li>
+        <li><b>深蓝S05</b>（D3=9.5 临界）——软硬塑口碑分裂现场裁决 + 必问 OTA 锁电是否已解除（电池容量显示策略）；</li>
+        <li><b>启源A06</b>（D3=9.0 + V5 强预警）——做工复验 + 书面确认城市 NOA 兑现节点，拿不到书面承诺 = 75.5 分作废；</li>
+        <li><b>零跑B10</b>（D3=9.0）——异味+硬塑是否接近 Q05 同型，现场鼻子投票；</li>
+        <li><b>马自达EZ-6</b>（D3=9.0 双预警）——后排皮革 3 万公里磨损脱落案，验实车耐久 + 索要厂家售后书面响应口径。</li>
+      </ol></div>
+      <div class="adv"><b>观察名单（不动钱，只盯节点）：</b>① 海豹07二代——低置信度全分推定，等 3 个月实测样本落地复核（±2 分浮动），届时若坐实 73.5+ 则直接进入主攻对照；② Lafa5——2027 款 11-27 广州车展官宣在即，现款清库价与新款价差 ≥1.5 万且不在乎新配置时，抄底逻辑才成立；③ 零跑C11——三预警挂账（召回 32.26 万辆低烈度+OTA 动力降 32.5% 争议+辅助驾驶个案），OTA 功率策略拿到厂家书面说明前不加分；④ 零跑B01／极狐S5——证据面扎实（B01 能耗批内最优、S5 城区 NOA 标配），顺路试驾即可，属「低成本加分项」。</div>
+      <div class="adv red"><b>出局翻案窗口（被动等待，不主动追）：</b>smart#1（终端再优惠 ≥0.5 万 + 核实 V2L，翻案门槛全场最低）；极氪X（现金优惠 ≥1 万）；L06（厂家整改落地）；S07／Q05／MG4 周年版——基本关闭。另提示：2026 年购置税已由免征改减半（约 4400–5200 元），所有落地价测算均已按此口径，签约前再核一遍开票价。</div>
+      <blockquote style="margin-bottom:0"><b>终榜结语：</b>从二手深蓝S05 起点，到 MG4 周年版立下做工一票否决的法，再到 31 款同尺终榜——这套体系最大的产出不是某个分数，而是<b>把「喜欢」翻译成「证据链」</b>。冠军领克20 的 78.5 是有条件的三前提分，临界带的每一分都等着实车裁决。榜单到此收官，接下来轮到 4S 店的展厅说话。</blockquote>
+    </div>
+  </section>
+
+  <footer>
+    <b>2026 年终选车总榜 v1.0</b> · 维护组出品 · 数据源：维护组 购车打分体系 9 车统一评测总报告 + 第一批/第二批新打分速报（全部项目协作中素材，零新增检索）<br>
+    尺度：《维护组 专属购车打分体系 v1.0》—— 8 维度 21 子项 100 分制 · 5 条一票否决线 · 6 条全局扣分 · 分数生效率先经过否决线裁决
+  </footer>
+</div>
+</body>
+</html>

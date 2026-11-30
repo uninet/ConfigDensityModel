@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>配置密度模型v3.1 · 800V/簧下质量/实测能耗增补与智驾重定义全量重估评估报告</title>
+<style>
+  :root{
+    --navy:#0f1c33; --navy2:#1a2b4a; --ink:#22303f; --muted:#6b7a8c;
+    --accent:#e8590c; --accent-soft:#fff1e8;
+    --red:#c62828; --red-soft:#fdeeee;
+    --green:#1e7a34; --green-soft:#e9f7ec;
+    --gold:#c9971c; --bg:#f4f6f9; --card:#ffffff; --line:#e4e9f0;
+    --blue:#2c5f8a; --blue-soft:#eaf2fb;
+    --amber:#b45309; --amber-soft:#fef7ec;
+    --purple:#5b3a8e; --purple-soft:#f1ecfa;
+    --teal:#0f766e; --teal-soft:#e6f5f3;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.7; font-size:14px;}
+  .wrap{max-width:1120px; margin:0 auto; padding:28px 20px 60px;}
+
+  .hero{background:linear-gradient(135deg,#0f1c33 0%,#1e3a5f 55%,#274b73 100%); color:#fff;
+    border-radius:18px; padding:36px 32px; margin-bottom:22px; position:relative; overflow:hidden;}
+  .hero::after{content:""; position:absolute; right:-60px; top:-60px; width:280px; height:280px;
+    background:radial-gradient(circle,rgba(232,89,12,.28),transparent 65%); border-radius:50%;}
+  .tag{display:inline-block; font-size:11px; letter-spacing:2.5px; color:#7dd8cf; border:1px solid rgba(125,216,207,.45);
+    padding:4px 12px; border-radius:999px; margin-bottom:14px;}
+  .hero h1{font-size:27px; letter-spacing:1px; margin-bottom:10px;}
+  .hero p{color:#c9d6e6; font-size:13.5px; max-width:980px;}
+  .hero b{color:#ffd8a8;}
+  .verdict-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(205px,1fr)); gap:10px; margin-top:20px;}
+  .verdict-badge{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
+    border-radius:12px; padding:12px 14px; font-size:13px;}
+  .verdict-badge b{display:block; font-size:15px; color:#fff; margin-bottom:3px;}
+  .verdict-badge span{color:#9fb3c8; font-size:11.5px;}
+  .meta{margin-top:18px; display:flex; flex-wrap:wrap; gap:8px; font-size:11.5px; color:#9fb3c8;}
+  .meta span{background:rgba(255,255,255,.06); border-radius:8px; padding:4px 10px;}
+
+  .tldr{display:grid; grid-template-columns:1.55fr 1fr 1fr; gap:14px; margin-bottom:26px;}
+  .tldr-card{background:var(--card); border-radius:14px; padding:18px 20px; border:1px solid var(--line); box-shadow:0 2px 10px rgba(15,28,51,.05);}
+  .tldr-main{border-left:4px solid var(--accent);}
+  .tldr-card h3{font-size:15px; margin-bottom:8px; color:var(--navy);}
+  .tldr-card h4{font-size:13.5px; margin-bottom:6px; color:var(--navy);}
+  .tldr-card .sm{font-size:12px; color:var(--muted);}
+  .tldr-card p{font-size:13px;}
+
+  section{margin-bottom:30px;}
+  .sec-head{display:flex; align-items:center; gap:12px; margin-bottom:12px;}
+  .sec-num{width:32px; height:32px; border-radius:9px; background:var(--navy); color:#fff; display:flex;
+    align-items:center; justify-content:center; font-weight:700; flex-shrink:0;}
+  .sec-head h2{font-size:19px; color:var(--navy);}
+  .sec-head .sub{font-size:12px; color:var(--muted); margin-left:auto; text-align:right;}
+  .card{background:var(--card); border-radius:14px; padding:20px 22px; border:1px solid var(--line);
+    box-shadow:0 2px 10px rgba(15,28,51,.05); margin-bottom:14px;}
+  .formula{background:var(--accent-soft); border-radius:10px; padding:12px 16px; font-size:13.5px; margin-bottom:12px;}
+  .adv{background:#f2f6fb; border-radius:10px; padding:12px 16px; font-size:13px; margin-top:12px;}
+  .adv.blue{background:var(--blue-soft);} .adv.warn{background:var(--amber-soft);} .adv.red{background:var(--red-soft);} .adv.green{background:var(--green-soft);} .adv.purple{background:var(--purple-soft);} .adv.teal{background:var(--teal-soft);}
+  blockquote{border-left:3px solid var(--gold); background:#fbf7ec; padding:10px 16px; border-radius:0 10px 10px 0;
+    font-size:13px; margin:12px 0;}
+
+  table{width:100%; border-collapse:collapse; font-size:12.4px;}
+  th{background:var(--navy); color:#fff; padding:7px 8px; text-align:left; font-weight:600; font-size:11.8px;}
+  td{padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tr:nth-child(even) td{background:#fafbfd;}
+  .num{font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap;}
+  th.num{text-align:right;}
+  .pill{display:inline-block; font-size:10.5px; padding:2px 8px; border-radius:999px; white-space:nowrap; font-weight:600;}
+  .pill-star{background:var(--accent-soft); color:var(--accent);}
+  .pill-win{background:var(--green-soft); color:var(--green);}
+  .pill-out{background:#eef1f6; color:#8a95a5;}
+  .pill-warn{background:var(--amber-soft); color:var(--amber);}
+  .pill-risk{background:var(--red-soft); color:var(--red);}
+  .pill-rule{background:var(--purple-soft); color:var(--purple);}
+  .pill-blue{background:var(--blue-soft); color:var(--blue);}
+  .pill-new{background:var(--teal-soft); color:var(--teal);}
+
+  tr.crown td{background:linear-gradient(90deg,#fff7ef,#fffdfb); border-top:2px solid var(--accent); border-bottom:2px solid var(--accent);}
+  tr.up td{color:#1e5a2e;}
+  tr.down td{color:#8a3232;}
+  tr.spec td{background:#fffdf4;}
+  .dim-cell{font-weight:700; color:var(--navy); background:#f0f4f9;}
+  .src{font-size:11px; color:var(--muted); line-height:1.5;}
+
+  .chart{margin-top:14px;}
+  .ch-row{display:grid; grid-template-columns:225px 1fr 205px; align-items:center; gap:10px; margin-bottom:7px;}
+  .ch-label{font-size:12px; text-align:right; line-height:1.35;}
+  .ch-label small{display:block; color:var(--muted); font-size:10.5px;}
+  .ch-track{background:#edf1f6; border-radius:8px; height:22px; overflow:hidden; position:relative;}
+  .ch-fill{height:100%; border-radius:8px; color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; padding-left:8px; min-width:40px;}
+  .ch-old{position:absolute; top:0; height:100%; border-right:2px dashed rgba(15,28,51,.55);}
+  .ch-score{font-size:12.5px; font-weight:700;}
+  .ch-score small{display:block; color:var(--muted); font-weight:400; font-size:10.5px;}
+  .f-red{background:linear-gradient(90deg,#a93226,#e74c3c);}
+  .f-orange{background:linear-gradient(90deg,#b45309,#e8590c);}
+  .f-gold{background:linear-gradient(90deg,#a16207,#d4a017);}
+  .f-blue{background:linear-gradient(90deg,#2c5f8a,#4a83b5);}
+  .f-teal{background:linear-gradient(90deg,#0f766e,#14b8a6);}
+  .f-grey{background:linear-gradient(90deg,#8a95a5,#b3bcc9);}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  .dcard{background:var(--card); border-radius:14px; padding:16px 18px; border:1px solid var(--line); border-top:3px solid var(--line);
+    box-shadow:0 2px 8px rgba(15,28,51,.04);}
+  .dcard h4{font-size:14px; color:var(--navy); margin-bottom:8px;}
+  .dcard .why{font-size:12.8px; color:#3c4a5a;}
+  .dcard.g{border-top-color:var(--green);} .dcard.r{border-top-color:var(--red);}
+  .dcard.a{border-top-color:var(--accent);} .dcard.b{border-top-color:var(--blue);}
+  .dcard.p{border-top-color:var(--purple);} .dcard.z{border-top-color:var(--teal);}
+  .dcard.gold{border-top-color:var(--gold);}
+
+  .legend{display:flex; flex-wrap:wrap; gap:14px; font-size:12px; color:var(--muted); margin-bottom:8px;}
+  .legend .dot{display:inline-block; width:14px; height:8px; border-radius:4px; margin-right:5px; vertical-align:middle;}
+
+  footer{margin-top:26px; padding-top:16px; border-top:1px solid var(--line); font-size:11.5px; color:var(--muted); line-height:1.8;}
+  @media (max-width:900px){
+    .tldr{grid-template-columns:1fr;} .grid2,.grid3{grid-template-columns:1fr;}
+    .ch-row{grid-template-columns:120px 1fr 100px;} .hero{padding:26px 20px;}
+    th,td{font-size:11px; padding:5px 5px;}
+  }
+  @media print{ body{background:#fff;} .card,.dcard{box-shadow:none;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="tag">CONFIG-DENSITY MODEL V3.1 · 24 ITEMS RE-CALIBRATED · PLATFORM &amp; UNDERSPRUNG &amp; REAL CONSUMPTION ADDED</div>
+    <h1>配置密度模型 v3.1 · 800V/簧下质量/实测能耗增补与智驾重定义全量重估评估报告</h1>
+    <p>维护组第二轮校准指令四条：①新增 <b>800V 高压架构</b>与<b>轻量化设计</b>（整备质量/一体压铸）；②新增<b>簧下质量</b>维度（轮毂钢制 vs 铝合金，长安系全铝摆臂加分）；③<b>智驾降级重定义</b>——高速 ACC＋并线辅助为基础项，AEB 移入【安全】维度升权，城市 NOA 继续压低；④新增<b>电耗控制</b>（拆「电驱集成度」与「实测能耗」两个子项）与<b>电池供应商</b>口径（宁德时代加权/自研体系/混装风险分档）。新证据取自 A线《候选车型三电平台参数核实》与 B线《轮毂材质能耗实测智驾硬件核实清单》，仍为 24 项体系、合计 100%，对 11 款主力车全量重估。</p>
+    <div class="verdict-row">
+      <div class="verdict-badge"><b>🧬 24项权重大挪移</b><span>三电 19%→27%（新增800V/电驱集成度/实测能耗/轻量化四项）；安全 17%→19%（AEB 升至 8% 单项）；智驾 12%→8%（基础项重定义）；簧下质量首次入模 3%</span></div>
+      <div class="verdict-badge"><b>👑 三强绞杀：0.346 / 0.337 / 0.336</b><span>星愿△0.346 数字第一（但 B级推定＋中配无ACC不达维护组硬门槛）；领克20 0.337 守住「A级证据·可买王座」；Lafa5 0.336 清库行并列级</span></div>
+      <div class="verdict-badge"><b>📈 最大赢家：MG4 ↑3位</b><span>智驾基础项重定义红利＋1415kg 轻量化＋-7℃ 65-75% 硬数据：0.280→0.307（+0.027 全场最大涨幅）；A06舒享凭 800V+宁德+全铝摆臂升至 0.295</span></div>
+      <div class="verdict-badge"><b>🚪 维护组硬门槛过滤</b><span>按「高速ACC＋并线辅助」最低门槛：星愿中配（无ACC）与海豚活力版（无ACC/并线未见）不达标——两张前排坐席被门槛红线剔除，MG4 需上智趣版（+1.5万）</span></div>
+    </div>
+    <div class="meta">
+      <span>🧮 模型：8维度 × 24项（v3.1重构） · 项级0-5分 × 百分比权重（合计100%，脚本验算）</span>
+      <span>🔬 依据：消费者调研 + 权威评测体系 + 用户画像 + 维护组本轮四点新指令</span>
+      <span>🔬 新证据：A线三电平台核实 × B线轮毂/能耗/智驾核实（全部逐车交叉）</span>
+      <span>🚗 重估样本：候选池11款主力</span>
+      <span>✅ 附：3项敏感性测试 + 电池供应商口径 + 局限声明</span>
+      <span>📅 2026-11-27 · v3.1（数据时点2026-11-07~11-27项目协作中归档）</span>
+    </div>
+  </div>
+
+  <!-- ================= TLDR ================= -->
+  <div class="tldr">
+    <div class="tldr-card tldr-main">
+      <h3>一句话结论</h3>
+      <p>维护组的四条直觉全部被证据坐实并已入模：<b>800V 与电驱集成度确实把三电维度的差距拉开了 2 倍以上</b>（800V阵营 C 维 3.8-4.1 vs 400V阵营 2.7-2.8）；<b>簧下质量项让长安系双车拿到全场唯二的 5.0 顶格</b>（全铝双叉臂摆臂实锤），也让 MG4/海豚/星愿的钢圈入门款第一次付出了数字代价；<b>AEB 移入安全维升权后</b>，Q06（135km/h 刹停口径）与领克20（全系含自动紧急避让）在安全维拉开新差距；<b>实测能耗项引入「证据溢价」</b>——有冬测/车主硬数据的星愿/MG4/海豚按数据计分，太新的五款车只能拿 3.0△ 中性分。最终格局：前排三强绞杀（0.346/0.337/0.336，差 0.010 以内），但<b>星愿是 B级推定＋无ACC不达维护组硬门槛的「数字王」</b>；<b>按可买性与证据等级，领克20 仍是有效王座</b>，Lafa5 为清库特例。中段洗牌：MG4 智趣版因智驾基础项重定义受益最大（↑3位），A06舒享凭 800V+宁德+全铝摆臂三重新增项红利回升（0.283→0.295）。</p>
+    </div>
+    <div class="tldr-card side">
+      <h4>v3.1 修正后密度榜</h4>
+      <b>1. 星愿 410km中配</b><span class="sm">0.346△ · R1.28 · ⚠️B级推定+无ACC不达门槛</span>
+      <b>2. 领克20 545Pro</b><span class="sm">0.337 · R1.25 · ✅A级证据有效王座</span>
+      <b>3. Lafa5 515 Max</b><span class="sm">0.336 · R1.25 · ⏳清库行</span>
+      <b>4. MG4 437智趣</b><span class="sm">0.307 · R1.14 · ↑3位最大涨幅</span>
+      <b>5. MG4X 610智享</b><span class="sm">0.306 · R1.13 · 值升位平</span>
+      <b>6. 启源A06 630舒享</b><span class="sm">0.295 · R1.09 · 800V+宁德红利↑</span>
+    </div>
+    <div class="tldr-card side">
+      <h4>中段与尾段</h4>
+      <b>7. AION i60 520宁德激光</b><span class="sm">0.286 · R1.06 · ↓3位</span>
+      <b>8. 萤火虫 420自在</b><span class="sm">0.280 · R1.04 · 簧下/能耗双短板显形</span>
+      <b>9. 启源Q06 602智享</b><span class="sm">0.278 · R1.03 · 床车线仍第一</span>
+      <b>10. 启源A06 630激光耀享</b><span class="sm">0.268 · R0.99 · K1a压制</span>
+      <b>11. 海豚 420活力</b><span class="sm">0.268 · R0.99 · ⚠️无ACC不达门槛</span>
+    </div>
+  </div>
+
+  <!-- ================= 1 升级动机 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <h2>升级动机：维护组四条指令 × 双线核实证据的映射</h2>
+      <div class="sub">v3.0 → v3.1 改了什么 · 凭什么改</div>
+    </div>
+    <div class="card">
+      <p style="font-size:13px; margin-bottom:10px">v3.0 完成了「细分颗粒化」，但维护组复审后指出四条结构性缺口，恰好被 A线（三电平台逐车核实）与 B线（轮毂/能耗/智驾三件套逐车核实）的新证据全部覆盖：</p>
+      <table>
+        <tr><th style="width:200px">维护组指令</th><th style="width:255px">证据落点（A线/B线核实）</th><th>v3.1 结构响应</th></tr>
+        <tr>
+          <td class="dim-cell">① 800V 架构 + 轻量化设计是电车重要参数</td>
+          <td>A线：800V阵营=领克20/A06/Q06纯电/全新Lafa5；全部10款<b>均无一体压铸</b>；整备质量1215-2020kg跨度835kg</td>
+          <td>三电维新增 <b>C2 800V高压平台（3%）</b> 与 <b>C7 轻量化·整备质量（2%）</b>；补能速度项拆出为 C5 实测口径</td>
+        </tr>
+        <tr>
+          <td class="dim-cell">①' 簧下质量：轮毂钢制 vs 铝合金（簧下1kg≈簧上10kg）</td>
+          <td>B线：钢圈坑在3款入门款（MG4随心/海豚活力/星愿向往）；<b>全铝摆臂唯二实锤=长安系A06/Q06</b>；簧下绝对值全行业不公开，用轮毂/摆臂材质做代理指标</td>
+          <td>驾控维新增 <b>D2 簧下质量·轮毂与摆臂材质（3%）</b>，按代理证据打分并逐项标注实锤/推定</td>
+        </tr>
+        <tr>
+          <td class="dim-cell">② 智驾降级重定义：高速ACC＋并线辅助即基础项；AEB→安全维升权；城市NOA继续压低</td>
+          <td>B线：三件套核对——领克20/萤火虫/i60/Q06/Lafa5 全系齐配；<b>A06入门并线辅助未见标注</b>；<b>MG4从容版连ACC都没有、海豚活力并线未见、星愿向往无ACC</b>；AEB刹停口径 Q06昼135/夜110 &gt; A06昼120/夜90（均厂商宣传值）</td>
+          <td>智驾维 <b>12%→8%</b>：A1 重定义为「基础辅助ACC+并线」（4%）；高速NOA+城区NOA合并为 A2（2.5%，期货折扣）；AEB 从智驾移入安全维 <b>S2 升至8%</b>（v3.0为5%）</td>
+        </tr>
+        <tr>
+          <td class="dim-cell">③ 电耗控制：高速能耗与冬季能耗，与电驱集成度正相关，拆两个子项</td>
+          <td>B线能耗硬数据排序：星愿（极寒41%低价组第一+常温84.5%）＞MG4（-7℃ 65-75%双口径）≈海豚（-10℃ 63.1%）＞萤火虫（车主冬季7折）＞Lafa5（车主高速7折）＞领克20/A06/Q06/i60（太新无标准化冬测）</td>
+          <td>三电维拆出 <b>C3 电驱集成度（3%）</b> 与 <b>C4 实测能耗·高速/冬季（5%）</b>；无冬测车型按 3.0△ 中性分——<b>有硬数据者获「证据溢价」</b></td>
+        </tr>
+        <tr>
+          <td class="dim-cell">④ 电池供应商：宁德时代升权；混装风险/自研体系单独口径</td>
+          <td>A线：A06 2027全系宁德、星愿宁德、MG4X长续航宁德、萤火虫60kWh宁德麒麟；<b>领克金砖（衢州极电）/比亚迪弗迪为一线自研</b>；<b>Lafa5四供应商混供+Q06低配不按批次锁定</b></td>
+          <td>C1 电池续航项内嵌供应商四档口径：<b>宁德明确=满额｜一线自研=不罚不奖｜混装风险=×0.85折价+核铭牌提示｜小厂单供=按证据打折</b></td>
+        </tr>
+      </table>
+      <div class="adv teal"><b>为什么仍是24项：</b>新增5项（C2 800V / C7轻量化 / D2簧下 / C3电驱集成度 / C4实测能耗独立），同时合并2项（动力+制动操稳→D5；高速NOA+城区NOA→A2）、重定义2项（A1基础辅助；AEB并入S2）——24项数量守恒，颗粒度判据不变：<b>每一项都能在配置表/实测/口碑里找到直接证据打0-5分</b>。</div>
+    </div>
+  </section>
+
+  <!-- ================= 2 权重表 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <h2>v3.1 权重总表：8维度 × 24项（合计100%）· 新旧对照</h2>
+      <div class="sub">每一项 = 消费者调研 + 权威评测 + 用户画像 + 维护组本轮指令 四源校准</div>
+    </div>
+    <div class="card">
+      <div class="formula"><b>腾挪逻辑（权重守恒验算通过）：</b>新增5项共16pct，来源＝智驾维−4（25%→12%→8%的两连降，付费意愿坍缩+维护组重定义）、座舱−2、舒适做工−2、空间−1、驾控结构重排−1；去向＝三电+8（19%→27%）、安全+2（17%→19%，AEB单项8%）、驾控净−1但内部新增簧下3%。维度总权重：<b>安全19 + 驾控19 + 智驾8 + 三电27 + 座舱8 + 空间11 + 舒适做工8 = 100</b>。</div>
+      <table>
+        <tr>
+          <th style="width:118px">一级维度</th><th style="width:170px">二级配置项（v3.1权重）</th><th style="width:88px">v3.0→v3.1</th>
+          <th style="width:230px">0-5分锚点示例</th><th>依据（消费者 · 评测体系 · 画像/维护组本轮指令）</th>
+        </tr>
+        <tr><td class="dim-cell" rowspan="3">S 安全<br>17%→<b>19%</b></td>
+          <td><b>S1 被动结构与气囊（7%）</b></td><td class="num">8→7</td>
+          <td>中保研G+全优+9气囊=5.0｜6气囊+2000MPa=4.4｜低配=2.4</td>
+          <td class="src">①安全关注度87.08%第一②Euro NCAP碰撞保护50-80%、C-NCAP乘员54%③画像安全否决线</td></tr>
+        <tr><td><b>S2 主动安全·AEB（8%）</b><br><span class="pill pill-new">维护组决议升权+移维</span></td><td class="num">5→<b>8</b></td>
+          <td>AEB昼135/夜110+AES=4.2-4.5｜全系含紧急避让=4.4｜宣传口径无第三方实测=3.5-4.1｜待确认=2.8</td>
+          <td class="src">①AEB关注度64.1%②C-NCAP主动安全21%③<b>维护组本轮：有AEB则安全系数提升——权重从5%升至8%，并与智驾维脱钩</b>；厂商宣传口径按△折价（懂车帝×CCTV大考130km/h静止车仅5款通过）</td></tr>
+        <tr><td><b>S3 电池安全（4%）</b></td><td class="num">4→4</td>
+          <td>刀片/弹匣/金钟罩体系=4.0-4.2｜宁德LFP=3.6｜欣旺达LFP+全铝框=3.8</td>
+          <td class="src">①电池决策权重13.8%（尼尔森IQ）②中保研新能源专项③画像电池安全敏感</td></tr>
+        <tr><td class="dim-cell" rowspan="5">D 驾控底盘<br>20%→<b>19%</b></td>
+          <td><b>D1 驱动形式与悬架（6%）</b></td><td class="num">7→6</td>
+          <td>后驱+全铝双叉臂+五连杆=5.0｜后驱+五连杆=4.5｜前驱扭力梁=1.5</td>
+          <td class="src">①驾驶感受18%第一大动因②CCRT驾乘25%③画像D1=25分顶格敏感</td></tr>
+        <tr><td><b>D2 簧下质量·轮毂与摆臂（3%）</b><br><span class="pill pill-new">新增</span></td><td class="num">—→<b>3</b></td>
+          <td>全铝双叉臂摆臂+五连杆=5.0（长安系唯二实锤）｜全系铝圈实锤=3.8｜铝圈+独立后悬=3.5｜铝圈+扭力梁=2.5｜钢圈+装饰罩=1.8</td>
+          <td class="src">①簧下质量无直接消费者调研——由「驾驶感受18%」与驾控口碑传导②团标底盘实测科目③<b>维护组本轮：簧下1kg≈簧上10kg，轮毂钢/铝分档，长安系全铝摆臂加分</b></td></tr>
+        <tr><td><b>D3 底盘电控科技（3%）</b></td><td class="num">4→3</td>
+          <td>CDC/mCDC=4.2-4.5｜FSD/液压自适应=3.4｜无=1.0-1.5</td>
+          <td class="src">①Gen Z战败主因滤震②CCRT舒适40%③画像D1细节敏感</td></tr>
+        <tr><td><b>D4 NVH静谧（3%）</b></td><td class="num">3→3</td>
+          <td>无实锤=3.5△｜高速风噪实锤=2.8</td>
+          <td class="src">①NVH关注64.9%②团标安静性模块③长期持有噪音敏感</td></tr>
+        <tr><td><b>D5 动力与制动操稳（4%）</b><br><span class="pill pill-blue">合并</span></td><td class="num">3+3→<b>4</b></td>
+          <td>6.2s+麋鹿80+=4.4-4.5｜7.9s=3.3｜10s级=2.2</td>
+          <td class="src">①车辆性能第一决策因素40%（德勤）②CCRT制动20%③画像驾趣10分</td></tr>
+        <tr><td class="dim-cell" rowspan="3">A 智能驾驶<br>12%→<b>8%</b><br><span class="pill pill-warn">降级重定义</span></td>
+          <td><b>A1 基础辅助·高速ACC+并线（4%）</b><br><span class="pill pill-new">维护组决议重定义</span></td><td class="num">—→<b>4</b></td>
+          <td>全系ACC+并线+车道居中齐配=5.0｜ACC有并线待核=3.5｜无ACC=1.5-1.8</td>
+          <td class="src">①基础L2渗透率66%成入场门票、46%用户只要求基础辅助（麦肯锡）②iV-Rating基础场景③<b>维护组本轮：现阶段高速ACC＋并线辅助即可——设为智驾维基础项与硬门槛</b></td></tr>
+        <tr><td><b>A2 高阶智驾·高速NOA+城区NOA（2.5%）</b><br><span class="pill pill-blue">合并压缩</span></td><td class="num">3+2→<b>2.5</b></td>
+          <td>现货交付=4.6-4.8｜期货OTA=2.8｜无=1.0-1.2</td>
+          <td class="src">①城市NOA关注度不足17.3%、订阅率约5%②价值梯度坍缩为促销筹码③<b>维护组本轮：城市NOA类高阶智驾继续压低——合并后仅2.5%，期货照旧打折（K1a联动）</b></td></tr>
+        <tr><td><b>A3 泊车辅助（1.5%）</b></td><td class="num">3→1.5</td>
+          <td>记忆泊车+遥控=4.0-4.2｜自动泊车=3.4-3.6｜无=1.2-2.6</td>
+          <td class="src">①泊车为高频刚需②iV-Rating泊车15%③城市使用场景</td></tr>
+        <tr><td class="dim-cell" rowspan="7">C 三电平台与补能<br>19%→<b>27%</b><br><span class="pill pill-star">本轮主战场</span></td>
+          <td><b>C1 电池续航·供应商（6%）</b></td><td class="num">7→6</td>
+          <td>宁德+700-800km=4.3-4.5｜宁德+630km=4.3｜一线自研（金砖/弗迪）=不罚不奖按续航计｜混装风险=×0.85｜420-437km=2.5-2.9</td>
+          <td class="src">①续航关注72.27%、电池权重13.8%②CCRT节能环保20%③<b>维护组本轮：是否宁德时代升权——按四档口径处理（见第6节）</b></td></tr>
+        <tr><td><b>C2 800V高压平台（3%）</b><br><span class="pill pill-new">新增</span></td><td class="num">—→<b>3</b></td>
+          <td>全系800V+6C/SiC=5.0｜800V+3C=4.4｜400V+3C 16分钟=2.4｜400V+换电=2.2｜400V=1.5</td>
+          <td class="src">①充电速度62.86%为电池指标第一关注（艾媒）②—③<b>维护组本轮：800V架构为电车重要参数</b></td></tr>
+        <tr><td><b>C3 电驱集成度·几合一/SiC（3%）</b><br><span class="pill pill-new">新增</span></td><td class="num">—→<b>3</b></td>
+          <td>16合1 SiC 93.8%=5.0｜八合一=4.0｜太行分布式/三电集成+SiC=4.0｜六合一=3.2｜e平台3.0体系=3.4｜后驱单机未标注=2.8</td>
+          <td class="src">①能耗成本关注68.85%传导②—③<b>维护组本轮：电驱集成度与电耗正相关，12合1/16合1类单独计分</b></td></tr>
+        <tr><td><b>C4 实测能耗·高速/冬季（5%）</b><br><span class="pill pill-new">新增·原C3升级</span></td><td class="num">2→<b>5</b></td>
+          <td>冬测双源硬数据=3.4-3.8｜车主单源=2.6-2.8｜无实测仅CLTC=3.0△</td>
+          <td class="src">①能耗成本关注68.85%第二位②J.D. Power续航经济性+22分③<b>维护组本轮：重点看高速能耗与冬季能耗，冬测达成率作评分依据</b>——新车型无数据按△中性，不臆造</td></tr>
+        <tr><td><b>C5 补能速度实测（4%）</b></td><td class="num">6→4</td>
+          <td>9-12分钟=4.8｜16分钟=3.4｜21-22分钟=2.6｜29分钟+换电=2.9</td>
+          <td class="src">①充电体验+18分（J.D. Power APEAL）②德勤四大顾虑③露营长途快充刚需</td></tr>
+        <tr><td><b>C6 外放电V2L（4%）</b></td><td class="num">4→4</td>
+          <td>6.6kW=5.0｜6kW=4.5｜3.5kW=2.6｜未核实=3.0△</td>
+          <td class="src">①使用便利性43.31%②项目协作中既有锚点③画像D7露营刚性</td></tr>
+        <tr><td><b>C7 轻量化·整备质量（2%）</b><br><span class="pill pill-new">新增</span></td><td class="num">—→<b>2</b></td>
+          <td>A0级1215kg最轻+CTB梯队=4.2｜CTC/轻梯队=3.4｜同级中规=2.8-3.0｜SUV级最重=2.4｜全场无一体压铸（上限封顶）</td>
+          <td class="src">①续航/能耗的物理基础②—③<b>维护组本轮：轻量化设计（整备质量/一体压铸等）</b>——已核实全部10款均无一体压铸，按整备质量同级相对值计分</td></tr>
+        <tr><td class="dim-cell" rowspan="3">T 智能座舱<br>10%→<b>8%</b></td>
+          <td><b>T1 座舱芯片（3%）</b></td><td class="num">4→3</td>
+          <td>8295/MT8676 4nm=4.2-4.4｜8155=3.0｜未核实=2.8△</td>
+          <td class="src">①交互59%座舱第一②懂车帝智能层③画像D6=8分</td></tr>
+        <tr><td><b>T2 屏幕与交互（2.5%）</b></td><td class="num">3→2.5</td>
+          <td>15.6寸2.5K+全仪表=4.2｜13.2寸+6寸仪表=3.4</td>
+          <td class="src">①视觉20.3%②AH-100交互30%③通勤信息可读</td></tr>
+        <tr><td><b>T3 生态与语音（2.5%）</b></td><td class="num">3→2.5</td>
+          <td>大模型+多互联=3.8-4.0｜生态封闭无CarPlay=3.4</td>
+          <td class="src">①远程71.9%②iV-Rating沟通15%③生态封闭已在A06口碑实锤</td></tr>
+        <tr><td class="dim-cell" rowspan="4">P 空间实用性<br>12%→<b>11%</b></td>
+          <td><b>P1 轴距与乘坐（3%）</b></td><td class="num">3→3</td>
+          <td>2922-2940mm=5.0｜后排局促实锤=3.2｜2615mm最小=2.4</td>
+          <td class="src">①移动第三空间42%②懂车帝空间层③家庭后排口碑核查</td></tr>
+        <tr><td><b>P2 储物与前备箱（2%）</b></td><td class="num">3→2</td>
+          <td>196L前备箱=4.8｜108+656L=4.6｜92L=3.6｜无=2.5-3.0</td>
+          <td class="src">①储物体验转向（懂车帝八大人群）②储物实测③床车装备收纳</td></tr>
+        <tr><td><b>P3 放平与床车（4%）</b></td><td class="num">4→4</td>
+          <td>纯平实锤=5.0｜1770L有落差=3.8｜无纯平验证=3.0</td>
+          <td class="src">①空间体验导向②车主实锤优先③<b>画像床车刚需——项内最高</b></td></tr>
+        <tr><td><b>P4 座椅布局（2%）</b></td><td class="num">2→2</td>
+          <td>145°电动零压=4.4｜常规=2.5-3.5</td>
+          <td class="src">①座椅功能75.2%延伸②CCRT乘坐③长途躺平</td></tr>
+        <tr><td class="dim-cell" rowspan="3">F 舒适做工<br>10%→<b>8%</b></td>
+          <td><b>F1 座椅舒适（3%）</b></td><td class="num">4→3</td>
+          <td>全车通风加热按摩=4.2｜前排加热=3.0-3.2｜无=1.8-2.0</td>
+          <td class="src">①座椅75.2%红线项②团标模块③冬季通勤+露营</td></tr>
+        <tr><td><b>F2 音响氛围（2.5%）</b></td><td class="num">3→2.5</td>
+          <td>20扬=4.0｜14扬杜比=3.4｜8-9扬=2.6-2.8</td>
+          <td class="src">①音响67.4%②官方传播核心③无音响执念</td></tr>
+        <tr><td><b>F3 做工用料口碑（2.5%）</b></td><td class="num">3→2.5</td>
+          <td>NPS第一=4.6｜无实锤=3.5△｜硬塑料+投诉=2.0-2.8</td>
+          <td class="src">①内饰环保79.7%红线②CCRT感知质量25%③<b>画像V1做工否决线联动</b></td></tr>
+      </table>
+      <div class="adv blue"><b>公式不变：</b>维度分 = Σ(项分×项权重)÷维度权重；v3.1当量 = Σ(维度分×维度权重)÷100；密度 = 当量 ÷ P0官方价 × K总。K条款沿用：A06双版 K1a×0.90（城市NOA期货289宗投诉）、MG4 K1b×0.95（车机卡顿+异味）、萤火虫×0.98（召回686辆低烈度）、Q06 NOA期货预警挂账未罚。因项级结构重构，<b>维度分与v3.0不可直减，跨版本比较只看密度与排名</b>。</div>
+    </div>
+  </section>
+
+  <!-- ================= 3 新增项证据 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <h2>新增五项的打分证据底座（A线 × B线交叉核实）</h2>
+      <div class="sub">缺证据不赋分 · 实锤优先 · 推定标△</div>
+    </div>
+    <div class="card">
+      <table>
+        <tr><th style="width:130px">新增项</th><th>逐车证据与得分要点</th></tr>
+        <tr><td class="dim-cell">C2 800V平台</td>
+          <td><b>5.0档</b>：领克20（SEA2全系800V+6C，460kW，10-80%约12分钟）、A06（SDA全系800V SiC+6C，30-80%约9分钟）、Q06纯电（800V SiC+6C，9分钟成绩依赖高压桩）；<b>4.4档</b>：全新Lafa5 800V版（3C，210kW，16分钟）——<b>但本榜评的515 Max为现款400V，按1.5计</b>；<b>2.2档</b>：萤火虫（400V+换电体系对冲）；<b>2.4档</b>：MG4X（400V+3C，16分钟）；<b>3.0△</b>：i60 520版（官方未按版本标注电压，520版充电表现偏400V级，长续航版宣传800V）；<b>1.5档</b>：星愿/MG4/海豚（e平台3.0/星云架构400V级）。</td></tr>
+        <tr><td class="dim-cell">C3 电驱集成度</td>
+          <td><b>5.0</b>：领克20（行业首创16合1碳化硅油冷，综合效率93.8%，电驱减重15%）；<b>4.0</b>：海豚（八合一89%）、A06双版（后驱三电集成+SiC）、Q06（太行分布式）；<b>3.5</b>：萤火虫（自研四代六合一，CLTC效率90%）；<b>3.4</b>：星愿（e平台3.0八合一技术体系，官方未单独标注）；<b>3.2</b>：MG4/Lafa5（六合一）；<b>2.8</b>：MG4X/i60（后驱/锐湃单机标注口径）。</td></tr>
+        <tr><td class="dim-cell">C4 实测能耗</td>
+          <td><b>3.8</b>：星愿（懂车帝极寒达成率41%为低价组第一梯队+常温城区84.5%+最省电口碑，硬数据最全）；<b>3.4</b>：MG4（官方-7℃热车75%/冷车65%+车主66%，候选池唯一官方低温双口径）；<b>3.2</b>：海豚（-10℃达成率63.1%，标配热泵为10万级温控较优）；<b>3.1△</b>：A06双版（CLTC 11.3全场最低之一但无冬测）；<b>3.0△</b>：领克20（CLTC 12.1）/Q06（12.8）/i60（12.0）/MG4X（无冬测）；<b>2.8</b>：萤火虫（车主冬季约7折+高速短板实锤）；<b>2.6</b>：Lafa5（车主高速110km/h巡航15-16kWh、约7折）。<b>证据溢价规则</b>：有硬数据按数据打分（可能低于3.0也可能高于），无数据一律3.0△——既不冤枉也不虚美。</td></tr>
+        <tr><td class="dim-cell">D2 簇下质量<br>（簧下）</td>
+          <td><b>5.0唯二</b>：A06双版+Q06（全铝前双叉臂+后五连杆，摆臂/羊角铝合金实锤，43-46处软连接）；<b>3.8</b>：Lafa5（全系19寸运动铝合金轮毂实锤+FSD）、萤火虫（18寸铝合金全系标配实锤）；<b>3.5</b>：领克20（18寸铝圈行业惯例但官方未明示材质，标△）、MG4X（铝圈+多连杆）；<b>3.0△</b>：星愿410中配（310乘风版起铝合金，中配推定铝圈）；<b>2.5</b>：MG4智趣（铝圈+扭力梁非独立）；<b>2.0</b>：海豚（入门活力版钢圈+装饰罩实锤，钢摆臂）；<b>1.8</b>：钢圈+装饰罩锚点。局限：簧下绝对值全行业不公开，全部为代理指标推断。</td></tr>
+        <tr><td class="dim-cell">C7 轻量化</td>
+          <td><b>4.2</b>：星愿（1215kg候选池最轻实锤）、MG4（1415-1500kg+CTB电池车身一体化）、海豚（1410kg起）；<b>4.0</b>：萤火虫（1492kg小车+全铝田字格电池框）；<b>3.4</b>：Lafa5（CTC2.0 Plus+1630-1715kg）；<b>3.2</b>：MG4X（1640-1755kg）；<b>3.0</b>：A06双版（1840kg+全铝悬架部分对冲）；<b>2.8</b>：领克20（1815-1905kg同级中规）、i60（1800-1910kg）；<b>2.4</b>：Q06（1925-2020kg候选池最重）。<b>已核实：全部10款均无一体压铸</b>——该项上限自然封顶，轻量化差距全部来自整备质量与结构集成（CTB/CTC/悬架铝化）。注意跨级公平性：该项天然利好小车、SUV结构性吃亏，见局限声明⑤。</td></tr>
+        <tr><td class="dim-cell">S2 AEB + A1 基础辅助</td>
+          <td><b>A1满分档（5.0）</b>：领克20（全系千里浩瀚H5含领航+自动变道）、萤火虫（全系全速ACC+并线辅助+开门预警）、A06激光版；<b>4.8</b>：Q06（基础方案ACC/车道保持/并线辅助全标配）；<b>4.6</b>：i60（ACC+LCC+盲区监测标配）；<b>4.2</b>：MG4智趣/Lafa5（ACC/LCC标配，Lafa5入门ALC待核）；<b>3.5⚠️</b>：A06舒享（ACC+AEB✅但<b>并线辅助未见标注</b>）；<b>1.8❌</b>：海豚活力（ACC/并线未见标注）；<b>1.5❌</b>：星愿中配（无ACC实锤）。<b>S2 AEB</b>：Q06 4.2（昼135/夜110+AES，宣传口径最高）、领克20 4.4（全系含自动紧急避让+误加速抑制）、A06双版3.7-4.0（昼120/夜90）、i60 4.1（AEB+ELKA）、萤火虫4.0（标配+中保研G+）、Lafa5 3.5、MG4X/MG4 3.2-3.3、星愿2.5△（未标注）、海豚2.8△（需实车确认）。<b>所有刹停口径均为厂商宣传值</b>，懂车帝×CCTV大考背景（130km/h静止车仅5款通过）已作折价处理。</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 4 评分矩阵 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <h2>全量重估：11款主力车 v3.1 评分矩阵</h2>
+      <div class="sub">8维度分 · 当量 · 密度 · R指数（P0口径 · K修正后）</div>
+    </div>
+    <div class="card">
+      <table>
+        <tr>
+          <th style="width:150px">车型（P0）</th>
+          <th class="num">S 安全<br>19%</th><th class="num">D 驾控<br>19%</th><th class="num">A 智驾<br>8%</th>
+          <th class="num">C 三电<br>27%</th><th class="num">T 座舱<br>8%</th><th class="num">P 空间<br>11%</th><th class="num">F 舒适<br>8%</th>
+          <th class="num">v3.1当量</th><th class="num">纸面密度</th><th class="num">修正后</th><th class="num">R</th>
+        </tr>
+        <tr class="spec"><td><b>星愿 410km中配</b> △<br><small>7.58万推定 · B级证据 · ⚠️无ACC</small></td>
+          <td class="num">2.65</td><td class="num">2.72</td><td class="num">1.29</td><td class="num">2.91</td><td class="num">2.99</td><td class="num">2.76</td><td class="num">2.11</td>
+          <td class="num">2.62</td><td class="num">0.346</td><td class="num"><b>0.346△</b></td><td class="num">1.28</td></tr>
+        <tr class="crown"><td><b>👑 领克20 545Pro</b><br><small>11.88万限时 · A级有效王座</small></td>
+          <td class="num"><b>4.39</b></td><td class="num"><b>4.09</b></td><td class="num"><b>4.79</b></td><td class="num"><b>3.90</b></td><td class="num"><b>4.15</b></td><td class="num">3.45</td><td class="num">3.11</td>
+          <td class="num"><b>4.01</b></td><td class="num">0.337</td><td class="num"><b>0.337</b></td><td class="num">1.25</td></tr>
+        <tr><td><b>Lafa5 515 Max</b><br><small>9.78万指导 · ⏳清库行</small></td>
+          <td class="num">3.53</td><td class="num">3.62</td><td class="num">3.65</td><td class="num">2.71</td><td class="num"><b>3.95</b></td><td class="num">3.04</td><td class="num">3.22</td>
+          <td class="num">3.29</td><td class="num">0.336</td><td class="num"><b>0.336</b></td><td class="num">1.25</td></tr>
+        <tr class="up"><td><b>MG4 437智趣</b><br><small>8.98万指导 · K1b×0.95</small></td>
+          <td class="num">3.34</td><td class="num">2.25</td><td class="num"><b>3.67</b></td><td class="num">2.82</td><td class="num">2.99</td><td class="num">3.05</td><td class="num">2.59</td>
+          <td class="num">2.90</td><td class="num">0.323</td><td class="num"><b>0.307</b></td><td class="num">1.14</td></tr>
+        <tr><td><b>MG4X 610智享</b><br><small>10.98万官方限时</small></td>
+          <td class="num">3.34</td><td class="num"><b>3.55</b></td><td class="num">3.67</td><td class="num">3.46</td><td class="num">3.06</td><td class="num">3.09</td><td class="num">2.99</td>
+          <td class="num">3.36</td><td class="num">0.306</td><td class="num"><b>0.306</b></td><td class="num">1.13</td></tr>
+        <tr><td><b>启源A06 630舒享</b><br><small>11.69万权益 · K1a×0.90</small></td>
+          <td class="num">3.72</td><td class="num"><b>4.27</b></td><td class="num">2.80</td><td class="num"><b>4.13</b></td><td class="num"><b>3.95</b></td><td class="num"><b>4.13</b></td><td class="num">2.50</td>
+          <td class="num"><b>3.83</b></td><td class="num">0.327</td><td class="num"><b>0.295</b></td><td class="num">1.09</td></tr>
+        <tr class="down"><td><b>AION i60 520宁德激光</b><br><small>11.88万限时焕新</small></td>
+          <td class="num"><b>4.01</b></td><td class="num">2.92</td><td class="num"><b>4.45</b></td><td class="num">3.19</td><td class="num">3.20</td><td class="num">3.23</td><td class="num">3.12</td>
+          <td class="num">3.40</td><td class="num">0.286</td><td class="num"><b>0.286</b></td><td class="num">1.06</td></tr>
+        <tr><td><b>萤火虫 420自在</b><br><small>11.98万指导 · ×0.98</small></td>
+          <td class="num"><b>4.33</b></td><td class="num">3.39</td><td class="num"><b>4.12</b></td><td class="num">2.82</td><td class="num">3.22</td><td class="num">2.91</td><td class="num"><b>3.62</b></td>
+          <td class="num">3.43</td><td class="num">0.286</td><td class="num"><b>0.280</b></td><td class="num">1.04</td></tr>
+        <tr><td><b>启源Q06 602智享</b><br><small>14.59万权益 · NOA预警挂账</small></td>
+          <td class="num"><b>4.09</b></td><td class="num"><b>4.37</b></td><td class="num"><b>4.21</b></td><td class="num"><b>3.82</b></td><td class="num"><b>3.86</b></td><td class="num"><b>4.69</b></td><td class="num">3.17</td>
+          <td class="num"><b>4.06</b></td><td class="num">0.278</td><td class="num"><b>0.278</b></td><td class="num">1.03</td></tr>
+        <tr class="down"><td><b>启源A06 630激光耀享</b><br><small>13.69万权益 · K1a×0.90</small></td>
+          <td class="num">3.84</td><td class="num"><b>4.27</b></td><td class="num">4.16</td><td class="num"><b>4.13</b></td><td class="num"><b>3.95</b></td><td class="num"><b>4.38</b></td><td class="num"><b>3.70</b></td>
+          <td class="num"><b>4.08</b></td><td class="num">0.298</td><td class="num"><b>0.268</b></td><td class="num">0.99</td></tr>
+        <tr class="down"><td><b>海豚 420活力</b><br><small>9.98万指导 · ⚠️无ACC</small></td>
+          <td class="num">3.28</td><td class="num">2.05</td><td class="num">2.08</td><td class="num">2.77</td><td class="num">2.99</td><td class="num">2.85</td><td class="num">2.49</td>
+          <td class="num">2.68</td><td class="num">0.268</td><td class="num"><b>0.268</b></td><td class="num">0.99</td></tr>
+      </table>
+      <div class="adv"><b>关键打分主线速览（每车一条）：</b><br>
+      ① <b>星愿△</b>：最轻1215kg（C7=4.2）+能耗硬数据（C4=3.8）+宁德电芯+7.58万低价分母=数字密度王；但 S2=2.5△（AEB未标注）、A1=1.5（无ACC）、F3=2.0（硬塑料）三处实锤压顶——<b>B级推定+维护组硬门槛不过，只作参考行</b>。<br>
+      ② <b>领克20</b>：唯一「新增项全能手」——800V 5.0+16合1 5.0+AEB全系4.4+ACC并线5.0；短板显形：轻量化2.8（1815kg同级中规）+能耗无实测3.0△+簧下3.5△（铝圈材质官方未明示）。<br>
+      ③ <b>Lafa5</b>：全系19寸铝圈实锤D2=3.8加分；但本榜评的515 Max是400V现款（C2=1.5、C4=2.6车主高速7折）——全新800V版（今日车展上市，10.58-13.18万）C维将大幅改善，<b>留待下一轮以新分母入模</b>。<br>
+      ④ <b>MG4</b>：智驾基础项重定义最大受益者（A1=4.2在8%新权重下重新计价）+1415kg CTB轻量化4.2+-7℃ 65-75%官方双口径——但扭力梁D1=1.5与钢圈入门款历史包袱仍在。<br>
+      ⑤ <b>MG4X</b>：6.6kW外放电全场唯一5.0（C6）+宁德610km；400V+3C（C2=2.4）与无冬测（C4=3.0△）拖后。<br>
+      ⑥ <b>A06舒享</b>：新增项三重红利——800V 5.0+宁德全系4.3+全铝摆臂D2=5.0，C维4.13/D维4.27双料前列；A1=3.5（并线辅助未见标注⚠️）+K1a×0.90封住上限。<br>
+      ⑦ <b>i60</b>：智驾王A=4.45在8%封顶下更无处兑现；520版电压口径△（C2=3.0）与前驱D=2.92双拖——↓3位。<br>
+      ⑧ <b>萤火虫</b>：A1=5.0+S4.33+AEB4.0在智驾重定义中反而受益；但簧下3.8（铝圈实锤无铝摆臂）+能耗2.8（冬季7折）+400V换电2.2+欣旺达2.5四项新增口径全部落在其弱侧。<br>
+      ⑨ <b>Q06</b>：当量4.06全场第二高+D2=5.0+D=4.37全场驾控王+AEB宣传口径王（S2=4.2）；14.59万最大分母+602版中创新航混装口径（C1×0.85）压密度——<b>床车线内部仍第一（P4.69）</b>。<br>
+      ⑩ <b>A06激光耀享</b>：当量4.08全场最高≠密度高——13.69万分母+K1a×0.90；A2=2.8（城区NOA期货在新口径下再打折）。<br>
+      ⑪ <b>海豚</b>：S3刀片4.2+八合一4.0+1410kg轻量化4.2三亮点；但活力版无ACC（A1=1.8❌维护组硬门槛不过）+钢圈D2=2.0+400V慢充——三项新增口径全踩。</div>
+    </div>
+  </section>
+
+  <!-- ================= 5 新旧对比 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">5</div>
+      <h2>新旧口径对比：排名变化与四大结构性效应</h2>
+      <div class="sub">11款同池对照 · 变化全部可归因到本轮四条指令</div>
+    </div>
+    <div class="card">
+      <table>
+        <tr>
+          <th style="width:155px">车型</th><th class="num">v3.0修正后</th><th class="num">旧位次</th>
+          <th class="num">v3.1修正后</th><th class="num">新位次</th><th class="num">变动</th><th>变化主因</th>
+        </tr>
+        <tr class="spec"><td><b>星愿 410km中配</b> △</td><td class="num">0.322△</td><td class="num">3</td>
+          <td class="num"><b>0.346△</b></td><td class="num">1△</td><td class="num"><b class="num">↑2（参考行）</b></td>
+          <td>最轻1215kg（C7）+能耗硬数据溢价（C4=3.8）+智驾压缩利好低分车+7.58万分母——<b>但B级推定+无ACC不达维护组硬门槛，为「数字王」非「可买王」</b></td></tr>
+        <tr class="crown"><td><b>👑 领克20 545Pro</b></td><td class="num">0.345</td><td class="num">1</td>
+          <td class="num"><b>0.337</b></td><td class="num">2</td><td class="num"><span class="pill pill-win">A级有效王座</span></td>
+          <td>−0.008：轻量化2.8+能耗无实测△+簧下材质未明示三处新增口径稀释；但800V5.0/16合15.0/AEB4.4四冠在手——<b>三强差0.009并列级，且是唯一无⚠️标的前排</b></td></tr>
+        <tr class="down"><td><b>Lafa5 515 Max</b> ⏳</td><td class="num">0.344</td><td class="num">2</td>
+          <td class="num"><b>0.336</b></td><td class="num">3</td><td class="num"><b class="num">↓1 · 并列级</b></td>
+          <td>本榜评的400V现款在800V口径下吃亏（C2=1.5）+车主高速7折（C4=2.6）；铝圈实锤D2=3.8对冲——清库行性质未变，全新800V版待下轮</td></tr>
+        <tr class="up"><td><b>MG4 437智趣</b></td><td class="num">0.280</td><td class="num">7</td>
+          <td class="num"><b>0.307</b></td><td class="num">4</td><td class="num"><b class="num">↑3 · 全场最大涨幅</b></td>
+          <td>+0.027：智驾基础项重定义（A1=4.2重计价）+轻量化4.2（CTB）+低温官方双口径3.4+低价放大器；扭力梁仍拖D=2.25</td></tr>
+        <tr><td><b>MG4X 610智享</b></td><td class="num">0.296</td><td class="num">5</td>
+          <td class="num"><b>0.306</b></td><td class="num">5</td><td class="num"><span class="pill pill-win">位平 · 值升</span></td>
+          <td>+0.010：宁德610km+6.6kW顶格C6+后驱多连杆D=3.55；400V口径拖C2=2.4</td></tr>
+        <tr class="up"><td><b>启源A06 630舒享</b></td><td class="num">0.283</td><td class="num">6</td>
+          <td class="num"><b>0.295</b></td><td class="num">6</td><td class="num"><span class="pill pill-win">位平 · 值升+0.012</span></td>
+          <td>新增项三重红利（800V+宁德+全铝摆臂D2=5.0）：纸面0.314→0.327；K1a×0.90仍封顶——<b>并线辅助待核实是它冲前排的最后障碍</b></td></tr>
+        <tr class="down"><td><b>AION i60 520宁德激光</b></td><td class="num">0.298</td><td class="num">4</td>
+          <td class="num"><b>0.286</b></td><td class="num">7</td><td class="num"><b class="num">↓3</b></td>
+          <td>智驾王4.45在8%封顶下再度缩水；520版电压口径△（C2=3.0）+无冬测△+前驱2.92——新增口径几乎全落在弱侧</td></tr>
+        <tr><td><b>萤火虫 420自在</b></td><td class="num">0.278</td><td class="num">8</td>
+          <td class="num"><b>0.280</b></td><td class="num">8</td><td class="num"><span class="pill pill-out">位平 · 微升</span></td>
+          <td>智驾重定义反而受益（A1=5.0全系齐配+AEB4.0）；但簧下/能耗/800V/电池供应商四项新增口径全落弱侧——+0.002守住</td></tr>
+        <tr><td><b>启源Q06 602智享</b></td><td class="num">0.277</td><td class="num">9</td>
+          <td class="num"><b>0.278</b></td><td class="num">9</td><td class="num"><span class="pill pill-out">位平 · 值升</span></td>
+          <td>当量4.06全场第二+D2=5.0+AEB口径王S2=4.2+驾控王4.37；最大分母+中创混装口径压密度——<b>床车线内部仍第一</b></td></tr>
+        <tr><td><b>启源A06 630激光耀享</b></td><td class="num">0.271</td><td class="num">10</td>
+          <td class="num"><b>0.268</b></td><td class="num">10</td><td class="num"><span class="pill pill-out">位平 · 微降</span></td>
+          <td>当量4.08全场最高但13.69万分母+K1a——城区NOA合并压缩至A2=2.8后，+1万买期货的结构更不划算</td></tr>
+        <tr class="down"><td><b>海豚 420活力</b></td><td class="num">0.261</td><td class="num">11</td>
+          <td class="num"><b>0.268</b></td><td class="num">11</td><td class="num"><span class="pill pill-warn">值升+0.007 · 门槛红线</span></td>
+          <td>刀片S3+八合一C3+1410kg C7三处新增口径受益；但活力版无ACC——<b>维护组硬门槛不过，密度再升也不能进推荐席</b></td></tr>
+      </table>
+      <div class="chart">
+        <div class="legend">
+          <span><span class="dot" style="background:#4a83b5"></span>v3.1修正后密度</span>
+          <span><span class="dot" style="background:#0f1c33;border-radius:0;width:2px;height:14px;"></span>v3.0位置（虚线）</span>
+        </div>
+        <div class="ch-row"><div class="ch-label">1 星愿 410km中配△<small>7.58万 · B级推定 · ⚠️无ACC</small></div><div class="ch-track"><div class="ch-fill f-teal" style="width:100%">0.346△</div><div class="ch-old" style="left:93.1%"></div></div><div class="ch-score">旧0.322 → 0.346△<small>R1.28 · 数字王（参考行）</small></div></div>
+        <div class="ch-row"><div class="ch-label">2 领克20 545Pro<small>11.88万 · A级有效王座</small></div><div class="ch-track"><div class="ch-fill f-orange" style="width:97.4%">0.337</div><div class="ch-old" style="left:99.7%"></div></div><div class="ch-score">旧0.345 → 0.337<small>R1.25 · 三强并列级</small></div></div>
+        <div class="ch-row"><div class="ch-label">3 Lafa5 515 Max<small>9.78万 · ⏳清库行</small></div><div class="ch-track"><div class="ch-fill f-orange" style="width:97.1%">0.336</div><div class="ch-old" style="left:99.4%"></div></div><div class="ch-score">旧0.344 → 0.336<small>R1.25 · 400V口径吃亏</small></div></div>
+        <div class="ch-row"><div class="ch-label">4 MG4 437智趣<small>8.98万 · K1b</small></div><div class="ch-track"><div class="ch-fill f-gold" style="width:88.7%">0.307</div><div class="ch-old" style="left:80.9%"></div></div><div class="ch-score">旧0.280 → 0.307<small>R1.14 · ↑3位最大涨幅</small></div></div>
+        <div class="ch-row"><div class="ch-label">5 MG4X 610智享<small>10.98万限时</small></div><div class="ch-track"><div class="ch-fill f-gold" style="width:88.4%">0.306</div><div class="ch-old" style="left:85.5%"></div></div><div class="ch-score">旧0.296 → 0.306<small>R1.13 · 位平值升</small></div></div>
+        <div class="ch-row"><div class="ch-label">6 启源A06 630舒享<small>11.69万 · K1a</small></div><div class="ch-track"><div class="ch-fill f-blue" style="width:85.3%">0.295</div><div class="ch-old" style="left:81.8%"></div></div><div class="ch-score">旧0.283 → 0.295<small>R1.09 · 三重红利</small></div></div>
+        <div class="ch-row"><div class="ch-label">7 AION i60 520宁德激光<small>11.88万限时</small></div><div class="ch-track"><div class="ch-fill f-blue" style="width:82.7%">0.286</div><div class="ch-old" style="left:86.1%"></div></div><div class="ch-score">旧0.298 → 0.286<small>R1.06 · ↓3位</small></div></div>
+        <div class="ch-row"><div class="ch-label">8 萤火虫 420自在<small>11.98万 · ×0.98</small></div><div class="ch-track"><div class="ch-fill f-grey" style="width:80.9%">0.280</div><div class="ch-old" style="left:80.3%"></div></div><div class="ch-score">旧0.278 → 0.280<small>R1.04 · 位平微升</small></div></div>
+        <div class="ch-row"><div class="ch-label">9 启源Q06 602智享<small>14.59万 · 空间王</small></div><div class="ch-track"><div class="ch-fill f-grey" style="width:80.3%">0.278</div><div class="ch-old" style="left:80.1%"></div></div><div class="ch-score">旧0.277 → 0.278<small>R1.03 · 床车线第一</small></div></div>
+        <div class="ch-row"><div class="ch-label">10 A06 630激光耀享<small>13.69万 · K1a</small></div><div class="ch-track"><div class="ch-fill f-grey" style="width:77.5%">0.268</div><div class="ch-old" style="left:78.3%"></div></div><div class="ch-score">旧0.271 → 0.268<small>R0.99 · 期货再折</small></div></div>
+        <div class="ch-row"><div class="ch-label">11 海豚 420活力<small>9.98万 · ⚠️无ACC</small></div><div class="ch-track"><div class="ch-fill f-grey" style="width:77.5%">0.268</div><div class="ch-old" style="left:75.4%"></div></div><div class="ch-score">旧0.261 → 0.268<small>R0.99 · 门槛红线</small></div></div>
+      </div>
+      <div class="grid2" style="margin-top:14px">
+        <div class="dcard a">
+          <h4>⚡ 效应一：800V阵营显形（三电19%→27%）</h4>
+          <div class="why">三电成为第一大维度后，C维分层清晰：<b>800V+高集成阵营 3.8-4.1</b>（领克20 3.90 / A06 4.13 / Q06 3.82）vs <b>400V阵营 2.7-2.8</b>（Lafa5 2.71 / MG4 2.82 / 海豚 2.77 / 萤火虫 2.82）——差距约1.2分，是v3.0同口径对比的2倍。A06舒享与MG4是本效应最大受益者，萤火虫与Lafa5现款是最大承压者。</div>
+        </div>
+        <div class="dcard z">
+          <h4>🔩 效应二：簧下质量首度计价（D2=3%）</h4>
+          <div class="why">长安系双车（A06/Q06）拿到全场唯二的<b>D2=5.0顶格</b>（全铝双叉臂摆臂实锤），兑现维护组「簧下一公斤顶簧上十公斤」的工程直觉；「钢圈坑」三款入门车（MG4随心/海豚活力/星愿向往）第一次留下数字痕迹（D2=1.8-2.0）。领克20因铝圈材质官方未明示只能记3.5△——<b>证据纪律：推定不顶格</b>。</div>
+        </div>
+        <div class="dcard b">
+          <h4>🚗 效应三：智驾二度挤出+基础项重定义（12%→8%）</h4>
+          <div class="why">智驾权重再砍三分之一后：<b>i60 ↓3位</b>（智驾王4.45无处兑现）、A06激光再折（A2期货2.8）；反向地，<b>「基础三件套齐全」的车获得重新计价</b>——萤火虫A维升至4.12（全系ACC+并线+AEB齐配）、MG4智趣↑3位。智驾维度的价值结构从「算力军备」彻底转向「实用底线」。</div>
+        </div>
+        <div class="dcard r">
+          <h4>🚪 效应四：硬门槛红线与证据溢价</h4>
+          <div class="why">维护组「高速ACC＋并线辅助」最低门槛第一次执行：<b>星愿中配（无ACC）与海豚活力（ACC/并线未见）虽密度排前/中，但被红线剔除推荐席</b>；A06舒享因并线辅助待核实挂⚠️半达标。同时「实测能耗」项引入证据溢价——有冬测硬数据者按数据计分、无数据一律3.0△，<b>不冤枉不虚美</b>。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6 供应商与门槛专项 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">6</div>
+      <h2>专项口径：电池供应商四档 &amp; 智驾硬门槛过滤</h2>
+      <div class="sub">维护组第④条与第②条的执行细则</div>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--navy);margin-bottom:8px">口径一：电池供应商四档处理（C1项内执行）</h4>
+      <table>
+        <tr><th style="width:150px">档位</th><th style="width:300px">覆盖车型（A线核实）</th><th>计分口径</th></tr>
+        <tr><td><b>① 宁德时代明确</b></td><td>启源A06 2027全系（时代长安合资）、星愿全系、MG4X 610版、萤火虫60kWh版（宁德麒麟）、i60 530宁德版/增程版</td><td>C1满额计入——本榜受评车型中A06双版=4.3、MG4X=3.8、星愿=2.9（容量小按续航档）</td></tr>
+        <tr><td><b>② 一线自研体系</b></td><td>领克20（神盾金砖，衢州极电/威睿）、海豚（弗迪刀片）</td><td><b>不罚不奖</b>：自研体系有完整安全披露与规模验证，按续航/技术正常打分，但不享宁德加成；刀片的结构安全已在S3计价（海豚4.2）</td></tr>
+        <tr><td><b>③ 混装风险</b></td><td><b>Lafa5</b>（宁德/中创/国轩/正力四家并行，凌骁CTC统一封装）、<b>Q06</b>（602版中创新航/700版宁德，官方不按批次锁定）</td><td>C1×0.85折价+<b>「提车核铭牌」强制提示</b>；介意电芯品牌者需查实车合格证——本榜Q06按602版中创口径计3.2、Lafa5按混供计2.8</td></tr>
+        <tr><td><b>④ 单供二线</b></td><td>萤火虫42kWh（欣旺达LFP，134.1Wh/kg）、MG4（清陶半固态/官网未标注供应商）</td><td>按证据打折：萤火虫42kWh=2.5（半固态低温优势已在C4侧体现）；MG4=2.5△（供应商未标注）</td></tr>
+      </table>
+      <h4 style="color:var(--navy);margin:14px 0 8px">口径二：智驾硬门槛过滤结果（高速ACC＋并线辅助为最低要求）</h4>
+      <table>
+        <tr><th style="width:150px">判定</th><th>车型与明细</th></tr>
+        <tr><td><span class="pill pill-win">✅ 达标（8款）</span></td>
+          <td>领克20（全系领航+自动变道）｜萤火虫（全系全速ACC+并线辅助）｜Q06（基础方案三件套全标配）｜i60（ACC+盲区监测）｜A06激光版｜MG4智趣（ACC+自主变道，需+1.5万上智趣版）｜Lafa5（ACC/LCC标配，入门ALC待核）｜MG4X智享</td></tr>
+        <tr><td><span class="pill pill-warn">⚠️ 半达标（1款）</span></td>
+          <td><b>A06舒享</b>：ACC✅ AEB✅ 但<b>并线辅助未见官方标注</b>——到店核实前按3.5计，若核实标配则C榜位次还能再上</td></tr>
+        <tr><td><span class="pill pill-risk">❌ 不达标（2款）</span></td>
+          <td><b>星愿中配</b>（入门向往版无ACC实锤，中配亦未见）｜<b>海豚活力</b>（并线辅助未见、AEB需确认）——<b>密度再高也不进推荐席</b>；MG4若买从容版（入门主销）同样不达标，此为其隐藏门槛成本</td></tr>
+      </table>
+      <div class="adv warn"><b>对用户画像的落点：</b>过滤后「达标+A级证据+可买」三条件同时满足的前排只剩<b>领克20（0.337）与MG4X（0.306）/A06舒享（0.295）/Lafa5清库（0.336）</b>。床车线结论不变：Q06仍是床车最优解（P4.69顶格+D2=5.0+800V+AEB口径王，唯一代价是核铭牌）。萤火虫在智驾重定义中价值回升（全系三件套齐配+安全4.33），但簧下/能耗/400V三处新增口径确认了它「玩车侧线」而非「全能主力」的定位。</div>
+    </div>
+  </section>
+
+  <!-- ================= 7 合理性自检 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">7</div>
+      <h2>合理性自检：敏感性 · 一致性 · 局限声明</h2>
+      <div class="sub">把尺子放在台架上自检 · 三道工序</div>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--navy);margin-bottom:8px">工序一：敏感性检验（3项权重扰动 · 脚本重算）</h4>
+      <table>
+        <tr><th style="width:190px">扰动方案</th><th>模拟的问题</th><th class="num" style="width:150px">Top3（修正后密度）</th><th>结论</th></tr>
+        <tr><td><b>T1 智驾8%→11%</b>（A1+1.5/A2+1/A3+0.5；C4−1.5/C5−1/T3−0.5）</td><td>「如果智驾没那么不值钱呢？」</td>
+          <td class="num">星愿0.346 / 领克20 0.337 / Lafa5 0.336</td><td>Top3排序与分值几乎不动——智驾维在三强内部同向（领克/星愿A分高），<b>结论对智驾权重已不敏感</b>（v3.0时代的主要风险点在v3.1消失）</td></tr>
+        <tr><td><b>T2 安全19%→22%</b>（S2+3；C2−1.5/C3−1.5）</td><td>「如果AEB再升权呢？」——回应维护组安全直觉</td>
+          <td class="num">星愿0.346 / 领克20 0.337 / Lafa5 0.336</td><td>王座组不动；中段领克/Q06微升——AEB口径强者在T2下进一步巩固，<b>维护组如认为AEB应更重，可声明启用T2，结论不翻</b></td></tr>
+        <tr><td><b>T3 空间11%→14%</b>（P3+2/P1+1；C4−1.5/F2−1.5）</td><td>「维护组床车权重再拉高呢？」</td>
+          <td class="num">星愿0.343 / 领克20 0.335 / Lafa5 0.334</td><td>前排仍绞杀；Q06升至0.280逼近萤火虫——<b>空间是维护组个人化旋钮，床车线结论在T3下更稳</b></td></tr>
+      </table>
+      <div class="adv green"><b>稳健性总结：</b>三项扰动下前排Top3组成与排序零变化——v3.1的前排结论比v3.0更稳健（v3.0时代智驾+3pct即可翻案的风险点已被权重压缩消除）。三强差0.010以内属「并列级」，任何单一项打分误差（±0.3）都可能互换代位，因此报告以「数字王（B级参考）／有效王座（A级可买）／清库特例」三重定性呈现，而非单一排名。</div>
+      <h4 style="color:var(--navy);margin:14px 0 8px">工序二：跨模型一致性检验</h4>
+      <div class="grid2">
+        <div class="dcard g">
+          <h4>✅ 三项不翻案</h4>
+          <div class="why">①<b>床车线</b>：Q06空间王地位跨三版模型从未动摇（P4.85→4.69仍顶格）；②<b>出局逻辑</b>：K系数表（K1a/K1b/×0.98）全部沿用，期货智驾、口碑折扣处罚一致；③<b>底段</b>：海豚/活力版类「代步底子」车在四版模型中均为尾段——新增口径没有把结构差的车洗进前排。</div>
+        </div>
+        <div class="dcard r">
+          <h4>⚠️ 两处合理变化（附理由）</h4>
+          <div class="why">①<b>MG4 ↑3位</b>：不是MG4变好了，而是维护组重定义让「基础三件套」重新计价+轻量化/低温实料首次入模——全部有据；②<b>i60 ↓3位</b>：智驾王在8%封顶下价值兑现渠道收窄+520版电压口径存疑——两处变化方向与维护组指令完全一致，非模型故障。</div>
+        </div>
+      </div>
+      <h4 style="color:var(--navy);margin:14px 0 8px">工序三：模型局限声明（7条，阅读本报告前必读）</h4>
+      <blockquote>
+        <b>① 证据分级残留：</b>星愿为B级推定行（7.58万价格与部分配置为推定），其0.346△只作方向参考，<b>不与A级证据车硬比</b>；领克20入门轮毂材质、A06舒享并线辅助、海豚AEB三处官方未逐项明示，均已标△按保守值计。<br>
+        <b>② AEB全部为厂商宣传口径：</b>候选池新车均无懂车帝单车专项实测；懂车帝×CCTV大考背景（130km/h静止车仅5款通过）已作整体折价，但单车真实刹停能力未经验证。<br>
+        <b>③ 冬测数据时间性缺失：</b>领克20/A06/Q06/全新Lafa5/i60五款2026年新车无标准化冬测，C4按3.0△中性计——属时间性缺失非产品缺陷，<b>待懂车帝2026冬测放榜后应重估</b>，届时五款车可能上调或下调。<br>
+        <b>④ 簧下质量为代理指标：</b>簧下绝对值全行业不公开，D2全部由轮毂/摆臂材质推断；钢圈vs铝圈重量差为行业经验区间（约3-5kg/轮）。<br>
+        <b>⑤ 轻量化项的跨级公平性：</b>C7按同级相对整备质量计分，天然利好小车、SUV结构性吃亏（领克20/Q06为SUV）——跨级对比时该项应读作「同级轻量化水平」而非绝对值。<br>
+        <b>⑥ 价格口径时效：</b>P0含限时权益价（领克20 11.88万12-31截止、Q06 14.59万权益、i60限时焕新），过期密度即回落；Lafa5 515 Max为清库行，0.336按「清库尾期数字」阅读；全新800V Lafa5（今日上市）未入本轮，其C2/C3/C4将大幅改善，下轮应以新分母重估。<br>
+        <b>⑦ 密度只算「买到什么」：</b>持有成本（TCO）、品牌售后、做工实车验证（V1否决线）仍在画像尺与K系数层，密度高≠综合最优——最终决策仍需用户画像尺与实车复验双重把关。
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ================= 结论 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">8</div>
+      <h2>结论：v3.1 之后的候选池格局</h2>
+      <div class="sub">一条主榜 · 一条床车线 · 一条红线</div>
+    </div>
+    <div class="card">
+      <div class="grid3">
+        <div class="dcard a">
+          <h4>👑 主榜（有效可买）</h4>
+          <div class="why"><b>领克20 545Pro 0.337</b>——A级证据唯一前排+新增四冠（800V/16合1/AEB/ACC并线）；<b>MG4X 0.306 / A06舒享 0.295 / MG4智趣 0.307</b>为中段三强，其中A06舒享若到店核实并线辅助标配，将是最有上行动力的挑战者。</div>
+        </div>
+        <div class="dcard p">
+          <h4>🛏 床车线（画像刚需）</h4>
+          <div class="why"><b>Q06 仍是最优解且被本轮加固</b>：空间4.69顶格+全铝摆臂D2=5.0+800V 5.0+AEB宣传口径王+宁德700版可选——唯一动作项：<b>提车核铭牌</b>（602版中创/700版宁德）。A06舒享为其「轿车化备选」（1770L但10cm落差）。</div>
+        </div>
+        <div class="dcard r">
+          <h4>🚪 红线与参考</h4>
+          <div class="why"><b>红线出局</b>：星愿中配、海豚活力（无ACC/并线）；<b>参考行</b>：星愿0.346△（数字王不可买账）；<b>清库特例</b>：Lafa5 0.336；<b>待核上行</b>：A06舒享并线辅助。全新800V Lafa5与萤火虫60kWh宁德版留待下轮以新分母入模。</div>
+        </div>
+      </div>
+      <div class="adv teal" style="margin-top:14px"><b>给维护组的一句话：</b>你的四条直觉（800V/轻量化、簧下质量、AEB安全化、宁德加成）经三源证据交叉验证后全部成立并已入模——模型现在「看得见」底盘铝、看得见800V、看得见冬测、也看得见钢圈和期货智驾。重估后王座没有翻烙饼：<b>星愿拿了数字，领克20守住可买王座，Q06加固床车线，MG4被重定义扶正</b>。如需调整个人权重（空间→14%已预置T3口径，AEB→22%已预置T2口径），声明即可重算。</div>
+    </div>
+  </section>
+
+  <footer>
+    <b>报告说明：</b>本报告为配置密度模型 v3.1 版评估文件，是 v3.0《细分24项重构与全量重估评估报告》的第二轮校准升级。零新增检索——全部新证据取自项目协作中 A线《候选车型三电平台参数核实_证据线A（参数）.md》与 B线《证据线B（口碑与硬件）_候选池车型轮毂材质能耗实测智驾硬件核实清单.md》，权重依据承接 A线《消费者购车决策因素权威调研数据汇总_2025-2026》与 B线《权威车辆评测体系分维度权重构成》两份底稿，并叠加维护组2026-11-27 20:46/20:48两轮指令。24项权重合计100%经脚本验算；11款车重估结果由打分脚本输出（含3项敏感性测试）。<br>
+    <b>信息时点：</b>2026-11-07 ~ 2026-11-27（项目协作中归档口径）；价格均为P0官方指导价/官方限时权益价。本报告不构成购买建议，最终决策请结合实车复验与最新终端行情。
+  </footer>
+</div>
+</body>
+</html>

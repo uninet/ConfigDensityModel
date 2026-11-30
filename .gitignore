@@ -1,0 +1,28 @@
+# ── 内部协作痕迹（防御性忽略，防误提交）──
+*搜索员*
+*并行搜索员*
+*群主*
+*群内*
+*internal*
+profile-private.md
+
+# ── 私有画像与个人化配置 ──
+my-profile.yaml
+notes/
+drafts/
+inbox/
+
+# ── 原始大文件与临时产物 ──
+raw-screenshots/
+*.tmp
+*.bak
+*.log
+
+# ── 系统与开发环境 ──
+.DS_Store
+Thumbs.db
+__pycache__/
+.venv/
+node_modules/
+.idea/
+.vscode/

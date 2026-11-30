@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MG4 vs MG07 · 单位价格配置性价比终裁</title>
+<style>
+  :root{
+    --navy:#0f1c33; --navy2:#1a2b4a; --ink:#22303f; --muted:#6b7a8c;
+    --accent:#e8590c; --accent-soft:#fff1e8;
+    --red:#c62828; --red-soft:#fdeeee;
+    --green:#1e7a34; --green-soft:#e9f7ec;
+    --gold:#c9971c; --bg:#f4f6f9; --card:#ffffff; --line:#e4e9f0;
+    --mg4:#3b5e97; --mg4-soft:#eef3fa;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.7; font-size:14px;}
+  .wrap{max-width:1040px; margin:0 auto; padding:28px 20px 60px;}
+
+  .hero{background:linear-gradient(135deg,#0f1c33 0%,#1a2b4a 55%,#27406b 100%);
+    border-radius:16px; padding:42px 40px 36px; color:#fff; position:relative; overflow:hidden;
+    box-shadow:0 10px 30px rgba(15,28,51,.25);}
+  .hero::after{content:""; position:absolute; right:-80px; top:-80px; width:320px; height:320px;
+    border-radius:50%; background:radial-gradient(circle,rgba(232,89,12,.35),transparent 65%);}
+  .hero .tag{display:inline-block; font-size:12px; letter-spacing:3px; color:#ffb37e;
+    border:1px solid rgba(255,179,126,.45); padding:4px 14px; border-radius:20px; margin-bottom:14px;}
+  .hero h1{font-size:28px; font-weight:700; letter-spacing:.5px; margin-bottom:8px;}
+  .hero p{color:#c3cede; font-size:13.5px; max-width:780px;}
+  .verdict-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; position:relative; z-index:1;}
+  .verdict-badge{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16);
+    border-radius:12px; padding:12px 20px; text-align:center; min-width:128px;}
+  .verdict-badge b{display:block; font-size:22px; line-height:1.25;}
+  .verdict-badge span{font-size:11px; color:#9fb0c8; letter-spacing:1px;}
+  .hero .meta{margin-top:20px; display:flex; flex-wrap:wrap; gap:8px;}
+  .hero .meta span{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+    padding:4px 12px; border-radius:8px; font-size:11.5px; color:#c3cede;}
+
+  .tldr{display:grid; grid-template-columns:2.2fr 1fr 1fr; gap:12px; margin-top:16px;}
+  .tldr-card{border-radius:12px; padding:16px 18px; font-size:13px;}
+  .tldr-main{background:linear-gradient(135deg,#7a2e08,#e8590c); color:#fff;}
+  .tldr-main h3{font-size:16px; margin-bottom:6px;}
+  .tldr-card.side{background:var(--card); border:1px solid var(--line); box-shadow:0 2px 10px rgba(20,35,60,.05);}
+  .tldr-card.side h4{font-size:12px; color:var(--muted); letter-spacing:1px; margin-bottom:6px;}
+  .tldr-card.side b{font-size:14.5px; color:var(--navy);}
+
+  section{margin-top:34px;}
+  .sec-head{display:flex; align-items:center; gap:12px; margin-bottom:14px;}
+  .sec-num{width:32px; height:32px; border-radius:9px; background:var(--navy); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; flex-shrink:0;}
+  .sec-head h2{font-size:19px; color:var(--navy); letter-spacing:.5px;}
+  .sec-head .sub{font-size:12px; color:var(--muted); margin-left:auto; text-align:right;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; box-shadow:0 2px 10px rgba(20,35,60,.05);}
+  .card.tight{padding:0; overflow:hidden;}
+  .card h3{font-size:15px; color:var(--navy); margin-bottom:10px;}
+
+  table{width:100%; border-collapse:collapse; font-size:12.8px;}
+  th{background:var(--navy); color:#fff; font-weight:600; padding:8px 10px; text-align:left; font-size:11.8px; letter-spacing:.4px;}
+  td{padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tr:nth-child(even) td{background:#fafbfd;}
+  tr:last-child td{border-bottom:none;}
+  .num{font-weight:700; font-variant-numeric:tabular-nums;}
+  .th-mg07{background:#b45309;} .th-mg4{background:var(--mg4);} .th-ref{background:#8a6a10;}
+
+  .pill{display:inline-block; padding:2px 10px; border-radius:12px; font-size:11px; font-weight:700; white-space:nowrap;}
+  .pill-win{background:var(--green-soft); color:var(--green);}
+  .pill-lose{background:var(--red-soft); color:var(--red);}
+  .pill-even{background:#eef1f6; color:#5a6a7d;}
+  .pill-warn{background:#fff8e1; color:#a37200;}
+  .pill-star{background:var(--accent-soft); color:var(--accent);}
+  .pill-mg4{background:var(--mg4-soft); color:var(--mg4);}
+
+  .chart{display:flex; flex-direction:column; gap:8px;}
+  .ch-row{display:grid; grid-template-columns:230px 1fr 118px; align-items:center; gap:10px;}
+  .ch-label{font-size:12.5px; font-weight:600; color:var(--navy2); text-align:right;}
+  .ch-label small{display:block; font-weight:400; color:var(--muted); font-size:10px;}
+  .ch-track{height:22px; background:#eef1f6; border-radius:6px; overflow:hidden;}
+  .ch-fill{height:100%; border-radius:6px; display:flex; align-items:center; justify-content:flex-end; padding-right:8px;
+    color:#fff; font-size:10.5px; font-weight:700; min-width:40px;}
+  .ch-fill.mg07{background:linear-gradient(90deg,#b45309,#e8590c);}
+  .ch-fill.mg07-star{background:linear-gradient(90deg,#c2410c,#f97316);}
+  .ch-fill.mg4{background:linear-gradient(90deg,#2c4a7c,#3b5e97);}
+  .ch-fill.ref{background:linear-gradient(90deg,#8a6a10,#c9971c);}
+  .ch-score{font-size:13px; font-weight:700; color:var(--navy2); font-variant-numeric:tabular-nums;}
+  .ch-score small{display:block; font-size:10px; color:var(--muted); font-weight:400;}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .dcard{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; box-shadow:0 2px 8px rgba(20,35,60,.05);}
+  .dcard h4{font-size:13px; color:var(--navy); margin-bottom:6px;}
+  .dcard .winner{font-size:14px; font-weight:800; color:var(--accent);}
+  .dcard .why{font-size:11.8px; color:#4a5866; margin-top:4px;}
+  .dcard .foot{font-size:10.8px; color:var(--muted); margin-top:6px; border-top:1px dashed var(--line); padding-top:5px;}
+
+  .adv{border-left:4px solid var(--green); background:var(--green-soft); border-radius:0 10px 10px 0; padding:12px 16px; margin-top:10px; font-size:13px; color:#20512c;}
+  .adv b{color:var(--green);}
+  .adv.warn{border-color:var(--gold); background:#fffaef; color:#6e5514;}
+  .adv.warn b{color:#8a6a10;}
+  .adv.red{border-color:var(--red); background:var(--red-soft); color:#7a2222;}
+  .adv.red b{color:var(--red);}
+  .adv.blue{border-color:var(--mg4); background:var(--mg4-soft); color:#27406b;}
+  .adv.blue b{color:var(--mg4);}
+  ol.adv-list{margin:10px 0 0 20px; font-size:12.8px;}
+  ol.adv-list li{margin-bottom:8px;}
+  ul.adv-list{margin:8px 0 0 20px; font-size:12.8px;}
+  ul.adv-list li{margin-bottom:6px;}
+
+  blockquote{border-left:4px solid var(--accent); background:var(--accent-soft); padding:11px 16px; border-radius:0 10px 10px 0; font-size:12.8px; color:#7c4a1e; margin:14px 0;}
+  blockquote b{color:var(--accent);}
+
+  .legend{display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 4px; font-size:11px; color:var(--muted);}
+  .legend span{display:inline-flex; align-items:center; gap:5px;}
+  .dot{width:10px; height:10px; border-radius:3px; display:inline-block;}
+
+  .formula{background:#f6f8fb; border:1px dashed #c9d4e2; border-radius:10px; padding:12px 16px; font-size:12.5px; color:#3a4a5c; margin-top:10px;}
+  .formula b{color:var(--navy);}
+
+  footer{margin-top:44px; text-align:center; font-size:11.5px; color:#9aa7b5; border-top:1px solid var(--line); padding-top:16px;}
+  footer b{color:var(--navy2);}
+
+  @media (max-width:760px){
+    .tldr{grid-template-columns:1fr;}
+    .grid2{grid-template-columns:1fr;}
+    .ch-row{grid-template-columns:130px 1fr 92px;}
+    .hero{padding:30px 24px;}
+  }
+  @media print{ body{background:#fff;} .card,.dcard{box-shadow:none;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="tag">UNIT-PRICE VALUE VERDICT · MG4 vs MG 07</div>
+    <h1>MG4 vs MG07：单位价格配置性价比终裁</h1>
+    <p>核心算法：<b style="color:#ffb37e">每万元买到的配置</b>——把智驾硬件与NOA、车机芯片、V2L、电池/续航/充电平台、驱动与悬架、舒适配置六大维度逐项折算，对两车各自的「甜点版」与「价位咬合区」（MG4顶配 9.98万 vs MG07入门 10.59万）做配置密度对决；价格口径全部采用终端价；最后用口碑风险修正结论，并给出明确裁决与需求分流。</p>
+    <div class="verdict-row">
+      <div class="verdict-badge"><b>MG07 胜</b><span>单位价格配置性价比终裁</span></div>
+      <div class="verdict-badge"><b>0.371 vs 0.262</b><span>全场密度王 vs MG4密度王（当量/万元）</span></div>
+      <div class="verdict-badge"><b>差价 0.61万</b><span>咬合区：安芯版 9.98万 vs 混动舒享 10.59万</span></div>
+      <div class="verdict-badge"><b>MG4X 610自由</b><span>参照系 · 限时9.98万 · 画像真命中</span></div>
+    </div>
+    <div class="meta">
+      <span>📐 方法：六维配置当量模型（权重映射自 维护组 打分体系 D1/D2/D6/D7）</span>
+      <span>💰 价格口径：终端价（MG07=限时补贴价；MG4=2026-11 成都终端成交）</span>
+      <span>🗂 数据源：MG07产品档案 / MG4全版本配置价格清单 / 口碑情报清单（零新增检索）</span>
+      <span>📅 2026-11-08 · v1.0</span>
+    </div>
+  </div>
+
+  <!-- ================= TLDR ================= -->
+  <div class="tldr">
+    <div class="tldr-card tldr-main">
+      <h3>一句话终裁</h3>
+      「便宜」不等于「每万元买到更多」。按六维当量折算，<b>MG07 在 11.59万混动激光雷达版出现全场密度峰值（0.371当量/万元），是 MG4 全系密度王 437智趣版（0.262）的 1.4 倍</b>——激光雷达+城区NOA、8295P+5G+21扬声器、mCDC电磁悬架、多连杆、6.6kW放电、800V+5C 可选，这十件 MG4「永远给不了」的代际硬件，把 MG07 的每万元含金量整体抬高一档。MG4 的真实赢面只有两处：<b>10万内的预算唯一解身份</b>，以及「7.98万就给齐通风+按摩+记忆+全景天幕」的舒适件数密度。<b>在维护组「价位都可以接受」的前提下——MG07 是单位价格配置性价比更高的那台</b>；MG4 只在预算硬顶 ≤10万、或纯城市代步定位时反超。
+    </div>
+    <div class="tldr-card side">
+      <h4>全场密度峰值</h4>
+      <b>MG07 混动245激光雷达版 · 11.59万</b><br>
+      <span style="font-size:11.5px;color:var(--muted)">0.371当量/万元：11万级唯一「激光雷达插混」，综合1745km反向虚标</span>
+    </div>
+    <div class="tldr-card side">
+      <h4>风险修正后最大变量</h4>
+      <b>MG07 智驾R7宣传→R6交付（官方道歉）</b><br>
+      <span style="font-size:11.5px;color:var(--muted)">+镀银玻璃集体投诉+销售类投诉302条——技术优势需书面锁版本才作数</span>
+    </div>
+  </div>
+
+  <!-- ================= 1. 价格基准 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <h2>对比口径与价格基准（全部终端价）</h2>
+      <div class="sub">MG07 = 限时补贴价（-3000元，汽车之家 2026-10-27，未见更大优惠）<br>MG4 = 成都终端成交（2026-11-02，优惠 0.3-0.7万；北京安芯版低至 9.58万）</div>
+    </div>
+    <div class="card tight">
+      <table>
+        <tr><th style="width:210px" class="th-mg4">MG4（2026款改款，7档）</th><th style="width:90px">终端价</th><th style="width:60px"></th><th style="width:210px" class="th-mg07">MG07（2026款，7版）</th><th style="width:90px">终端价</th><th>定位备注</th></tr>
+        <tr><td>437 随心版</td><td class="num">6.58万</td><td></td><td>—</td><td>—</td><td rowspan="7">价位咬合区：<b>MG4顶配半固态安芯版 9.98万</b> vs <b>MG07入门混动舒享版 10.59万</b>，差价仅 0.61万（6.1%）——这是两车唯一正面对决的窗口</td></tr>
+        <tr><td>437 从容版 <span class="pill pill-mg4">座舱甜点</span></td><td class="num">7.38万</td><td></td><td>—</td><td>—</td></tr>
+        <tr><td>437 自由版 <span class="pill pill-mg4">舒适甜点</span></td><td class="num">7.98万</td><td></td><td>—</td><td>—</td></tr>
+        <tr><td>437 智趣版 <span class="pill pill-star">MG4密度王</span></td><td class="num">8.48万</td><td></td><td>—</td><td>—</td></tr>
+        <tr><td>530 周年限量版（限量1万台）</td><td class="num">8.48万</td><td></td><td>—</td><td>—</td></tr>
+        <tr><td>530 智趣版 <span class="pill pill-mg4">综合甜点</span></td><td class="num">8.98万</td><td></td><td>—</td><td>—</td></tr>
+        <tr><td>半固态 安芯版（顶配）</td><td class="num">9.98万</td><td>⇄</td><td>混动 245 舒享版（入门）</td><td class="num">10.59万</td></tr>
+        <tr><td>—</td><td>—</td><td></td><td>纯电 650 舒享版</td><td class="num">11.39万</td><td>MG07 纯电最低门槛（67kWh半固态）</td></tr>
+        <tr><td>—</td><td>—</td><td></td><td>混动 245 激光雷达版 <span class="pill pill-star">全场密度王</span></td><td class="num">11.59万</td><td>11万级唯一激光雷达插混</td></tr>
+        <tr><td>—</td><td>—</td><td></td><td>纯电 610 激光雷达版 <span class="pill pill-star">MG07甜点</span></td><td class="num">12.39万</td><td>媒体共识「全系性价比锚点」</td></tr>
+        <tr><td>—</td><td>—</td><td></td><td>纯电 610 旗舰版</td><td class="num">13.39万</td><td>+女王副驾/EC调光天幕</td></tr>
+        <tr><td>—</td><td>—</td><td></td><td>纯电 845 激光雷达版</td><td class="num">14.69万</td><td>800V+5C/91kWh宁德/845km</td></tr>
+        <tr><td>—</td><td>—</td><td></td><td>纯电 845 旗舰版</td><td class="num">15.69万</td><td>顶配（贴 V2 预算线 15.5万，出局口径）</td></tr>
+      </table>
+    </div>
+    <blockquote><b>口径说明：</b>MG07 另有至高约 4.7 万元礼遇（三电终身质保/智驾无忧 500万保额/R7高阶包限时免费/免息/免费桩），MG4 有 7kW 免费桩（周年版限时权益是否延续以门店为准）——权益均未折现进价格，两车同权处理。MG07 845旗舰版 15.69万落地越 V2 预算红线（15.5万），按打分体系不参与推荐。</blockquote>
+  </section>
+
+  <!-- ================= 2. 核心算法 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <h2>核心算法：每万元配置密度指数</h2>
+      <div class="sub">配置当量 ÷ 终端价 = 每万元买到的配置<br>权重映射自 维护组 打分体系，可自行调权复算</div>
+    </div>
+    <div class="card">
+      <div class="formula">
+        <b>配置当量 = 智驾硬件与NOA（25%）+ 驱动与悬架（25%）+ 电池/续航/充电（20%）+ 车机芯片座舱（10%）+ V2L（10%）+ 舒适配置（10%）</b><br>
+        权重依据：底盘硬件与智驾是「不可后期加装」的物理硬约束（对应 D1=25、D6=8、D2 三电=20、D7 露营V2L=6 的画像权重归一化）；每项按「基础1分→满血5分」线性赋值。密度 = 当量 ÷ 终端价。模型透明可复算——你把权重改成什么样，MG07 激光雷达双雄的领先都只扩大不缩小。
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:linear-gradient(90deg,#b45309,#e8590c)"></i>MG07 常规</span>
+        <span><i class="dot" style="background:linear-gradient(90deg,#c2410c,#f97316)"></i>MG07 密度峰值</span>
+        <span><i class="dot" style="background:linear-gradient(90deg,#2c4a7c,#3b5e97)"></i>MG4</span>
+        <span><i class="dot" style="background:linear-gradient(90deg,#8a6a10,#c9971c)"></i>MG4X（参照系）</span>
+      </div>
+      <div class="chart">
+        <div class="ch-row"><div class="ch-label">MG07 混动245激光雷达版<small>终端11.59万 · 11万级唯一激光雷达插混</small></div><div class="ch-track"><div class="ch-fill mg07-star" style="width:100%">0.371</div></div><div class="ch-score">0.371<small>全场密度王 ★</small></div></div>
+        <div class="ch-row"><div class="ch-label">MG07 纯电610激光雷达版<small>终端12.39万 · 媒体共识甜点</small></div><div class="ch-track"><div class="ch-fill mg07" style="width:94%">0.347</div></div><div class="ch-score">0.347<small>纯电线峰值</small></div></div>
+        <div class="ch-row"><div class="ch-label">MG07 纯电610旗舰版<small>终端13.39万 · 女王副驾/EC天幕</small></div><div class="ch-track"><div class="ch-fill mg07" style="width:91%">0.336</div></div><div class="ch-score">0.336<small>舒适包拉满</small></div></div>
+        <div class="ch-row"><div class="ch-label">MG4X 610智享版（参照）<small>终端10.98万 · 后驱五连杆+NOA</small></div><div class="ch-track"><div class="ch-fill ref" style="width:88%">0.330</div></div><div class="ch-score">0.330<small>画像满分项</small></div></div>
+        <div class="ch-row"><div class="ch-label">MG4X 610自由版（参照）<small>限时9.98万 · 后驱五连杆</small></div><div class="ch-track"><div class="ch-fill ref" style="width:83%">0.311</div></div><div class="ch-score">0.311<small>画像真命中</small></div></div>
+        <div class="ch-row"><div class="ch-label">MG07 纯电845激光雷达版<small>终端14.69万 · 800V+5C/91kWh</small></div><div class="ch-track"><div class="ch-fill mg07" style="width:83%">0.306</div></div><div class="ch-score">0.306<small>长途线</small></div></div>
+        <div class="ch-row"><div class="ch-label">MG07 纯电845旗舰版<small>终端15.69万 · 触V2线</small></div><div class="ch-track"><div class="ch-fill mg07" style="width:81%">0.300</div></div><div class="ch-score">0.300<small>不推荐档</small></div></div>
+        <div class="ch-row"><div class="ch-label">MG07 混动245舒享版<small>终端10.59万 · 入门</small></div><div class="ch-track"><div class="ch-fill mg07" style="width:73%">0.269</div></div><div class="ch-score">0.269<small>车系内最低档</small></div></div>
+        <div class="ch-row"><div class="ch-label">MG4 437智趣版<small>终端8.48万 · MG4密度王</small></div><div class="ch-track"><div class="ch-fill mg4" style="width:70%">0.262</div></div><div class="ch-score">0.262<small>MG4峰值 ★</small></div></div>
+        <div class="ch-row"><div class="ch-label">MG4 530智趣版<small>终端8.98万 · 综合甜点</small></div><div class="ch-track"><div class="ch-fill mg4" style="width:67%">0.253</div></div><div class="ch-score">0.253<small>+93km/0.5万</small></div></div>
+        <div class="ch-row"><div class="ch-label">MG07 纯电650舒享版<small>终端11.39万</small></div><div class="ch-track"><div class="ch-fill mg07" style="width:67%">0.250</div></div><div class="ch-score">0.250<small>智驾阉割档</small></div></div>
+        <div class="ch-row"><div class="ch-label">MG4 半固态安芯版<small>终端9.98万 · 顶配</small></div><div class="ch-track"><div class="ch-fill mg4" style="width:64%">0.238</div></div><div class="ch-score">0.238<small>溢价在电池</small></div></div>
+        <div class="ch-row"><div class="ch-label">MG4 530周年限量版<small>终端8.48万 · 限量1万台</small></div><div class="ch-track"><div class="ch-fill mg4" style="width:62%">0.227</div></div><div class="ch-score">0.227<small>无NOA拖累</small></div></div>
+        <div class="ch-row"><div class="ch-label">MG4 437从容版<small>终端7.38万 · 座舱甜点</small></div><div class="ch-track"><div class="ch-fill mg4" style="width:60%">0.224</div></div><div class="ch-score">0.224<small>座舱满血起点</small></div></div>
+        <div class="ch-row"><div class="ch-label">MG4 437自由版<small>终端7.98万 · 舒适甜点</small></div><div class="ch-track"><div class="ch-fill mg4" style="width:57%">0.213</div></div><div class="ch-score">0.213<small>安全+舒适齐</small></div></div>
+        <div class="ch-row"><div class="ch-label">MG4 437随心版<small>终端6.58万 · 入门</small></div><div class="ch-track"><div class="ch-fill mg4" style="width:48%">0.179</div></div><div class="ch-score">0.179<small>纯代步底子</small></div></div>
+      </div>
+      <div class="adv"><b>图表读法：</b>① MG07 密度曲线是「倒U型爬坡」——加钱到 11.59万 混动激光雷达版时密度冲上全场峰值，再往上（845旗舰）因舒适包边际递减而回落；② MG4 密度曲线是「低平带」——峰值 0.262 出现在 8.48万 437智趣版，顶配安芯版反而回落（0.61万溢价全砸在半固态电池单项）；③ <b>MG07 车系内密度最低的混动舒享版（0.269），仍高于 MG4 全系任何一个版本</b>——这条蓝色横线在 0.269 附近，MG4 没有一根柱子能越过它。</div>
+    </div>
+  </section>
+
+  <!-- ================= 3. 六维逐项折算 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <h2>六大维度逐项折算：甜点版对甜点版</h2>
+      <div class="sub">MG4 综合甜点 530智趣版（终端8.98万）<br>vs MG07 综合甜点 纯电610激光雷达版（终端12.39万）</div>
+    </div>
+    <div class="card tight">
+      <table>
+        <tr><th style="width:130px">维度（权重）</th><th class="th-mg4">MG4 530智趣版 · 8.98万</th><th class="th-mg07">MG07 610激光雷达版 · 12.39万</th><th style="width:120px">每万元判定</th></tr>
+        <tr>
+          <td><b>智驾硬件与NOA</b><br><span style="font-size:10.5px;color:var(--muted)">权重25%</span></td>
+          <td>地平线J6e（80TOPS）+ 800W前视×1/环视×4/周视×1/超声波×12；<b>高速NOA</b>+拨杆变道+多场景泊车+14项主动安全。<b>无激光雷达、无城区NOA（全系封顶）</b></td>
+          <td>车顶激光雷达 + 4D毫米波×1 + 摄像头×11 + 超声波×12 + Xheart X7芯片（约272TOPS）+ <b>Momenta R7世界模型</b>：高速NOA+<b>城区NOA</b>+记忆泊车+循迹倒车+跨车道AES+ETC通行等104项</td>
+          <td><span class="pill pill-win">MG07 胜</span><br><span style="font-size:10.5px;color:var(--muted)">12.39万买满血城区智驾=硬件代差，MG4出多少钱都买不到</span></td>
+        </tr>
+        <tr>
+          <td><b>驱动与悬架</b><br><span style="font-size:10.5px;color:var(--muted)">权重25%</span></td>
+          <td>前置前驱 120kW/250N·m + <b>后扭力梁</b>（变截面非独立）；CTB车身一体化（31000N·m/deg）；VMC爆胎稳定</td>
+          <td>前置前驱 176kW/300N·m（零百6.9s）+ <b>后多连杆独立悬架</b> + <b>全系mCDC电磁悬架</b>（每秒200次阻尼）+ <b>AI路面预瞄</b>（前瞻15-150m）+ VMC 2.0（202km/h爆胎稳定实测）</td>
+          <td><span class="pill pill-win">MG07 胜</span><br><span style="font-size:10.5px;color:var(--muted)">独立悬架+电控悬架是物理硬约束，权重最高项直接拉开代差</span></td>
+        </tr>
+        <tr>
+          <td><b>电池/续航/充电</b><br><span style="font-size:10.5px;color:var(--muted)">权重20%</span></td>
+          <td>53.9kWh 宁德磷酸铁锂 / 530km / 400V级2C（30-80%约21分钟）；官方电耗11.9kWh，车主实测市区接近1:1达成</td>
+          <td>67kWh <b>清陶半固态</b>（磷酸锰铁锂路线）/ 610km / 400V+3C（30-80%约20分钟）；实测市区达成8-9折、高速6-7折</td>
+          <td><span class="pill pill-win">MG07 小胜</span><br><span style="font-size:10.5px;color:var(--muted)">+80km/大13度电，但MG4能耗达成率更扎实，分差收窄</span></td>
+        </tr>
+        <tr>
+          <td><b>车机芯片座舱</b><br><span style="font-size:10.5px;color:var(--muted)">权重10%</span></td>
+          <td>骁龙8155 + 15.6英寸2.5K屏 + 8.8英寸仪表 + 4G + 6扬声器；官方列无线CarPlay/HiCar（车主实测反映苹果仅投屏，口径分歧）</td>
+          <td><b>骁龙8295P + 5G + 21扬声器7.1.4全景声</b> + 15.6英寸2.5K + OPPO生态（CarPlay/HiCar/CarLink）</td>
+          <td><span class="pill pill-win">MG07 胜</span><br><span style="font-size:10.5px;color:var(--muted)">芯片一代半+音响3倍+5G，座舱上限高一档</span></td>
+        </tr>
+        <tr>
+          <td><b>V2L对外放电</b><br><span style="font-size:10.5px;color:var(--muted)">权重10%</span></td>
+          <td><b>3.3kW</b>（全系封顶，电磁炉+电饭煲组合吃力）</td>
+          <td><b>6.6kW</b>（全系；可同带电磁炉2kW+热水壶1.5kW+电饭煲0.8kW）</td>
+          <td><span class="pill pill-win">MG07 胜</span><br><span style="font-size:10.5px;color:var(--muted)">整整一倍，露营画像硬指标</span></td>
+        </tr>
+        <tr>
+          <td><b>舒适配置</b><br><span style="font-size:10.5px;color:var(--muted)">权重10%</span></td>
+          <td><b>满血下放</b>：前排通风+主驾8点按摩+记忆+副驾电动+全景天幕（带遮阳帘）+50W无线充+方向盘加热+256色氛围灯+电动尾门</td>
+          <td>无框车门+电动尾翼+50W无线充+256色氛围灯+方向盘加热；<b>前排无通风（全系），女王零重力副驾要13.39万旗舰版</b>，后排无通风加热</td>
+          <td><span class="pill pill-win">MG4 胜</span><br><span style="font-size:10.5px;color:var(--muted)">MG4唯一反超维度：8.98万给齐的舒适件数，MG07要13.39万且仍缺通风</span></td>
+        </tr>
+        <tr>
+          <td><b>六维合计</b></td>
+          <td class="num">当量 2.28 → 密度 <b>0.253/万元</b></td>
+          <td class="num">当量 4.30 → 密度 <b>0.347/万元</b></td>
+          <td><span class="pill pill-win">MG07 +37%</span></td>
+        </tr>
+      </table>
+    </div>
+    <blockquote><b>为什么MG4只赢一个维度还是输？</b>因为六个维度的「可后装性」完全不同：座椅通风、按摩、天幕、无线充电是「能加装的舒适件」，而独立悬架、mCDC、激光雷达、800V平台、6.6kW放电是「出厂焊死的物理约束」——权重最高的两项（智驾25%+悬架25%）MG4全部归零式落败，舒适维度的胜利无法对冲硬件代差。<b>每万元配置性价比的本质，是每万元买到的「不可逆硬件」，不是可加装的功能件。</b></blockquote>
+  </section>
+
+  <!-- ================= 4. 咬合区对决 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <h2>价位咬合区对决：0.61万差价买到什么</h2>
+      <div class="sub">MG4 半固态安芯版 9.98万 vs MG07 混动245舒享版 10.59万<br>两车唯一同台竞技的窗口</div>
+    </div>
+    <div class="card tight">
+      <table>
+        <tr><th style="width:110px">维度</th><th class="th-mg4">MG4 安芯版 · 9.98万</th><th class="th-mg07">MG07 混动舒享版 · 10.59万</th><th style="width:96px">胜负</th></tr>
+        <tr><td><b>智驾</b></td><td>J6e 80TOPS + <b>高速NOA</b>+多场景泊车+14项主动安全+哨兵模式+离车泊入</td><td>J6B 基础L2（ACC/ICA/AEB/盲区），<b>无NOA</b>；智驾硬件不可后OTA解锁</td><td><span class="pill pill-win">MG4 胜</span></td></tr>
+        <tr><td><b>车机</b></td><td>8155 + 15.6英寸2.5K + 4G（车机慢/CarPlay存疑扣分）</td><td>8155 + 15.6英寸2.5K + 8扬声器 + 4G（冷启动约20秒个案）</td><td><span class="pill pill-even">平手</span></td></tr>
+        <tr><td><b>V2L</b></td><td>3.3kW</td><td><b>6.6kW</b> 移动电站</td><td><span class="pill pill-win">MG07 胜</span></td></tr>
+        <tr><td><b>三电</b></td><td>53.9kWh清陶<b>半固态</b>/530km纯电/2C/21分钟/-25℃保持72%；市区电耗10-11度接近1:1</td><td>30kWh宁德铁锂插混/纯电245km+<b>综合1745km</b>（实测1873km反向虚标）/亏电约3L/3C；零百7.5s</td><td><span class="pill pill-even">分需求</span><br><span style="font-size:10.5px;color:var(--muted)">有家充+城市代步→MG4；无家充+长途→MG07</span></td></tr>
+        <tr><td><b>驱动/悬架</b></td><td>前驱120kW + <b>后扭力梁</b></td><td>前驱152kW（7.5s）+ <b>后多连杆 + 全系mCDC电磁悬架</b></td><td><span class="pill pill-win">MG07 胜</span></td></tr>
+        <tr><td><b>舒适</b></td><td><b>通风+8点按摩+记忆</b>+全景天幕+50W无线充+电动尾门+6气囊</td><td>方向盘加热+50W无线充+256色氛围灯；<b>无通风/按摩/记忆，无天幕配置</b></td><td><span class="pill pill-win">MG4 胜</span></td></tr>
+        <tr><td><b>尺寸/品质感</b></td><td>紧凑两厢 4395/2750mm</td><td><b>中型轿跑 4886/2825mm</b>+无框车门+电动尾翼（插混无前备箱）</td><td><span class="pill pill-win">MG07 胜</span></td></tr>
+        <tr><td><b>风险面</b></td><td>新车异味2个月未散 + 车机慢无CarPlay + 60km/h车窗共振（安芯车主）+ 镀银玻璃反光</td><td>智驾宣传R7实交R6（官方道歉）+ 销售类投诉302条 + 满意度2.2-2.3分 + 高速风噪/后排顶头</td><td><span class="pill pill-lose">双方有雷</span></td></tr>
+      </table>
+    </div>
+    <div class="adv blue"><b>咬合区裁决：</b>0.61万差价下，<b>MG4安芯版赢「件数」</b>——智驾NOA、舒适满血、半固态电池、哨兵模式，四项白拿；<b>MG07舒享版赢「权重」</b>——独立悬架+mCDC、中型尺寸、6.6kW、无补能焦虑，全是不可逆硬件。按件数算MG4划算，按画像权重（底盘/露营）算MG07划算。<b>但真正的陷阱在别处：MG07舒享版是全车系配置密度最低的一档（无NOA+8扬声器+8155），买MG07却停在舒享版，等于只买到了MG07的壳。</b>咬合区的正确姿势是——要么MG4安芯版守死10万，要么加1万上MG07混动激光雷达版（11.59万），那才是MG07的完全体（密度从0.269跳到0.371，全场峰值）。</div>
+  </section>
+
+  <!-- ================= 5. 首达价与代际墙 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">5</div>
+      <h2>配置「首达价」速查：谁的每万元更早兑现</h2>
+      <div class="sub">首达价 = 该配置首次出现的最低终端价<br>右列为「MG4永远给不了 / MG07永远给不了」的代际墙</div>
+    </div>
+    <div class="card tight">
+      <table>
+        <tr><th style="width:200px">配置项</th><th class="th-mg4">MG4 首达价</th><th class="th-mg07">MG07 首达价</th><th style="width:170px">低门槛方</th></tr>
+        <tr><td>骁龙8155 + 15.6英寸2.5K屏</td><td class="num" style="color:var(--green)">7.38万（从容版）</td><td class="num">10.59万（舒享版）</td><td><span class="pill pill-mg4">MG4 早3.21万</span></td></tr>
+        <tr><td>6安全气囊</td><td class="num" style="color:var(--green)">7.98万（自由版）</td><td class="num">10.59万（全系）</td><td><span class="pill pill-mg4">MG4 早2.61万</span></td></tr>
+        <tr><td>前排通风+按摩+记忆</td><td class="num" style="color:var(--green)">7.98万（自由版）</td><td class="num">13.39万（旗舰版且仅女王副驾，前排通风全系无）</td><td><span class="pill pill-mg4">MG4 早5.41万</span></td></tr>
+        <tr><td>高速NOA领航</td><td class="num" style="color:var(--green)">8.48万（437智趣）</td><td class="num">11.59万起（激光雷达版，且升级为高速+城区）</td><td><span class="pill pill-mg4">MG4 早3.11万</span></td></tr>
+        <tr><td>半固态电池</td><td class="num" style="color:var(--green)">9.98万（安芯版53.9kWh，10万内全球唯一）</td><td class="num">11.39万（650舒享67kWh）</td><td><span class="pill pill-mg4">MG4 早1.41万</span></td></tr>
+        <tr><td>独立后悬架+mCDC电磁悬架</td><td style="color:var(--red)">永不可得（全系扭力梁）</td><td class="num" style="color:var(--green)">10.59万（全系标配）</td><td><span class="pill pill-win">MG07 独占</span></td></tr>
+        <tr><td>激光雷达+城区NOA</td><td style="color:var(--red)">永不可得（全系封顶高速NOA）</td><td class="num" style="color:var(--green)">11.59万（混动激光雷达版）</td><td><span class="pill pill-win">MG07 独占</span></td></tr>
+        <tr><td>骁龙8295P + 5G + 21扬声器</td><td style="color:var(--red)">永不可得（8155/4G封顶）</td><td class="num" style="color:var(--green)">11.59万</td><td><span class="pill pill-win">MG07 独占</span></td></tr>
+        <tr><td>6.6kW V2L对外放电</td><td style="color:var(--red)">永不可得（3.3kW封顶）</td><td class="num" style="color:var(--green)">10.59万（全系标配）</td><td><span class="pill pill-win">MG07 独占</span></td></tr>
+        <tr><td>800V + 5C + 845km/91kWh宁德</td><td style="color:var(--red)">永不可得（400V/53.9kWh封顶）</td><td class="num" style="color:var(--green)">14.69万（845激光雷达版）</td><td><span class="pill pill-win">MG07 独占</span></td></tr>
+        <tr><td>6秒级/5秒级动力（6.9s/5.9s）</td><td style="color:var(--red)">永不可得（120kW封顶）</td><td class="num" style="color:var(--green)">11.39万（610舒享6.9s）</td><td><span class="pill pill-win">MG07 独占</span></td></tr>
+        <tr><td>中型尺寸/2825轴距/前备箱168L</td><td style="color:var(--red)">永不可得（2750轴距/98L下沉格封顶）</td><td class="num" style="color:var(--green)">10.59万（尺寸）/11.39万（前备箱）</td><td><span class="pill pill-win">MG07 独占</span></td></tr>
+        <tr><td>无框车门+电动尾翼（轿跑价值）</td><td style="color:var(--red)">永不可得</td><td class="num" style="color:var(--green)">10.59万（全系）</td><td><span class="pill pill-win">MG07 独占</span></td></tr>
+      </table>
+    </div>
+    <div class="adv warn"><b>代际墙结论：</b>MG4 的性价比优势全部集中在「座舱与舒适件的提前兑现」（提前2.6-5.4万给到8155大屏/通风按摩记忆/高速NOA/半固态）；而「驱动悬架、智驾上限、补能平台、放电功率、动力性能」五大物理硬件存在 <b>MG4 用加价永远买不到的十项代际墙</b>。这就是密度指数 0.262 vs 0.371 差距的来源——MG4 把 10 万元花得「很满」，MG07 把 12 万元花得「很深」。</div>
+  </section>
+
+  <!-- ================= 6. 口碑风险修正 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">6</div>
+      <h2>口碑风险修正：纸面密度 ≠ 到手密度</h2>
+      <div class="sub">配置表上的每一项，都要经过「实际体验兑现率」打折<br>两车各有实锤，但性质不同</div>
+    </div>
+    <div class="grid2">
+      <div class="dcard" style="border-top:3px solid #b45309;">
+        <h4>MG07 三条实锤风险（信任与服务侧）</h4>
+        <div class="why">
+          ① <b>智驾宣传R7端到端、首批实车交付R6非端到端</b>，OTA节点一度不明，官方公开道歉+补偿——10.59万以上版本的「智驾密度」要打信任折扣，下单前须书面锁定交付版本与OTA节点；<br>
+          ② <b>旗舰版镀银玻璃贴膜腐蚀集体投诉</b>（黑猫集体件+车质网多案，质保换玻璃但无根治方案）——MG4用同款玻璃方案，反光投诉两边都有；<br>
+          ③ <b>销售类投诉302条</b>（不按约交车164+定金纠纷96）≫质量类46条，车质网满意度仅2.2-2.3分——交付渠道乱象是最大舆情，钱在交付环节的风险高于车本身。
+        </div>
+        <div class="foot">性质判定：伤「诚信与服务」，不伤硬件密度本身 → 密度结论打折系数约 9 折，仍是领先方</div>
+      </div>
+      <div class="dcard" style="border-top:3px solid var(--mg4);">
+        <h4>MG4 四条短板风险（体验与兑现侧）</h4>
+        <div class="why">
+          ① <b>车机启动慢、高速语音识别差、无CarPlay</b>（车主实测口径；官方配置表列无线CarPlay，存在口径分歧，到店实机验证）——8155座舱的实际体验兑现率打折；<br>
+          ② <b>新车内饰异味大、通风两个月未散净</b>（双源车主佐证）——直接撞打分体系 V1 做工一票否决线，且 MG4 周年版有「实车试驾否决」立法前科；<br>
+          ③ <b>前驱+后扭力梁</b>——底盘维度先天低分（与Q05同型悬架），玩车画像硬伤；<br>
+          ④ <b>V2L仅3.3kW + 60km/h车窗共振</b>（安芯版车主）——露营画像与NVH双扣分。
+        </div>
+        <div class="foot">性质判定：直接伤「配置兑现体验」→ 密度优势再打 8-9 折，且 V1 线未过之前不构成推荐</div>
+      </div>
+    </div>
+    <div class="adv red"><b>风险修正后的结论变化：</b>① MG07 的技术密度领先经修正后<b>依然成立</b>（独立悬架/mCDC/激光雷达/6.6kW 是交付投诉动不了物理硬件），但「Momenta R7」四个字在书面确认前按「R6+OTA承诺」计；② MG4 的座舱件数优势经修正后<b>缩水最狠</b>——异味撞 V1 否决线、车机慢拖累 8155 兑现、CarPlay 口径存疑，等于把 MG4 最能打的「舒适件数密度」也蒙上阴影；③ 修正后咬合区天平进一步倒向 MG07：MG4 需先过「做工五查+异味实鼻」才有资格谈性价比。</div>
+  </section>
+
+  <!-- ================= 7. 终局裁决 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">7</div>
+      <h2>终局裁决与需求分流</h2>
+      <div class="sub">明确答案 + 什么情况下选另一台</div>
+    </div>
+    <div class="card">
+      <div class="adv"><b>最终裁决（一句话版）：</b>在维护组「价位都可以接受」的前提下，<b>MG07 的单位价格配置性价比更高</b>——它的每万元买到的「不可逆硬件」（独立悬架+mCDC全系、激光雷达+城区NOA、8295P+5G、6.6kW放电、800V可选）是 MG4 全系加价也买不到的代际供给，全场密度峰值 0.371（混动激光雷达版 11.59万）高出 MG4 峰值 42%。MG4 的性价比是真的，但它是「低价入场券」的性价比：10万预算内的唯一正确答案，以及 7.98万 就给齐通风按摩记忆的舒适件数王——<b>一旦预算放开到 11 万以上，MG4 没有产品可买，对比自动终结。</b></div>
+      <table style="margin-top:14px;">
+        <tr><th style="width:230px">你的真实需求</th><th>选谁</th><th>理由（证据链）</th></tr>
+        <tr><td><b>预算硬顶 ≤10万 / 首台代步车</b></td><td><span class="pill pill-mg4">MG4</span>（从容7.38万 → 智趣8.48万）</td><td>MG07 够不着；MG4 甜点带座舱满血+高速NOA，每万元件数全场最密（前提：过做工五查+异味实鼻，V1 前科在案）</td></tr>
+        <tr><td><b>预算 11-15万 / 要一步到位</b></td><td><span class="pill pill-star">MG07</span>（混动激光雷达版11.59万 或 纯电610激光雷达版12.39万）</td><td>单位价格技术当量断代领先：激光雷达+城区NOA+mCDC+8295P+6.6kW，MG4 无对位产品；有家充选纯电610，无家充/常长途选混动245（实测1873km）</td></tr>
+        <tr><td><b>10万咬合区（9.98 vs 10.59万）</b></td><td><span class="pill pill-star">分需求</span></td><td>城市代步+智能化+满血舒适 → MG4安芯版（高速NOA+通风按摩记忆+半固态）；空间底盘+露营放电+无续航焦虑+面子 → MG07混动舒享（但它是MG07密度最低档，建议加1万上激光雷达版）</td></tr>
+        <tr><td><b>常跑高速 / 长途跨城</b></td><td><span class="pill pill-star">MG07</span>（845激光雷达版14.69万）</td><td>800V+5C 12分钟补能+845km宁德91kWh，被多家媒体称「全系最值的一次升级」；MG4 高速续航与动力封顶太低。注意：MG07 高速电耗达成仅6-7折，按6折规划</td></tr>
+        <tr><td><b>北方无家充 / 低温敏感</b></td><td><span class="pill pill-mg4">MG4 安芯版</span> 9.98万</td><td>半固态 -25℃保持72% + 哨兵模式，10万内唯一半固态方案；MG07 插混10.59万是备选（亏电约3L）</td></tr>
+        <tr><td><b>看重做工/家用满载/后排</b></td><td><span class="pill pill-lose">两台都要复验</span></td><td>MG4：异味+硬塑+60km/h共振；MG07：溜背后排顶头（175cm+头皮贴天幕）+中低配硬塑偏多+风噪——两家 V1/D4 都不是免检品</td></tr>
+        <tr><td><b>信不过销售环节 / 怕交付坑</b></td><td><span class="pill pill-warn">下单流程自我保护</span></td><td>MG07 销售类投诉302条+R7/R6道歉：智驾交付版本、OTA节点、交付日期三项写入合同再付定金；MG4 经销商保养投诉个案，相对轻</td></tr>
+      </table>
+      <blockquote style="margin-bottom:0"><b>裁决的边界条件：</b>本裁决只回答「单位价格配置性价比」这一个命题。若把做工一票否决线（V1）、交付诚信线（V5）、预算红线（V2）全部拉进来做产品力总分，MG07 与 MG4 现款都尚未正式过堂——MG07 挂 V5 实锤（R7→R6）+V1 临界（硬塑/镀银玻璃），MG4 挂 V1 高危（异味+周年版立法前科），两车都需要实车复验后才配得上「推荐」二字。密度高 ≠ 可以直接下单。</blockquote>
+    </div>
+  </section>
+
+  <!-- ================= 8. 参照系 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">8</div>
+      <h2>参照系：MG4X 610自由版（限时 9.98 万）</h2>
+      <div class="sub">按维护组「后驱+五连杆」画像的第三方视角</div>
+    </div>
+    <div class="card">
+      <blockquote style="margin:0"><b>一句话点评：</b>按「后驱+五连杆」画像，MG4 和 MG07 其实都不及格——一个前驱扭力梁、一个前驱多连杆，MG 家族真正命中硬件的是 <b>MG4X 610自由版</b>：后置后驱 150kW/350N·m + 后五连杆 + XDS + 50:50 轴荷 + 6.6kW放电 + 宁德64.2kWh/610km/16分钟快充，限时 9.98 万，密度 0.311——<b>与 MG4 顶配安芯版同价，却把扭力梁换成五连杆、把 3.3kW 换成 6.6kW、把 120kW 换成 150kW 后驱</b>，代价是智驾仅 J3 基础L2（无高速NOA）+ D3=9.5 做工踩线待复验。密度上它输给 MG07 激光雷达双雄、赢过 MG4 全系；画像上它是三车里唯一的全命中。<b>若「后驱五连杆」是不可妥协项，参照系里的真甜点是它，不是 MG4，也不是 MG07。</b></blockquote>
+    </div>
+  </section>
+
+  <footer>
+    <b>MG4 vs MG07 单位价格配置性价比终裁 v1.0</b> · 维护组出品 · 2026-11-08<br>
+    数据源：项目协作中三份已归档清单（《MG07产品档案_2026款》《MG4全版本配置价格清单》《MG07与MG4口碑性价比情报清单》）+ 历史证据（MG4X统一口径清单/维护组打分体系/年终总榜）· 零新增检索<br>
+    价格口径：MG07=限时补贴价（汽车之家2026-10-27）；MG4=成都终端成交（2026-11-02）· 配置密度模型为透明折算框架，权重可按个人画像复算
+  </footer>
+
+</div>
+</body>
+</html>

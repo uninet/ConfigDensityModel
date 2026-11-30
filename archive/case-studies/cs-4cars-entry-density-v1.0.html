@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深蓝S05入门 vs 启源A06入门 vs 启源Q06入门 vs 深蓝S07入门款 · 四车价格配置密度对比报告（2026-11-17）</title>
+<style>
+  :root{
+    --s05:#EA580C; --s05-bg:#FFF3EA;
+    --a06:#2563EB; --a06-bg:#EAF1FF;
+    --q06:#059669; --q06-bg:#E7F6EF;
+    --s07:#7C3AED; --s07-bg:#F3EEFF;
+    --ink:#1E293B; --sub:#64748B; --line:#E2E8F0;
+    --ok:#059669; --ok-bg:#E7F6EF;
+    --no:#94A3B8; --no-bg:#F1F5F9;
+    --warn-bg:#FFF8E6; --warn-line:#F2C94C;
+    --good-bg:#EDFAF3; --bad-bg:#FEF1F1;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif; background:#F1F5F9; color:var(--ink); line-height:1.7; font-size:15px;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 16px 48px;}
+  header.hero{background:linear-gradient(135deg,#0B3B5C 0%,#123F6D 55%,#1E56A0 100%); color:#fff; border-radius:0 0 20px 20px; padding:44px 36px 34px; margin-bottom:24px;}
+  header.hero .tag{display:inline-block; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); border-radius:999px; padding:3px 14px; font-size:12.5px; letter-spacing:1px; margin-bottom:14px;}
+  header.hero h1{font-size:26px; font-weight:800; line-height:1.45; letter-spacing:.5px;}
+  header.hero h1 .vs{color:#FBBF24; font-size:17px; padding:0 5px;}
+  header.hero .sub{margin-top:8px; font-size:14px; color:#DBE7F5; font-weight:600;}
+  header.hero .meta{margin-top:16px; font-size:13px; color:#CBD9EA; display:flex; flex-wrap:wrap; gap:18px;}
+  h2.sec{font-size:20px; font-weight:800; margin:42px 0 6px; padding-left:14px; border-left:6px solid #1E56A0; line-height:1.35;}
+  h2.sec small{display:block; font-size:12.5px; color:var(--sub); font-weight:400; margin-top:3px; letter-spacing:.3px;}
+  h3{font-size:16px; margin-top:26px;}
+  .card{background:#fff; border-radius:14px; box-shadow:0 2px 10px rgba(15,40,80,.07); padding:22px 24px; margin-top:14px;}
+  /* KPI */
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-top:16px;}
+  .kpi{border-radius:12px; padding:16px 18px; border:1px solid var(--line); background:#fff;}
+  .kpi .num{font-size:25px; font-weight:800; line-height:1.2;}
+  .kpi .lab{font-size:12.5px; color:var(--sub); margin-top:4px;}
+  .kpi.s05{background:var(--s05-bg); border-color:#F8C89B;} .kpi.s05 .num{color:var(--s05);}
+  .kpi.a06{background:var(--a06-bg); border-color:#B6CDF8;} .kpi.a06 .num{color:var(--a06);}
+  .kpi.q06{background:var(--q06-bg); border-color:#A7E3C8;} .kpi.q06 .num{color:var(--q06);}
+  .kpi.s07{background:var(--s07-bg); border-color:#D6C7F8;} .kpi.s07 .num{color:var(--s07);}
+  .kpi.mid{background:#F8FAFC;}
+  /* 结论框 */
+  .box{border-radius:12px; padding:16px 20px; margin-top:16px; border:1px solid; font-size:14.5px;}
+  .box.good{background:var(--good-bg); border-color:#A7E3C8;}
+  .box.bad{background:var(--bad-bg); border-color:#F3BDBD;}
+  .box.warn{background:var(--warn-bg); border-color:var(--warn-line);}
+  .box.info{background:#EDF4FF; border-color:#B6CDF8;}
+  .box b.t{display:block; margin-bottom:6px; font-size:15px;}
+  ul.tight{padding-left:20px;} ul.tight li{margin:5px 0;}
+  /* 表格 */
+  table{width:100%; border-collapse:collapse; font-size:13.8px; margin-top:12px; background:#fff;}
+  th{background:#123F6D; color:#fff; font-weight:600; padding:9px 10px; text-align:left; font-size:13px; letter-spacing:.4px;}
+  td{padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tr:nth-child(even) td{background:#F8FAFC;}
+  td.dim{font-weight:800; white-space:nowrap;}
+  .s05c{color:var(--s05); font-weight:700;} .a06c{color:var(--a06); font-weight:700;}
+  .q06c{color:var(--q06); font-weight:700;} .s07c{color:var(--s07); font-weight:700;}
+  .yes{display:inline-block; background:var(--ok-bg); color:var(--ok); border-radius:6px; padding:1px 8px; font-size:12.5px; font-weight:700; white-space:nowrap;}
+  .no{display:inline-block; background:var(--no-bg); color:#7B8794; border-radius:6px; padding:1px 8px; font-size:12.5px; font-weight:700; white-space:nowrap;}
+  .half{display:inline-block; background:#FFF4DC; color:#B45309; border-radius:6px; padding:1px 8px; font-size:12.5px; font-weight:700; white-space:nowrap;}
+  .unk{display:inline-block; background:#EEF2F7; color:#64748B; border:1px dashed #CBD5E1; border-radius:6px; padding:1px 8px; font-size:12.5px; font-weight:700; white-space:nowrap;}
+  .winrow td{background:#F0F6FF !important; font-weight:700;}
+  .grouprow td{background:#123F6D !important; color:#fff; font-weight:800; letter-spacing:.5px; font-size:13px;}
+  .grouprow td .sum{float:right; font-weight:600; font-size:12px; opacity:.92;}
+  /* 四车大表专用 */
+  .cmp{font-size:12.6px;}
+  .cmp td{padding:6px 7px;}
+  .cmp th{padding:8px 7px; font-size:12.5px;}
+  .cmp .yes,.cmp .no,.cmp .half,.cmp .unk{white-space:normal; padding:1px 6px; line-height:1.55; font-size:12px;}
+  /* 条形图 */
+  .chart{margin-top:14px;}
+  .bar-row{display:flex; align-items:center; gap:10px; margin:6px 0;}
+  .bar-name{width:200px; font-size:12.8px; color:var(--ink); text-align:right; flex-shrink:0; line-height:1.3;}
+  .bar-track{flex:1; background:#EEF2F7; border-radius:7px; height:21px; position:relative; overflow:hidden;}
+  .bar-fill{height:100%; border-radius:7px; display:flex; align-items:center; justify-content:flex-end; padding-right:8px; color:#fff; font-size:11.8px; font-weight:700; min-width:44px;}
+  .bar-fill.s05{background:linear-gradient(90deg,#F59E0B,var(--s05));}
+  .bar-fill.a06{background:linear-gradient(90deg,#60A5FA,var(--a06));}
+  .bar-fill.q06{background:linear-gradient(90deg,#34D399,var(--q06));}
+  .bar-fill.s07{background:linear-gradient(90deg,#A78BFA,var(--s07));}
+  .legend{display:flex; gap:18px; margin-top:10px; font-size:12.5px; color:var(--sub); flex-wrap:wrap;}
+  .legend .dot{display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px;}
+  /* 验证卡片 */
+  .verify{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;}
+  .vcard{background:#fff; border:1px solid var(--line); border-left:6px solid #1E56A0; border-radius:12px; padding:16px 20px; box-shadow:0 2px 8px rgba(15,40,80,.06);}
+  .vcard h4{font-size:14.5px; margin-bottom:8px;} .vcard h4 .vno{color:#1E56A0; margin-right:8px;}
+  .vcard p{font-size:13.3px; color:#334155;} .vcard .src{font-size:12px; color:var(--sub); margin-top:6px;}
+  @media (max-width:860px){.verify{grid-template-columns:1fr;} .bar-name{width:130px;}}
+  .radar-wrap{display:flex; gap:20px; align-items:center; flex-wrap:wrap; margin-top:14px;}
+  .radar-note{flex:1; min-width:280px; font-size:13.5px;}
+  .radar-note p{margin-top:8px;}
+  .pill{display:inline-block; border-radius:999px; padding:2px 12px; font-size:12.5px; font-weight:700;}
+  .pill.s05{background:var(--s05-bg); color:var(--s05);} .pill.a06{background:var(--a06-bg); color:var(--a06);}
+  .pill.q06{background:var(--q06-bg); color:var(--q06);} .pill.s07{background:var(--s07-bg); color:var(--s07);}
+  footer{margin-top:44px; font-size:12px; color:var(--sub); text-align:center; line-height:1.8;}
+  .num-note{font-size:12px; color:var(--sub);}
+  .medal{font-size:16px;}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap" style="padding:0;">
+    <span class="tag">信息时点 2026-11-17 ｜ 床车购车决策系列 · 续篇</span>
+    <h1>深蓝S05 入门<span class="vs">VS</span>启源A06 入门<span class="vs">VS</span>启源Q06 入门<span class="vs">VS</span>深蓝S07 入门款<br>四车价格 × 配置密度对比报告</h1>
+    <div class="sub">S05 520智行 · A06 630舒享 · Q06 602越享 · S07 600智行AI激光版（纯电）</div>
+    <div class="meta">
+      <span>编制：维护组</span>
+      <span>数据底稿：证据线A（参数）（S05/S07/Q06清单）· 证据线B（口碑与硬件）（A06/Q06补齐清单）· 证据线C（补参监控）（床车专项），已交叉验证</span>
+      <span>核心方法：51项统一口径标配清单 ÷ 指导价/权益价双口径 = 每万元配置密度</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ══════════════ 执行摘要 ══════════════ -->
+<h2 class="sec">执行摘要 <small>一句话结论：项数王是Q06（43项），密度王仍是A06（3.59项/万元）；S05的9.99万尾价只能“微超0.3%”；S07密度垫底但握有四车唯一的官方露营模式双雄之一与最豪华座舱</small></h2>
+<div class="card">
+  <div class="kpis">
+    <div class="kpi q06"><div class="num">43 / 51</div><div class="lab">Q06 602越享 标配达成项数（项数第一，含4△）</div></div>
+    <div class="kpi a06"><div class="num">42 / 51</div><div class="lab">A06 630舒享 标配达成项数（含1△）</div></div>
+    <div class="kpi s07"><div class="num">41 / 51</div><div class="lab">S07 600智行 标配达成项数（含2△，1项待核）</div></div>
+    <div class="kpi s05"><div class="num">36 / 51</div><div class="lab">S05 520智行 标配达成项数（沿用上一份报告口径）</div></div>
+    <div class="kpi mid"><div class="num">3.59 <span style="font-size:13px;color:var(--sub);">项/万</span></div><div class="lab">密度王 A06 @权益价11.69万</div></div>
+    <div class="kpi mid"><div class="num">3.60 <span style="font-size:13px;color:var(--sub);">项/万</span></div><div class="lab">S05 @9.99双11尾价敏感性（仅微超A06 0.3%）</div></div>
+  </div>
+
+  <div class="box info"><b class="t">① 标配项数榜：Q06 43 ＞ A06 42 ＞ S07 41 ＞ S05 36</b>
+    <ul class="tight">
+      <li><b class="q06c">Q06</b> 靠「全景天幕 + 官方露营模式」两项加分反超 A06 一项，成为四车项数之王；<b class="s07c">S07</b> 在舒适（13/13）与智驾座舱（14/14）两个维度双双清盘，唯一失分在三电质保（整车质保未披露待核）与床车两项；<b class="s05c">S05</b> 项数垫底，但握有 SUV 通过性、159L前备箱、50W无线充、高速NOA实测背书等「项的质量」。</li>
+      <li>判定沿用上一份 S05vsA06 报告的 51 项统一口径（两车判定与上份完全一致），Q06/S07 按同口径新增判定；△＝部分达成/来源分歧，计+1并标注置信度。</li>
+    </ul>
+  </div>
+
+  <div class="box good"><b class="t">② 配置密度双口径排名（项/万元）</b>
+    <ul class="tight">
+      <li><b>指导价口径</b>：A06 <b>3.50</b> 🥇 ＞ Q06 <b>3.07</b> ＞ S05 <b>3.00</b> ＞ S07 <b>2.63</b>。</li>
+      <li><b>权益价口径</b>：A06 <b>3.59</b> 🥇 ＞ Q06 <b>3.165</b> ≈ S05 <b>3.161</b>（保留两位小数并列 3.16，Q06 微幅领先 0.1%）＞ S07 <b>2.74</b>。</li>
+      <li><b class="s07c">S07 密度垫底</b>：需降价至 <b>11.41万</b>（较14.99万降3.58万）才能追平 A06——按密度买不划算，按「官方露营模式+前排双层玻璃+20扬杜比+8295P」的体验买才成立。</li>
+    </ul>
+  </div>
+
+  <div class="box warn"><b class="t">③ S05 按 9.99 万成交的敏感性分析（任务指定单独测算）</b>
+    <ul class="tight">
+      <li>S05@9.99 密度 <b>3.60</b>，仅比 A06 的 3.59 高 <b>0.3%</b>——统计意义上「勉强追平、微幅反超」，且 9.99万为双11个别经销商促销（11-11已结束），非官方调价。</li>
+      <li>追平 A06 的盈亏平衡价：S05 成交须 ≤<b>10.02万</b>；追平 Q06 须 ≤<b>11.38万</b>（S05 权益价11.39万正好压线，差0.13%）；按 11 月主流裸车 10.88万 算密度 3.31，仍落后 A06 约 8.6%。</li>
+    </ul>
+  </div>
+
+  <div class="box bad"><b class="t">④ 床车视角裁决（按维护组五锚点：后排放平 / 露营模式 / 外放电 / 前备箱 / 20万内）</b>
+    <ul class="tight">
+      <li><b>床车适配排序：🥇 Q06 602越享 ＞ 🥈 S07 600智行 ＞ 🥉 A06 630舒享 ＞ 4️⃣ S05 520智行</b>。</li>
+      <li>Q06＝床车综合王：实测纯平 1940mm 纵深大床 + 官方露营模式（车主过夜实测）+ 196L前备箱 + 83L下沉暗格藏床垫；S07＝官方露营模式最扎实（整晚10小时仅耗电4–9%）+ 前排双层玻璃，但床有台阶需铺垫；A06＝11万级性价比解（近似纯平1770L + 630km最长续航 + 实测9分45秒快充），缺官方露营模式；S05＝仅 ≤9.99万尾车 + SUV通过性执念时上车。</li>
+      <li>四车共同短板：皆无框车门（高速风噪结构性根因）、皆无原厂冰箱、皆无后排侧气囊/膝部气囊、入门皆无车内220V、城区NOA皆未激活。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════ 一、价格 ══════════════ -->
+<h2 class="sec">一、四车价格口径总表 <small>四车分属四个价格口径体系——先钉死口径，密度才有意义；S07 增程/ADS SE 口径仅提示不入主口径</small></h2>
+<div class="card">
+  <table>
+    <tr><th style="width:13%;">价格口径</th><th style="width:19%;">S05 2027款 纯电 520智行</th><th style="width:19%;">A06 2027款 630舒享</th><th style="width:21%;">Q06 602越享</th><th>S07 2026款 纯电 600智行AI激光版</th></tr>
+    <tr><td class="dim">官方指导价</td><td><b>11.99万</b>（2026-08-06上市至今未变）</td><td><b>11.99万</b>（2026-10-10上市至今未变）</td><td><b>13.99万</b>（2026-09-23上市定价；预售期曾报14.79万勿混用）</td><td><b>15.59万</b>（深蓝官网配置器2026-11-17实抓，在售8款全系带激光雷达）</td></tr>
+    <tr><td class="dim">官方限时权益价</td><td><b>11.39万</b>（11-12发布至11-30；=宠粉礼2000+超级补贴4000；10万5年0息、首付10%低至1.39万）</td><td><b>11.69万</b>（现金优惠3000元；权益包至高3.8万：8000元金融/置换3000–8000/送桩/首任三电终身质保）</td><td><b>13.59万</b>（直降4000元，约至12-01；天猫双11「10万5年0息」11-05~11-30，月供约1667元）</td><td><b>14.99万</b>（上市限时权益+双11补贴后到手+终端裸车三源一致14.99万；10万贷5年0息首付4.99万）</td></tr>
+    <tr><td class="dim">终端/促销价</td><td><b>9.99万</b>（双11个别经销商限时裸车价，11-01~11-11<b style="color:#C0392B;">已结束</b>；11月中下旬主流裸车10.88~11.39万）</td><td><b>≈11.69万</b>（无额外终端促销；11月上旬北京/广州/济南/深圳行情一致）</td><td><b>≈13.59万</b>（终端≈权益价，现金优惠0.4万；ZOL重庆店10-31采集13.59万）</td><td><b>≈14.99万</b>（裸车=指导价-6000元，10-20~11-07南昌/重庆/上海/汕头多家一致）</td></tr>
+    <tr><td class="dim">提示项（不入主口径）</td><td>增程入门2026款215Max 12.99万档与9.99无关（2027款已砍增程）</td><td>—</td><td>宁德电芯选装包+3000元；602越享不支持Ultra智驾选装</td><td>增程230Max+激光版指导15.99/终端14.59~14.99万；ADS SE清库230Plus 14.99万（无激光雷达、官网已停售）——均仅提示</td></tr>
+    <tr><td class="dim">整车质保</td><td>3年/12万km + 首任三电终身质保</td><td><b>6年/15万km</b> + 首任三电终身质保</td><td><b>6年/15万km</b> + 首任三电终身质保 + 电池只换不修</td><td>首任三电终身质保（外媒口径，细则待官方）；整车年限素材未披露待核</td></tr>
+  </table>
+  <div class="box warn" style="margin-top:16px;">
+    <b class="t">⚠️ 价格口径风险提示（决策前必读）</b>
+    <ul class="tight">
+      <li><b>S05 的 9.99万不可作为常态预期</b>：官方明确「指导价未下调，让利依托限时权益包实现」（新浪汽车 11-17）；9.99万是双11个别经销商行为且活动已结束，能否复现取决于当地库存尾车；低配现车少、提车周期长。</li>
+      <li><b>Q06 权益价窗口约至12-01</b>，S05 权益价至11-30——两车的「权益口径密度」都有时间窗口，12月购车需重核。</li>
+      <li><b>S07 主口径锁定纯电 600智行AI激光版</b>（官网在售入门）；增程230Max+与ADS SE清库款价格虽更低（14.59~14.99万），但减配结构不同（见仲裁④），不入主口径密度。</li>
+      <li>A06 全程无官方调价，11.69万为限时权益价，需按官方权益流程获取，价格确定性四车最高。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════ 二、51项对比总表 ══════════════ -->
+<h2 class="sec">二、六维度 · 51项统一口径四车标配对比总表 <small>✔=入门标配　△=部分达成/来源分歧（计+1，置信度标注）　✘=缺失或素材未收录　？=待核不计分；S05/A06判定与上一份报告完全一致</small></h2>
+<div class="card" style="padding:14px 16px;">
+  <table class="cmp">
+    <tr><th style="width:4%;">#</th><th style="width:15%;">对比项（统一口径）</th><th style="width:15.5%;">S05 520智行<br><span class="pill s05">指导11.99 / 权益11.39</span></th><th style="width:15.5%;">A06 630舒享<br><span class="pill a06">指导11.99 / 权益11.69</span></th><th style="width:15.5%;">Q06 602越享<br><span class="pill q06">指导13.99 / 权益13.59</span></th><th style="width:16%;">S07 600智行AI激光<br><span class="pill s07">指导15.59 / 权益14.99</span></th><th style="width:18.5%;">口径备注</th></tr>
+
+    <tr class="grouprow"><td colspan="7">维度 A · 三电与质保（7项）<span class="sum">S05 6/7 ｜ A06 7/7 ｜ Q06 7/7 ｜ S07 6/7（质保待核）→ A06·Q06 满分</span></td></tr>
+    <tr><td>1</td><td>后驱单电机 ≥200kW</td><td><span class="yes">✔ 200kW/272马力·零百6.28s</span></td><td><span class="yes">✔ 210kW/290N·m·零百6.2s</span></td><td><span class="yes">✔ 225kW/290N·m·零百7.1s</span></td><td><span class="yes">✔ 210kW/286马力·零百6.8s</span></td><td>四车全后驱，账面接近</td></tr>
+    <tr><td>2</td><td>头部供应商磷酸铁锂大电池</td><td><span class="yes">✔ 宁德56.12kWh 金钟罩</span></td><td><span class="yes">✔ 宁德61.73kWh</span></td><td><span class="half">△ 中创新航66.02kWh（宁德同规格+3000元选装）</span></td><td><span class="yes">✔ 宁德66.02kWh</span></td><td>原口径「宁德时代」为四车可比做最小泛化；Q06计+1置信中（仲裁⑥）</td></tr>
+    <tr><td>3</td><td>CLTC ≥500km</td><td><span class="yes">✔ 520km</span></td><td><span class="yes">✔ 630km（四车最长）</span></td><td><span class="yes">✔ 602km</span></td><td><span class="yes">✔ 600km</span></td><td>床车长途关键项</td></tr>
+    <tr><td>4</td><td>3C级以上快充</td><td><span class="yes">✔ 3C·30–80%官方15分钟（600kW桩实测约16分钟，峰值168kW）</span></td><td><span class="yes">✔ 800V+6C·官方9分钟（中国汽研实测9分45秒，桩端峰值296–310kW）</span></td><td><span class="yes">✔ 800V+6C·官方最快9分钟（第三方桩实测峰值179.5kW）</span></td><td><span class="yes">✔ 800V+6C·30–80% 9分钟（乌兰察布实测400kW+）</span></td><td>S07/A06/Q06为800V代差级；S05为400V 3C仍达标</td></tr>
+    <tr><td>5</td><td>电池脉冲加热/预热</td><td><span class="yes">✔ 微核高频脉冲加热</span></td><td><span class="yes">✔ 电池脉冲预热</span></td><td><span class="yes">✔ 电池预加热标配</span></td><td><span class="yes">✔ 微核脉冲+电驱温控</span></td><td>冬季床车补能保障，四车全配</td></tr>
+    <tr><td>6</td><td>首任三电终身质保</td><td><span class="yes">✔</span></td><td><span class="yes">✔</span></td><td><span class="yes">✔（另电池只换不修）</span></td><td><span class="yes">✔（外媒数据库口径，细则待官方确认）</span></td><td>均限首任非营运</td></tr>
+    <tr><td>7</td><td>整车质保 ≥6年/15万km</td><td><span class="no">✘ 3年/12万km</span></td><td><span class="yes">✔ 6年/15万km</span></td><td><span class="yes">✔ 6年/15万km</span></td><td><span class="unk">？ 素材未披露·不计分</span></td><td>深蓝同门S05为3年/12万，S07待核（无论✘或？总数均为41，不影响排名）</td></tr>
+
+    <tr class="grouprow"><td colspan="7">维度 B · 底盘（4项）<span class="sum">四车 4/4 → 全平（A06/Q06 全铝双叉臂含金量更高）</span></td></tr>
+    <tr><td>8</td><td>前独立悬架</td><td><span class="yes">✔ 麦弗逊</span></td><td><span class="yes">✔ 双叉臂（羊角/摆臂全铝）</span></td><td><span class="yes">✔ 双叉臂（全铝）</span></td><td><span class="yes">✔ 麦弗逊</span></td><td>项数全平，A06/Q06结构更高级</td></tr>
+    <tr><td>9</td><td>后五连杆独立悬架</td><td><span class="yes">✔（后悬含铝合金部件）</span></td><td><span class="yes">✔（全铝件）</span></td><td><span class="yes">✔（全铝件）</span></td><td><span class="yes">✔ H臂多连杆（五连杆）</span></td><td>同级罕见，四车越级</td></tr>
+    <tr><td>10</td><td>悬架软硬可变调节</td><td><span class="yes">✔ FSD可变阻尼+HRS液压回弹</span></td><td><span class="yes">✔ 液压阻尼自适应（CDC电磁仅顶配）</span></td><td><span class="half">△ 官方标配液压阻尼自适应；车主口碑称固定阻尼无FSD</span></td><td><span class="yes">✔ FSD+HRS全系标配</span></td><td>Q06官方配置单计+1，置信度中等（仲裁⑥）</td></tr>
+    <tr><td>11</td><td>≥18寸轮毂+225系宽胎</td><td><span class="yes">✔ 225/60 R18 朝阳</span></td><td><span class="yes">✔ 225/55 R18</span></td><td><span class="yes">✔ 245/55 R19（不可选20寸）</span></td><td><span class="yes">✔ 235/55 R19（可加选20寸）</span></td><td>转弯半径：A06 5.5m最小；Q06/S07均5.75m；S05未披露不计</td></tr>
+
+    <tr class="grouprow"><td colspan="7">维度 C · 舒适（13项）<span class="sum">S05 7/13 ｜ A06 9/13 ｜ Q06 10/13 ｜ S07 13/13 → S07 清盘·S05垫底</span></td></tr>
+    <tr><td>12</td><td>仿皮座椅</td><td><span class="yes">✔</span></td><td><span class="yes">✔</span></td><td><span class="yes">✔</span></td><td><span class="yes">✔ 皮质打孔</span></td><td>打平</td></tr>
+    <tr><td>13</td><td>前排双电动座椅调节</td><td><span class="yes">✔ 主驾6向/副驾4向</span></td><td><span class="yes">✔ 主副驾均6向</span></td><td><span class="yes">✔ 主副驾均6向</span></td><td><span class="yes">✔ 主驾6向/副驾4向</span></td><td>打平</td></tr>
+    <tr><td>14</td><td>主驾座椅记忆/迎宾</td><td><span class="no">✘</span></td><td><span class="yes">✔ 记忆+礼让迎宾</span></td><td><span class="yes">✔ 主/副/后排三处记忆+礼让迎宾</span></td><td><span class="yes">✔ 记忆/迎宾</span></td><td>S05缺</td></tr>
+    <tr><td>15</td><td>前排座椅加热/通风</td><td><span class="no">✘（+1万才有）</span></td><td><span class="no">✘（尊享12.99万起）</span></td><td><span class="no">✘（智享14.99万起）</span></td><td><span class="yes">✔ 前排坐垫+靠背通风加热标配</span></td><td><b>S07 四车唯一</b>，冬季床车价值大</td></tr>
+    <tr><td>16</td><td>热泵空调</td><td><span class="yes">✔ +自动空调</span></td><td><span class="yes">✔ +双温区自动</span></td><td><span class="yes">✔ +双温区+负离子</span></td><td><span class="yes">✔ 纯电全系（增程版官网未列）</span></td><td>主口径均为纯电，全配</td></tr>
+    <tr><td>17</td><td>全景天幕</td><td><span class="yes">✔ 1.9㎡+电动遮阳帘</span></td><td><span class="no">✘（尊享起才有）</span></td><td><span class="yes">✔ +电动遮阳帘（单层灰玻）</span></td><td><span class="yes">✔ 1.9㎡镜星+电动遮阳帘</span></td><td>躺床观星项：A06缺</td></tr>
+    <tr><td>18</td><td>电动尾门</td><td><span class="no">✘ 手动</span></td><td><span class="yes">✔ 电动掀背+感应开启+位置记忆</span></td><td><span class="yes">✔ 电动尾门+位置记忆</span></td><td><span class="yes">✔ 全系标配</span></td><td>床车装卸装备实用性项，S05缺</td></tr>
+    <tr><td>19</td><td>后视镜加热/电折叠/记忆/倒车下翻</td><td><span class="no">✘ 仅电动调节</span></td><td><span class="yes">✔ 全套</span></td><td><span class="yes">✔ 全配+锁车自动折叠</span></td><td><span class="yes">✔ 全套</span></td><td>雨天/窄路库实用项，S05缺</td></tr>
+    <tr><td>20</td><td>感应雨刷</td><td><span class="no">✘ 手动</span></td><td><span class="yes">✔ 雨感</span></td><td><span class="yes">✔ 雨量感应标配</span></td><td><span class="yes">✔ 雨感+下雨自动关窗</span></td><td>S05缺</td></tr>
+    <tr><td>21</td><td>前排手机无线充电</td><td><span class="yes">✔ 50W</span></td><td><span class="no">✘（尊享起才有）</span></td><td><span class="no">✘（智享起才有）</span></td><td><span class="yes">✔ 50W+呼吸氛围灯</span></td><td>A06/Q06缺</td></tr>
+    <tr><td>22</td><td>无框车门</td><td><span class="yes">✔</span></td><td><span class="yes">✔</span></td><td><span class="yes">✔</span></td><td><span class="yes">✔</span></td><td>四车全配=高速风噪的共同结构性根源</td></tr>
+    <tr><td>23</td><td>NFC/蓝牙数字钥匙</td><td><span class="yes">✔ NFC</span></td><td><span class="yes">✔ NFC+蓝牙+全车无钥匙进入</span></td><td><span class="yes">✔ 遥控/蓝牙/NFC三钥匙</span></td><td><span class="yes">✔ 蓝牙+NFC数字钥匙</span></td><td>基本打平</td></tr>
+    <tr><td>24</td><td>四门双层夹胶隔音玻璃</td><td><span class="no">✘ 前排单层（试驾实测）</span></td><td><span class="no">✘ 单层（官方参数「多层隔音玻璃：无」）</span></td><td><span class="no">✘ 入门单层（前挡夹胶；双层智享起）</span></td><td><span class="half">△ 前排双层标配（后排单层）</span></td><td>11万级三车同一起跑线；S07前排双层计+1（仲裁③）</td></tr>
+
+    <tr class="grouprow"><td colspan="7">维度 D · 智驾座舱（14项）<span class="sum">S05 11/14 ｜ A06 13/14 ｜ Q06 13/14 ｜ S07 14/14 → S07 清盘</span></td></tr>
+    <tr><td>25</td><td>全速域ACC</td><td><span class="yes">✔</span></td><td><span class="yes">✔</span></td><td><span class="yes">✔ 全速自适应巡航</span></td><td><span class="yes">✔</span></td><td>打平</td></tr>
+    <tr><td>26</td><td>AEB自动紧急制动</td><td><span class="yes">✔</span></td><td><span class="yes">✔</span></td><td><span class="yes">✔</span></td><td><span class="yes">✔ 含低速LAEB（GAEB为OTA）</span></td><td>打平</td></tr>
+    <tr><td>27</td><td>车道居中保持</td><td><span class="yes">✔</span></td><td><span class="yes">✔</span></td><td><span class="yes">✔</span></td><td><span class="yes">✔ Highway/City LCC</span></td><td>打平</td></tr>
+    <tr><td>28</td><td>高速NOA/领航辅助</td><td><span class="yes">✔ 试驾实测可用（匝道功能有分歧）</span></td><td><span class="half">△ 大概率支持（配置稿称有，无入门实测背书）</span></td><td><span class="half">△ 手册「支持高速领航」vs 经销商稿否认（仲裁①）</span></td><td><span class="yes">✔ 官网配置表标配高速领航辅助</span></td><td>四车均计+1；置信度 S07＞S05＞A06≈Q06</td></tr>
+    <tr><td>29</td><td>APA自动泊车</td><td><span class="yes">✔ 含遥控泊车</span></td><td><span class="yes">✔</span></td><td><span class="yes">✔ 多场景泊车</span></td><td><span class="yes">✔ APA+RPA遥控+离车泊入</span></td><td>S07功能最全</td></tr>
+    <tr><td>30</td><td>循迹倒车</td><td><span class="yes">✔ 50米</span></td><td><span class="yes">✔</span></td><td><span class="yes">✔</span></td><td><span class="yes">✔</span></td><td>打平</td></tr>
+    <tr><td>31</td><td>540°影像+透明底盘</td><td><span class="yes">✔</span></td><td><span class="yes">✔</span></td><td><span class="yes">✔</span></td><td><span class="yes">✔ 360°AVM+透明底盘</span></td><td>打平</td></tr>
+    <tr><td>32</td><td>DOW开门预警</td><td><span class="yes">✔</span></td><td><span class="yes">✔</span></td><td><span class="yes">✔</span></td><td><span class="yes">✔</span></td><td>打平</td></tr>
+    <tr><td>33</td><td>前后驻车雷达</td><td><span class="yes">✔（12超声波）</span></td><td><span class="yes">✔（前后）</span></td><td><span class="yes">✔（12超声波）</span></td><td><span class="yes">✔（12超声波）</span></td><td>打平</td></tr>
+    <tr><td>34</td><td>2.5K大中控屏</td><td><span class="yes">✔ 15.4英寸</span></td><td><span class="yes">✔ 15.6英寸</span></td><td><span class="yes">✔ 15.6英寸</span></td><td><span class="yes">✔ 15.6英寸</span></td><td>打平</td></tr>
+    <tr><td>35</td><td>旗舰级座舱芯片</td><td><span class="yes">✔ 骁龙8155</span></td><td><span class="yes">✔ MTK8676 4nm（官方称对标8295；24GB运存口径）</span></td><td><span class="yes">✔ MTK8676 4nm·NPU 21TOPS（运存待核）</span></td><td><span class="yes">✔ 骁龙8295P（四车最新）</span></td><td>Q06运存官方未公布挂起（仲裁②）</td></tr>
+    <tr><td>36</td><td>全液晶仪表</td><td><span class="no">✘ 全系无仪表且入门无HUD</span></td><td><span class="yes">✔ 10.17英寸</span></td><td><span class="yes">✔ 10.17英寸</span></td><td><span class="yes">✔ 10.2英寸</span></td><td>夜间行车读速 S05 靠中控屏</td></tr>
+    <tr><td>37</td><td>AI大模型+四音区语音</td><td><span class="no">✘（素材未收录该能力）</span></td><td><span class="yes">✔ DeepSeek+阿里千问双模型·四音区·无麦K歌</span></td><td><span class="half">△ 四音区/连续对话/声纹确认；AI大模型素材未收录</span></td><td><span class="yes">✔ 豆包大模型·四音区·车外语音交互</span></td><td>Q06计+1置信中；S07能力最全</td></tr>
+    <tr><td>38</td><td>城区NOA/激光雷达</td><td><span class="no">✘ 纯视觉22传感器</span></td><td><span class="no">✘ 激光版13.99万起</span></td><td><span class="no">✘ 智享起；入门无Ultra选装权限</span></td><td><span class="half">△ 激光雷达+27传感器标配；城区领航需选配/付费开通</span></td><td>S07硬件到位但到手未激活，计+1（见仲裁④联动）</td></tr>
+
+    <tr class="grouprow"><td colspan="7">维度 E · 安全（6项）<span class="sum">四车 4/6 → 全平（后排侧气囊/膝部气囊四车皆缺）</span></td></tr>
+    <tr><td>39</td><td>6气囊（含前后贯穿气帘）</td><td><span class="yes">✔ 主副驾+前排侧×2+贯穿气帘×2</span></td><td><span class="yes">✔ 同结构6气囊</span></td><td><span class="yes">✔ 同结构6气囊</span></td><td><span class="yes">✔ 前后排一体式气帘</span></td><td>打平</td></tr>
+    <tr><td>40</td><td>直接式胎压监测</td><td><span class="yes">✔ 胎压显示</span></td><td><span class="yes">✔ 直接式</span></td><td><span class="yes">✔ 国标强制标配（直接/间接形式素材未逐项披露）</span></td><td><span class="yes">✔ 胎压监测</span></td><td>Q06按国标与配置单采信</td></tr>
+    <tr><td>41</td><td>ISOFIX儿童接口</td><td><span class="yes">✔</span></td><td><span class="yes">✔</span></td><td><span class="yes">✔（素材未逐项列，按国标/行业通例采信）</span></td><td><span class="yes">✔（电子式儿童安全锁已确认）</span></td><td>低风险项</td></tr>
+    <tr><td>42</td><td>高强度笼式车身</td><td><span class="yes">✔ 方舟笼（A/B柱1700MPa）</span></td><td><span class="yes">✔ 方舟笼钢铝混合（82.9%）</span></td><td><span class="yes">✔ 十横九纵方舟笼钢铝（≥77.6%，另有77.2/80.3两说）</span></td><td><span class="yes">✔ 九纵九横网格+中/欧/澳三大五星认证</span></td><td>S07有Euro NCAP背书为四车唯一证据链最全</td></tr>
+    <tr><td>43</td><td>后排侧气囊</td><td><span class="no">✘</span></td><td><span class="no">✘</span></td><td><span class="no">✘</span></td><td><span class="no">✘</span></td><td>四车共同缺失</td></tr>
+    <tr><td>44</td><td>膝部气囊</td><td><span class="no">✘</span></td><td><span class="no">✘</span></td><td><span class="no">✘</span></td><td><span class="no">✘</span></td><td>四车共同缺失</td></tr>
+
+    <tr class="grouprow"><td colspan="7">维度 F · 床车刚需（7项）<span class="sum">S05 4/7 ｜ A06 5/7 ｜ Q06 5/7 ｜ S07 4/7 → Q06·A06 领先（露营模式为分水岭）</span></td></tr>
+    <tr><td>45</td><td>后排比例放倒成床</td><td><span class="yes">✔ 4/6拉绳放倒</span></td><td><span class="yes">✔ 手动放倒</span></td><td><span class="yes">✔ 电动一键放倒（有「实际手动」试驾分歧）</span></td><td><span class="yes">✔ 40:60分割放倒</span></td><td>四车免工具达标</td></tr>
+    <tr><td>46</td><td>放倒纯平（无需垫平）</td><td><span class="no">✘ 实测约12°微倾+备胎槽凸起8cm（纵深1.75–1.8m）</span></td><td><span class="yes">✔ 近似纯平（656→1770L）</span></td><td><span class="yes">✔ 车主实测纯平·纵深1940mm（有「10°斜坡」探店异议，采信三例车主实测）</span></td><td><span class="no">✘ 接近纯平·与地台有过渡台阶需铺垫（纵深约1.8m）</span></td><td>睡眠质量核心分差：Q06＞A06＞S05≈S07</td></tr>
+    <tr><td>47</td><td>前备箱</td><td><span class="yes">✔ 159L（封闭防水；仅车内拉手开启）</span></td><td><span class="yes">✔ 108L（电动开合13.99万起）</span></td><td><span class="yes">✔ 196L（敲击/APP开启；电动为智享起）</span></td><td><span class="yes">✔ 125L（增程版无前备箱）</span></td><td>Q06＞S05＞S07＞A06</td></tr>
+    <tr><td>48</td><td>6kW对外放电</td><td><span class="yes">✔ 6kW V2L全系标配</span></td><td><span class="yes">✔ 6kW VTOL全系标配</span></td><td><span class="yes">✔ 6kW全系标配</span></td><td><span class="yes">✔ 6kW·220V输出（V2L专用线需另购）</span></td><td>四车打平，露营用电无差距</td></tr>
+    <tr><td>49</td><td>官方「露营模式」</td><td><span class="no">✘ 无官方命名（外循环+开窗空调方案）</span></td><td><span class="no">✘ 配置表无露营模式命名</span></td><td><span class="yes">✔ 官方情景模式一键切换+车主服务区/湖边过夜实测</span></td><td><span class="yes">✔ 官方专属露营模式·驻车空调恒温（车主实测整晚10小时耗电4–9%）</span></td><td><b>四车分水岭</b>：仅Q06/S07有</td></tr>
+    <tr><td>50</td><td>原厂车载冰箱</td><td><span class="no">✘ 仅保温扶手箱</span></td><td><span class="no">✘</span></td><td><span class="no">✘（9.5L冰箱为高配套装）</span></td><td><span class="no">✘（入门连选装资格都没有）</span></td><td>四车共同缺失</td></tr>
+    <tr><td>51</td><td>前排衔接拓展卧铺</td><td><span class="yes">✔ 副驾前移+座垫翻折可拓展近2m</span></td><td><span class="yes">✔ 前排座椅可向后放倒衔接</span></td><td><span class="no">✘ 入门素材未披露（「马尔代夫椅」为高配口径）</span></td><td><span class="no">✘ 素材未披露（纵深1.8m按后排放倒计）</span></td><td>按素材口径判定，Q06/S07待实车验证</td></tr>
+
+    <tr class="winrow"><td colspan="2">合计（51项）</td><td class="s05c">36 项 ｜ 70.6%</td><td class="a06c">42 项 ｜ 82.4%</td><td class="q06c">43 项 ｜ 84.3% ｜ 项数第一</td><td class="s07c">41 项 ｜ 80.4%（另1项待核）</td><td>项数：Q06＞A06＞S07＞S05</td></tr>
+  </table>
+  <p class="num-note" style="margin-top:10px;">判定说明：✔=明确标配/实测背书（计+1）；△=部分达成或来源分歧但大概率达成（计+1并标注置信度）；✘=证据缺失或素材未收录（备注注明，非确认性缺失一律到店验证）；？=待核不计分。第2/11项为四车可比性做最小口径泛化，S05/A06判定与上一份报告完全一致；Q06胎压/ISOFIX按国标强制与行业通例采信；S07整车质保未披露不计分（无论✘或？其总数均为41）。△项统计：S05 0项、A06 1项（28）、Q06 4项（2/10/28/37）、S07 2项（24/38）——Q06的43项中含4项中等置信度，读者可自行降权。</p>
+</div>
+
+<!-- ══════════════ 三、密度测算 ══════════════ -->
+<h2 class="sec">三、配置密度测算 <small>密度 = 标配达成项数 ÷ 成交价（项/万元）；指导价/权益价双口径全算给你看，S05另做9.99万敏感性分析</small></h2>
+<div class="card">
+  <h3 style="margin-top:4px;">3.1 分维度标配项数（同维度内按满项归一化）</h3>
+  <div class="chart">
+    <div class="bar-row"><div class="bar-name">三电与质保（7项满）</div><div class="bar-track"><div class="bar-fill s05" style="width:86%;">S05 6</div></div></div>
+    <div class="bar-row"><div class="bar-name"></div><div class="bar-track"><div class="bar-fill a06" style="width:100%;">A06 7</div></div></div>
+    <div class="bar-row"><div class="bar-name"></div><div class="bar-track"><div class="bar-fill q06" style="width:100%;">Q06 7</div></div></div>
+    <div class="bar-row"><div class="bar-name"></div><div class="bar-track"><div class="bar-fill s07" style="width:86%;">S07 6（1待核）</div></div></div>
+    <div class="bar-row" style="margin-top:10px;"><div class="bar-name">底盘（4项满）</div><div class="bar-track"><div class="bar-fill s05" style="width:100%;">S05 4</div></div></div>
+    <div class="bar-row"><div class="bar-name"></div><div class="bar-track"><div class="bar-fill a06" style="width:100%;">A06 4</div></div></div>
+    <div class="bar-row"><div class="bar-name"></div><div class="bar-track"><div class="bar-fill q06" style="width:100%;">Q06 4</div></div></div>
+    <div class="bar-row"><div class="bar-name"></div><div class="bar-track"><div class="bar-fill s07" style="width:100%;">S07 4</div></div></div>
+    <div class="bar-row" style="margin-top:10px;"><div class="bar-name">舒适（13项满）</div><div class="bar-track"><div class="bar-fill s05" style="width:54%;">S05 7</div></div></div>
+    <div class="bar-row"><div class="bar-name"></div><div class="bar-track"><div class="bar-fill a06" style="width:69%;">A06 9</div></div></div>
+    <div class="bar-row"><div class="bar-name"></div><div class="bar-track"><div class="bar-fill q06" style="width:77%;">Q06 10</div></div></div>
+    <div class="bar-row"><div class="bar-name"></div><div class="bar-track"><div class="bar-fill s07" style="width:100%;">S07 13（清盘）</div></div></div>
+    <div class="bar-row" style="margin-top:10px;"><div class="bar-name">智驾座舱（14项满）</div><div class="bar-track"><div class="bar-fill s05" style="width:79%;">S05 11</div></div></div>
+    <div class="bar-row"><div class="bar-name"></div><div class="bar-track"><div class="bar-fill a06" style="width:93%;">A06 13</div></div></div>
+    <div class="bar-row"><div class="bar-name"></div><div class="bar-track"><div class="bar-fill q06" style="width:93%;">Q06 13</div></div></div>
+    <div class="bar-row"><div class="bar-name"></div><div class="bar-track"><div class="bar-fill s07" style="width:100%;">S07 14（清盘）</div></div></div>
+    <div class="bar-row" style="margin-top:10px;"><div class="bar-name">安全（6项满）</div><div class="bar-track"><div class="bar-fill s05" style="width:67%;">S05 4</div></div></div>
+    <div class="bar-row"><div class="bar-name"></div><div class="bar-track"><div class="bar-fill a06" style="width:67%;">A06 4</div></div></div>
+    <div class="bar-row"><div class="bar-name"></div><div class="bar-track"><div class="bar-fill q06" style="width:67%;">Q06 4</div></div></div>
+    <div class="bar-row"><div class="bar-name"></div><div class="bar-track"><div class="bar-fill s07" style="width:67%;">S07 4</div></div></div>
+    <div class="bar-row" style="margin-top:10px;"><div class="bar-name">床车刚需（7项满）</div><div class="bar-track"><div class="bar-fill s05" style="width:57%;">S05 4</div></div></div>
+    <div class="bar-row"><div class="bar-name"></div><div class="bar-track"><div class="bar-fill a06" style="width:71%;">A06 5</div></div></div>
+    <div class="bar-row"><div class="bar-name"></div><div class="bar-track"><div class="bar-fill q06" style="width:71%;">Q06 5</div></div></div>
+    <div class="bar-row"><div class="bar-name"></div><div class="bar-track"><div class="bar-fill s07" style="width:57%;">S07 4</div></div></div>
+    <div class="legend">
+      <span><span class="dot" style="background:linear-gradient(90deg,#F59E0B,#EA580C);"></span>深蓝S05 520智行</span>
+      <span><span class="dot" style="background:linear-gradient(90deg,#60A5FA,#2563EB);"></span>启源A06 630舒享</span>
+      <span><span class="dot" style="background:linear-gradient(90deg,#34D399,#059669);"></span>启源Q06 602越享</span>
+      <span><span class="dot" style="background:linear-gradient(90deg,#A78BFA,#7C3AED);"></span>深蓝S07 600智行AI激光</span>
+    </div>
+  </div>
+
+  <h3>3.2 双口径密度总表（项/万元）与四车排名</h3>
+  <table>
+    <tr><th style="width:17%;">价格口径</th><th style="width:16%;">S05（36项）</th><th style="width:16%;">A06（42项）</th><th style="width:16%;">Q06（43项）</th><th style="width:16%;">S07（41项）</th><th>四车排名</th></tr>
+    <tr><td class="dim">官方指导价</td><td class="s05c">3.00</td><td class="a06c"><b>3.50</b> <span class="medal">🥇</span></td><td class="q06c">3.07 <span class="medal">🥈</span></td><td class="s07c">2.63</td><td><b>A06 ＞ Q06 ＞ S05 ＞ S07</b>；A06领先Q06约14.0%、领先S07约33.2%</td></tr>
+    <tr><td class="dim">官方限时权益价</td><td class="s05c">3.161</td><td class="a06c"><b>3.59</b> <span class="medal">🥇</span></td><td class="q06c">3.165 <span class="medal">🥈</span></td><td class="s07c">2.74</td><td><b>A06 ＞ Q06 ≈ S05 ＞ S07</b>：Q06/S05保留两位并列3.16，Q06微幅领先0.1%；A06领先S07约31.4%</td></tr>
+    <tr><td class="dim">敏感性①：S05按9.99万双11尾价成交</td><td class="s05c"><b>3.60</b></td><td class="a06c">3.59</td><td class="q06c">3.16</td><td class="s07c">2.74</td><td>S05 微超 A06 <b>+0.3%</b>——统计意义打平略胜，且为已结束的个别经销商促销口径</td></tr>
+    <tr><td class="dim">敏感性②：S05按11月主流裸车10.88万</td><td class="s05c">3.31</td><td class="a06c">3.59</td><td class="q06c">3.16</td><td class="s07c">2.74</td><td>A06 仍领先约 8.6%；Q06 以贵1.9万守住密度并列</td></tr>
+    <tr><td class="dim">盈亏平衡提示</td><td>追平A06须≤<b>10.02万</b>；追平Q06须≤<b>11.38万</b>（权益11.39压线，差0.13%）</td><td>—（基准）</td><td>追平A06密度须≤<b>11.97万</b>（当前13.59办不到，差价买的是床车刚需）</td><td>追平A06须≤<b>11.41万</b>（较14.99需降3.58万，不现实）</td><td>—</td></tr>
+  </table>
+
+  <h3>3.3 密度排名直观对比（满刻度 4.0 项/万元）</h3>
+  <p class="num-note" style="margin-top:6px;">图A：指导价口径</p>
+  <div class="chart">
+    <div class="bar-row"><div class="bar-name">A06 @ 指导价 11.99</div><div class="bar-track"><div class="bar-fill a06" style="width:88%;">3.50 🥇</div></div></div>
+    <div class="bar-row"><div class="bar-name">Q06 @ 指导价 13.99</div><div class="bar-track"><div class="bar-fill q06" style="width:77%;">3.07</div></div></div>
+    <div class="bar-row"><div class="bar-name">S05 @ 指导价 11.99</div><div class="bar-track"><div class="bar-fill s05" style="width:75%;">3.00</div></div></div>
+    <div class="bar-row"><div class="bar-name">S07 @ 指导价 15.59</div><div class="bar-track"><div class="bar-fill s07" style="width:66%;">2.63</div></div></div>
+  </div>
+  <p class="num-note" style="margin-top:14px;">图B：权益价口径</p>
+  <div class="chart">
+    <div class="bar-row"><div class="bar-name">A06 @ 权益价 11.69</div><div class="bar-track"><div class="bar-fill a06" style="width:90%;">3.59 🥇</div></div></div>
+    <div class="bar-row"><div class="bar-name">Q06 @ 权益价 13.59</div><div class="bar-track"><div class="bar-fill q06" style="width:79%;">3.16（3.165）</div></div></div>
+    <div class="bar-row"><div class="bar-name">S05 @ 权益价 11.39</div><div class="bar-track"><div class="bar-fill s05" style="width:79%;">3.16（3.161）</div></div></div>
+    <div class="bar-row"><div class="bar-name">S07 @ 权益价 14.99</div><div class="bar-track"><div class="bar-fill s07" style="width:69%;">2.74</div></div></div>
+  </div>
+  <p class="num-note" style="margin-top:14px;">图C：S05 多价格点敏感性（虚线基准=A06 权益价密度 3.59）</p>
+  <div class="chart">
+    <div class="bar-row"><div class="bar-name">S05 @ 9.99 双11尾价</div><div class="bar-track"><div class="bar-fill s05" style="width:90%;">3.60 · 超 A06 +0.3%（已结束）</div></div></div>
+    <div class="bar-row"><div class="bar-name">S05 @ 10.88 主流裸车</div><div class="bar-track"><div class="bar-fill s05" style="width:83%;">3.31 · 落后 A06 7.9%</div></div></div>
+    <div class="bar-row"><div class="bar-name">S05 @ 11.39 权益价</div><div class="bar-track"><div class="bar-fill s05" style="width:79%;">3.16 · 落后 A06 12.0%</div></div></div>
+    <div class="bar-row"><div class="bar-name">S05 @ 11.99 指导价</div><div class="bar-track"><div class="bar-fill s05" style="width:75%;">3.00 · 落后 A06 16.4%</div></div></div>
+    <div class="bar-row"><div class="bar-name">A06 @ 11.69 权益价（基准）</div><div class="bar-track"><div class="bar-fill a06" style="width:90%;">3.59</div></div></div>
+  </div>
+
+  <h3>3.4 六维度达成率雷达图（维度内标配项数 ÷ 维度满项）</h3>
+  <div class="radar-wrap">
+    <svg width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="四车六维度达成率雷达图">
+      <polygon points="200,50 329.9,125 329.9,275 200,350 70.1,275 70.1,125" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+      <polygon points="200,87.5 297.4,143.75 297.4,256.25 200,312.5 102.6,256.25 102.6,143.75" fill="none" stroke="#E8EDF3" stroke-width="1"/>
+      <polygon points="200,125 264.95,162.5 264.95,237.5 200,275 135.05,237.5 135.05,162.5" fill="none" stroke="#E8EDF3" stroke-width="1"/>
+      <polygon points="200,162.5 232.5,181.25 232.5,218.75 200,237.5 167.5,218.75 167.5,181.25" fill="none" stroke="#EFF3F8" stroke-width="1"/>
+      <line x1="200" y1="200" x2="200" y2="50" stroke="#E8EDF3" stroke-width="1"/>
+      <line x1="200" y1="200" x2="329.9" y2="125" stroke="#E8EDF3" stroke-width="1"/>
+      <line x1="200" y1="200" x2="329.9" y2="275" stroke="#E8EDF3" stroke-width="1"/>
+      <line x1="200" y1="200" x2="200" y2="350" stroke="#E8EDF3" stroke-width="1"/>
+      <line x1="200" y1="200" x2="70.1" y2="275" stroke="#E8EDF3" stroke-width="1"/>
+      <line x1="200" y1="200" x2="70.1" y2="125" stroke="#E8EDF3" stroke-width="1"/>
+      <!-- Q06 -->
+      <polygon points="200,50 329.9,125 299.9,257.7 200,339.3 113.4,250 107.3,146.4" fill="rgba(5,150,105,.12)" stroke="#059669" stroke-width="2.5"/>
+      <circle cx="200" cy="50" r="3" fill="#059669"/><circle cx="329.9" cy="125" r="3" fill="#059669"/><circle cx="299.9" cy="257.7" r="3" fill="#059669"/><circle cx="200" cy="339.3" r="3" fill="#059669"/><circle cx="113.4" cy="250" r="3" fill="#059669"/><circle cx="107.3" cy="146.4" r="3" fill="#059669"/>
+      <!-- S07 -->
+      <polygon points="200,71.4 329.9,125 329.9,275 200,350 113.4,250 125.8,157.2" fill="rgba(124,58,237,.10)" stroke="#7C3AED" stroke-width="2.5"/>
+      <circle cx="200" cy="71.4" r="3" fill="#7C3AED"/><circle cx="329.9" cy="125" r="3" fill="#7C3AED"/><circle cx="329.9" cy="275" r="3" fill="#7C3AED"/><circle cx="200" cy="350" r="3" fill="#7C3AED"/><circle cx="113.4" cy="250" r="3" fill="#7C3AED"/><circle cx="125.8" cy="157.2" r="3" fill="#7C3AED"/>
+      <!-- A06 -->
+      <polygon points="200,50 329.9,125 289.9,251.9 200,339.3 113.4,250 107.3,146.4" fill="rgba(37,99,235,.10)" stroke="#2563EB" stroke-width="2.5"/>
+      <circle cx="200" cy="50" r="3" fill="#2563EB"/><circle cx="329.9" cy="125" r="3" fill="#2563EB"/><circle cx="289.9" cy="251.9" r="3" fill="#2563EB"/><circle cx="200" cy="339.3" r="3" fill="#2563EB"/><circle cx="113.4" cy="250" r="3" fill="#2563EB"/><circle cx="107.3" cy="146.4" r="3" fill="#2563EB"/>
+      <!-- S05 -->
+      <polygon points="200,71.4 329.9,125 269.9,240.4 200,317.9 113.4,250 125.8,157.1" fill="rgba(234,88,12,.14)" stroke="#EA580C" stroke-width="2.5"/>
+      <circle cx="200" cy="71.4" r="3" fill="#EA580C"/><circle cx="329.9" cy="125" r="3" fill="#EA580C"/><circle cx="269.9" cy="240.4" r="3" fill="#EA580C"/><circle cx="200" cy="317.9" r="3" fill="#EA580C"/><circle cx="113.4" cy="250" r="3" fill="#EA580C"/><circle cx="125.8" cy="157.1" r="3" fill="#EA580C"/>
+      <text x="200" y="34" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E293B">三电与质保</text>
+      <text x="338" y="120" text-anchor="start" font-size="13.5" font-weight="700" fill="#1E293B">底盘</text>
+      <text x="338" y="288" text-anchor="start" font-size="13.5" font-weight="700" fill="#1E293B">舒适</text>
+      <text x="200" y="374" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E293B">智驾座舱</text>
+      <text x="62" y="288" text-anchor="end" font-size="13.5" font-weight="700" fill="#1E293B">安全</text>
+      <text x="62" y="120" text-anchor="end" font-size="13.5" font-weight="700" fill="#1E293B">床车刚需</text>
+    </svg>
+    <div class="radar-note">
+      <p><span class="pill q06">Q06 达成率</span>　三电 100% ｜ 底盘 100% ｜ 舒适 76.9% ｜ 智驾 92.9% ｜ 安全 66.7% ｜ 床车 71.4%</p>
+      <p><span class="pill s07">S07 达成率</span>　三电 85.7%（1待核） ｜ 底盘 100% ｜ 舒适 <b>100%</b> ｜ 智驾 <b>100%</b> ｜ 安全 66.7% ｜ 床车 57.1%</p>
+      <p><span class="pill a06">A06 达成率</span>　三电 <b>100%</b> ｜ 底盘 100% ｜ 舒适 69.2% ｜ 智驾 92.9% ｜ 安全 66.7% ｜ 床车 71.4%</p>
+      <p><span class="pill s05">S05 达成率</span>　三电 85.7% ｜ 底盘 100% ｜ 舒适 <b>53.8%</b> ｜ 智驾 78.6% ｜ 安全 66.7% ｜ 床车 57.1%</p>
+      <p>解读：绿色（Q06）与蓝色（A06）轮廓高度重合，Q06 仅在「舒适」轴外扩（天幕加分）；紫色（S07）在舒适、智驾两轴<b>顶满格</b>、底盘/安全重合，但床车轴塌陷（台阶需铺垫+无前排衔接）；橙色（S05）整体内缩，舒适轴垫底——四车在「安全」轴完全重合（后排侧气囊/膝部气囊皆缺）。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ 四、口径仲裁区 ══════════════ -->
+<h2 class="sec">四、口径仲裁区 <small>六处分歧/待核项的采信依据与影响面——均不改变主排名，但影响单点判定与下单动作</small></h2>
+<div class="verify">
+  <div class="vcard">
+    <h4><span class="vno">仲裁①</span>Q06 高速NOA：汽车之家手册「支持」 vs 经销商稿「不支持」</h4>
+    <p>汽车之家购车手册（9-29）明确入门602越享「支持高速领航」，与项目协作中11-16 A线清单（车家号口径「功能覆盖高速领航」）双源一致；百色经销商稿（11-01）称入门「只能满足基础主动安全」。<b>采信：双源正向 → 按「视觉版高速领航大概率支持」计+1（△）</b>；置信度低于S07（官网配置表）与S05（试驾实测）。若实车不支持，Q06 总数由43降至42、与A06并列项数第一（密度结论量级不变）。</p>
+    <p class="src">影响面：第28项△；下单前必验清单第1条</p>
+  </div>
+  <div class="vcard">
+    <h4><span class="vno">仲裁②</span>Q06 车机运存待核：官方否认24GB、网传16GB未证实</h4>
+    <p>官方微博「启源小K」（10-10）否认24GB RAM版本存在；网传「低配16GB运存」为网友说法无官方确认；存储128GB（官方客服确认）但车主实测可用仅约20–22.5G。<b>采信：芯片MTK8676 4nm（NPU 21TOPS）证据确凿，第35项计✔不受影响；运存挂起待核。</b>存储虚标列入共同决策提示；对比项：A06 宣称24GB运存、S07 为8295P。</p>
+    <p class="src">影响面：第35项备注；不影响任何计数</p>
+  </div>
+  <div class="vcard">
+    <h4><span class="vno">仲裁③</span>S05 前排玻璃：经销商宣传「双层」 vs 试驾实测「单层」</h4>
+    <p>部分经销商软文宣传S05「双层隔音玻璃」，易车2026-11试驾实测口径为<b>前排单层玻璃</b>（60km/h后胎噪显现、110km/h后A柱风噪）。<b>采信实测：第24项✘。</b>联动结论：11万级三车（S05/A06/Q06入门）隔音玻璃同一起跑线（均无四门双层），唯S07前排双层——高速静谧性排序 S07 ＞ 其余三车；四车皆无框车门，风噪为结构性短板，玻璃升级只是缓解。</p>
+    <p class="src">影响面：第24项；建议到店实车看玻璃标识</p>
+  </div>
+  <div class="vcard">
+    <h4><span class="vno">仲裁④</span>S07 增程入门与纯电入门口径差异：主口径锁定纯电</h4>
+    <p><b>主口径=纯电 600智行AI激光版（15.59/14.99）</b>：官网配置器在售入门、800V+6C、激光雷达、前排双层玻璃、125L前备箱、热泵齐备。<b>增程230Max+激光版（15.99指导/终端14.59–14.99）仅提示</b>：减配8扬声器、无前备箱、无热泵（官网未列）、3C电池、纯电仅230km，但AR-HUD反而标配、亏电可发电——若按增程入门计密度，其51项清单将少前备箱/热泵等项，密度更低，不改变「S07密度垫底」结论。<b>ADS SE清库230Plus（14.99）</b>无激光雷达、减配电动尾门/前排通风加热/无线充等、官网已停售——仅提示，勿当常态入门款。</p>
+    <p class="src">影响面：主口径唯一性；增程/清库款不做密度计算</p>
+  </div>
+  <div class="vcard">
+    <h4><span class="vno">仲裁⑤</span>Q06 车内220V归属：口碑素材「有」 vs 配置单「无」</h4>
+    <p>床车专项素材（C线11-16）曾把「车内220V/2200W插座」列为Q06隐藏加分项；但配置密度补齐清单（B线11-17）按配置单口径明确：<b>入门602越享行李厢12V电源有、220V无</b>（后备厢220V插座在智享家庭套装/智尊）。<b>采信配置单：四车入门均无车内220V，第50项相关判定不变</b>；露营用电统一走6kW外放电（四车打平）。</p>
+    <p class="src">影响面：第50项备注；到店可顺带验证</p>
+  </div>
+  <div class="vcard">
+    <h4><span class="vno">仲裁⑥</span>Q06 零散分歧打包：放倒方式 / 纯平vs斜坡 / 高强钢占比 / 电芯供应商</h4>
+    <p>①放倒方式：配置单「电动一键放倒」vs 试驾者「实际手动」→ 采信配置单计✔、标分歧待实测；②平整度：三例车主实测「纯平」vs 探店11月实拍「约10°斜坡」→ 沿用上一份报告仲裁，<b>采信车主实测（卷尺纵深1940mm）计✔</b>；③高强钢占比77.2%/77.6%/80.3%三口径 → 不影响计分；④电芯：中创新航标配、宁德同规格+3000元可选 → 第2项计△（+1，置信中）。</p>
+    <p class="src">影响面：第2/10/45/46项备注</p>
+  </div>
+</div>
+
+<!-- ══════════════ 五、床车视角 ══════════════ -->
+<h2 class="sec">五、床车视角结论与场景化建议 <small>锚定维护组床车旅行需求：后排放平、露营模式（离车不下电）、外放电、前备箱、20万内</small></h2>
+<div class="card">
+  <table>
+    <tr><th style="width:16%;">床车五锚点</th><th style="width:19%;">S05 520智行</th><th style="width:19%;">A06 630舒享</th><th style="width:21%;">Q06 602越享</th><th style="width:20%;">S07 600智行AI激光</th><th style="width:5%;">最优</th></tr>
+    <tr><td class="dim">后排免工具放平</td><td>✔ 4/6拉绳</td><td>✔ 手动放倒</td><td>✔ 145°电动躺角+电动一键放倒（有手动试驾分歧）</td><td>✔ 40:60分割放倒</td><td>全达标</td></tr>
+    <tr><td class="dim">放倒平整度</td><td>✘ 约12°微倾+备胎槽凸起8cm，需5cm记忆棉找平（纵深1.75–1.8m）</td><td>✔ 近似纯平，656→1770L</td><td>✔ 车主实测纯平，纵深1940mm×宽1150mm，拓展2200L</td><td>✘ 与地台有过渡台阶需铺垫（纵深约1.8m）</td><td class="q06c">Q06</td></tr>
+    <tr><td class="dim">官方露营模式</td><td>✘ 无</td><td>✘ 无（土办法过夜）</td><td>✔ 官方情景模式一键切换，驻车空调+循环换气，车主服务区/湖边实测过夜</td><td>✔ 官方专属露营模式，驻车空调恒温，实测整晚10小时耗电4–9%</td><td class="q06c">Q06≈S07</td></tr>
+    <tr><td class="dim">对外放电</td><td>✔ 6kW V2L</td><td>✔ 6kW VTOL</td><td>✔ 6kW（车主营地实测煮茶即插即用）</td><td>✔ 6kW·220V（专用线另购）</td><td>打平</td></tr>
+    <tr><td class="dim">前备箱</td><td>✔ 159L（仅车内开启）</td><td>✔ 108L</td><td>✔ <b>196L</b> + 后备箱83L下沉暗格「刚好藏床垫」</td><td>✔ 125L</td><td class="q06c">Q06</td></tr>
+    <tr><td class="dim">20万内预算</td><td>✔ 权益11.39万</td><td>✔ 权益11.69万</td><td>✔ 权益13.59万</td><td>✔ 权益14.99万</td><td>全达标</td></tr>
+    <tr><td class="dim">床车加分项</td><td>SUV通过性（接近角18°/离去角24°）、1.9㎡天幕观星、50W无线充、高速NOA实测</td><td>630km最长续航+电耗11.0最低、9分45秒快充实测、电动掀背大开口、6年15万质保</td><td>纯平大床+官方露营+前备箱暗格三合一、145°电动躺角、全铝双叉臂</td><td>官方露营实测最扎实、前排双层玻璃、20扬2232W杜比、8295P、激光雷达+高速NOA官网确认、前排通风加热</td><td>—</td></tr>
+    <tr><td class="dim">床车主要短板</td><td>床需垫平、无露营模式、520km最短、3C补能最慢、无仪表无HUD、手动尾门</td><td>无露营模式、前备箱最小108L、2026款口径有10cm落差待复测、城区NOA无</td><td>高速NOA待实车验证、溜背牺牲开口与后排头部、车机存储128G偏小、入门无Ultra选装权</td><td>床有台阶需铺垫、价格与密度（2.74）垫底、前排衔接未披露、城区领航需付费开通</td><td>—</td></tr>
+  </table>
+
+  <div class="box good" style="margin-top:16px;">
+    <b class="t">🏆 四车床车适配排序（按五锚点综合裁决）</b>
+    <ul class="tight">
+      <li><b class="q06c">🥇 Q06 602越享（权益13.59万）＝床车综合王</b>：五锚点中「放平质量+露营模式+前备箱」三项第一，唯一实现「纯平床+官方过夜模式+暗格藏床垫」三合一；1.4万差价（vs S07）换来的是床车刚需全家桶而非锦上添花。</li>
+      <li><b class="s07c">🥈 S07 600智行AI激光（权益14.99万）＝露营模式与座舱体验之王</b>：官方露营模式实测数据最扎实（整晚4–9%）、四车唯一前排双层玻璃+前排通风加热、20扬杜比+8295P过夜影音体验最好；但床有台阶需铺垫、密度垫底——为「体验」买单才成立。</li>
+      <li><b class="a06c">🥉 A06 630舒享（权益11.69万）＝11万级床车性价比解</b>：近似纯平1770L大床+630km最长续航+实测9分45秒快充+电动掀背，长途链路最顺；缺官方露营模式，过夜靠「ready+安全带+外循环」土办法。</li>
+      <li><b class="s05c">4️⃣ S05 520智行（权益11.39万；≤9.99尾车除外）＝SUV通过性特化</b>：床要垫平（12°倾+8cm凸起）、无露营模式、520km最短、3C最慢；仅当锁死≤10万尾车且偏好SUV坐姿/营地土路/天幕观星时反超上车。</li>
+    </ul>
+  </div>
+
+  <div class="box info">
+    <b class="t">🧭 分预算场景化建议</b>
+    <ul class="tight">
+      <li><b>预算卡死11万级 → A06</b>：四车唯一「11万+近似纯平床+800V快充实测背书」组合；把省下的预算花在床垫/耳塞/车载冰箱（自购）上补齐露营短板。</li>
+      <li><b>预算放到13.6万 → 直接Q06</b>：比A06多花1.9万，买到官方露营模式+纯平1940mm床+196L前备箱+83L暗格——<b>差价几乎全部砸在床车刚需上</b>（延续上一份A06vsQ06报告结论，在四车背景下依然成立）。</li>
+      <li><b>预算放到15万 → S07可入但要想清楚</b>：官方露营模式最扎实+座舱最豪华，但每万元密度2.74垫底、床需铺垫；适合「过夜舒适度与影音体验优先」的床车用户，不适合「配置密度优先」的用户。</li>
+      <li><b>在意高速领航确定性 → S07是四车唯一「官网配置表确认高速NOA标配+激光雷达」</b>；Q06高速NOA若实车验证不支持且你在意领航，S07就是唯一解。</li>
+      <li><b>执念SUV+≤10万尾车 → S05</b>：先确认玻璃标识与匝道NOA，再谈价；谈不到≤10.02万，密度就被A06反压。</li>
+    </ul>
+  </div>
+
+  <div class="box warn">
+    <b class="t">📌 四车共同短板（别指望互跑）</b>
+    <ul class="tight">
+      <li>四车皆<b>无框车门</b>：80–110km/h以上风噪是结构性短板（项目协作中玻璃专项已证实），高速静谧性靠耳塞更实际；</li>
+      <li>四车皆<b>无原厂车载冰箱、无后排侧气囊、无膝部气囊、入门无车内220V</b>；</li>
+      <li>城区NOA四车到手皆未激活（S07选配付费开通、其余无硬件/无权限）；Q06/S07床车「前排衔接卧铺」素材未披露，需实车验证；</li>
+      <li>Q06车机存储128G实际可用约20G，装地图/影音需精简APP。</li>
+    </ul>
+  </div>
+
+  <div class="box info">
+    <b class="t">✅ 四车下单前必验清单（去店里一次做完）</b>
+    <ul class="tight">
+      <li><b>Q06</b>：①高速NOA实车开关有无 ②放倒方式电动/手动 ③露营模式离车不下电阈值 ④前备箱开启方式；</li>
+      <li><b>S05</b>：①前排玻璃层数标识 ②高速NOA匝道功能 ③11月下旬能否复现≤10万裸车尾价；</li>
+      <li><b>S07</b>：①城区领航选配价格与开通时点 ②整车质保年限（素材未披露）③增程/纯电最终版本与权益归属；</li>
+      <li><b>A06</b>：①2027款入门放倒平整度复测（2026款有10cm落差口径）②高速领航实车开关有无；</li>
+      <li><b>通用</b>：带1.2×1.9m床垫现场量纵深与宽度、试外放电功率、确认首任三电终身质保细则与权益价截止日。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════ 六、最终结论 ══════════════ -->
+<h2 class="sec">六、最终结论 <small>四条可执行的决策指令</small></h2>
+<div class="card">
+  <div class="box info"><b class="t">结论一：项数王＝Q06（43项），密度王＝A06（3.59项/万元 @权益价）——两个冠军，两条买法</b><br>按「每万元买多少项标配」选 A06（3.59），按「床车刚需密度」选 Q06（3.165 且刚需项全命中）；Q06 的 +1.9万差价换的是官方露营模式+纯平床+大前备箱，不是普通配置堆料。S07 密度 2.74 垫底、S05 权益口径 3.161 与 Q06 并列垫底组。</div>
+  <div class="box info"><b class="t">结论二：S05 的 9.99万依旧只是「追平线」——四车背景下连「项数第一」的边都摸不到</b><br>9.99万口径密度 3.60 仅微超 A06 0.3%（盈亏平衡≤10.02万），且活动已结束；项数 36 项比 Q06 少 7 项。S05 的价值在「项的质」：SUV通过性、159L前备箱、天幕、50W无线充、NOA实测背书。</div>
+  <div class="box info"><b class="t">结论三：S07 是「体验旗舰」不是「密度选手」——降3.58万才追平A06，等不起</b><br>舒适13/13+智驾14/14双清盘、四车唯一前排双层玻璃+前排通风加热+8295P+激光雷达高速NOA官网确认，但密度2.74垫底、床有台阶需铺垫、整车质保待核。按床车露营模式+座舱体验买它成立，按密度买它不成立。</div>
+  <div class="box good"><b class="t">结论四：床车最终裁决（回到维护组最初需求）</b><br>① 预算≤13.6万 → <b>Q06 602越享是四车中的床车最优解</b>（纯平1940mm床+官方露营模式+196L前备箱+83L暗格，权益价13.59万在20万内宽裕达标）；② 卡死11万级 → A06 630舒享；③ 15万级且重官方露营与座舱豪华 → S07 600智行；④ ≤9.99万尾车+SUV执念 → S05 520智行。无论选谁：无框门风噪耳塞、床垫找平/量尺、外放电炊具是通用三件套；Q06高速NOA、S07整车质保两项待核信息落地前，别仓促锁单。</div>
+</div>
+
+<!-- ══════════════ 附录 ══════════════ -->
+<h2 class="sec">附录 · 主要信息来源 <small>信息时点 2026-11-17；四位证据线素材交叉验证合成，冲突项已在仲裁区标注</small></h2>
+<div class="card">
+  <table>
+    <tr><th style="width:34%;">来源</th><th style="width:14%;">时间</th><th>支撑内容</th></tr>
+    <tr><td>《深蓝S05入门版降价验证与配置清单》（证据线A（参数））</td><td>2026-11-17</td><td>S05 价格阶梯（9.99万源头/权益11.39）、逐项配置、床车实测（12°倾/8cm凸起/159L前备箱）、冲突项标注</td></tr>
+    <tr><td>启源A06 630舒享配置清单（证据线B（口碑与硬件），项目协作中）</td><td>2026-11-17</td><td>A06 三电/底盘/舒适/智驾/安全/床车/11月行情与权益包</td></tr>
+    <tr><td>《启源Q06入门602越享型配置密度口径补齐清单》（证据线B（口碑与硬件））</td><td>2026-11-17</td><td>Q06 价格双口径厘清、车机/座椅/智驾/天幕/雨刷等8细项、Ultra选装权限、宁德电芯选装3000元</td></tr>
+    <tr><td>《启源Q06车型全量信息清单·重点入门款》（证据线A（参数））＋《床车场景专项素材》（证据线C（补参监控））</td><td>2026-11-16</td><td>Q06 三电/底盘/床车（纯平实测/纵深1940mm/83L暗格/196L前备箱）、露营模式车主实测、口碑与销量</td></tr>
+    <tr><td>《深蓝S07入门款全量配置清单》（证据线A（参数），含12张官网配置表截图证据）</td><td>2026-11-17</td><td>S07 官网配置器实抓口径：入门版本核实、价格三口径、逐项配置、增程对照、床车实测（台阶需铺垫/露营模式4–9%电）</td></tr>
+    <tr><td>项目协作中玻璃专项验证（证据线A（参数）/B）</td><td>2026-11-17</td><td>Q06/A06 侧窗玻璃层数归属（入门均单层、双层为高配专属）、无框车门风噪结构性结论</td></tr>
+    <tr><td>《深蓝S05vs启源A06_入门版配置密度对比报告v1.0》（本账号）</td><td>2026-11-17</td><td>51项统一口径基线与方法论（S05/A06判定完全沿用，保证跨报告可比）</td></tr>
+    <tr><td>原始底稿：汽车之家Q06购车手册（9-29）、一鹿有车/沈阳车网参数表、深蓝官网S07配置器、易车试驾（S05 2026-11）、中国汽研充电实测等</td><td>2026-08~11</td><td>逐项标配核对与实测背书</td></tr>
+  </table>
+  <p class="num-note" style="margin-top:10px;">冲突项处理汇总：①S05双层玻璃宣传 vs 试驾实测单层 → 取实测并提示到店核验；②Q06高速NOA手册vs经销商稿 → 按「大概率支持」计+1待验证；③Q06运存/放倒方式/高强钢占比/电芯 → 见仲裁②⑥；④S07增程入门与ADS SE清库 → 不入主口径仅提示；⑤Q06入门220V → 采信配置单「无」。本报告密度为「项数÷价格」比值模型，反映配置数量密度，项与项之间不做权重加权；配置以最终实车与官方配置单为准。</p>
+</div>
+
+<footer>
+  《深蓝S05入门 vs 启源A06入门 vs 启源Q06入门 vs 深蓝S07入门款 四车价格配置密度对比报告》v1.0 ｜ 信息时点 2026-11-17 ｜ 编制：维护组<br>
+  数据底稿：证据线A（参数） / B / C ｜ 交叉验证：五方素材核对（S05清单、A06清单、Q06两份清单、S07清单+12张官网截图、床车专项、玻璃专项）｜ 仅供购车决策参考
+</footer>
+</div>
+</body>
+</html>

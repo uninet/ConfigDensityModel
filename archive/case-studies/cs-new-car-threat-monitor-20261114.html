@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>近一月新车「同配置」核查·候选池威胁评估报告</title>
+<style>
+  :root{
+    --navy:#0f1c33; --navy2:#1a2b4a; --ink:#22303f; --muted:#6b7a8c;
+    --accent:#e8590c; --accent-soft:#fff1e8;
+    --red:#c62828; --red-soft:#fdeeee;
+    --green:#1e7a34; --green-soft:#e9f7ec;
+    --gold:#c9971c; --gold-soft:#fdf6e3;
+    --blue:#3b5e97; --blue-soft:#eef3fa;
+    --bg:#f4f6f9; --card:#ffffff; --line:#e4e9f0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.7; font-size:14px;}
+  .wrap{max-width:1080px; margin:0 auto; padding:28px 20px 60px;}
+
+  .hero{background:linear-gradient(135deg,#0f1c33 0%,#1a2b4a 55%,#27406b 100%);
+    border-radius:16px; padding:42px 40px 36px; color:#fff; position:relative; overflow:hidden;
+    box-shadow:0 10px 30px rgba(15,28,51,.25);}
+  .hero::after{content:""; position:absolute; right:-80px; top:-80px; width:320px; height:320px;
+    border-radius:50%; background:radial-gradient(circle,rgba(232,89,12,.35),transparent 65%);}
+  .hero .tag{display:inline-block; font-size:12px; letter-spacing:3px; color:#ffb37e;
+    border:1px solid rgba(255,179,126,.45); padding:4px 14px; border-radius:20px; margin-bottom:14px;}
+  .hero h1{font-size:25px; font-weight:700; letter-spacing:.5px; margin-bottom:8px;}
+  .hero p{color:#c3cede; font-size:13.5px; max-width:900px;}
+  .verdict-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; position:relative; z-index:1;}
+  .verdict-badge{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16);
+    border-radius:12px; padding:12px 20px; text-align:center; min-width:200px; flex:1;}
+  .verdict-badge b{display:block; font-size:16px; line-height:1.4;}
+  .verdict-badge span{font-size:11px; color:#9fb0c8; letter-spacing:.3px;}
+  .hero .meta{margin-top:20px; display:flex; flex-wrap:wrap; gap:8px; position:relative; z-index:1;}
+  .hero .meta span{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+    padding:4px 12px; border-radius:8px; font-size:11.5px; color:#c3cede;}
+
+  .tldr{display:grid; grid-template-columns:2.2fr 1fr 1fr; gap:12px; margin-top:16px;}
+  .tldr-card{border-radius:12px; padding:16px 18px; font-size:13px;}
+  .tldr-main{background:linear-gradient(135deg,#7a2e08,#e8590c); color:#fff;}
+  .tldr-main h3{font-size:16px; margin-bottom:6px;}
+  .tldr-main b{color:#ffe1c4;}
+  .tldr-card.side{background:var(--card); border:1px solid var(--line); box-shadow:0 2px 10px rgba(20,35,60,.05);}
+  .tldr-card.side h4{font-size:12px; color:var(--muted); letter-spacing:1px; margin-bottom:6px;}
+  .tldr-card.side b{font-size:14px; color:var(--navy);}
+  .tldr-card.side small{font-size:11.5px; color:var(--muted);}
+
+  section{margin-top:34px;}
+  .sec-head{display:flex; align-items:center; gap:12px; margin-bottom:14px;}
+  .sec-num{width:32px; height:32px; border-radius:9px; background:var(--navy); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; flex-shrink:0;}
+  .sec-head h2{font-size:19px; color:var(--navy); letter-spacing:.5px;}
+  .sec-head .sub{font-size:12px; color:var(--muted); margin-left:auto; text-align:right;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; box-shadow:0 2px 10px rgba(20,35,60,.05);}
+  .card.tight{padding:0; overflow:hidden;}
+  .card h3{font-size:15px; color:var(--navy); margin-bottom:10px;}
+
+  table{width:100%; border-collapse:collapse; font-size:12.3px;}
+  th{background:var(--navy); color:#fff; font-weight:600; padding:8px 9px; text-align:left; font-size:11.6px; letter-spacing:.4px;}
+  td{padding:7px 9px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tr:nth-child(even) td{background:#fafbfd;}
+  tr:last-child td{border-bottom:none;}
+  .num{font-weight:700; font-variant-numeric:tabular-nums;}
+  .c{text-align:center;}
+
+  .pill{display:inline-block; padding:1.5px 9px; border-radius:12px; font-size:10.6px; font-weight:700; white-space:nowrap;}
+  .pill-chip{background:var(--accent-soft); color:var(--accent);}
+  .pill-new{background:var(--green-soft); color:var(--green);}
+  .pill-old{background:#eef1f6; color:#5a6a7d;}
+  .pill-warn{background:#fff8e1; color:#a37200;}
+  .pill-red{background:var(--red-soft); color:var(--red);}
+  .pill-blue{background:var(--blue-soft); color:var(--blue);}
+
+  .chart{display:flex; flex-direction:column; gap:7px;}
+  .ch-row{display:grid; grid-template-columns:230px 1fr 130px; align-items:center; gap:10px;}
+  .ch-label{font-size:12.3px; font-weight:600; color:var(--navy2); text-align:right;}
+  .ch-label small{display:block; font-weight:400; color:var(--muted); font-size:10px;}
+  .ch-track{height:20px; background:#eef1f6; border-radius:6px; overflow:hidden;}
+  .ch-fill{height:100%; border-radius:6px; display:flex; align-items:center; justify-content:flex-end; padding-right:8px;
+    color:#fff; font-size:10.5px; font-weight:700; min-width:44px;}
+  .ch-fill.deep{background:linear-gradient(90deg,#b45309,#e8590c);}
+  .ch-fill.fam{background:linear-gradient(90deg,#2c4a7c,#3b5e97);}
+  .ch-fill.grn{background:linear-gradient(90deg,#1e7a34,#3aa552);}
+  .ch-fill.gray{background:linear-gradient(90deg,#5a6a7d,#8494a5);}
+  .ch-fill.teal{background:linear-gradient(90deg,#0d5c63,#2a9d8f);}
+  .ch-score{font-size:12.8px; font-weight:700; color:var(--navy2); font-variant-numeric:tabular-nums;}
+  .ch-score small{display:block; font-size:10px; color:var(--muted); font-weight:400;}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px;}
+  .dcard{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; box-shadow:0 2px 8px rgba(20,35,60,.05);}
+  .dcard h4{font-size:13.5px; color:var(--navy); margin-bottom:6px;}
+  .dcard .why{font-size:12px; color:#4a5866; margin-top:4px;}
+  .dcard .foot{font-size:10.8px; color:var(--muted); margin-top:8px; border-top:1px dashed var(--line); padding-top:6px;}
+  .dcard.spec{border-left:4px solid var(--accent); background:linear-gradient(180deg,#fff8f3,#fff 60%);}
+  .dcard.spec .big{font-size:14px; font-weight:800; color:var(--accent);}
+  .dcard.neg{border-left:4px solid var(--red);}
+  .dcard.pos{border-left:4px solid var(--green);}
+  .dcard.risk{border-top:4px solid var(--red);}
+  .dcard.risk h4{color:var(--red);}
+
+  .adv{border-left:4px solid var(--green); background:var(--green-soft); border-radius:0 10px 10px 0; padding:12px 16px; margin-top:10px; font-size:13px; color:#20512c;}
+  .adv b{color:var(--green);}
+  .adv.warn{border-color:var(--gold); background:#fffaef; color:#6e5514;}
+  .adv.warn b{color:#8a6a10;}
+  .adv.red{border-color:var(--red); background:var(--red-soft); color:#7a2222;}
+  .adv.red b{color:var(--red);}
+  .adv.blue{border-color:var(--blue); background:var(--blue-soft); color:#27406b;}
+  .adv.blue b{color:var(--blue);}
+  .adv.orange{border-color:var(--accent); background:var(--accent-soft); color:#7c4a1e;}
+  .adv.orange b{color:var(--accent);}
+  ul.adv-list{margin:8px 0 0 20px; font-size:12.7px;}
+  ul.adv-list li{margin-bottom:6px;}
+  ol.adv-list{margin:10px 0 0 20px; font-size:12.7px;}
+  ol.adv-list li{margin-bottom:7px;}
+
+  blockquote{border-left:4px solid var(--accent); background:var(--accent-soft); padding:11px 16px; border-radius:0 10px 10px 0; font-size:12.8px; color:#7c4a1e; margin:14px 0;}
+  blockquote b{color:var(--accent);}
+
+  .conf{display:inline-block; font-size:10.5px; font-weight:700; padding:1px 8px; border-radius:10px; margin-left:6px;}
+  .conf-h{background:var(--green-soft); color:var(--green);}
+  .conf-m{background:#fff8e1; color:#a37200;}
+  .conf-l{background:var(--red-soft); color:var(--red);}
+
+  /* 漏斗 */
+  .funnel{display:flex; flex-direction:column; gap:8px; margin:12px 0;}
+  .fn-row{display:grid; grid-template-columns:56px 1fr 210px; gap:12px; align-items:center;}
+  .fn-stage{font-size:11px; font-weight:700; color:var(--muted); text-align:center; letter-spacing:.5px;}
+  .fn-bar{height:34px; border-radius:8px; display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:13px; font-weight:700; letter-spacing:.5px;}
+  .fn-note{font-size:11.3px; color:var(--muted);}
+
+  /* 星级 */
+  .stars{color:var(--accent); font-size:14px; letter-spacing:2px; white-space:nowrap;}
+  .stars.off{color:#c9d2dd;}
+
+  /* 时间轴 */
+  .timeline{position:relative; margin:14px 0 6px; padding-left:26px;}
+  .timeline::before{content:""; position:absolute; left:8px; top:6px; bottom:6px; width:2px; background:#cdd8e6;}
+  .tl-item{position:relative; padding:0 0 14px 16px;}
+  .tl-item::before{content:""; position:absolute; left:-24px; top:6px; width:12px; height:12px; border-radius:50%;
+    background:#fff; border:3px solid #8494a5;}
+  .tl-item.key::before{border-color:var(--accent); background:var(--accent-soft);}
+  .tl-item.now::before{border-color:var(--navy); background:var(--navy);}
+  .tl-date{font-size:11px; font-weight:700; color:var(--muted); letter-spacing:.5px;}
+  .tl-item.key .tl-date{color:var(--accent);}
+  .tl-body{font-size:12.7px; color:var(--ink);}
+  .tl-body b{color:var(--navy);}
+  .tl-body .hl{color:var(--accent); font-weight:700;}
+
+  /* 决策卡 */
+  .pick-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin:12px 0;}
+  .pick{border-radius:14px; padding:15px 18px; font-size:12.6px; background:var(--card); border:1px solid var(--line); border-top:4px solid var(--green); box-shadow:0 2px 10px rgba(20,35,60,.06);}
+  .pick.no{border-top-color:var(--red);}
+  .pick.mid{border-top-color:var(--gold);}
+  .pick h4{font-size:14px; color:var(--navy); margin-bottom:4px;}
+  .pick .who{font-size:11px; color:var(--muted); margin-bottom:8px; letter-spacing:.3px;}
+  .pick ul{margin:0 0 0 18px;}
+  .pick li{margin-bottom:5px;}
+  .pick .foot{font-size:10.8px; color:var(--muted); margin-top:8px; border-top:1px dashed var(--line); padding-top:6px;}
+
+  .legend{display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 4px; font-size:11px; color:var(--muted);}
+  .legend span{display:inline-flex; align-items:center; gap:5px;}
+  .dot{width:10px; height:10px; border-radius:3px; display:inline-block;}
+
+  .crowd{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+  .crowd span{background:var(--blue-soft); border:1px solid #cdd9ec; color:#27406b; border-radius:20px;
+    padding:5px 13px; font-size:11.8px; font-weight:600;}
+  .crowd span b{color:var(--accent);}
+
+  .mt10{margin-top:10px;} .mt14{margin-top:14px;} .mt16{margin-top:16px;}
+
+  footer{margin-top:44px; text-align:center; font-size:11.5px; color:#9aa7b5; border-top:1px solid var(--line); padding-top:16px;}
+  footer b{color:var(--navy2);}
+
+  @media (max-width:860px){
+    .tldr{grid-template-columns:1fr;}
+    .grid2,.grid3,.pick-grid{grid-template-columns:1fr;}
+    .ch-row{grid-template-columns:150px 1fr 100px;}
+    .fn-row{grid-template-columns:44px 1fr; }
+    .fn-note{grid-column:2;}
+    .hero{padding:30px 24px;}
+    .xtable{font-size:11px;}
+  }
+  @media print{ body{background:#fff;} .card,.dcard,.pick{box-shadow:none;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="tag">NEW-CAR SWEEP 2026.10.14–11.14 · RWD+INDEPENDENT SUSPENSION SCREEN · THREAT ASSESSMENT</div>
+    <h1>近一月新车「同配置」核查报告：35款新车里，有对手吗？</h1>
+    <p>本报告基于三路独立证据交叉合成：<b style="color:#ffb37e">A线·35款新车上市大盘点</b> × <b style="color:#ffb37e">B线·「后驱+四轮独立悬架」同配置逐款核查</b> × <b style="color:#ffb37e">C线·广州车展前瞻与候选池动态</b>。回答维护组的问题——<b style="color:#ffb37e">最近一个月（10.14-11.14）发布的新车中，是否存在与候选池头部（领克20／银河TT／启源A06）同配置的车？</b>结论：命中筛选条件的有4款，但<b style="color:#ffb37e">无一款形成「全面同配置且价格优势」的威胁</b>；最大变量是11.27广州车展上市的零跑Lafa5新款（800V在途）。</p>
+    <div class="verdict-row">
+      <div class="verdict-badge"><b>35款 → 命中4款</b><span>后驱+四轮独立悬架快筛<br>Ray7／奕派007／海豹07 EV／smart精灵2号</span></div>
+      <div class="verdict-badge"><b>全面威胁：0款</b><span>无「全面同配置+价格优势」组合<br>候选池主攻线暂不调整</span></div>
+      <div class="verdict-badge"><b>最强对手：Ray7</b><span>底盘+智驾硬件对齐·三电弱半档<br>13.47万702激光宁德版正面交锋</span></div>
+      <div class="verdict-badge"><b>关键节点：11-27</b><span>广州车展 Lafa5新款上市<br>400V→800V换代·最大潜在变量</span></div>
+    </div>
+    <div class="meta">
+      <span>📅 数据时点：2026-11-14</span>
+      <span>🗂 性质：三路素材交叉合成，未做增量搜索</span>
+      <span>🔍 参照系：领克20（限时11.88万起）／银河TT（指导14.59万起）／启源A06 2027款（权益11.69万起）</span>
+      <span>⚠️ 7项口径待核已逐条标注（含Ray7电压平台之辩）</span>
+      <span>📄 版本：v1.0 · 维护组</span>
+    </div>
+  </div>
+
+  <!-- ================= TLDR ================= -->
+  <div class="tldr">
+    <div class="tldr-card tldr-main">
+      <h3>一句话总裁决</h3>
+      最近一个月35款新车里<b>「有命中、无威胁」</b>：命中「后驱+四轮独立悬架」画像的共4款——<b>埃安Ray7（近似同配置、三电弱半档）、奕派007（局部竞争、400V+麦弗逊结构差距）、海豹07 EV（三电超配、智驾裸奔、价格压线15万）、smart精灵2号（两座微型车，仅形式命中）</b>。逐款对照领克20／银河TT／启源A06参照系后判定：<b>没有任何一款同时做到「底盘+智驾+三电全面对齐且更便宜」</b>——Ray7以192线激光雷达+200TOPS+L4同源在智驾硬件上甚至领先，但21分钟充电（vs参照系9分45秒-12分钟）、180kW（vs 245kW）让它只算「近似同配置」。<b>现有候选池不受实质威胁，主攻线不必调整；真正的决策变量在11.27——Lafa5新款带着800V上市，建议把最终落锤放在那之后。</b>
+    </div>
+    <div class="tldr-card side">
+      <h4>🚨 最关键待核</h4>
+      <b>Ray7电压平台之辩</b><br>
+      <span style="font-size:11.5px;color:var(--muted)">官方通稿写「800V高压快充」，但首批车主+预售社区爆料为400V 3C——21分钟充电速度与400V特征吻合。到店实测充电峰值功率即可判明。它决定Ray7到底是「弱半档」还是「弱一档」。</span>
+    </div>
+    <div class="tldr-card side">
+      <h4>⏳ 最近决策节点</h4>
+      <b>11-27 广州车展</b><br>
+      <span style="font-size:11.5px;color:var(--muted)">零跑Lafa5新款官宣当日上市：现款400V→新款800V+630/640/660km+17.3英寸3K屏+零重力座椅，价格带预计延续9.78-12.98万。此外极狐阿尔法S5 2027款激光版12.18万起已开启预订（Q4交付），均为「即将到来的同配置车」。</span>
+    </div>
+  </div>
+
+  <!-- ================= 1. 快筛漏斗 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <h2>窗口全景：35款新车 → 4款命中 → 0款威胁</h2>
+      <div class="sec-num" style="display:none"></div>
+      <div class="sub">统计窗口：2026-10-14 至 11-14 正式上市<br>口径：A线35款大盘点 × B线逐款核查</div>
+    </div>
+
+    <div class="card">
+      <h3>1.1 快筛漏斗</h3>
+      <div class="funnel">
+        <div class="fn-row">
+          <div class="fn-stage">第一层</div>
+          <div class="fn-bar" style="width:100%; background:linear-gradient(90deg,#2c4a7c,#3b5e97);">35款 窗口内正式上市新车（新能源31款+燃油简列）</div>
+          <div class="fn-note">问界新M8、腾势N8、理想i6、智己LS8 NEO等旗舰与瑞虎/捷达走量车均在列</div>
+        </div>
+        <div class="fn-row">
+          <div class="fn-stage">第二层</div>
+          <div class="fn-bar" style="width:72%; margin:0 auto; background:linear-gradient(90deg,#4a6b4f,#6a9a72);">15款 落在8-15万核心价位段</div>
+          <div class="fn-note">激光雷达/城区NOA已下探至6-10万级（海鸥置换价9.69万带激光）</div>
+        </div>
+        <div class="fn-row">
+          <div class="fn-stage">第三层</div>
+          <div class="fn-bar" style="width:44%; margin:0 auto; background:linear-gradient(90deg,#b45309,#e8590c);">4款 命中「后驱+四轮独立悬架」</div>
+          <div class="fn-note">Ray7／奕派007／海豹07 EV／smart精灵2号</div>
+        </div>
+        <div class="fn-row">
+          <div class="fn-stage">第四层</div>
+          <div class="fn-bar" style="width:26%; margin:0 auto; background:linear-gradient(90deg,#5a6a7d,#8494a5);">0款 构成全面威胁</div>
+          <div class="fn-note">无「底盘+智驾+三电全面对齐且更便宜」的组合</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card tight mt14">
+      <h3 style="padding:14px 22px 0;">1.2 8-15万级新车快筛总表（B线逐款核查口径）</h3>
+      <table style="margin-top:8px;">
+        <tr>
+          <th style="width:170px">车型</th>
+          <th style="width:64px">上市日</th>
+          <th style="width:150px">价格（万元）</th>
+          <th style="width:64px">驱动</th>
+          <th style="width:120px">前/后悬架</th>
+          <th>快筛结论</th>
+        </tr>
+        <tr>
+          <td><b>埃安Ray7</b> <span class="pill pill-chip">重点核查</span></td>
+          <td class="num">11-12</td>
+          <td class="num">限时11.47-14.47<br><small style="color:var(--muted)">指导12.38-15.38</small></td>
+          <td><b>后驱</b></td>
+          <td><b>双叉臂/五连杆</b></td>
+          <td><span class="pill pill-chip">✅命中</span> 近似同配置、三电弱半档——唯一正面对手</td>
+        </tr>
+        <tr>
+          <td><b>2027款奕派007</b></td>
+          <td class="num">10-30</td>
+          <td class="num">限时10.99/12.99<br><small style="color:var(--muted)">指导11.59/13.59</small></td>
+          <td><b>后驱</b></td>
+          <td>麦弗逊/五连杆</td>
+          <td><span class="pill pill-warn">✅命中</span> 局部竞争——前悬非双叉臂、400V</td>
+        </tr>
+        <tr>
+          <td><b>第二代海豹07 EV</b></td>
+          <td class="num">11-05</td>
+          <td class="num">纯电14.99-17.29<br><small style="color:var(--muted)">置换14.59起</small></td>
+          <td><b>后驱</b></td>
+          <td><b>双叉臂/增强五连杆</b></td>
+          <td><span class="pill pill-warn">✅命中</span> 入门压线15万顶格、主销超区间</td>
+        </tr>
+        <tr>
+          <td><b>smart精灵2号</b></td>
+          <td class="num">11-05</td>
+          <td class="num">限时9.99<br><small style="color:var(--muted)">指导10.29·单版本</small></td>
+          <td>后驱60kW</td>
+          <td>麦弗逊/五连杆</td>
+          <td><span class="pill pill-old">⚠形式命中</span> 两座微型车，实质不符</td>
+        </tr>
+        <tr>
+          <td>上汽大众ID.ERA 5X</td>
+          <td class="num">11-12</td>
+          <td class="num">限时9.99-13.99</td>
+          <td>❌前驱155kW</td>
+          <td>麦弗逊/多摆臂</td>
+          <td><span class="pill pill-red">✗排除</span> 前驱（但Ultra 13.99万有激光+城区NOA，值得关注）</td>
+        </tr>
+        <tr>
+          <td>奇瑞风云A9 增程版</td>
+          <td class="num">10-26</td>
+          <td class="num">置换11.69-12.69</td>
+          <td>❌增程·前驱</td>
+          <td>—</td>
+          <td><span class="pill pill-red">✗排除</span> 动力/驱动不符（带激光雷达+城区NOA）</td>
+        </tr>
+        <tr>
+          <td>2027款秦PLUS</td>
+          <td class="num">10-27</td>
+          <td class="num">7.99-10.09</td>
+          <td>❌插混·前驱</td>
+          <td>—</td>
+          <td><span class="pill pill-red">✗排除</span></td>
+        </tr>
+        <tr>
+          <td>小鹏MONA L05</td>
+          <td class="num">10-29</td>
+          <td class="num">限时13.98万起</td>
+          <td>❌前驱</td>
+          <td>麦弗逊/多连杆</td>
+          <td><span class="pill pill-red">✗排除</span> 前驱</td>
+        </tr>
+        <tr>
+          <td>荣威家越07</td>
+          <td class="num">10月</td>
+          <td class="num">11.98-14.48</td>
+          <td>❌增程·前驱</td>
+          <td>—</td>
+          <td><span class="pill pill-red">✗排除</span></td>
+        </tr>
+        <tr>
+          <td>银河星耀6 EF</td>
+          <td class="num">11-03</td>
+          <td class="num">限时7.68-9.68</td>
+          <td>❌甲醇混动</td>
+          <td>—</td>
+          <td><span class="pill pill-red">✗排除</span></td>
+        </tr>
+        <tr>
+          <td>魏牌高山8 HEV／理想i6／星瑞L PLUS等</td>
+          <td class="num">10-11月</td>
+          <td class="num">超区间或动力不符</td>
+          <td>—</td>
+          <td>—</td>
+          <td><span class="pill pill-old">其余16款</span> 超预算/前驱/燃油混动，逐款排除明细见A线盘点</td>
+        </tr>
+      </table>
+      <div style="padding:10px 22px 16px;">
+        <div class="adv blue"><b>北汽星钽5X（11-12，限时12.69-17.19万）单列说明：</b>插混+纯电双路线、14万级华为乾崑ADS 5，但纯电版81.9kWh电池大概率超15万、且驱动/悬架形式未披露——暂不入命中池，B线标注待其配置表公开后复核。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. 四款命中车逐款深核 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <h2>四款命中车逐款深核：威胁度分级</h2>
+      <div class="sub">口径：B线核查清单（数据时点2026-11-14）<br>Ray7为上市3天初期样本、海豹07 EV为9天</div>
+    </div>
+
+    <div class="card">
+      <h3>2.1 威胁度总览（六维对齐统计：●达标 ○同级 △弱项 ✗缺失）</h3>
+      <div class="chart">
+        <div class="ch-row"><div class="ch-label">埃安Ray7 <span class="stars">★★★</span><small>702激光宁德版13.47万 · 近似同配置</small></div><div class="ch-track"><div class="ch-fill deep" style="width:72%">●3 ○1 △3</div></div><div class="ch-score">中度威胁<small>底盘智驾对齐·三电弱半档</small></div></div>
+        <div class="ch-row"><div class="ch-label">2027款奕派007 <span class="stars">★★</span><small>675激光版12.99万 · 局部竞争</small></div><div class="ch-track"><div class="ch-fill teal" style="width:58%">●1 ○3 △2 ✗1</div></div><div class="ch-score">局部威胁<small>智驾=领克20同款·三处结构差距</small></div></div>
+        <div class="ch-row"><div class="ch-label">第二代海豹07 EV <span class="stars">★</span><small>入门14.59万置换 · 压线15万</small></div><div class="ch-track"><div class="ch-fill fam" style="width:45%">●5 ✗1</div></div><div class="ch-score">低位威胁<small>三电满格·智驾裸奔+价格超区</small></div></div>
+        <div class="ch-row"><div class="ch-label">smart精灵2号 <span class="stars off">☆</span><small>9.99万单版本 · 两座微型车</small></div><div class="ch-track"><div class="ch-fill gray" style="width:8%"></div></div><div class="ch-score">无威胁<small>仅形式命中·无竞争关系</small></div></div>
+      </div>
+      <div class="legend"><span><span class="dot" style="background:#e8590c"></span>●达标/强项</span><span><span class="dot" style="background:#2a9d8f"></span>○同级</span><span><span class="dot" style="background:#3b5e97"></span>△弱项</span><span>统计维度：驱动／悬架／充电平台／续航／智驾硬件／V2L（六维，源自B线对比矩阵；零百与做工口碑作辅助参考）</span></div>
+    </div>
+
+    <div class="card mt14">
+      <h3>2.2 埃安Ray7（11-12上市）——唯一「底盘+智驾硬件对齐」者 ⚠️含最大待核项</h3>
+      <div class="grid2">
+        <div>
+          <table>
+            <tr><th style="width:96px">项目</th><th>参数（官网配置表V3.9.24·11-05 + 上市通稿）</th></tr>
+            <tr><td><b>尺寸</b></td><td>4960×1900×1455mm、轴距2920mm，中大型5门掀背（AEP3.0后驱平台）</td></tr>
+            <tr><td><b>驱动</b></td><td>后置华为DriveONE <b class="num">180kW/235N·m</b>；零百7.4s（530）/6.9s（702）——全场最小功率</td></tr>
+            <tr><td><b>悬架</b></td><td><b>铝混前双叉臂+后五连杆</b>+前后稳定杆；⚠️FSD自适应阻尼仅702三款标配，530两款无</td></tr>
+            <tr><td><b>电池/续航</b></td><td>45.58kWh因湃/530km；62.98kWh宁德·时代广汽/702km；电耗9.7kWh（中汽中心双奖）</td></tr>
+            <tr><td><b>充电</b></td><td class="num"><b>30-80%最快21分钟</b>——官方通稿写「800V」，⚠️车主爆料400V 3C（见待核）</td></tr>
+            <tr><td><b>V2L</b></td><td class="num"><b>6kW</b>对外放电 ✅</td></tr>
+            <tr><td><b>智驾</b></td><td>激光版=<b>192线半固态激光雷达</b>+3颗4D毫米波+27传感器，文远知行L4同源WRD3.0端到端，<b>200TOPS</b>，城市领航CNDA+高速领航HNDA+<b>车位到车位D2D</b>+全场景泊车；入门纯视觉版5摄像头（是否含领航待核）</td></tr>
+            <tr><td><b>制动</b></td><td>顶配<b>EMB全电线控制动</b>（全球首发、78ms响应、32.8m刹停）+iTRACK；其余EHB</td></tr>
+            <tr><td><b>座舱</b></td><td>高通8295P+24GB+15.6英寸2.5K，ADiGO 7.0，CarPlay/HiCar/MagicRing</td></tr>
+            <tr><td><b>质保</b></td><td>三电终身（首任）+整车4年/15万km；权益：十二重礼至高4.25万</td></tr>
+          </table>
+          <div class="adv warn mt10"><b>⚠️ 最关键待核：电压平台800V/400V之辩。</b>官方通稿写「800V高压快充」，但<b>预售期社区讨论+知乎首批车主爆料为400V 3C平台</b>，同时点名「限力安全带非预紧式、车窗无夹胶隔音玻璃」；21-22分钟充电速度与400V 3C特征吻合（参照系800V 6C为9分45秒-12分钟）。<b>建议到店实测充电峰值功率判明</b>——判定结果直接决定Ray7的威胁等级是「弱半档」还是「弱一档」。</div>
+        </div>
+        <div>
+          <table>
+            <tr><th style="width:180px">版本</th><th style="width:76px">指导价</th><th style="width:80px">限时价</th></tr>
+            <tr><td>530后驱驾趣版（因湃电芯）</td><td class="num">12.38</td><td class="num" style="color:var(--accent)"><b>11.47</b></td></tr>
+            <tr><td>530后驱激光版</td><td class="num">13.38</td><td class="num">12.47</td></tr>
+            <tr><td>702后驱驾趣宁德版</td><td class="num">13.38</td><td class="num">12.47</td></tr>
+            <tr><td><b>702后驱激光宁德版</b> <span class="pill pill-chip">正面交锋位</span></td><td class="num">14.38</td><td class="num" style="color:var(--accent)"><b>13.47</b></td></tr>
+            <tr><td>702后驱EMB激光宁德版（顶配）</td><td class="num">15.38</td><td class="num">14.47</td></tr>
+          </table>
+          <div class="dcard pos mt10">
+            <h4>强项（对齐甚至领先参照系）</h4>
+            <div class="why">①底盘：铝混双叉臂+五连杆，与A06全铝双叉臂+五连杆、TT同构；②智驾硬件：<b>192线激光雷达线数高于参照系</b>（领克20/A06为ATX/128TOPS档）+200TOPS+L4同源+D2D+EMB线控制动全球首发；③V2L 6kW对齐；④座舱8295P对齐；⑤入门11.47万比A06权益价11.69/领克20限时11.88<b>便宜0.2-0.4万</b>；预售2小时6817台。</div>
+          </div>
+          <div class="dcard neg mt10">
+            <h4>弱项（三电弱半档的三处证据）</h4>
+            <div class="why">①充电30-80% <b>21分钟 vs 参照系9分45秒-12分钟</b>，且800V口径存疑；②电机<b>180kW/零百6.9s全场最小</b>（参照系245kW/6.2-6.5s）；③入门530版无FSD、无激光；④上市3天初期反馈：智驾「抢方向盘」、单层玻璃110km/h以上风噪明显；⑤媒体正面：满载实测电耗9.7/达成率91%、「底盘和刹车越级、激光雷达智驾硬件门槛拉到13万级」。</div>
+          </div>
+          <div class="adv orange mt10"><b>定性（B线原判）：</b>近似同配置、三电与补能弱半档、略便宜——<b>非超配置</b>。13.47万的702激光宁德版是它与A06激光耀享13.69万/领克20的正面交锋位。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2 mt14">
+      <div class="card">
+        <h3>2.3 2027款奕派007（10-30武汉车展）——局部竞争 ⚠️三处结构性差距</h3>
+        <table>
+          <tr><th style="width:92px">项目</th><th>参数</th></tr>
+          <tr><td><b>价格</b></td><td>550巡航版指导11.59/<b>限时10.99</b>；675激光版指导13.59/<b>限时12.99</b></td></tr>
+          <tr><td><b>尺寸</b></td><td>4880×1895×1476mm、轴距2915mm，掀背490L+前备箱32L</td></tr>
+          <tr><td><b>驱动/悬架</b></td><td>后置后驱（东风量子架构）；<b>前麦弗逊+后五连杆</b>（CTCC团队调校）——前悬与参照系双叉臂差一档</td></tr>
+          <tr><td><b>动力</b></td><td>550版160kW零百6.8s；675版200kW零百<b>5.7s</b></td></tr>
+          <tr><td><b>电池/充电</b></td><td>58.4/73.5kWh东昱欣晟磷酸铁锂，550/675km；<b>400V级3C</b>（30-80% 16分钟）——<b>非800V ✗</b></td></tr>
+          <tr><td><b>智驾</b></td><td>675激光版=<b>禾赛ATX+地平线J6M 128TOPS+27传感器</b>（天元T200），城市NOA+高快领航+6层跨层记忆泊车——<b>=领克20同款智驾硬件</b>；550版8155+单目仅基础L2</td></tr>
+          <tr><td><b>座舱/V2L</b></td><td>675版8295P+15.6英寸+20扬+50W无线充+主驾按摩通风；全系热泵；<b>V2L仅3.3kW △</b></td></tr>
+        </table>
+        <div class="adv warn mt10"><b>威胁解读：</b>675激光版12.99万拿「ATX+J6M+城市NOA」+后驱五连杆+5.7s，比领克20限时价<b>便宜约1.1万</b>——但400V、前麦弗逊、3.3kW V2L三处结构性差距（均为不可后装项），<b>不构成同配置</b>。另需注意：品牌小众知名度低、老款007终端价曾先于指导价松动（保值风险）；城市NOA标配/高快领航选装两通稿口径不一（待核）。</div>
+      </div>
+      <div class="card">
+        <h3>2.4 第二代海豹07 EV（11-05上市）——三电超配、智驾裸奔 ⚠️价格压线</h3>
+        <table>
+          <tr><th style="width:92px">项目</th><th>参数</th></tr>
+          <tr><td><b>价格</b></td><td>775km尊享14.99（置换<b>14.59</b>）/尊贵15.99（15.59）/旗舰17.29（16.89）——<b>入门压线15万顶格、主销超区间</b></td></tr>
+          <tr><td><b>尺寸</b></td><td>5080×1960×1495mm、轴距2960mm（B级升C级）；前备箱160L+618L</td></tr>
+          <tr><td><b>驱动/悬架</b></td><td>后置245kW/365N·m，零百<b>5.5s</b>、极速240；<b>前双叉臂+后增强五连杆</b>；云辇-C标配、<b>云辇-M磁流变旗舰独享</b>（1ms响应）</td></tr>
+          <tr><td><b>三电</b></td><td>76.744kWh第二代刀片+CTB，<b>775km</b>，电耗9.8；官方闪充<b>10-70%最快5分钟</b>、10-97% 9分钟（电压平台官方未明标，待核）</td></tr>
+          <tr>
+            <td><b>智驾</b></td>
+            <td><b style="color:var(--red)">分层断层</b>——入门尊享仅定速巡航+基础辅助；尊贵起标配天神之眼C（高速NOA+拨杆变道+遥控泊车）；旗舰标配DiPilot 300（城区NOA）；<b>15万内拿不到激光雷达版 ✗</b></td>
+          </tr>
+          <tr><td><b>V2L/舒适</b></td><td><b>6kW</b>全系标配；主副驾通风加热全系、帝瓦雷20扬+零重力+6.8L冷暖冰箱+9气囊（旗舰）</td></tr>
+        </table>
+        <div class="adv warn mt10"><b>威胁解读：</b>775km+闪充5分钟+云辇-M+5.5s<b>全部超越参照系</b>——但在8-15万预算内是「三电超配、智驾裸奔」：15万内无激光、入门版连高速领航都没有。对候选池（主打11-14万智驾+底盘双优）不构成正面对位，属不同需求的分流（要三电极致者才会看它）。</div>
+      </div>
+    </div>
+
+    <div class="card mt14">
+      <h3>2.5 smart精灵2号（11-05广州上市）——形式命中、实质不符</h3>
+      <div class="grid2">
+        <ul class="adv-list" style="margin-top:0;">
+          <li>单一Premium版指导10.29万/<b>限时9.99万</b>（鎏金高定11.2999万中欧限量已售罄）；</li>
+          <li>两座微型轿跑：2751mm车长/1875mm轴距，ECA两座专属纯电架构；</li>
+          <li>后驱60kW/130N·m、0-50km/h 3.8s；<b>前麦弗逊+后五连杆</b>（3米级小车唯一）；</li>
+          <li>35.8kWh宁德磷酸铁锂410km；30-80% 15分钟（400V级）；V2L支持（功率未公布）；</li>
+          <li>仅L2（ACC/AEB/360/APA/RPA），无激光雷达无NOA；Flyme Auto+森海塞尔。</li>
+        </ul>
+        <div class="adv blue mt0"><b>裁决：</b>「后驱+后五连杆」仅<b>形式命中</b>筛选条件，与参照系（中大型后驱+高阶智驾+800V）<b>无竞争关系</b>——采购用途（家庭主力车）下不入候选。3米级唯一后五连杆的机械趣味，属个性化第二台车范畴。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. 对比矩阵 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <h2>逐款对比矩阵：命中车 vs 领克20／银河TT／启源A06参照系</h2>
+      <div class="sub">●达标/强项 ○同级 △弱项 ✗缺失<br>参照系口径：管理员给定+项目协作中存量+B线本轮核实补全</div>
+    </div>
+
+    <div class="card">
+      <h3>3.1 参照系口径卡（锚点）</h3>
+      <div class="grid3">
+        <div class="dcard spec">
+          <div class="big">领克20 · 限时11.88万起</div>
+          <div class="why">2026-09-28上市（窗口外）。<b>全系</b>245kW后驱+前麦弗逊后五连杆+CCD+<b>800V+6C（10-80% 12分钟/最大460kW）</b>+<b>激光雷达全系</b>+千里浩瀚H5（J6M 128TOPS、28传感器、城市/高速NOA+D2D）+6kW V2L+龍鹰6P车机+爆胎稳行；61.52/70.01kWh 545/630km，零百6.4s。<b>特点：全系无短板、交付即开通城区NOA。</b></div>
+        </div>
+        <div class="dcard spec">
+          <div class="big">银河TT · 指导14.59万起</div>
+          <div class="why">2026-09-10上市（窗口外），先享价12.99-18.59万已过期。后驱245kW零百6.5s+<b>前全铝双叉臂+后加强五连杆</b>+液压衬套+FSD+CCD-AI魔毯（选装1.6万/Ultra）+<b>全系800V+6C（11.8分钟）</b>；63.8/75.2kWh 640/725km；V2L 6kW；龙鹰一号车机。<b>⚠️入门640尊享无激光无领航（4摄像头），尊贵起才有H5+激光+城区NOA。</b></div>
+        </div>
+        <div class="dcard spec">
+          <div class="big">启源A06 2027 · 权益11.69万起</div>
+          <div class="why">2026-10-10上市（窗口外4天）。后驱210/245kW零百6.2s+<b>全铝双叉臂+五连杆+液压阻尼全系</b>+<b>800V+6C（中国汽研实测9分45秒）</b>；宁德61.73/80.02kWh 630/800km；MT8676车机；6kW V2L；激光版13.99万起（<b>城区领航OTA期货</b>）；入门纯视觉L2。<b>特点：机械+三电顶格、智驾分版本。</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card tight mt14">
+      <h3 style="padding:14px 22px 0;">3.2 七车对比矩阵（B线核查口径）</h3>
+      <table class="xtable" style="margin-top:8px;">
+        <tr>
+          <th style="width:76px">维度</th>
+          <th>领克20（锚点）</th>
+          <th>银河TT</th>
+          <th>A06 2027</th>
+          <th style="background:#7a2e08">Ray7 ★</th>
+          <th>奕派007·27</th>
+          <th>海豹07 EV</th>
+        </tr>
+        <tr>
+          <td><b>驱动</b></td>
+          <td>后驱245kW</td>
+          <td>后驱245kW</td>
+          <td>后驱210/245kW</td>
+          <td style="background:#fff8f3">后驱<b>180kW</b> <span class="pill pill-red">△</span></td>
+          <td>后驱160/200kW <span class="pill pill-warn">○</span></td>
+          <td>后驱245kW <span class="pill pill-new">●</span></td>
+        </tr>
+        <tr>
+          <td><b>悬架</b></td>
+          <td>麦弗逊+五连杆+CCD</td>
+          <td><b>全铝双叉臂</b>+五连杆+FSD/CCD</td>
+          <td><b>全铝双叉臂</b>+五连杆+液压阻尼</td>
+          <td style="background:#fff8f3"><b>铝混双叉臂</b>+五连杆+FSD(702款) <span class="pill pill-new">●</span></td>
+          <td>麦弗逊+五连杆 <span class="pill pill-red">△</span></td>
+          <td><b>双叉臂</b>+增强五连杆+云辇-C/M <span class="pill pill-new">●</span></td>
+        </tr>
+        <tr>
+          <td><b>充电平台</b></td>
+          <td>800V+6C·12min <span class="pill pill-new">●</span></td>
+          <td>800V+6C·11.8min <span class="pill pill-new">●</span></td>
+          <td>800V+6C·9分45秒 <span class="pill pill-new">●</span></td>
+          <td style="background:#fff8f3">⚠️"800V"待核·<b>21min</b> <span class="pill pill-red">△</span></td>
+          <td>400V 3C·16min <span class="pill pill-red">✗</span></td>
+          <td>闪充·10-70% 5min <span class="pill pill-new">●</span></td>
+        </tr>
+        <tr>
+          <td><b>续航/电池</b></td>
+          <td>545/630km·61.5/70kWh</td>
+          <td>640/725km·63.8/75.2kWh</td>
+          <td>630/800km·61.7/80kWh</td>
+          <td style="background:#fff8f3">530/<b>702km</b>·45.6/63kWh <span class="pill pill-warn">○</span></td>
+          <td>550/675km·58.4/73.5kWh <span class="pill pill-warn">○</span></td>
+          <td><b>775km</b>·76.7kWh <span class="pill pill-new">●</span></td>
+        </tr>
+        <tr>
+          <td><b>智驾硬件</b></td>
+          <td><b>全系</b>激光+H5+城快NOA+D2D <span class="pill pill-new">●</span></td>
+          <td>尊享无激光△；尊贵起激光+城区NOA <span class="pill pill-warn">○</span></td>
+          <td>激光版13.99万起（城区OTA期货） <span class="pill pill-warn">○</span></td>
+          <td style="background:#fff8f3">激光版12.47万起：<b>192线</b>+27传感器+<b>200TOPS</b>+城快领航+D2D <span class="pill pill-new">●</span>；入门无激光△</td>
+          <td>激光版12.99万：<b>ATX+J6M</b>+城市NOA<span class="pill pill-warn">○</span>=领克20同款硬件</td>
+          <td>15万内<b>无激光</b>、入门无领航 <span class="pill pill-red">✗</span></td>
+        </tr>
+        <tr>
+          <td><b>V2L</b></td>
+          <td>6kW <span class="pill pill-new">●</span></td>
+          <td>6kW <span class="pill pill-new">●</span></td>
+          <td>6kW <span class="pill pill-new">●</span></td>
+          <td style="background:#fff8f3"><b>6kW</b> <span class="pill pill-new">●</span></td>
+          <td><b>3.3kW</b> <span class="pill pill-red">△</span></td>
+          <td><b>6kW</b> <span class="pill pill-new">●</span></td>
+        </tr>
+        <tr>
+          <td><b>零百</b></td>
+          <td>6.4s</td>
+          <td>6.5s</td>
+          <td>6.2s</td>
+          <td style="background:#fff8f3">6.9s(702)/7.4s(530) <span class="pill pill-red">△</span></td>
+          <td><b>5.7s</b>(675) <span class="pill pill-new">●</span></td>
+          <td><b>5.5s</b> <span class="pill pill-new">●</span></td>
+        </tr>
+        <tr>
+          <td><b>做工口碑</b></td>
+          <td>口碑尚短</td>
+          <td>路特斯调校背书</td>
+          <td>底盘/空间好评+风噪/车机差评（项目协作中存量）</td>
+          <td style="background:#fff8f3">上市3天：智驾抢方向/单层玻璃风噪/400V爆料；媒体好评底盘刹车</td>
+          <td>品牌小众+老款降价松动</td>
+          <td>上市9天，体系成熟</td>
+        </tr>
+        <tr>
+          <td><b>价格锚点</b></td>
+          <td class="num">限时<b>11.88</b>万起</td>
+          <td class="num">指导<b>14.59</b>万起<br><small style="color:var(--muted)">先享12.99已过</small></td>
+          <td class="num">权益<b>11.69</b>万起</td>
+          <td style="background:#fff8f3" class="num">限时<b>11.47</b>万起</td>
+          <td class="num">限时<b>10.99/12.99</b>万</td>
+          <td class="num">置换<b>14.59</b>万起</td>
+        </tr>
+      </table>
+      <div style="padding:10px 22px 16px;">
+        <div class="adv"><b>矩阵读法：</b>Ray7在「悬架+智驾硬件+V2L」三项与参照系对齐甚至领先（192线线数最高），在「驱动功率+充电+零百」三项落后——印证「近似同配置、三电弱半档」定性；奕派007赢在便宜与零百、输在400V+麦弗逊+3.3kW三个不可后装项；海豹07 EV六维里五项达标、唯独智驾✗+价格压线；smart不适用。</div>
+      </div>
+    </div>
+
+    <div class="grid2 mt14">
+      <div class="card">
+        <h3>3.3 补能速度对比（30-80%分钟数，越短越好）</h3>
+        <div class="chart">
+          <div class="ch-row"><div class="ch-label">启源A06 2027<small>800V+6C · 汽研实测</small></div><div class="ch-track"><div class="ch-fill grn" style="width:46%">9分45秒</div></div><div class="ch-score">9.75min<small>全场最快</small></div></div>
+          <div class="ch-row"><div class="ch-label">银河TT<small>800V+6C · 官方</small></div><div class="ch-track"><div class="ch-fill grn" style="width:56%">11.8分钟</div></div><div class="ch-score">11.8min<small>—</small></div></div>
+          <div class="ch-row"><div class="ch-label">领克20<small>800V+6C · 官方</small></div><div class="ch-track"><div class="ch-fill grn" style="width:57%">12分钟</div></div><div class="ch-score">12min<small>—</small></div></div>
+          <div class="ch-row"><div class="ch-label">smart精灵2号<small>400V级</small></div><div class="ch-track"><div class="ch-fill gray" style="width:71%">15分钟</div></div><div class="ch-score">15min<small>—</small></div></div>
+          <div class="ch-row"><div class="ch-label">奕派007 2027<small>400V级3C</small></div><div class="ch-track"><div class="ch-fill gray" style="width:76%">16分钟</div></div><div class="ch-score">16min<small>结构差距</small></div></div>
+          <div class="ch-row"><div class="ch-label">海豹07 EV<small>⚠10-70%口径·官方闪充</small></div><div class="ch-track"><div class="ch-fill teal" style="width:24%">5分钟</div></div><div class="ch-score">5min<small>口径不同</small></div></div>
+          <div class="ch-row"><div class="ch-label" style="color:var(--accent)">埃安Ray7 ★<small>⚠电压平台待核</small></div><div class="ch-track"><div class="ch-fill deep" style="width:100%">21分钟</div></div><div class="ch-score">21min<small>全场最慢</small></div></div>
+        </div>
+        <div class="legend"><span><span class="dot" style="background:#3aa552"></span>800V+6C参照系</span><span><span class="dot" style="background:#8494a5"></span>400V档</span><span><span class="dot" style="background:#e8590c"></span>待核项</span><span>海豹07 EV为10-70%口径，与30-80%不可直接相比，仅示其「闪充」量级</span></div>
+      </div>
+      <div class="card">
+        <h3>3.4 入门价格锚点对比（限时/权益/置换价，万元）</h3>
+        <div class="chart">
+          <div class="ch-row"><div class="ch-label">smart精灵2号<small>两座微型·形式命中</small></div><div class="ch-track"><div class="ch-fill gray" style="width:62%">9.99</div></div><div class="ch-score">9.99<small>无竞争关系</small></div></div>
+          <div class="ch-row"><div class="ch-label">奕派007 550巡航<small>400V+麦弗逊</small></div><div class="ch-track"><div class="ch-fill teal" style="width:68%">10.99</div></div><div class="ch-score">10.99<small>局部竞争</small></div></div>
+          <div class="ch-row"><div class="ch-label" style="color:var(--accent)">埃安Ray7 530驾趣 ★<small>近似同配置</small></div><div class="ch-track"><div class="ch-fill deep" style="width:71%">11.47</div></div><div class="ch-score">11.47<small>便宜0.2-0.4万</small></div></div>
+          <div class="ch-row"><div class="ch-label">启源A06 630舒享<small>参照系</small></div><div class="ch-track"><div class="ch-fill fam" style="width:72%">11.69</div></div><div class="ch-score">11.69<small>权益价</small></div></div>
+          <div class="ch-row"><div class="ch-label">领克20 入门<small>参照系</small></div><div class="ch-track"><div class="ch-fill fam" style="width:73%">11.88</div></div><div class="ch-score">11.88<small>限时价</small></div></div>
+          <div class="ch-row"><div class="ch-label">海豹07 EV 775尊享<small>置换价·压线</small></div><div class="ch-track"><div class="ch-fill fam" style="width:90%">14.59</div></div><div class="ch-score">14.59<small>主销超区</small></div></div>
+          <div class="ch-row"><div class="ch-label">银河TT 640尊享<small>指导价·先享已过</small></div><div class="ch-track"><div class="ch-fill fam" style="width:90%">14.59</div></div><div class="ch-score">14.59<small>入门无激光</small></div></div>
+        </div>
+        <div class="adv blue mt10"><b>交锋位提示：</b>入门价差不能只看数字——Ray7便宜0.2-0.4万换来的是「21分钟充电+180kW」；奕派007便宜1.1万换来的是「400V+麦弗逊+3.3kW」。参照系三车的价格锚点上仍保持「配置/价格」综合优势，这正是「无全面威胁」结论的价格面依据。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. 广州车展前瞻 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <h2>「即将到来的同配置车」预警：11-27广州车展是最大变量</h2>
+      <div class="sub">2026广州车展：11-27媒体日 / 11-28~29专业观众日<br>11-30~12-06公众日 · 预计首发新车100+款（C线核实）</div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>4.1 决策节点时间轴</h3>
+        <div class="timeline">
+          <div class="tl-item now">
+            <div class="tl-date">2026-11-14 · 今日（窗口收官）</div>
+            <div class="tl-body">窗口内4款命中车均已上市在售；<b>银河TT先享期已过、领克20锁单窗口10-31已截止</b>（限时价是否延续需到店确认）。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2026-11-25</div>
+            <div class="tl-body">新世代宝马iX3长轴上市（26.99万起·800V）——超本价位区间，仅作背景参考。</div>
+          </div>
+          <div class="tl-item key">
+            <div class="tl-date">2026-11-27 · 广州车展媒体日 ★最大变量</div>
+            <div class="tl-body"><b class="hl">零跑Lafa5新款官宣当日上市</b>：现款400V→<b>800V高压平台</b>，电机180-185kW，CLTC 630/640/660km，17.3英寸3K屏+55英寸AR-HUD+零重力座椅，另有Ultra运动版；现款7款9.78-12.98万、<b>价格带预计延续</b>。东风日产NX7车展上市交付（插混12.99-14.99万，前驱不命中）。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2026-11-28 ~ 12-06</div>
+            <div class="tl-body">专业观众日+公众日：Ray7上市后首秀、海豹07 EV展台亮相、奇瑞QQ5（不命中）等实车体验窗口。</div>
+          </div>
+          <div class="tl-item key">
+            <div class="tl-date">2026Q4</div>
+            <div class="tl-body"><b>极狐阿尔法S5 2027款纯电激光版交付</b>：650PLUS 12.18万/650MAX 13.18万/750MAX神行14.48万已开启预订——后驱+后五连杆+激光，属「即将到来的同配置车」之一。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2027年内 · 远期</div>
+            <div class="tl-body">方程豹钛6（纯电方盒子SUV，自媒体预估14-18万，熊甜波11-07确认存在、是否车展亮相未官宣，驱动/悬架未知——远期观察项）。</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>4.2 车展前后「可能命中硬件画像」新车清单（★=可能命中）</h3>
+        <table>
+          <tr><th style="width:150px">车型</th><th style="width:78px">节点</th><th>画像与命中判定</th></tr>
+          <tr>
+            <td><b>★ 零跑Lafa5新款</b> <span class="pill pill-red">最大变量</span></td>
+            <td class="num">11-27上市</td>
+            <td>后驱+前麦弗逊+后多连杆→<b>命中</b>；<b>800V升级（现款400V）</b>+630-660km+3K大屏+零重力座椅，价格带预计延续9.78-12.98万——若兑现，将与领克20/A06正面贴身</td>
+          </tr>
+          <tr>
+            <td><b>★ 极狐阿尔法S5 2027激光版</b></td>
+            <td class="num">Q4交付</td>
+            <td>纯电后驱185-227kW+后五连杆→<b>命中</b>；新增激光版12.18万起已预订（前悬主流口径麦弗逊、另有信源称全铝双叉臂，建议官网复核）</td>
+          </tr>
+          <tr>
+            <td>★ 埃安Ray7／海豹07 EV</td>
+            <td class="num">已上市</td>
+            <td>车展为上市后首秀/展台亮相——本报告第2节已核，不重复计威胁</td>
+          </tr>
+          <tr>
+            <td>方程豹钛6 <span class="pill pill-old">远期</span></td>
+            <td class="num">2027年内</td>
+            <td>纯电方盒子SUV（谍照4.8-4.9m、带激光雷达），预估14-18万——驱动/悬架未知，<b>暂不能确认命中</b></td>
+          </tr>
+          <tr>
+            <td>奇瑞QQ5</td>
+            <td class="num">车展实车</td>
+            <td>五门五座小型纯电3720mm、后置40kW、8万内、悬架大概率非独立→不命中</td>
+          </tr>
+          <tr>
+            <td>新一代汉</td>
+            <td class="num">车展亮相</td>
+            <td>后驱/四驱、3030mm轴距、预计17万+——超区间</td>
+          </tr>
+          <tr>
+            <td>东风日产NX7</td>
+            <td class="num">11-27上市</td>
+            <td>插混12.99-14.99万、Momenta R7——插混前驱不命中</td>
+          </tr>
+        </table>
+        <div class="adv red mt10"><b>预警结论：</b>未来两周内真正需要盯防的只有一款——<b>Lafa5新款</b>。理由：①它是候选池内密度王Lafa5（现款515 Max清库10.68万、密度0.321项目协作中第一）的正统换代；②换800V+3K屏+零重力座椅后，「低价+800V+后驱五连杆」将同时踩中领克20与A06的价格带下沿；③零跑的定价历来激进。其次盯<b>阿尔法S5激光版12.18万</b>（Q4交付）。</div>
+      </div>
+    </div>
+
+    <div class="card tight mt14">
+      <h3 style="padding:14px 22px 0;">4.3 候选池头部近一月动态核查（C线口径：10.14-11.14）</h3>
+      <table style="margin-top:8px;">
+        <tr>
+          <th style="width:110px">车型</th>
+          <th>近一月动态</th>
+          <th style="width:210px">威胁解读</th>
+        </tr>
+        <tr>
+          <td><b>领克20</b></td>
+          <td>无改款/官价调整。限时专享价锁单窗口10-31已截止；10月中下旬经销商按指导价12.38-16.38万直降0.5万、<b>维持11.88万起</b>（易车经销商报价2026-10）</td>
+          <td>参照系本体。现买现提窗口仍开放，<b>但限时价延续性需到店书面确认</b></td>
+        </tr>
+        <tr>
+          <td><b>银河TT</b></td>
+          <td>无价格/版本调整；10-09官宣上市30天交付破1万台；主销640尊贵/旗舰两版，低配无车、Ultra与725旗舰需等12月交付</td>
+          <td>供给端偏紧+入门无激光拖密度——不构成对自家参照系地位的动摇</td>
+        </tr>
+        <tr>
+          <td><b>启源A06</b></td>
+          <td>10-10全新2027款上市（窗口内大改款）：指导11.99-15.99/限时11.69-15.69万，全系宁德+800V 6C、新增800km版；激光版12-30前下定免费升级天枢领航PRO</td>
+          <td>主攻线之一自身刚换代、产品力在顶端；城区NOA仍是OTA期货</td>
+        </tr>
+        <tr>
+          <td><b>海豹06GT</b></td>
+          <td>无改款/官价调整，12.89-16.99万持平；厂家权益延续至11-30；杭州等地综合补贴至高约2.16万</td>
+          <td>价格稳定，可作「后驱+五连杆」替代选项</td>
+        </tr>
+        <tr>
+          <td><b>海豹07 EV二代</b></td>
+          <td>即11-05换代上市（本报告第2.4节已核）</td>
+          <td>15万内智驾裸奔+主销超区——不构成8-15万威胁</td>
+        </tr>
+        <tr>
+          <td><b>极狐阿尔法S5</b></td>
+          <td>2027款新增纯电激光版开启预订（12.18/13.18/14.48万，2026Q4交付）；2026款终端优惠0.2-0.5万、2025款清库优惠2.5万</td>
+          <td><b>⚠️新增潜在同配置车</b>——Q4交付后需复评威胁等级</td>
+        </tr>
+        <tr>
+          <td><b>零跑C11</b></td>
+          <td>无改款；11月权益加码：11-01~30下定至高16180元限时礼遇+四项终身质保；终端优惠约0.15-1.1万；2026款14.38-16.58万</td>
+          <td>价格偏上区间（14.38万起），与主攻线错位竞争</td>
+        </tr>
+      </table>
+      <div style="padding:10px 22px 16px;">
+        <div class="adv blue"><b>小结：</b>候选池七款头部车型近一月<b>无一款发生减配或涨价</b>，动态以「权益加码/换代增强」为主——候选池自身在变强，而非被削弱。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. 裁决与主攻线 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">5</div>
+      <h2>最终裁决：候选池不受威胁，主攻线不调整——但落锤建议放到11-27之后</h2>
+      <div class="sub">Ray7 vs 领克20 vs Lafa5新款三选一决策框架</div>
+    </div>
+
+    <div class="card">
+      <h3>5.1 三条裁决（回答维护组问题）</h3>
+      <ol class="adv-list">
+        <li><b>「有没有同配置车？」——有4款命中、但0款全面威胁。</b>Ray7近似同配置（底盘+智驾对齐、三电弱半档、略便宜0.2-0.4万）；奕派007局部竞争（智驾硬件=领克20同款但400V+麦弗逊）；海豹07 EV三电超配但智驾裸奔且价格压线；smart精灵2号仅形式命中。</li>
+        <li><b>「现有候选池是否受威胁？」——不受实质威胁。</b>参照系三车的核心壁垒（全系800V+6C补能、245kW动力、激光+城区NOA+D2D智驾包、6kW V2L）在窗口内没有被任何一款新车以更低价格整体复刻；候选池近一月动态均为增强向（A06换代、C11权益加码、海豹06GT价格稳定）。</li>
+        <li><b>「是否需要调整主攻线？」——暂不调整，但设一个决策闸门：11-27。</b>Ray7是「可选项的挑战者」而非「必选项的替代者」；真正的调整风险来自Lafa5新款（800V换代）——若其价格延续9.78-12.98万带且城区NOA兑现节奏明确，将同时挤压领克20（11.88万）与A06（11.69万）的下沿，届时需重排主攻顺序。</li>
+      </ol>
+    </div>
+
+    <div class="pick-grid mt14">
+      <div class="pick">
+        <h4>牌① 领克20 · 现买现提派</h4>
+        <div class="who">限时11.88万起 · 9-28已上市 · 唯一「全系无短板」</div>
+        <ul>
+          <li><b>选它的理由：</b>全系激光雷达+800V+6C+245kW+CCD+6kW V2L，无版本陷阱；城区NOA<b>交付即开通</b>，不用等OTA。</li>
+          <li><b>风险：</b>限时专享价锁单窗口10-31已截止——当前经销商按指导价直降0.5万维持11.88口径，<b>下单前书面确认价格与权益</b>。</li>
+          <li><b>适合：</b>急用车、要「现成城区NOA+全套满配」、不想做首批小白鼠的人。</li>
+        </ul>
+        <div class="foot">威胁来源：无（窗口内无同类全新车压它）</div>
+      </div>
+      <div class="pick mid">
+        <h4>牌② 埃安Ray7 · 硬件激进派</h4>
+        <div class="who">702激光宁德版限时13.47万 · 11-12刚上市</div>
+        <ul>
+          <li><b>选它的理由：</b>智驾硬件规格三车最强（192线+200TOPS+L4同源WRD3.0+D2D+EMB线控制动），底盘铝混双叉臂+五连杆，比A06激光耀享便宜0.22万。</li>
+          <li><b>风险：</b>①电压平台800V/400V之辩未决（先到店实测充电峰值功率）；②充电21分钟全场最慢+180kW全场最小；③上市3天口碑小样本（智驾抢方向盘/单层玻璃风噪）；④城市领航交付初期成熟度存疑。</li>
+          <li><b>适合：</b>智驾硬件优先、愿做首批车主、能接受「三电弱半档换便宜+硬件超前」的人。</li>
+        </ul>
+        <div class="foot">待核落定前：观察仓，不建议盲订</div>
+      </div>
+      <div class="pick no">
+        <h4>牌③ Lafa5新款 · 等等党</h4>
+        <div class="who">11-27广州车展上市 · 价格带预计延续9.78-12.98万</div>
+        <ul>
+          <li><b>选它的理由：</b>现款已是项目协作中密度第一（515 Max清库10.68万·0.321）；新款补上800V+630-660km+17.3英寸3K屏+零重力座椅——若价格延续，将成为「最低价的800V后驱独立悬架+高密度」组合。</li>
+          <li><b>风险：</b>①城区NOA能力与交付节奏待11-27发布会确认；②现款清库尾声（515 Max 10.68万库存有限）；③新车上市初期无终端优惠。</li>
+          <li><b>适合：</b>能等2周、追求价格弹性与配置密度的人——<b>本报告最建议等待的选项</b>。</li>
+        </ul>
+        <div class="foot">11-27发布会后：三车同台终比再落锤</div>
+      </div>
+    </div>
+
+    <div class="card mt14">
+      <h3>5.2 行动方案（即日起至12月初）</h3>
+      <div class="step-strip">
+        <div class="step"><b>即日起-11.26</b><span class="pr">到店双试驾</span><span class="inc">领克20+Ray7实车体验；Ray7实测充电峰值功率（判电压平台）</span></div>
+        <div class="step"><b>11.27</b><span class="pr">★Lafa5新款发布会</span><span class="inc">盯三点：价格、800V版本配置表、城区NOA兑现节奏</span></div>
+        <div class="step"><b>11.28-12.06</b><span class="pr">车展实车验证</span><span class="inc">公众日体验Lafa5新款+Ray7展台；阿尔法S5激光版预订动态</span></div>
+        <div class="step base"><b>12月初</b><span class="pr">三车同台终比落锤</span><span class="inc">注意各车限时/权益截止节点（A06权益至11-30、海豹06GT权益至11-30）</span></div>
+      </div>
+      <div class="crowd">
+        <span>急用车+要现成城区NOA → <b>领克20（11.88万，先确认限时价延续）</b></span>
+        <span>智驾硬件激进+接受三电弱半档 → <b>Ray7 702激光宁德版（13.47万，电压核明再订）</b></span>
+        <span>能等2周+要价格弹性 → <b>Lafa5新款（11-27后决策）</b></span>
+        <span>三电极致+预算顶格 → <b>海豹07 EV 775尊享（14.59万置换，接受无激光）</b></span>
+        <span>预算卡死11万内 → <b>奕派007 675激光版（12.99万）或Lafa5现款清库（10.68万）</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. 待核清单与口径 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">6</div>
+      <h2>待核清单与口径说明</h2>
+      <div class="sub">B线7项待核 · 下单/引用前必须确认<br>数据时点：2026-11-14</div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>6.1 七项待核清单（按重要性排序）</h3>
+        <table>
+          <tr><th style="width:34px">#</th><th>待核项</th><th style="width:170px">影响</th></tr>
+          <tr>
+            <td class="num c">1</td>
+            <td><b>Ray7电压平台之辩</b>：官方通稿「800V」vs 首批车主/预售社区「400V 3C」——到店实测充电峰值功率即可判明 <span class="conf conf-l">最关键</span></td>
+            <td>决定Ray7威胁等级是「弱半档」还是「弱一档」</td>
+          </tr>
+          <tr>
+            <td class="num c">2</td>
+            <td>Ray7入门纯视觉版（11.47万）是否含高速领航HNDA（官网配置表领航行未逐版标注）</td>
+            <td>影响入门版性价比判断</td>
+          </tr>
+          <tr>
+            <td class="num c">3</td>
+            <td>Ray7 FSD自适应阻尼是否全系（官网配置表显示530两款无，与部分通稿冲突，以官网为准）</td>
+            <td>影响530版底盘评价</td>
+          </tr>
+          <tr>
+            <td class="num c">4</td>
+            <td>奕派007城市NOA标配/高快领航选装（两通稿口径不一）</td>
+            <td>影响12.99万激光版含金量</td>
+          </tr>
+          <tr>
+            <td class="num c">5</td>
+            <td>海豹07 EV天神之眼B激光版选装价格、闪充电压平台（1000V兆瓦口径待确认）</td>
+            <td>影响「智驾裸奔」是否有解法</td>
+          </tr>
+          <tr>
+            <td class="num c">6</td>
+            <td>银河TT 11月实际成交价（先享期10-07已结束，易车经销商页面暂显示无优惠幅度）</td>
+            <td>参照系价格锚点时效</td>
+          </tr>
+          <tr>
+            <td class="num c">7</td>
+            <td>Ray7/海豹07 EV做工口碑均为上市3-9天初期小样本，需1-2个月后跟踪复评</td>
+            <td>威胁等级动态复核</td>
+          </tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>6.2 口径说明</h3>
+        <ul class="adv-list" style="margin-top:0;">
+          <li><b>统计窗口：</b>2026-10-14至11-14正式上市/官宣首发车型35款（A线口径）；管理员指定纳入的10-13启源Q05等窗口边缘车单列附录、不计入35款主体；日产N6网传「10月上市」有误（实为2025-11上市），已更正排除。</li>
+          <li><b>「同配置」判定标准：</b>本轮采用管理员给定筛选条件「后驱+四轮独立悬架」为入门门槛，再以六维矩阵（驱动/悬架/充电平台/续航/智驾硬件/V2L）对照参照系逐款判定「同配置程度」——与项目协作中《配置密度排名》的定量算法互补，本轮为定性核查、不重算密度值。</li>
+          <li><b>参照系口径：</b>领克20/银河TT/A06三车参数由B线本轮核实补全并与管理员给定口径+项目协作中存量交叉，冲突处以官网配置表优先（如Ray7零百7.4/6.9s、FSD仅702款）。</li>
+          <li><b>价格口径：</b>指导价/限时价/权益价/置换价分列标注，限时价多有截止日期（普遍11月底-12月中旬），过期后密度与性价比结论需重估。</li>
+          <li><b>口碑时效警示：</b>Ray7（上市3天）与海豹07 EV（9天）口碑均为初期小样本，本报告仅作参考信号、不作质量结论。</li>
+          <li><b>性质声明：</b>本报告为三路素材（A线盘点×B线核查×C线前瞻）交叉合成，未做增量搜索；所有结论可回溯至项目协作中三份素材文件。</li>
+        </ul>
+        <div class="adv orange mt10"><b>主要来源：</b>埃安官网配置表V3.9.24（11-05）｜齐鲁壹点/证券时报/观察者网Ray7上市稿（11-12~14）｜什么值得买Ray7首批车主汇总（引知乎，11-13）｜银河官网配置表（11月）｜易车/CNMO/网易/auto-cn奕派007上市稿（10-30~31）｜chemizhijia/南方+/汽车之家海豹07上市稿（11-05~10）｜红星新闻/澎湃smart精灵2号上市稿（11-05~09）｜腾讯E汽车/易车Lafa5新款前瞻（11-12~13）｜央广网/证券时报Ray7车展稿（11-13）｜广州车展官网票务公告/中国经济网（11-02）｜易车经销商报价领克20（10月）｜12365auto/网通社银河TT交付（10-10/11-05）｜太平洋汽车海豹06GT行情（11-01/11-11）｜易车极狐S5预订（10月）｜零跑官方微博C11权益（11-09）</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <b>《近一月新车「同配置」核查·候选池威胁评估报告》v1.0</b> · 维护组 · 数据时点 2026-11-14<br>
+    三路素材交叉合成：A线《国内新车上市盘点20261014-1114》× B线《近一月新车同配置核查要点清单》× C线《广州车展前瞻+候选池动态》 · 供维护组购车决策参考
+  </footer>
+</div>
+</body>
+</html>

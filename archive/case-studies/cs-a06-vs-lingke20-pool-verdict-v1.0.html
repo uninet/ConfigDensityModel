@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>启源A06 × 领克20 · 配置密度对决与候选池裁决</title>
+<style>
+  :root{
+    --brand:#00bebe; --brand-dark:#008c8c; --ink:#1c2b33; --ink2:#5a6b74;
+    --bg:#f4f7f8; --card:#ffffff; --line:#e3eaec;
+    --gold:#c9962e; --red:#d64541; --green:#1e9e6a; --amber:#e8a13a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:15px;}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 16px 60px;}
+  header{background:linear-gradient(135deg,#003a44 0%,#00777e 55%,#00bebe 100%);color:#fff;border-radius:16px;padding:34px 34px 26px;margin-bottom:22px;box-shadow:0 8px 24px rgba(0,90,96,.18);}
+  header h1{font-size:25px;letter-spacing:1px;margin-bottom:8px;}
+  header p{opacity:.92;font-size:13.5px;}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px 12px;font-size:12px;}
+  h2{font-size:19px;margin:34px 0 14px;padding-left:12px;border-left:5px solid var(--brand);color:var(--ink);}
+  h3{font-size:15.5px;margin:18px 0 8px;color:var(--brand-dark);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:14px;box-shadow:0 2px 8px rgba(28,43,51,.05);}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px;}
+  th{background:#eef6f7;color:var(--brand-dark);font-weight:600;padding:9px 10px;border:1px solid var(--line);text-align:left;white-space:nowrap;}
+  td{padding:8px 10px;border:1px solid var(--line);vertical-align:top;}
+  tr:nth-child(even) td{background:#fafcfd;}
+  .num{font-variant-numeric:tabular-nums;font-weight:600;}
+  blockquote{background:#f0f9fa;border-left:4px solid var(--brand);border-radius:0 8px 8px 0;padding:12px 16px;margin:12px 0;color:#0e5e60;font-size:13.5px;}
+  .hl{background:linear-gradient(transparent 62%,#ffe9a8 62%);font-weight:600;}
+  .b{font-weight:700;color:var(--ink);}
+  .red{color:var(--red);font-weight:700;}
+  .green{color:var(--green);font-weight:700;}
+  .amber{color:var(--amber);font-weight:700;}
+  .badge{display:inline-block;border-radius:6px;padding:1px 9px;font-size:12px;font-weight:600;margin-right:4px;vertical-align:middle;}
+  .bg-green{background:#e2f5ec;color:var(--green);}
+  .bg-red{background:#fbe6e5;color:var(--red);}
+  .bg-amber{background:#fdf2df;color:#b57716;}
+  .bg-gray{background:#eef1f3;color:var(--ink2);}
+  .bg-brand{background:#dff5f5;color:var(--brand-dark);}
+  .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0;}
+  .kpi .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:center;}
+  .kpi .box .v{font-size:24px;font-weight:800;color:var(--brand-dark);font-variant-numeric:tabular-nums;}
+  .kpi .box .t{font-size:12px;color:var(--ink2);margin-top:4px;}
+  .chart{margin:8px 0 4px;}
+  .bar-row{display:flex;align-items:center;gap:10px;margin:5px 0;}
+  .bar-row .name{width:200px;font-size:12.5px;color:var(--ink2);text-align:right;flex-shrink:0;}
+  .bars{flex:1;display:flex;flex-direction:column;gap:2px;}
+  .bar-track{background:#edf2f4;border-radius:6px;height:16px;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:6px 0 0 6px;background:linear-gradient(90deg,#7fc9cc,#00a2a5);display:flex;align-items:center;justify-content:flex-end;padding-right:8px;}
+  .bar-fill.adj{background:linear-gradient(90deg,#f0b429,#d68a00);}
+  .bar-fill.ref{background:linear-gradient(90deg,#d9d9d9,#9fb3b8);}
+  .bar-fill span{font-size:11px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;}
+  .bar-row .rank{width:46px;font-size:12.5px;font-weight:700;color:var(--brand-dark);flex-shrink:0;text-align:left;}
+  .legend{font-size:12px;color:var(--ink2);margin-top:8px;}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px;}
+  .foot{margin-top:30px;padding:14px 18px;background:var(--card);border:1px dashed var(--line);border-radius:12px;font-size:12px;color:var(--ink2);}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;}
+  .toc a{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 13px;font-size:12.5px;color:var(--brand-dark);text-decoration:none;font-weight:600;}
+  .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0;}
+  @media(max-width:640px){.vs-grid{grid-template-columns:1fr;}}
+  .vs-box{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fbfdfd;}
+  .vs-box h4{font-size:14px;margin-bottom:6px;}
+  .vs-box ul{padding-left:18px;font-size:13px;}
+  .vs-box li{margin:3px 0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>启源A06 × 领克20 · 配置密度对决与候选池裁决</h1>
+  <p>回应维护组质疑：「既然领克20密度最高，为何不考虑同价位的启源A06？」——用项目协作中统一六维口径补算2027款A06，同榜对决、画像逐项裁决</p>
+  <div class="meta">
+    <span>📐 口径：六维配置当量 / 终端价（沿用《MG4 vs MG07终裁》同刻度）</span>
+    <span>🚗 对象：启源A06 2027款五款纯电 11.99–15.99万</span>
+    <span>⏱ 信息时点：2026-11-26</span>
+    <span>🗂 素材：A/B/C三路搜索 + 项目协作中床车/密度既有档案，零重复搜索</span>
+  </div>
+</header>
+
+<div class="toc">
+  <a href="#s1">① 总裁决速览</a><a href="#s2">② 密度测算明细</a><a href="#s3">③ 同榜对比与修正</a><a href="#s4">④ 回应质疑三连</a><a href="#s5">⑤ 画像逐项对照</a><a href="#s6">⑥ 候选池裁决</a><a href="#s7">⑦ 口径勘误</a>
+</div>
+
+<div class="kpi">
+  <div class="box"><div class="v">0.329</div><div class="t">A06激光耀享纸面密度<br>同榜第3 · 差领克20仅0.026</div></div>
+  <div class="box"><div class="v">0.290</div><div class="t">A06激光耀享修正后密度<br>被口碑风险拉低至第9位</div></div>
+  <div class="box"><div class="v">0.355</div><div class="t">领克20（历史49行口径）<br><b style="color:#c9962e">密度王座守住了</b></div></div>
+  <div class="box"><div class="v">✅ 加入</div><div class="t">候选池裁决：A06以「床车·V2L大空间线」入池<br>与领克20/Q06三线并行</div></div>
+</div>
+
+<!-- ① -->
+<h2 id="s1">① 一句话总裁决</h2>
+<div class="card">
+  <blockquote>
+    <b>启源A06没有反超领克20，但赢得比榜单更深。</b>纸面密度最高0.329（激光耀享，同榜第3，仅次于领克20的0.355与MG4X的0.330），<span class="hl">修正后回落至0.29–0.30，与领克20的差距从0.026拉大到0.055–0.065</span>——差距主要来自智驾期货与做工质量风险，而这恰是模型看得见的维度；它真正赢的地方（2922mm轴距+1770L床车空间+6kW放电+全铝双叉臂）恰恰<span class="hl">是六维模型不计数、榜单看不见的画像刚需</span>。结论：<b>候选池应加入启源A06，作为「床车·大空间·V2L旅行线」与领克20「小钢炮玩车线」、启源Q06「官方露营模式线」三线并行。</b>
+  </blockquote>
+  <p style="font-size:13.5px;color:var(--ink2);">此前项目协作中已有3份A06专项档案（《2027款入门款深度分析》《A06 vs Q06床车旅行适配》《四车入门密度对比》），但《懂车帝10万级23车系密度主榜》锁定的是10月榜内车系，A06（10月零售4194辆）未进组内名单——<b>不是"没考虑"，是榜没排到；本次按同一把尺补算入榜。</b></p>
+</div>
+
+<!-- ② -->
+<h2 id="s2">② 启源A06 2027款 六维当量测算明细</h2>
+<div class="card">
+  <p style="font-size:13.5px;">口径重申（沿用项目协作中终裁同刻度）：当量 = <b>智驾硬件与NOA（25%）+ 驱动与悬架（25%）+ 电池/续航/充电（20%）+ 车机座舱（10%）+ V2L（10%）+ 舒适配置（10%）</b>，每维1–5分；密度 = 当量 ÷ 终端价（限时权益价口径）。锚点：激光雷达+大算力+城区NOA＝5.0｜后驱+五连杆≈4.0｜后驱+全铝双叉臂≈4.5｜6kW≈4.5｜8295级≈4.5。</p>
+  <table>
+    <tr><th>维度（权重）</th><th class="num">630舒享<br>11.69万</th><th class="num">630尊享<br>12.69万</th><th class="num">630激光耀享<br>13.69万</th><th>打分依据</th></tr>
+    <tr><td><b>A 智驾硬件与NOA（25%）</b></td><td class="num">2.5</td><td class="num">2.5</td><td class="num amber">4.5</td><td>舒享/尊享：纯视觉5C+12U+5M基础L2（拨杆变道/循迹倒车），<b class="red">无NOA</b>；激光版：禾赛192线+J6M 128TOPS+高速NOA/记忆泊车<b>现货</b>，城市NOA为12-30前OTA承诺（<b class="red">期货，扣至4.5不上5.0</b>）</td></tr>
+    <tr><td><b>B 驱动与悬架（25%）</b></td><td class="num">4.5</td><td class="num">4.5</td><td class="num">4.5</td><td>全系后驱210kW/6.2s + <b>全铝前双叉臂+后五连杆</b>（铝合金摆臂/羊角）+可变悬架——按锚点"后驱+双叉臂全铝≈4.5"，<span class="green">底盘规格反超领克20（麦弗逊+五连杆≈4.0档）</span></td></tr>
+    <tr><td><b>C 电池/续航/充电（20%）</b></td><td class="num">4.8</td><td class="num">4.8</td><td class="num">4.8</td><td>全系800V SiC+6C闪充（30-80%约9分钟）+宁德61.73kWh+630km+热泵；按800V+6C档给4.8（未满5.0：6C依赖高功率桩，桩覆盖率是公开短板）</td></tr>
+    <tr><td><b>D 车机座舱（10%）</b></td><td class="num">4.0</td><td class="num">4.0</td><td class="num">4.0</td><td>MTK8676（4nm，对标8295但媒体建议"打折扣"）+15.6吋2.5K+启源OS 2.0+双大模型；<span class="amber">不支持CarPlay（生态封闭是集中吐槽）</span></td></tr>
+    <tr><td><b>E V2L（10%）</b></td><td class="num">4.5</td><td class="num">4.5</td><td class="num">4.5</td><td>全系6kW对外放电——与领克20（6kW+VTOV）同为第一档锚点分</td></tr>
+    <tr><td><b>F 舒适配置（10%）</b></td><td class="num">2.5</td><td class="num">4.5</td><td class="num">4.5</td><td>舒享：无前排加热/通风、9扬声器；尊享/激光：前排通风+加热+按摩+记忆、<b>后排145°电动零压调节</b>、20扬声器7.1.4、50W无线充、236颗贯穿灯</td></tr>
+    <tr style="background:#eef6f7;"><td><b>六维当量（上限5.00）</b></td><td class="num b">3.81</td><td class="num b">4.01</td><td class="num b">4.51</td><td>加权：0.25A+0.25B+0.20C+0.10D+0.10E+0.10F</td></tr>
+    <tr style="background:#eef6f7;"><td><b>纸面密度（÷权益价）</b></td><td class="num b">0.326</td><td class="num b">0.316</td><td class="num b">0.329</td><td>3.81/11.69 · 4.01/12.69 · 4.51/13.69</td></tr>
+    <tr style="background:#fff8e9;"><td><b>口碑修正系数</b></td><td class="num amber">×0.92</td><td class="num amber">×0.92</td><td class="num amber">×0.88</td><td>见第③节修正明细</td></tr>
+    <tr style="background:#fff8e9;"><td><b>修正后密度</b></td><td class="num b amber">0.300</td><td class="num b amber">0.291</td><td class="num b amber">0.290</td><td>出现<span class="red">「激光版纸面反超、修正后反输入门版」</span>——与深蓝S05同款结构性现象：+1万买的是城市NOA期货</td></tr>
+  </table>
+  <blockquote style="font-size:13px;">📌 版本裁决：<b>630尊享（12.69万权益价）是A06甜点版</b>——舒适包拉满、底盘三电全系满血，只缺智驾NOA；激光耀享多花1万买「高速NOA现货+城市NOA期货」，期货兑现前修正密度反而更低。<b>入门630舒享建议绕开</b>：无座椅加热通风、9扬声器，密度虽高（0.326）但画像四项缺三项。</blockquote>
+</div>
+
+<!-- ③ -->
+<h2 id="s3">③ 同榜对比：纸面 vs 口碑修正，领克20王座是否易主</h2>
+<div class="card">
+  <h3>密度榜合并条形图（甜点/峰值版口径，按纸面排序）</h3>
+  <div class="chart">
+    <div class="bar-row"><div class="name">领克20（历史49行口径）</div><div class="bars"><div class="bar-track"><div class="bar-fill ref" style="width:96%"><span>0.355</span></div></div></div><div class="rank">👑1</div></div>
+    <div class="bar-row"><div class="name">MG4X 610智享 · 10.98万</div><div class="bars"><div class="bar-track"><div class="bar-fill ref" style="width:89%"><span>0.330</span></div></div></div><div class="rank">2</div></div>
+    <div class="bar-row"><div class="name"><b>A06 630激光耀享 · 13.69万</b></div><div class="bars"><div class="bar-track"><div class="bar-fill" style="width:89%"><span>0.329</span></div></div><div class="bar-track"><div class="bar-fill adj" style="width:78%"><span>修正0.290</span></div></div></div><div class="rank">3</div></div>
+    <div class="bar-row"><div class="name"><b>A06 630舒享 · 11.69万</b></div><div class="bars"><div class="bar-track"><div class="bar-fill" style="width:88%"><span>0.326</span></div></div><div class="bar-track"><div class="bar-fill adj" style="width:81%"><span>修正0.300</span></div></div></div><div class="rank">4</div></div>
+    <div class="bar-row"><div class="name">Lafa5 515Max · 10.68万（清库）</div><div class="bars"><div class="bar-track"><div class="bar-fill ref" style="width:87%"><span>0.321</span></div></div></div><div class="rank">5</div></div>
+    <div class="bar-row"><div class="name"><b>A06 630尊享 · 12.69万</b></div><div class="bars"><div class="bar-track"><div class="bar-fill" style="width:85%"><span>0.316</span></div></div><div class="bar-track"><div class="bar-fill adj" style="width:79%"><span>修正0.291</span></div></div></div><div class="rank">6</div></div>
+    <div class="bar-row"><div class="name">MG07纯电610激光 · 12.39万</div><div class="bars"><div class="bar-track"><div class="bar-fill ref" style="width:85%"><span>0.313</span></div></div></div><div class="rank">7</div></div>
+    <div class="bar-row"><div class="name">AION i60 520激光 · 11.88万</div><div class="bars"><div class="bar-track"><div class="bar-fill ref" style="width:84%"><span>0.312</span></div></div></div><div class="rank">8</div></div>
+    <div class="bar-row"><div class="name">萤火虫420自在 · 11.98万（参照）</div><div class="bars"><div class="bar-track"><div class="bar-fill adj" style="width:64%"><span>修正0.237</span></div></div></div><div class="rank">—</div></div>
+  </div>
+  <div class="legend"><i style="background:#00a2a5"></i>纸面密度　<i style="background:#d68a00"></i>口碑/政策修正后　<i style="background:#9fb3b8"></i>存量榜单直引值　｜ 参考：MG07混动0.371、零跑A10峰值0.360为历史/压线参照不入主序</div>
+
+  <h3>A06口碑风险修正明细（项目协作中修正规则逐项套用）</h3>
+  <table>
+    <tr><th>风险项</th><th>适用版本</th><th class="num">系数</th><th>证据与判定</th></tr>
+    <tr><td><b>城市NOA延期不兑现</b></td><td>激光版两款</td><td class="num amber">×0.95</td><td>2026年8-9月车质网<b class="red">289宗登顶投诉榜</b>，激光版溢价约1万买"期货"；官方承诺2026-12-30前向新老激光版推送——距承诺兑现仅1个月，<b>下单前书面锁定推送时间与违约补偿</b>（沿用Q06"NOA书面锁"规则）</td></tr>
+    <tr><td><b>摄像头「油膜门」</b></td><td>全系</td><td class="num amber">×0.97</td><td>夜间成像炫光致AEB/ACC失灵，投诉销量比约38.8‱；官方免费擦拭方案但车主对标定精度有异议——涉及智驾安全链路，全系扣减</td></tr>
+    <tr><td><b>百车故障数257</b></td><td>全系</td><td class="num amber">×0.95</td><td>2-12个月百车故障数257（同级海豹06仅82，<b class="red">3倍差距</b>）；车质网满意度1.9分 vs 汽车之家4.53分口碑严重分化——按K系列质量类规则取0.95</td></tr>
+    <tr><td>电机/座椅/门板异响、车机生态封闭</td><td>全系</td><td class="num">不另扣</td><td>已含在故障数与D维打分中（无CarPlay）</td></tr>
+    <tr style="background:#fff8e9;"><td><b>合计</b></td><td>激光版 / 非激光版</td><td class="num b">×0.88 / ×0.92</td><td>对照：领克20新款暂无规模性投诉（修正≈纸面），原Z20空调喷粉记"观察分"；萤火虫×0.93</td></tr>
+  </table>
+  <blockquote style="font-size:13px;">⚠️ 交叉验证标注：①B线称A06落地"免购置税"，与项目协作中既定<b>2026年新能源购置税减半征收</b>口径冲突（萤火虫/领克20两案均按减半计税）——已按减半口径修正，A06入门落地约12.9万而非B线的12.2万，差0.7万；②"网传最高优惠5.8万"系泰州多级补贴叠加，非常规行情；③个别自媒体"630激光智享版14.69万"与官方"800激光远航14.99万"冲突，以官方配置表为准。</blockquote>
+</div>
+
+<!-- ④ -->
+<h2 id="s4">④ 直接回答维护组质疑三连</h2>
+<div class="card">
+  <h3>Q1：启源A06密度反超领克20了吗？</h3>
+  <p style="font-size:13.5px;"><b class="red">没有。</b>纸面峰值0.329（激光耀享）比领克20的0.355还差0.026；修正后0.29–0.30，差距扩大到0.055以上。输点有三：<b>①智驾占25%权重</b>——领克20全系激光雷达+城市NOA现货（含D2D），A06只有激光版高速NOA现货、城市NOA是期货，非激光版干脆无NOA；<b>②领克20入门11.88万分母更低</b>；<b>③A06的800V三电优势只占20%权重</b>，被稀释。MG07混动0.371/零跑A10峰值0.360两个参照值也仍然高于它。</p>
+  <h3>Q2：两车差异的本质是什么？</h3>
+  <table>
+    <tr><th>维度</th><th>领克20（紧凑纯电SUV）</th><th>启源A06 2027款（中大型掀背轿跑）</th><th>裁决</th></tr>
+    <tr><td>品类/尺寸</td><td class="num">4495/2755mm轴距，450L+125L前备箱，放倒1410L</td><td class="num">4885/<b>2922mm</b>轴距，656L+108L前备箱，放倒<b>1770L</b></td><td><span class="badge bg-brand">差一个级别</span>A06是"B级尺寸A级价格"，空间碾压</td></tr>
+    <tr><td>底盘规格</td><td>后驱+麦弗逊+五连杆+CCD电控减振（高配），SEA浩瀚，路特斯调校偏运动，麋鹿81km/h</td><td><b>后驱+全铝双叉臂+全铝五连杆</b>+可变悬架，SDA平台，德系团队调校偏舒适操控兼顾</td><td><span class="badge bg-green">A06硬件更高</span>领克20调校口碑更"好玩"</td></tr>
+    <tr><td>智驾兑现度</td><td>全系激光+征程6M 128TOPS，城市NOA/高快NOA现货，D2D 2027Q1 OTA；<b>终身免费NOA（值3万）</b></td><td>激光版高速NOA现货；<b class="red">城市NOA期货（289宗投诉登顶）</b>；非激光版无NOA</td><td><span class="badge bg-red">领克20完胜</span>"入门即满配"vs"期货溢价"</td></tr>
+    <tr><td>做工/质量</td><td>用料好评，新款暂无规模投诉；原Z20喷粉记观察分</td><td class="red">百车故障数257（同级3倍）、车质网1.9分、油膜门、289宗NOA投诉</td><td><span class="badge bg-red">领克20占优</span>踩维护组"做工否决线"预警位</td></tr>
+    <tr><td>补能/放电</td><td class="num">800V+6C 460kW，12.1kWh电耗，V2L 6kW+VTOV</td><td class="num">800V+6C，30-80%仅9分钟，V2L 6kW</td><td><span class="badge bg-gray">平手</span>同为第一档</td></tr>
+    <tr><td>市场验证</td><td class="num">10月零售5082辆，领克品牌第一车型</td><td class="num">10月4194辆，连续两月被同门深蓝L06（4487辆）反超，增速放缓+渠道压库迹象</td><td><span class="badge bg-amber">领克20势头更强</span></td></tr>
+  </table>
+  <h3>Q3：为什么之前不考虑它？</h3>
+  <p style="font-size:13.5px;">A06一直没被漏掉——项目协作中已有入门款深度分析、A06vsQ06床车专项、四车/五车入门密度对比等3份档案，且Q06同属长安启源已在池内。<b>密度主榜没排它，是因为23车系榜锁定懂车帝10月榜名单</b>，A06当时销量未入组内名额；本次已按同口径补算：它够得上榜3的纸面位置，但修正后掉出前五。<span class="hl">维护组的直觉方向是对的：这是台被销量榜埋没的高规格车；但密度逻辑上，领克20的王座没有被撬动。</span></p>
+</div>
+
+<!-- ⑤ -->
+<h2 id="s5">⑤ 用户画像逐项对照（床车 / 后驱五连杆 / V2L / 做工否决）</h2>
+<div class="card">
+  <table>
+    <tr><th>画像点</th><th>启源A06 2027款</th><th>领克20</th><th>裁决</th></tr>
+    <tr><td><b>🛏 床车需求</b></td><td>纸面数据强（1770L/2922mm/145°后排），<b class="red">但有实测三大坑</b>：①无官方露营模式，须"ready+安全带+锁车"土办法且不能开门下电；②后排放倒有<b>约10cm台阶落差</b>、裸放倒有效长度仅约1.6m，需"海绵垫×2+靠背垫×2+延长垫"三件套找平；③前排仅能斜躺午休</td><td>后排空间局促是公认短板（车主空间评分3/5、坐垫偏短长途累），溜背压头部——床车素质弱于A06但<strong>没有A06的落差/下电坑</strong></td><td><span class="badge bg-amber">A06赢空间，输体验</span>床车最优解仍是<b>启源Q06</b>（官方"一键大床房"露营模式+1.94m纵深基本纯平）——A06排第二</td></tr>
+    <tr><td><b>🛞 后驱+五连杆</b></td><td><b>全铝双叉臂+全铝五连杆+可变悬架</b>，13万级唯一，规格高于维护组锚点（≈4.5档）</td><td>后驱+五连杆+CCD+SEA浩瀚，路特斯调校，驾趣口碑实锤</td><td><span class="badge bg-green">双满分</span>A06赢硬件、领克20赢调校，均正中D1敏感点</td></tr>
+    <tr><td><b>⚡ V2L露营</b></td><td class="num">全系6kW（长安系&lt;20%电量断放电硬约束，睡前SOC≥50%）</td><td class="num">全系6kW+VTOV车对车</td><td><span class="badge bg-gray">平手</span>同为第一档，均满足露营满档</td></tr>
+    <tr><td><b>🔍 做工否决线</b></td><td class="red">百车故障数257、车质网满意度1.9、油膜门、异响多宗——<b>已知证据是全池最差档</b>，触及预警但不构成一票否决（否决需实车验证批次与个体）</td><td>用料做工好评，无规模投诉（Z20喷粉观察分）</td><td><span class="badge bg-red">A06踩线预警</span>按维护组"做工一票否决权"规则：<b>必须到店实车+试驾验证后再定，书面确认油膜门解决方案</b></td></tr>
+  </table>
+</div>
+
+<!-- ⑥ -->
+<h2 id="s6">⑥ 候选池裁决与场景化选择</h2>
+<div class="card">
+  <blockquote><b>裁决：启源A06正式加入候选池</b>——定位「床车·大空间·V2L旅行线」次优解（Q06之下、领克20之上），推荐<b>630尊享版（权益价12.69万，落地约13.9万）</b>；激光耀享（14.95万落地）仅在书面锁定城市NOA推送后考虑。</blockquote>
+  <div class="vs-grid">
+    <div class="vs-box" style="border-left:4px solid var(--green);">
+      <h4 class="green">✅ 这些场景选启源A06（比领克20更值）</h4>
+      <ul>
+        <li><b>床车长途旅行为主</b>：1770L+前备箱+2922mm轴距，行李/睡眠纵深全面碾压（接受三件套找平方案）；</li>
+        <li><b>家庭多场景</b>：后排145°零压+四座舒适三件套，长途乘坐舒适度是领克20弱项；</li>
+        <li><b>800V+6C补能焦虑</b>：9分钟30-80%+630km，比领克20入门545km更从容；</li>
+        <li><b>预算压到12.69万</b>且不赌智驾期货——尊享版底盘/三电/舒适全系满血。</li>
+      </ul>
+    </div>
+    <div class="vs-box" style="border-left:4px solid var(--red);">
+      <h4 class="red">❌ 这些场景仍选领克20</h4>
+      <ul>
+        <li><b>智驾要现货</b>：城市NOA现成+终身免费NOA（值3万），A06是"期货+书面锁"；</li>
+        <li><b>做工品控是硬门槛</b>：百车故障数257/油膜门未闭环前，A06过不了做工否决线复核；</li>
+        <li><b>城市通勤+驾趣</b>：小钢炮调校、4.5m级灵巧、泊车方便——A06车长4885是反向负担；</li>
+        <li><b>要露营模式一键过夜</b>：A06无官方露营模式，此时Q06（一键大床房）&gt;领克20&gt;A06。</li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:13.5px;">📌 候选池三线格局更新：<b>领克20</b>＝小钢炮玩车线主推（密度王座0.355不变）｜<b>启源Q06</b>＝床车官方露营模式最优解｜<b>启源A06</b>＝大空间旅行线新增（推荐630尊享）。深蓝L06（权益11.49万起、双J6M 256TOPS+磁流变悬架）作为A06同门替代项一并留意。</p>
+</div>
+
+<!-- ⑦ -->
+<h2 id="s7">⑦ 数据口径与勘误公示</h2>
+<div class="card">
+  <table>
+    <tr><th>项目</th><th>口径说明</th></tr>
+    <tr><td>价格分母</td><td>终端限时权益价（11.69/12.69/13.69万，全系限时-0.3万，与23车系榜"终端行情价"口径一致）；落地价另列参考：舒享≈12.9万 / 尊享≈13.9万 / 激光耀享≈14.95万（含减半购置税+交强+商险+上牌）</td></tr>
+    <tr><td>购置税勘误</td><td>B线"免购置税"口径与项目协作中既定<b>2026减半征收</b>口径冲突，已按减半修正（开票价÷1.13×5%），以门店核算为准</td></tr>
+    <tr><td>代际隔离</td><td>仅测算2027款五款纯电（2026-10-10上市）；2026款增程/510km版为渠道库存，不入本榜；老款电池为国轩51.5/63.2kWh，勿混</td></tr>
+    <tr><td>版本陷阱</td><td>①入门630舒享无前排加热通风、9扬声器、无NOA；②2026款入门无145°电动调节，2027款舒享是否配145°官方稿件未分级，<b>到店按配置表逐项核对</b>；③增程版无前备箱</td></tr>
+    <tr><td>待核项</td><td>城市NOA推送承诺（2026-12-30）兑现情况；油膜门标定方案闭环；A06露营下电阈值官方未公开（长安系参考&lt;20%断放电）</td></tr>
+  </table>
+</div>
+
+<div class="foot">
+  🗂 数据来源：项目协作中A线（启源A06产品档案·2026-11）、B线（配置-价格明细·2026-11-26）、C线（领克20vs启源A06调研要点清单·2026-11-26）三路素材交叉验证；密度模型沿用《MG4 vs MG07单位价格配置性价比终裁》六维口径与《懂车帝10万级纯电榜23车系终稿》榜单值；床车实测引《A06vsQ06床车旅行适配专项素材》（汽车之家车主实测2026-01~09）。口径分歧处均已标注△/⚠️，价格与权益以当地门店实时核算为准。<br>
+  📅 报告生成：2026-11-26 · 维护组 · v1.0
+</div>
+
+</div>
+</body>
+</html>

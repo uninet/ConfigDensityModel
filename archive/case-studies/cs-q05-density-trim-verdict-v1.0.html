@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>启源Q05 配置密度横评与版本裁决 v1.0</title>
+<style>
+  :root{
+    --ink:#15202b; --sub:#5a6b7e; --line:#e3e9f2;
+    --accent:#1d5fd6; --accent2:#3f8cff;
+    --gold:#b8860b; --goldbg:#fff8e6;
+    --red:#d43f3f; --redbg:#fdf0f0;
+    --green:#1f8f66; --greenbg:#eefaf4;
+    --amber:#d97c00; --amberbg:#fff5e8;
+    --bg:#f2f5f9;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.72; padding:28px 14px;}
+  .wrap{max-width:1060px; margin:0 auto;}
+  /* ---------- HERO ---------- */
+  .hero{background:linear-gradient(135deg,#0d1b32 0%,#173659 60%,#1d4a7a 100%); color:#fff; border-radius:18px; padding:34px 38px 28px; box-shadow:0 10px 30px rgba(13,27,50,.25);}
+  .hero .tag{display:inline-block; font-size:11px; letter-spacing:2px; font-weight:700; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); padding:4px 12px; border-radius:999px; margin-bottom:14px;}
+  .hero h1{font-size:27px; letter-spacing:.5px; margin-bottom:10px;}
+  .hero p{font-size:13.5px; color:#c9d9ec; max-width:900px;}
+  .hero .meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;}
+  .hero .meta span{font-size:11.5px; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22); padding:4px 11px; border-radius:999px; color:#dfe9f5;}
+  /* ---------- VETO BANNER ---------- */
+  .veto{margin-top:16px; background:var(--redbg); border:1.5px solid #f0c4c4; border-left:6px solid var(--red); border-radius:12px; padding:16px 20px; font-size:13.5px;}
+  .veto b.t{color:var(--red); font-size:14.5px;}
+  /* ---------- TLDR ---------- */
+  .tldr{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:16px;}
+  .tcard{background:#fff; border-radius:14px; padding:18px 20px; box-shadow:0 4px 14px rgba(21,32,43,.06); border-top:4px solid var(--accent);}
+  .tcard h3{font-size:15px; margin-bottom:8px;}
+  .tcard p{font-size:12.8px; color:#33445a;}
+  .tcard.gold{border-top-color:var(--gold);} .tcard.red{border-top-color:var(--red);}
+  .big{font-size:20px; font-weight:800; color:var(--accent);}
+  /* ---------- SECTION ---------- */
+  section{margin-top:26px;}
+  .sec-head{display:flex; align-items:center; gap:12px; margin-bottom:6px;}
+  .sec-num{width:34px; height:34px; border-radius:50%; background:var(--accent); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:16px; flex:none;}
+  .sec-head h2{font-size:19px;}
+  .sec-sub{font-size:12.5px; color:var(--sub); margin:0 0 12px 46px;}
+  .card{background:#fff; border-radius:14px; padding:20px 24px; box-shadow:0 4px 14px rgba(21,32,43,.06); margin-bottom:14px;}
+  .card h4{font-size:15px; margin-bottom:10px;}
+  .sm{font-size:12.3px; color:var(--sub);}
+  /* ---------- TABLE ---------- */
+  table{width:100%; border-collapse:collapse; font-size:12.8px;}
+  th{background:#eef3fb; color:#243550; font-weight:700; padding:9px 10px; border:1px solid var(--line); text-align:left; font-size:12.3px;}
+  td{padding:8px 10px; border:1px solid var(--line); vertical-align:top;}
+  td.num,th.num{text-align:center; font-variant-numeric:tabular-nums;}
+  tr.hl{background:#fffbea;}
+  tr.dim{color:#8194a8; background:#fafbfd;}
+  .peak td{background:#eaf3ff;}
+  /* ---------- PILL ---------- */
+  .pill{display:inline-block; font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; white-space:nowrap;}
+  .p-peak{background:var(--accent); color:#fff;}
+  .p-no{background:var(--redbg); color:var(--red); border:1px solid #f0c4c4;}
+  .p-warn{background:var(--amberbg); color:var(--amber); border:1px solid #f2dcb8;}
+  .p-ok{background:var(--greenbg); color:var(--green); border:1px solid #bfe6d4;}
+  .p-anchor{background:#eef3fb; color:#33517a; border:1px solid #d5e2f3;}
+  .p-tri{background:#f4f0ff; color:#6b46c1; border:1px solid #ddd2f5;}
+  /* ---------- BAR CHART ---------- */
+  .chart{padding:6px 4px 2px;}
+  .legend{display:flex; gap:18px; font-size:12px; color:var(--sub); margin-bottom:10px;}
+  .legend i{display:inline-block; width:14px; height:10px; border-radius:3px; margin-right:6px;}
+  .l1{background:linear-gradient(90deg,#7fb0f5,var(--accent2));}
+  .l2{background:linear-gradient(90deg,#f2c14e,var(--gold));}
+  .crow{display:flex; align-items:center; gap:10px; margin-bottom:9px;}
+  .clabel{width:150px; font-size:12.5px; font-weight:700; text-align:right; flex:none;}
+  .ctrack{flex:1; display:flex; flex-direction:column; gap:3px;}
+  .btrack{background:#eef2f8; border-radius:6px; height:17px; position:relative; overflow:hidden;}
+  .btrack.t2{height:14px;}
+  .bfill{height:100%; border-radius:6px; display:flex; align-items:center; justify-content:flex-end; padding-right:8px; font-size:10.5px; font-weight:800; color:#fff; min-width:44px;}
+  .b-p0{background:linear-gradient(90deg,#7fb0f5,var(--accent2));}
+  .b-k{background:linear-gradient(90deg,#f2c14e,var(--gold));}
+  .b-ref{position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--red); }
+  /* ---------- STEP VIZ ---------- */
+  .steps{display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;}
+  .step{border:1.5px solid var(--line); border-radius:12px; padding:14px 16px; background:#fbfdff;}
+  .step .sh{font-size:13.5px; font-weight:800; margin-bottom:6px;}
+  .step .sv{font-size:19px; font-weight:800;}
+  .step.win{border-color:#bfdcf1; background:#f2f9ff;} .step.win .sv{color:var(--accent);}
+  .step.trap{border-color:#f0c4c4; background:#fef7f7;} .step.trap .sv{color:var(--red);}
+  .step .sd{font-size:12px; color:var(--sub); margin-top:4px;}
+  /* ---------- VERDICT ---------- */
+  .verdict{border-left:6px solid var(--green); background:var(--greenbg); border-radius:12px; padding:18px 22px; margin-bottom:14px;}
+  .verdict.bad{border-left-color:var(--red); background:var(--redbg);}
+  .verdict h4{font-size:16px; margin-bottom:8px;}
+  .verdict ul{margin:6px 0 0 18px; font-size:13px;}
+  .verdict li{margin-bottom:5px;}
+  /* ---------- ADV / NOTE ---------- */
+  .adv{border-radius:10px; padding:12px 16px; font-size:12.8px; margin-top:12px;}
+  .adv.blue{background:#eef4fd; border:1px solid #d5e2f3;}
+  .adv.red{background:var(--redbg); border:1px solid #f0c4c4;}
+  .adv.amber{background:var(--amberbg); border:1px solid #f2dcb8;}
+  /* ---------- MISC ---------- */
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .chip{display:inline-block; font-size:11.5px; background:#f0f4fa; border:1px solid var(--line); border-radius:6px; padding:2px 8px; margin:2px 3px 2px 0; color:#33517a;}
+  .chip.hot{background:var(--redbg); border-color:#f0c4c4; color:var(--red); font-weight:700;}
+  .chip.good{background:var(--greenbg); border-color:#bfe6d4; color:var(--green);}
+  footer{margin-top:26px; background:#fff; border-radius:14px; padding:18px 24px; font-size:12px; color:var(--sub); box-shadow:0 4px 14px rgba(21,32,43,.06);}
+  footer b{color:var(--ink);}
+  @media (max-width:760px){ .tldr,.steps,.grid2{grid-template-columns:1fr;} .clabel{width:110px; font-size:11px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="tag">Q05 VERSION-LEVEL DENSITY REVIEW · OUT-POOL SPECIAL EDITION</div>
+    <h1>启源Q05：五版本配置密度横评与「最不亏」版本裁决</h1>
+    <p>回答维护组提问「2027款启源Q05配置密度怎么样，最推荐哪款」。以归档六维当量模型为基座（Q05 506激光极智版锚点 2.64，出处《历史车型配置密度清单 v1.0》第40行），按增量法拆解 2027款三版本与2026款双激光极智版，双口径分母 + v2.0标准K系数表做口碑修正，产出版本级裁决。<b>零新增检索</b>，全部证据取自项目协作中A/B两份新清单与历史归档。</p>
+    <div class="meta">
+      <span>📐 口径：当量=六维框架+P7热泵档（版本横评专用）</span>
+      <span>⚖️ 分母：P0指导价主口径 / P1限时·终端价辅助</span>
+      <span>🧮 修正：K1a/K1b/K2b条款 · K总下限0.80</span>
+      <span>📅 数据时点：2026-11-12</span>
+      <span>🚫 出局区横评 · 禁与主榜直比</span>
+    </div>
+  </div>
+
+  <!-- ================= VETO BANNER ================= -->
+  <div class="veto">
+    <b class="t">⛔ 前置声明（必读）：</b>启源Q05整车已按《购车打分体系》正式测试<b>否决出局 —— 45/100 · D级 · V1做工+V3安全质量双否决线触发</b>（IBCU刹车批次故障+硬塑异味做工，且前驱+扭力梁正撞画像最敏感的D1底盘维，仅得6/25）。本文不改变该总体结论，仅按维护组指令回答一个从属问题：<b>「若仍考虑Q05，选哪个版本最不亏」</b>。下列密度为出局区内部横评口径（触线车在v2.0体系中本不发密度），仅限Q05五版本之间互比，<b>禁止拿去与主榜车型直接排名</b>。
+  </div>
+
+  <!-- ================= TLDR ================= -->
+  <div class="tldr">
+    <div class="tcard">
+      <h3>📊 密度峰值</h3>
+      <p><span class="big">2027款 506畅享版</span><br>四口径全场第一：P0指导价 0.263 / 限时价 0.279 / K修正后 0.250 / R读档 0.89。修正后密度排序：畅享 ＞ 舒享 ＞ 405激光极智 ＞ 506激光极智 ＞ 乐享。</p>
+    </div>
+    <div class="tcard gold">
+      <h3>🏆 版本裁决</h3>
+      <p><b>最推荐：2027款506畅享版</b>（指导10.19万/限时9.59万）——台阶②「+0.6万」是全场最值台阶，热泵+爆胎稳行出厂修复老款短板，较2026款506激光极智便宜1.3万、当量反高0.04（上位替代）。<b>不推荐：舒享（夹心层）、乐享（密度垫底）、2026款双激光版（三罚封顶）。</b></p>
+    </div>
+    <div class="tcard red">
+      <h3>⚠️ 风险修正</h3>
+      <p>2026款双激光版吃满 K1a（NOA跳票）×K1b（车机卡顿）×K2b（IBCU批次）→ K总触0.80封顶（系数表落地以来首例）；2027款仅K1b×0.95，但<b>IBCU总泵批次书面核查是所有版本下单前置条件</b>。畅享激光雷达存在口径争议，敏感性核验后裁决仍稳健。</p>
+    </div>
+  </div>
+
+  <!-- ================= §1 ================= -->
+  <section>
+    <div class="sec-head"><div class="sec-num">1</div><h2>横评口径与方法</h2></div>
+    <div class="sec-sub">同一把尺量五个版本：锚点可查、增量可算、修正有条款号</div>
+    <div class="card">
+      <table>
+        <tr><th style="width:130px">要素</th><th>口径</th></tr>
+        <tr><td><b>当量模型</b></td><td>六维配置当量框架（A智驾与NOA / B座舱车机 / C V2L放电 / D三电续航充电 / E驱动与悬架 / F舒适配置）+ P7补能档（热泵+0.10）。<b>基座锚点：2026款506激光极智版 = 2.64</b>（v1.0历史密度清单归档值，可回查），其余四版按清单逐项增量/减量推导，每一步增量注明依据。</td></tr>
+        <tr><td><b>分母（价格）</b></td><td><b>P0主口径 = 官方指导价</b>（2027款台阶「每+0.6万」仅在指导价口径下成立）；<b>P1辅助 = 官方限时补贴价 / 2026款终端行情</b>（带时点戳2026-11-12）。两口径全列，裁决要求在两口径下同时成立。</td></tr>
+        <tr><td><b>口碑修正</b></td><td>v2.0标准K系数表：K1a宣传兑现×0.90（NOA跳票实锤，2026款）｜K1b宣传弹性×0.95（车机卡顿/语音误唤醒口碑，全系同罚，同MG4系条款）｜K2b质量通病×0.92（IBCU刹车批次高发年款，2026款）。K总=各条款连乘，<b>下限封顶×0.80</b>——2026款双激光版0.90×0.95×0.92=0.787→按0.80执行，<b>v2.0系数表落地以来首例触顶</b>。</td></tr>
+        <tr><td><b>读档（R）</b></td><td>R = 修正后密度 ÷ 0.28（v2.1基准），仅作档位参考。五版本R全部＜0.80「低配感」档——即便在Q05内部选到最优，横向看仍是低密度车，与45/100否决结论互为印证。</td></tr>
+        <tr><td><b>禁止事项</b></td><td>①出局区密度禁与主榜直比（五区隔离规则）；②过期政策价禁止作分母（2026款激光版天猫限时价8.99/9.99万已于2026年6月到期）；③缺证据不计分（2027款FSD无证据不授分、露营模式/前备箱无公开数据不计P8档）。</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= §2 ================= -->
+  <section>
+    <div class="sec-head"><div class="sec-num">2</div><h2>五版本当量构成与配置阶梯</h2></div>
+    <div class="sec-sub">基座2.64归档可查 · 每一档增量对应清单实项</div>
+    <div class="card">
+      <h4>2.1 当量构成表（六维 + P7热泵档）</h4>
+      <table>
+        <tr><th>版本（指导价）</th><th class="num">A 智驾<br>与NOA</th><th class="num">B 座舱<br>车机</th><th class="num">C V2L<br>放电</th><th class="num">D 三电续航<br>充电</th><th class="num">E 驱动<br>悬架</th><th class="num">F 舒适<br>配置</th><th class="num">P7<br>热泵</th><th class="num">当量</th><th>构成要点</th></tr>
+        <tr class="dim"><td><b>2027款 506乐享</b><br><span class="sm">8.99万 / 限时7.99万</span></td><td class="num">0.06</td><td class="num">0.45</td><td class="num">0.20</td><td class="num">0.52</td><td class="num">0.29</td><td class="num">0.07</td><td class="num">0.10</td><td class="num"><b>1.69</b></td><td class="sm">定速巡航无L2、4气囊无气帘、钢圈、手动座椅、4喇叭；座舱/三电全系同款（15.6"2.5K+天玑P1 Ultra+宁德51.9kWh/506km/3C+热泵+爆胎稳行）是仅有的底仓</td></tr>
+        <tr><td><b>2027款 506舒享</b><br><span class="sm">9.59万 / 限时8.99万</span></td><td class="num">0.31</td><td class="num">0.45</td><td class="num">0.20</td><td class="num">0.52</td><td class="num">0.29</td><td class="num">0.25</td><td class="num">0.10</td><td class="num"><b>2.12</b></td><td class="sm">+0.6万买L2全家桶（全速ACC/车道居中/AEB等8项+前视摄像头+毫米波）、贯穿气帘至6气囊、主驾电调+加热通风按摩、17"铝圈、自适应远近光；但无电动尾门且<b>不可选装</b></td></tr>
+        <tr class="peak"><td><b>2027款 506畅享</b><span class="pill p-peak" style="margin-left:6px">密度峰值</span><br><span class="sm">10.19万 / 限时9.59万</span></td><td class="num">0.59</td><td class="num">0.45</td><td class="num">0.20</td><td class="num">0.52</td><td class="num">0.29</td><td class="num">0.53</td><td class="num">0.10</td><td class="num"><b>2.68</b></td><td class="sm">+0.6万买激光雷达（通稿口径△）+征程6M 128TOPS+高速/城区高架NOA+全场景泊车、电动尾门+记忆、1.8㎡天幕+遮阳帘、女王副驾（腿托+腰托+按摩通风加热+165°）、8喇叭、256氛围灯、50W无线充、后雨刷、比例放倒、18"铝圈</td></tr>
+        <tr><td><b>2026款 405激光极智</b><br><span class="sm">10.49万 / 终端约9.99万△</span></td><td class="num">0.62</td><td class="num">0.45</td><td class="num">0.20</td><td class="num">0.45</td><td class="num">0.34</td><td class="num">0.53</td><td class="num">—</td><td class="num"><b>2.59</b></td><td class="sm">激光雷达+27传感器+128TOPS+高速NOA+SPA座椅8点按摩；比畅享多FSD可变阻尼+DOW+DMS（E/A维高0.07）；<b>无热泵</b>（P7为0）；40.3kWh/405km拖累D维</td></tr>
+        <tr class="dim"><td><b>2026款 506激光极智</b><span class="pill p-anchor" style="margin-left:6px">当量锚点</span><br><span class="sm">11.49万 / 终端约10.99万△</span></td><td class="num">0.62</td><td class="num">0.45</td><td class="num">0.20</td><td class="num">0.50</td><td class="num">0.34</td><td class="num">0.53</td><td class="num">—</td><td class="num"><b>2.64</b></td><td class="sm">=归档基座（v1.0清单第40行，可回查）；51.9kWh/506km+1.8㎡天幕+主驾10向；同样无热泵；IBCU投诉涉及年款</td></tr>
+      </table>
+      <div class="adv blue">📌 <b>读表要点：</b>①2027款三版本的三电/座舱底仓完全一致（全系51.9kWh宁德+3C快充+3.3kW V2L+15.6"2.5K+天玑P1 Ultra 24GB），版本差全部集中在智驾硬件与舒适包——这正是「按台阶买」逻辑成立的前提；②2027款对2026款的核心增量=热泵全系标配（P7 +0.10）+爆胎稳行出厂自带，2026款的核心残留优势=FSD+DOW/DMS（+0.07）；③E维（前麦弗逊+后<b>扭力梁</b>+前驱）五版同分地板档，无解。</div>
+    </div>
+
+    <div class="card">
+      <h4>2.2 配置阶梯：每一档「每万元」买到多少当量</h4>
+      <div class="steps">
+        <div class="step">
+          <div class="sh">台阶① 乐享 → 舒享</div>
+          <div class="sv">+0.43当量 / +0.6万</div>
+          <div class="sd">≈ <b>0.72当量/万</b>。买到：L2全家桶8项+贯穿气帘（4→6气囊）+主驾舒适包+铝圈+自适应远近光。安全与智驾的「及格线台阶」。</div>
+        </div>
+        <div class="step win">
+          <div class="sh">台阶② 舒享 → 畅享 🏆 全场最值</div>
+          <div class="sv">+0.56当量 / +0.6万</div>
+          <div class="sd">≈ <b>0.93当量/万</b>，五版本间效率最高的一档。买到：激光NOA智驾+电动尾门+天幕+女王副驾+8喇叭+50W无线充+后雨刷+比例放倒（13项，A清单逐项核过）。</div>
+        </div>
+        <div class="step trap">
+          <div class="sh">台阶③ 畅享 → 2026款506激光极智</div>
+          <div class="sv">+1.3万 → −0.04当量</div>
+          <div class="sd"><b>≈ −0.03当量/万，全场唯一负增量台阶</b>：多花的钱只买到FSD+DOW/DMS，却失去热泵、爆胎稳行出厂与新车年款——纯陷阱台阶，直接封死2026款顶配的存在价值。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= §3 ================= -->
+  <section>
+    <div class="sec-head"><div class="sec-num">3</div><h2>密度对比总表与图（核心交付）</h2></div>
+    <div class="sec-sub">P0指导价主口径 · P1限时/终端辅助 · 纸面与K修正后双列 · 峰值=畅享</div>
+    <div class="card">
+      <h4>3.1 五版本密度总表</h4>
+      <table>
+        <tr><th>版本</th><th class="num">当量</th><th class="num">P0指导价</th><th class="num">纸面密度<br>(P0)</th><th class="num">P1限时/终端<br>(11-12戳)</th><th class="num">纸面密度<br>(P1)</th><th class="num">K条款</th><th class="num">修正后<br>(P0)</th><th class="num">修正后<br>(P1)</th><th class="num">R读档<br>(÷0.28)</th><th>状态</th></tr>
+        <tr class="peak">
+          <td><b>2027款 506畅享</b> <span class="pill p-peak">峰值</span></td><td class="num">2.68</td><td class="num">10.19</td><td class="num"><b>0.263</b></td><td class="num">9.59限时</td><td class="num"><b>0.279</b></td><td class="num">K1b ×0.95</td><td class="num"><b>0.250</b></td><td class="num"><b>0.265</b></td><td class="num">0.89</td><td><span class="pill p-ok">唯一推荐</span> 激光标配△待门店核实</td></tr>
+        <tr>
+          <td><b>2027款 506舒享</b></td><td class="num">2.12</td><td class="num">9.59</td><td class="num">0.221</td><td class="num">8.99限时</td><td class="num">0.236</td><td class="num">K1b ×0.95</td><td class="num">0.210</td><td class="num">0.224</td><td class="num">0.75</td><td><span class="pill p-no">不推荐·夹心层</span></td></tr>
+        <tr>
+          <td><b>2026款 405激光极智</b></td><td class="num">2.59</td><td class="num">10.49</td><td class="num">0.247</td><td class="num">≈9.99终端△</td><td class="num">0.259</td><td class="num">K1a+K1b+K2b<br>→0.80封顶</td><td class="num">0.197</td><td class="num">0.207</td><td class="num">0.70</td><td><span class="pill p-no">不推荐·三罚</span></td></tr>
+        <tr class="dim">
+          <td><b>2026款 506激光极智</b> <span class="pill p-anchor">锚点</span></td><td class="num">2.64</td><td class="num">11.49</td><td class="num">0.230</td><td class="num">≈10.99终端△</td><td class="num">0.240</td><td class="num">同上→0.80封顶</td><td class="num">0.184</td><td class="num">0.192</td><td class="num">0.66</td><td><span class="pill p-no">不推荐·被替代</span></td></tr>
+        <tr class="dim">
+          <td><b>2027款 506乐享</b></td><td class="num">1.69</td><td class="num">8.99</td><td class="num">0.188</td><td class="num">7.99限时</td><td class="num">0.212</td><td class="num">K1b ×0.95</td><td class="num">0.179</td><td class="num">0.201</td><td class="num">0.64</td><td><span class="pill p-no">不推荐·垫底</span></td></tr>
+        </table>
+      <div class="adv amber">📌 <b>排序结论：</b>纸面口径（P0）：畅享0.263 ＞ 405激光0.247 ＞ 506激光0.230 ＞ 舒享0.221 ＞ 乐享0.188；<b>K修正后重排</b>：畅享0.250 ＞ 舒享0.210 ＞ 405激光0.197 ＞ 506激光0.184 ＞ 乐享0.179——2026款双激光版被三重条款罚至后段，而<b>畅享在全部四个口径（P0/P1×纸面/修正）下均为第一</b>，密度峰值版本无歧义。</div>
+    </div>
+
+    <div class="card">
+      <h4>3.2 密度对比图（每组上条=纸面P0，下条=K修正后P0）</h4>
+      <div class="chart">
+        <div class="legend"><span><i class="l1"></i>纸面密度（P0指导价）</span><span><i class="l2"></i>口碑修正后密度</span></div>
+        <div class="crow"><span class="clabel">2027款 506畅享 🏆</span><div class="ctrack">
+          <div class="btrack"><div class="bfill b-p0" style="width:87.7%">0.263</div></div>
+          <div class="btrack t2"><div class="bfill b-k" style="width:83.3%">0.250</div></div>
+        </div></div>
+        <div class="crow"><span class="clabel">2026款 405激光极智</span><div class="ctrack">
+          <div class="btrack"><div class="bfill b-p0" style="width:82.3%">0.247</div></div>
+          <div class="btrack t2"><div class="bfill b-k" style="width:65.7%">0.197</div></div>
+        </div></div>
+        <div class="crow"><span class="clabel">2026款 506激光极智</span><div class="ctrack">
+          <div class="btrack"><div class="bfill b-p0" style="width:76.7%">0.230</div></div>
+          <div class="btrack t2"><div class="bfill b-k" style="width:61.3%">0.184</div></div>
+        </div></div>
+        <div class="crow"><span class="clabel">2027款 506舒享</span><div class="ctrack">
+          <div class="btrack"><div class="bfill b-p0" style="width:73.7%">0.221</div></div>
+          <div class="btrack t2"><div class="bfill b-k" style="width:70.0%">0.210</div></div>
+        </div></div>
+        <div class="crow"><span class="clabel">2027款 506乐享</span><div class="ctrack">
+          <div class="btrack"><div class="bfill b-p0" style="width:62.7%">0.188</div></div>
+          <div class="btrack t2"><div class="bfill b-k" style="width:59.7%">0.179</div></div>
+        </div></div>
+      </div>
+      <div class="adv blue">🔗 <b>参照系（v2.0同刻度口径，仅示意不可排名）：</b>畅享修正后0.250 ≈ 高于MG4 437智趣0.235（同为前驱+扭力梁紧凑纯电），但比MG4X 610自由版0.311低0.061、比领克20 545Pro 0.355低0.105——后两者是后驱+独立悬架阵营。跨组比较存在±0.02级模型误差，此处仅用于说明「Q05内选最优 ≠ 全场好买卖」。</div>
+    </div>
+
+    <div class="card">
+      <h4>3.3 敏感性核验（口径争议是否动摇裁决）</h4>
+      <table>
+        <tr><th style="width:300px">争议情形</th><th class="num">畅享密度变化</th><th>裁决是否动摇</th></tr>
+        <tr><td><b>畅享实车无激光雷达</b>（争议点②反方成立：配置库无条目）</td><td class="num">当量2.68→2.40<br>P0：0.263→0.236<br>修正：0.250→<b>0.224</b></td><td><b>不动摇。</b>此情形下纸面口径405激光（0.247）反超，但其K总0.80三罚后仅0.198、且无热泵；畅享修正后0.224仍居五版本第一。稳妥操作：下单前书面确认激光硬件随车标配。</td></tr>
+        <tr><td><b>乐享实有基础L2</b>（yoojia口径成立）</td><td class="num">当量1.69→1.84<br>修正：0.179→0.195</td><td><b>不动摇。</b>仍低于舒享（0.210），垫底结论不变。</td></tr>
+        <tr><td><b>2026款终端优惠放大至≥1.5万</b>（清库假设）</td><td class="num">405激光P1→8.99万<br>修正：0.207→0.230</td><td><b>部分动摇但不足翻案。</b>纸面可逼近畅享，但IBCU批次+NOA跳票+无热泵三重风险不随降价消失，且需书面确认批次——除非砍到乐享档价格且批次核查通过，否则仍不构成推荐。</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= §4 ================= -->
+  <section>
+    <div class="sec-head"><div class="sec-num">4</div><h2>两处限时价陷阱（A清单口径提示）</h2></div>
+    <div class="sec-sub">限时价只能当辅助分母，拿它算密度会系统性失真</div>
+    <div class="grid2">
+      <div class="card" style="border-top:4px solid var(--red)">
+        <h4>陷阱① 台阶错位：限时口径下「+0.6万」不成立</h4>
+        <p class="sm">指导价口径两台阶均为<b>+0.6万</b>（8.99→9.59→10.19），阶梯工整；但限时补贴价口径为 7.99→<b>8.99（+1.0万）</b>→9.59（+0.6万）——台阶①补贴力度更大、实际差价不均等。若用限时价做分母：入门乐享密度被人为抬高（0.212）、而从乐享升级的真实成本是1万不是6千，「每+0.6万买到什么」的解读全面失真；且限时价为短期政策，到期回落指导价后五版本密度整体下修0.02~0.03。故本报告<b>主口径锁指导价</b>，限时价仅作P1辅助列。</p>
+      </div>
+      <div class="card" style="border-top:4px solid var(--red)">
+        <h4>陷阱② 同价异车 + 过期政策价混用</h4>
+        <p class="sm"><b>同价异车：</b>限时7.99万同时挂着两台完全不同的车——2027款506乐享（51.9kWh/506km/热泵/15.6"屏）与2026款405畅享（=405Max沿用：40.3kWh/405km/<b>无热泵</b>/14.6"屏/IBCU投诉涉及其列），同价差一整代配置，看价签极易错拿。<b>过期政策价：</b>2026款激光极智版曾有天猫限时价8.99/9.99万（2026-04-24~06-20，已过期），若拿它算密度会得出405激光0.288的虚高值——<b>过期政策价禁止作分母</b>。另注：2026款405Air终端2026年7月实际成交已至6.99~6.74万，「2027款价格不变」实为入门贵了约1万。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= §5 ================= -->
+  <section>
+    <div class="sec-head"><div class="sec-num">5</div><h2>A/B清单口径冲突仲裁（7处）</h2></div>
+    <div class="sec-sub">采信原则：官方通稿多源一致＞配置库硬数据＞单一媒体稿；硬数据与通稿冲突时硬数据优先于孤证、通稿优先于过时库</div>
+    <div class="card">
+      <table>
+        <tr><th style="width:30px">#</th><th style="width:150px">争议点</th><th>双方口径</th><th style="width:200px">采信</th><th>依据</th></tr>
+        <tr><td class="num">①</td><td><b>2027款畅享版激光雷达</b></td><td>A清单：官方通稿「高配标配1颗激光雷达+11摄+3毫米波+12超声波」（央广网/CRI/汽车之家官方稿多源）；配置库无该条目。B清单：OFweek称「2027款已无激光雷达版本」，另有256线口径</td><td><b>标配 △中高置信</b></td><td>官方通稿多源一致+细节（27传感器/128TOPS）自洽；配置库疑未更新（与屏幕项同病）；OFweek疑基于上市前信息。当量已按标配计，敏感性核验（§3.3）证明反方成立亦不翻案，下单须门店书面确认</td></tr>
+        <tr><td class="num">②</td><td><b>中控屏尺寸</b></td><td>A清单：通稿15.6"2.5K全系 vs 配置库14.6" LCD；B清单：2026款非激光版14.6"、激光版15.6"，2027款通稿称全系15.6"</td><td><b>2027款全系15.6"2.5K</b></td><td>央广网/CRI/汽车之家官方稿一致，且B清单确认2026款仅激光版才有15.6"——配置库14.6"系旧年款数据未更新</td></tr>
+        <tr><td class="num">③</td><td><b>乐享版有无L2</b></td><td>A清单配置库：定速巡航/无AEB/无L2；B清单：yoojia称有基础L2，OFweek称缺辅助驾驶</td><td><b>无L2</b></td><td>配置库DOM级逐项硬数据（巡航系统/感知摄像头/毫米波三行互证）+OFweek同向；yoojia孤证不采。即便按yoojia成立，乐享密度仍垫底（§3.3敏感性）</td></tr>
+        <tr><td class="num">④</td><td><b>405畅享版年款归属</b></td><td>官方通稿：2027款仅3款506车型；易车经销商页与某新浪FAQ将「405畅享8.99万」挂在2027款名下；A清单配置库实收录4款（405畅享10-21追加）</td><td><b>405畅享=2026款序列沿用</b></td><td>官方通稿权威+B清单判断（平台年款标注混乱）；本文五版本对比不含405畅享，仅作陷阱②提示</td></tr>
+        <tr><td class="num">⑤</td><td><b>2026款激光版终端优惠</b></td><td>新浪FAQ探店+易车经销商页：约−0.5万（405版裸车约9.99/506版约10.99）；易车另一页：↓0.00万</td><td><b>−0.5万作P1·中置信△</b></td><td>两源支持一源反对，且各地不一；主口径P0指导价不受影响，P1列已标△</td></tr>
+        <tr><td class="num">⑥</td><td><b>后悬架形式</b></td><td>配置库+实测稿：扭力梁非独立（全系）；个别经销商稿/auto.net.cn：多连杆</td><td><b>扭力梁</b></td><td>配置库硬数据+多篇实测「后扭力梁偏紧」印证；「多连杆」系孤证误写</td></tr>
+        <tr><td class="num">⑦</td><td><b>2026款顶配命名</b></td><td>B清单：「506激光极智版11.49万」；口碑清单：「506激光Ultra+」</td><td><b>同车异名</b></td><td>平台命名不一（易车/懂车帝/汽车之家标注差异），当量锚点2.64对应11.49万顶配，不影响数值</td></tr>
+      </table>
+      <div class="adv amber">⚠️ 遗留存疑项（不参与计分，列门店核对）：4G/5G网络标注（26款通稿5G vs 27款配置库4G）、贯穿式大灯「完整版」灯组（车家号/经销商稿口径）。</div>
+    </div>
+  </section>
+
+  <!-- ================= §6 ================= -->
+  <section>
+    <div class="sec-head"><div class="sec-num">6</div><h2>明确裁决：最推荐 & 不推荐</h2></div>
+    <div class="sec-sub">在「仍考虑Q05」的前提下，只有一版不亏</div>
+
+    <div class="verdict">
+      <h4>🏆 最推荐：2027款 506畅享版（指导10.19万 / 限时9.59万）—— Q05五版本中唯一「不亏」答案</h4>
+      <ul>
+        <li><b>密度峰值无歧义：</b>0.263（P0纸面）/ 0.279（P1限时）/ 0.250（P0修正）/ 0.265（P1修正），四个口径全部第一；R读档0.89为五版本最高。</li>
+        <li><b>踩中全场最值台阶：</b>舒享→畅享的+0.6万买到激光NOA智驾+电动尾门+天幕+女王副驾+8喇叭等13项（≈0.93当量/万，五版本间效率最高），而乐享→舒享台阶只有0.72当量/万。</li>
+        <li><b>修复了老款两大硬伤：</b>热泵全系标配（2026款全系无热泵、冬季续航5-6折是口碑最大痛点之一）+爆胎稳行出厂自带；三电首任非营运终身质保口径延续。</li>
+        <li><b>对2026款506激光极智形成上位替代：</b>便宜1.3万、当量反高0.04（+热泵+爆胎出厂−FSD−DOW/DMS净增），2026款顶配被台阶③判死（负增量台阶）。</li>
+        <li><b>抗争议鲁棒：</b>即使「畅享无激光雷达」的反方口径成立，其修正后密度0.224仍居第一（见§3.3敏感性核验）。</li>
+      </ul>
+      <div class="adv red" style="margin-top:10px"><b>下单前置六项核查（缺一缓签）：</b><span class="chip hot">① IBCU总泵批次书面确认</span><span class="chip hot">② 激光雷达随车标配书面确认</span><span class="chip hot">③ NOA兑现节点+城区范围写入合同</span><span class="chip">④ 实车做工五查（异味/硬塑区/异响）</span><span class="chip">⑤ 限时价到期时点与回落价确认</span><span class="chip">⑥ 屏尺寸15.6"/4G或5G/气囊数实车核对</span></div>
+    </div>
+
+    <div class="verdict bad">
+      <h4>🚫 不推荐版本与败因</h4>
+      <ul>
+        <li><b>2027款 506舒享版（9.59/限时8.99万）——夹心层陷阱：</b>修正后密度0.210显著低于畅享0.250；三款中<b>唯一既无电动尾门也无选装资格</b>的版本（乐享反而可花4000元升级包补齐）；无天幕、4喇叭、无后雨刷。+0.6万上畅享是全场最值台阶，卡在舒享=两头不靠。仅当预算硬顶9万内且必须要L2+贯穿气帘时作底线选择，但不是「值得选」。</li>
+        <li><b>2027款 506乐享版（8.99/限时7.99万）——密度垫底+安全减配：</b>修正后0.179全场最低；4气囊无贯穿气帘、无L2（采信配置库）、钢圈、手动座椅、整体放倒、无电动尾门；媒体口径「拉低售价区间的意义大于销售意义」。唯一场景：预算硬顶8万内的占号代步——且该价位2026款405Air终端已成交6.99~6.74万，「限时7.99」并非真低价。</li>
+        <li><b>2026款 405激光极智版（10.49万）——三罚+续航短板：</b>修正后0.197；IBCU投诉涉及年款（K2b）+NOA跳票实锤（K1a）+车机口碑（K1b）三条款叠加触0.80封顶；无热泵+405km续航在2027款热泵506km面前无存在理由；被畅享全面替代。</li>
+        <li><b>2026款 506激光极智版（11.49万）——台阶③负增量判死：</b>修正后0.184；比畅享贵1.3万、当量反低0.04，全场唯一「花钱买负增量」的台阶；叠加与405版相同的三重风险罚。除非清库优惠≥1.5万且IBCU批次书面核查通过，否则无任何选它的理由。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= §7 ================= -->
+  <section>
+    <div class="sec-head"><div class="sec-num">7</div><h2>口碑风险修正明细（版本选择绕不开的坑）</h2></div>
+    <div class="sec-sub">证据源：Q05三路口碑情报（2026-11-07）+ 正式测试报告45/100 + 车质网投诉编号</div>
+    <div class="card">
+      <table>
+        <tr><th style="width:130px">风险项</th><th>证据</th><th style="width:230px">处理与条款</th></tr>
+        <tr><td><b>IBCU刹车批次</b><br><span class="pill p-no">V3触发源</span></td><td>2026款高发：故障链「刹车异响→制动报警→失灵/动力中断」，车质网投诉1787074/1796708/1805769/1794927/1798851等，同批次200+车主反映，涉405Max、506激光Ultra+等多配置；4S统一方案换IBCU总泵，<b>厂家无统一召回方案</b>；另有「辅助驾驶故障投诉后退车」案例</td><td>2026款双版计K2b×0.92；2027款无涉诉证据故不罚系数，但<b>批次书面核查列为全系下单前置条件①</b>——Q05整车V3否决的直接根源，版本选择无法绕开</td></tr>
+        <tr><td><b>车机卡顿</b><br><span class="pill p-warn">K1b依据</span></td><td>吐槽最集中项：偶发卡顿、黑屏死机、倒车影像延迟、语音误唤醒率约30%、Carlink频繁断连、OTA更新慢；「纸面强（4nm天玑P1+24GB）体验差」——2027款沿用同款座舱硬件与系统</td><td>全系五版本统一K1b×0.95（宣传弹性条款，同MG4系判例）；纸面座舱当量已给，兑现打折用系数扣</td></tr>
+        <tr><td><b>NOA兑现落差</b><br><span class="pill p-warn">K1a依据</span></td><td>2026款激光极智版车主反馈官方承诺的NOA领航辅助多次「跳票」迟迟未推送，城区记忆领航至今未OTA（OFweek）；2027款畅享NOA为通稿口径、城区NCA暂不支持</td><td>2026款双版计K1a×0.90；2027款畅享挂「△兑现观察」徽章，写入合同的NOA节点为前置条件③</td></tr>
+        <tr><td><b>扭力梁+前驱</b><br><span class="pill p-no">D1地板</span></td><td>后扭力梁非独立悬架全系：过减速带余震多、后排易晕车（「像坐船」）、高速侧倾偏大、110km/h以上横风发飘；正式测试D1仅6/25，正撞维护组「后驱+五连杆」画像最敏感点</td><td>已在当量E维内化（五版同分地板档0.29~0.34）；<b>版本选择完全无解</b>，属整车级否决理由之一</td></tr>
+        <tr><td><b>做工硬塑+异味</b><br><span class="pill p-no">V1触发源</span></td><td>中控/后门大面积硬塑、新车异味重约半月才散、暴晒后B柱异响；正式测试D3=6.5/15触发V1联动线；2027款三版本均仿皮+硬塑背景，<b>无任何做工改进证据</b></td><td>不进密度模型（六维不含做工），以否决背景形式常驻；畅享版下单前置条件④实车五查（气味/触摸区/异响）照做</td></tr>
+        <tr><td><b>冬季续航</b><br><span class="pill p-warn">历史短板</span></td><td>2026款全系无热泵（PTC加热），北方冬季续航打5-6折（405版实测约280km）；2027款热泵修复，官方称-7℃达成率约57%</td><td>2027款三版P7档+0.10已计入当量；官方57%口径按K1b精神打折解读，北方用户建议再压预期</td></tr>
+        <tr><td><b>L2车道偏移</b></td><td>2026款L2车道巡航向右偏（有正式投诉，更换转向器后仍未解决）、车道保持「抢方向盘」</td><td>计入K1a/K1b口碑折扣的佐证链；舒享以上版本用户按「L2仅基础可用、勿指望领航」设定预期</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= §8 ================= -->
+  <section>
+    <div class="sec-head"><div class="sec-num">8</div><h2>与总体结论的关系</h2></div>
+    <div class="sec-sub">版本级最优 ≠ 整车翻案</div>
+    <div class="card">
+      <ul style="font-size:13.2px; margin-left:18px;">
+        <li style="margin-bottom:8px"><b>否决结论不变：</b>45/100 · D级 · V1+V3双否决继续生效。v2.1新门槛下Q05 2027款虽通过V6纯电/V7非三厢形态检查，但V1（做工）+V3（IBCU批次）两条红线依旧压制，出局区留档身份不变。</li>
+        <li style="margin-bottom:8px"><b>便宜的代价清晰可见：</b>Q05省钱的每一分都省在维护组最在乎的地方——前驱+扭力梁（D1 6/25）、硬塑+异味（V1）、车机兑现（K1b）、IBCU批次风险（V3）。五版本横评证明：即便选到密度峰值的畅享版（修正后0.250），相对参照系仍是低密度段（R0.89「低配感」档），与领克20 545Pro（0.355，双冠卫冕）、MG4X 610智享（0.330）差距明显，且后者是后驱+独立悬架。</li>
+        <li><b>本文的唯一用途：</b>若因预算硬约束或特殊场景仍要考虑Q05——<b>只看2027款506畅享版</b>，按§6六项前置核查逐项过堂后再谈价格；舒享/乐享/2026款双激光版在任何常规情形下都不构成合理选择。主线建议维持不变（领克20主攻 + 对照组 + 持币待验线）。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <b>启源Q05 配置密度横评与版本裁决 v1.0</b> · 维护组出品 · 2026-11-12 · 零新增检索<br>
+    <b>当量基座：</b>《历史车型配置密度清单 v1.0》第40行（Q05 506激光极智 2.64/0.230，归档可查）；增量按A清单《长安启源Q05_2027款_三版本配置阶梯对比报告》逐项推导；<b>K系数：</b>v2.0标准系数表（K1a/K1b/K2b，总封顶0.80，本报告2026款双激光版为首例触顶）；<b>价格：</b>P0=官方指导价（主），P1=限时补贴价/终端行情（辅助，2026-11-12时点，2026款终端为中置信△）；<b>口碑修正证据：</b>Q05三路口碑情报+《启源Q05正式测试报告》（45/100，V1+V3双否决）+车质网投诉编号5件。<br>
+    <b>边界声明：</b>本报告为出局区版本级横评（触线车在v2.0体系中不发密度），密度仅限Q05五版本内部可比，禁止与主榜直比；跨车系参照数值存在±0.02级模型误差，仅作量级示意。所有价格/权益以门店实时报价为准。
+  </footer>
+
+</div>
+</body>
+</html>

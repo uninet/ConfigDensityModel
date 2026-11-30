@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "Config Density Model: 每万元配置当量选车评价模型"
+message: >-
+  若引用本项目的方法论或榜单数据，请引用本仓库并注明模型版本。
+type: dataset
+authors:
+  - name: config-density-model maintainers
+version: v3.4
+date-released: "2026-11-28"
+license: MIT
+repository-code: "https://github.com/uninet/config-density-model"
+keywords:
+  - automotive
+  - car-evaluation
+  - config-density
+  - value-for-money
+  - china-ev-market

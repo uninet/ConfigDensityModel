@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>懂车帝10万级纯电榜 · 配置密度排名（终稿）</title>
+<style>
+  :root{
+    --navy:#0f1c33; --navy2:#1a2b4a; --ink:#22303f; --muted:#6b7a8c;
+    --accent:#e8590c; --accent-soft:#fff1e8;
+    --red:#c62828; --red-soft:#fdeeee;
+    --green:#1e7a34; --green-soft:#e9f7ec;
+    --gold:#c9971c; --gold-soft:#fdf6e3;
+    --blue:#3b5e97; --blue-soft:#eef3fa;
+    --bg:#f4f6f9; --card:#ffffff; --line:#e4e9f0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.7; font-size:14px;}
+  .wrap{max-width:1080px; margin:0 auto; padding:28px 20px 60px;}
+
+  .hero{background:linear-gradient(135deg,#0f1c33 0%,#1a2b4a 55%,#27406b 100%);
+    border-radius:16px; padding:42px 40px 36px; color:#fff; position:relative; overflow:hidden;
+    box-shadow:0 10px 30px rgba(15,28,51,.25);}
+  .hero::after{content:""; position:absolute; right:-80px; top:-80px; width:320px; height:320px;
+    border-radius:50%; background:radial-gradient(circle,rgba(232,89,12,.35),transparent 65%);}
+  .hero .tag{display:inline-block; font-size:12px; letter-spacing:3px; color:#ffb37e;
+    border:1px solid rgba(255,179,126,.45); padding:4px 14px; border-radius:20px; margin-bottom:14px;}
+  .hero h1{font-size:27px; font-weight:700; letter-spacing:.5px; margin-bottom:8px;}
+  .hero p{color:#c3cede; font-size:13.5px; max-width:820px;}
+  .verdict-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; position:relative; z-index:1;}
+  .verdict-badge{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16);
+    border-radius:12px; padding:12px 20px; text-align:center; min-width:138px;}
+  .verdict-badge b{display:block; font-size:20px; line-height:1.3;}
+  .verdict-badge span{font-size:11px; color:#9fb0c8; letter-spacing:1px;}
+  .hero .meta{margin-top:20px; display:flex; flex-wrap:wrap; gap:8px;}
+  .hero .meta span{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+    padding:4px 12px; border-radius:8px; font-size:11.5px; color:#c3cede;}
+
+  .tldr{display:grid; grid-template-columns:2.2fr 1fr 1fr; gap:12px; margin-top:16px;}
+  .tldr-card{border-radius:12px; padding:16px 18px; font-size:13px;}
+  .tldr-main{background:linear-gradient(135deg,#7a2e08,#e8590c); color:#fff;}
+  .tldr-main h3{font-size:16px; margin-bottom:6px;}
+  .tldr-main b{color:#ffe1c4;}
+  .tldr-card.side{background:var(--card); border:1px solid var(--line); box-shadow:0 2px 10px rgba(20,35,60,.05);}
+  .tldr-card.side h4{font-size:12px; color:var(--muted); letter-spacing:1px; margin-bottom:6px;}
+  .tldr-card.side b{font-size:14.5px; color:var(--navy);}
+  .tldr-card.side small{font-size:11.5px; color:var(--muted);}
+
+  section{margin-top:34px;}
+  .sec-head{display:flex; align-items:center; gap:12px; margin-bottom:14px;}
+  .sec-num{width:32px; height:32px; border-radius:9px; background:var(--navy); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; flex-shrink:0;}
+  .sec-head h2{font-size:19px; color:var(--navy); letter-spacing:.5px;}
+  .sec-head .sub{font-size:12px; color:var(--muted); margin-left:auto; text-align:right;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; box-shadow:0 2px 10px rgba(20,35,60,.05);}
+  .card.tight{padding:0; overflow:hidden;}
+  .card h3{font-size:15px; color:var(--navy); margin-bottom:10px;}
+
+  table{width:100%; border-collapse:collapse; font-size:12.3px;}
+  th{background:var(--navy); color:#fff; font-weight:600; padding:8px 9px; text-align:left; font-size:11.6px; letter-spacing:.4px;}
+  td{padding:7px 9px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tr:nth-child(even) td{background:#fafbfd;}
+  tr:last-child td{border-bottom:none;}
+  .num{font-weight:700; font-variant-numeric:tabular-nums;}
+  .th-suv{background:#b45309;} .th-car{background:var(--blue);} .th-line{background:#8a6a10;}
+
+  .pill{display:inline-block; padding:1.5px 9px; border-radius:12px; font-size:10.6px; font-weight:700; white-space:nowrap;}
+  .pill-suv{background:var(--accent-soft); color:var(--accent);}
+  .pill-car{background:var(--blue-soft); color:var(--blue);}
+  .pill-line{background:var(--gold-soft); color:#8a6a10; border:1px dashed #c9971c;}
+  .pill-new{background:var(--green-soft); color:var(--green);}
+  .pill-old{background:#eef1f6; color:#5a6a7d;}
+  .pill-warn{background:#fff8e1; color:#a37200;}
+  .pill-star{background:var(--accent-soft); color:var(--accent);}
+  .pill-red{background:var(--red-soft); color:var(--red);}
+  .pill-top{background:linear-gradient(135deg,#7a2e08,#e8590c); color:#fff;}
+
+  .chart{display:flex; flex-direction:column; gap:7px;}
+  .ch-row{display:grid; grid-template-columns:250px 1fr 112px; align-items:center; gap:10px;}
+  .ch-label{font-size:12.3px; font-weight:600; color:var(--navy2); text-align:right;}
+  .ch-label small{display:block; font-weight:400; color:var(--muted); font-size:10px;}
+  .ch-track{height:20px; background:#eef1f6; border-radius:6px; overflow:hidden;}
+  .ch-fill{height:100%; border-radius:6px; display:flex; align-items:center; justify-content:flex-end; padding-right:8px;
+    color:#fff; font-size:10.5px; font-weight:700; min-width:44px;}
+  .ch-fill.suv{background:linear-gradient(90deg,#b45309,#e8590c);}
+  .ch-fill.car{background:linear-gradient(90deg,#2c4a7c,#3b5e97);}
+  .ch-fill.ln{background:linear-gradient(90deg,#a16207,#c9971c);}
+  .ch-fill.ref{background:repeating-linear-gradient(45deg,#9aa7b5,#9aa7b5 6px,#8494a5 6px,#8494a5 12px);}
+  .ch-score{font-size:12.8px; font-weight:700; color:var(--navy2); font-variant-numeric:tabular-nums;}
+  .ch-score small{display:block; font-size:10px; color:var(--muted); font-weight:400;}
+
+  .formula{background:#f6f8fb; border:1px dashed #c9d4e2; border-radius:10px; padding:12px 16px; font-size:12.6px; color:#3a4a5c; margin:10px 0;}
+  .formula b{color:var(--navy);}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .grid4{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .dcard{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; box-shadow:0 2px 8px rgba(20,35,60,.05);}
+  .dcard h4{font-size:13.5px; color:var(--navy); margin-bottom:6px;}
+  .dcard .why{font-size:12px; color:#4a5866; margin-top:4px;}
+  .dcard .foot{font-size:10.8px; color:var(--muted); margin-top:8px; border-top:1px dashed var(--line); padding-top:6px;}
+  .dcard .big{font-size:21px; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums;}
+
+  .adv{border-left:4px solid var(--green); background:var(--green-soft); border-radius:0 10px 10px 0; padding:12px 16px; margin-top:10px; font-size:13px; color:#20512c;}
+  .adv b{color:var(--green);}
+  .adv.warn{border-color:var(--gold); background:#fffaef; color:#6e5514;}
+  .adv.warn b{color:#8a6a10;}
+  .adv.red{border-color:var(--red); background:var(--red-soft); color:#7a2222;}
+  .adv.red b{color:var(--red);}
+  .adv.blue{border-color:var(--blue); background:var(--blue-soft); color:#27406b;}
+  .adv.blue b{color:var(--blue);}
+  .adv.orange{border-color:var(--accent); background:var(--accent-soft); color:#7c4a1e;}
+  .adv.orange b{color:var(--accent);}
+  ul.adv-list{margin:8px 0 0 20px; font-size:12.7px;}
+  ul.adv-list li{margin-bottom:6px;}
+  ol.adv-list{margin:10px 0 0 20px; font-size:12.7px;}
+  ol.adv-list li{margin-bottom:7px;}
+
+  blockquote{border-left:4px solid var(--accent); background:var(--accent-soft); padding:11px 16px; border-radius:0 10px 10px 0; font-size:12.8px; color:#7c4a1e; margin:14px 0;}
+  blockquote b{color:var(--accent);}
+
+  .conf{display:inline-block; font-size:10.5px; font-weight:700; padding:1px 8px; border-radius:10px; margin-left:6px;}
+  .conf-h{background:var(--green-soft); color:var(--green);}
+  .conf-m{background:#fff8e1; color:#a37200;}
+  .conf-l{background:var(--red-soft); color:var(--red);}
+
+  .legend{display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 4px; font-size:11px; color:var(--muted);}
+  .legend span{display:inline-flex; align-items:center; gap:5px;}
+  .dot{width:10px; height:10px; border-radius:3px; display:inline-block;}
+
+  footer{margin-top:44px; text-align:center; font-size:11.5px; color:#9aa7b5; border-top:1px solid var(--line); padding-top:16px;}
+  footer b{color:var(--navy2);}
+
+  @media (max-width:820px){
+    .tldr{grid-template-columns:1fr;}
+    .grid2,.grid4{grid-template-columns:1fr;}
+    .ch-row{grid-template-columns:150px 1fr 92px;}
+    .hero{padding:30px 24px;}
+  }
+  @media print{ body{background:#fff;} .card,.dcard{box-shadow:none;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="tag">DONGCHEDI OCT 2026 · 10W-LEVEL BEV · CONFIG-DENSITY FINAL RANKING</div>
+    <h1>懂车帝10万级纯电榜 · 配置密度排名（终稿）</h1>
+    <p>把懂车帝10月销量榜上 8–15 万价位的纯电车全部拉出来算一笔账：<b style="color:#ffb37e">每万元到底买到多少配置</b>。全场 23 个车系（SUV组 11 + 轿车组 10 + 压线款 2）按「甜点版密度」排出主序、按「峰值版本密度」另附一榜，同时并排标注 10 月真实销量——用同一张表回答「卖得火的 ≠ 每万元配置买得多的」。本批为两批要点清单的合并与排版，密度数值全部直引原始清单，未重算。</p>
+    <div class="verdict-row">
+      <div class="verdict-badge"><b>23 车系</b><span>SUV 11 ＋ 轿车 10 ＋ 压线 2</span></div>
+      <div class="verdict-badge"><b>Lafa5 0.321</b><span>甜点主序密度王（清库窗口）</span></div>
+      <div class="verdict-badge"><b>A10 0.360</b><span>峰值密度王（8.68万压线黑马）</span></div>
+      <div class="verdict-badge"><b>销量 ≠ 密度</b><span>销量Top6 仅 2 款进密度Top6</span></div>
+    </div>
+    <div class="meta">
+      <span>📐 算法：六维配置当量模型（沿用《MG4 vs MG07 终裁》口径，未重算）</span>
+      <span>💰 价格口径：终端行情价（限时/权益/终端报价）</span>
+      <span>📅 时点分批：存量车 11-07/08 ／ MG4·MG07 11-08 ／ 新车 11-13</span>
+      <span>📊 销量口径：懂车帝 2026年10月零售榜（车系合计）</span>
+      <span>🗂 版本：v1.0 终稿 · 2026-11-13</span>
+    </div>
+  </div>
+
+  <!-- ================= TLDR ================= -->
+  <div class="tldr">
+    <div class="tldr-card tldr-main">
+      <h3>一句话总裁决</h3>
+      10万级「单位价格配置最香」分三层答案：<b>峰值口径全场最香＝零跑A10 505激光雷达版（0.360）</b>——8.68万把「城区NOA＋8295座舱」打成10万内唯一，代价是扭力梁＋3.3kW；<b>甜点主序最香＝Lafa5 515 Max（0.321）</b>——激光＋8650＋8295P＋后驱全给到，但这是11-07清库窗口数字，2027款（800V＋660km）已到店待官宣；<b>不怕限时价过期的正价最香＝AION i60 520激光版（0.312，SUV王）与 MONA L03 525 Max（0.291）</b>。而销量榜的三大热销（元UP 28514／海豚 17160／Q05 20022）对应密度仅第12／第20／第10——<b>销量高≠密度高，全场23款里只有A10与L03是「热销＋高密度」双料真香</b>。
+    </div>
+    <div class="tldr-card side">
+      <h4>🏆 峰值密度王</h4>
+      <b>零跑A10 505激光雷达版 · 8.68万</b><br>
+      <span style="font-size:11.5px;color:var(--muted)">0.360：10万内唯一量产城区NOA＋8295；按历史49行口径仅次于MG07混动0.371与领克20 0.355</span>
+    </div>
+    <div class="tldr-card side">
+      <h4>⚠️ 最大反差样本</h4>
+      <b>Lafa5：密度第1 ／ 销量轿车#53</b><br>
+      <span style="font-size:11.5px;color:var(--muted)">0.321是清库尾声窗口数字；海豚销量总榜#8→密度#20，「热销靠的不是每万元配置」</span>
+    </div>
+  </div>
+
+  <!-- ================= 1. 口径说明 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <h2>口径说明：算法 · 价格 · 时点 · 入带规则</h2>
+      <div class="sub">与两批要点清单完全同尺同刻度<br>本批只做合并排版，密度未重算</div>
+    </div>
+    <div class="card">
+      <div class="formula">
+        <b>配置当量 ＝ 智驾硬件与NOA（25%）＋ 驱动与悬架（25%）＋ 电池/续航/充电（20%）＋ 车机芯片座舱（10%）＋ V2L（10%）＋ 舒适配置（10%）</b>；每维按「基础1分 → 满血5分」线性赋值（上限5.00）。<b>密度 ＝ 当量 ÷ 终端入手价</b>。<br>
+        锚点刻度：激光雷达＋大算力＋城区NOA＝5.0｜后驱＋五连杆≈4.0｜前驱＋扭力梁≈1.5｜6kW≈4.5｜3.3kW＝2.0｜8155≈3.0｜8295≈4.5（沿用《MG4 vs MG07 单位价格配置性价比终裁》六维口径）。
+      </div>
+      <table style="margin-top:8px;">
+        <tr><th style="width:120px">批次</th><th style="width:150px">价格时点</th><th style="width:330px">覆盖车系</th><th>说明</th></tr>
+        <tr><td><span class="pill pill-new">新车批</span></td><td class="num">2026-11-13</td><td>i60／银河E5／Q06／海狮05EV／元PLUS／T6／铂智3X／A10／元UP／MONA L03／萤火虫／M03／海豚／AION RT（14款）</td><td>上市价／限时价／终端价当日口径；限时价过期密度即回落</td></tr>
+        <tr><td><span class="pill pill-old">存量批 A</span></td><td class="num">11-07/08 归档</td><td>零跑B10／深蓝S05／零跑C10／启源Q05（4款）</td><td>归档价＋11-13现价复核；C10现价高于存量时点→密度回落约0.015</td></tr>
+        <tr><td><span class="pill pill-old">存量批 B</span></td><td class="num">11-07 归档</td><td>零跑B01／Lafa5</td><td>Lafa5含11-10平台勘误（在售2026款＝400V，「全系800V」作废）</td></tr>
+        <tr><td><span class="pill pill-old">存量批 C</span></td><td class="num">11-08 终裁口径</td><td>MG4／MG07纯电</td><td>《MG4 vs MG07终裁》直引；MG07仅纯电5款入榜，混动0.371作历史参照</td></tr>
+      </table>
+      <ul class="adv-list">
+        <li><b>价格口径</b>：一律用终端行情价（限时/权益/经销商报价），非指导价——限时价是成交锚点，过期即失效（E5涨回指导价→0.278、i60→0.292，已注）。</li>
+        <li><b>入带规则</b>：8–15万纯电在带；<b>压线款单列</b>（A10主力&lt;8万、元UP 301/401版&lt;8万）；换电/BaaS租电版（贝塔S3换电纸面0.352、萤火虫BaaS纸面0.372）月租未折算，<b>不入主序</b>；MG07混动激光0.371为历史参照不入本榜。</li>
+        <li><b>口碑修正公示</b>：S05锁电K1a×0.9、B01幽灵刹车×0.95、C10失动力K2c×0.93——主序按纸面密度排序，修正值在亮点与表格中列示。</li>
+        <li><b>销量口径</b>：懂车帝2026年10月零售<b>车系合计</b>；L03／MG07／S05／C10／i60／Q06 含增程或插混（标▲），纯电-only车型已标注。</li>
+        <li><b>声明</b>：本批为第一批（SUV组11＋压线2）与第二批（轿车组10）要点清单的<b>合并与排版</b>，全部密度数值直引原清单，未重算。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 2. 全场综合排名榜 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <h2>全场车系综合排名榜（甜点版密度主序）</h2>
+      <div class="sub">23车系 · 甜点＝车系内「最值得买的版本」口径<br>峰值列另见第3节峰值榜</div>
+    </div>
+    <div class="card tight">
+      <table>
+        <tr>
+          <th style="width:34px">#</th>
+          <th style="width:190px">车系 · 组别</th>
+          <th style="width:225px">甜点版（终端口径）</th>
+          <th style="width:64px">时点</th>
+          <th style="width:62px">甜点密度</th>
+          <th style="width:170px">峰值版本 → 峰值密度</th>
+          <th style="width:118px">10月销量（在榜）</th>
+          <th>一句话点评</th>
+        </tr>
+        <tr>
+          <td class="num">1</td>
+          <td><b>Lafa5</b> <span class="pill pill-car">轿车</span></td>
+          <td>515 Max · 10.68万限时裸车（指导11.58）</td>
+          <td><span class="pill pill-old">存量11-07</span></td>
+          <td class="num" style="color:var(--accent)">0.321</td>
+          <td>同款（甜点即峰值）→ <b>0.321</b></td>
+          <td class="num">4,356（轿车#53）</td>
+          <td>清库窗口数字：激光＋8650＋8295P＋后驱全给到；2027款到店待官宣，窗口期有限</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td><b>MG07纯电</b> <span class="pill pill-car">轿车</span></td>
+          <td>610激光雷达版 · 12.39万限时</td>
+          <td><span class="pill pill-old">存量11-08</span></td>
+          <td class="num" style="color:var(--accent)">0.313</td>
+          <td>同款（甜点即峰值）→ <b>0.313</b></td>
+          <td class="num">12,393（轿车#12▲）</td>
+          <td>存量锚点：半固态＋mCDC＋6.6kW＋8295P；R7宣传R6交付须书面锁</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td><b>AION i60</b> <span class="pill pill-suv">SUV</span></td>
+          <td>520宁德激光版 · 11.88万限时焕新</td>
+          <td><span class="pill pill-new">新车11-13</span></td>
+          <td class="num" style="color:var(--accent)">0.312</td>
+          <td>同款（甜点即峰值）→ <b>0.312</b></td>
+          <td class="num">14,158（SUV#13▲）</td>
+          <td>SUV组唯一把「满血城区NOA＋五连杆＋6kW＋宁德」压进12万内；400V留白</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td><b>银河E5</b> <span class="pill pill-suv">SUV</span></td>
+          <td>550智充激光版 · 12.78万限时先享（指导13.78）</td>
+          <td><span class="pill pill-new">新车11-13</span></td>
+          <td class="num">0.298△</td>
+          <td>同款（甜点即峰值）→ <b>0.298△</b></td>
+          <td class="num">6,214（SUV#48）</td>
+          <td>800V＋6C＋460kW＋CCD三电断层第一；V2L待核（确认3.3kW即0.306）；9.78万入门是400V勿混淆</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td><b>零跑A10</b> <span class="pill pill-line">压线款</span></td>
+          <td>505悦享版 · 7.68万（正价无优惠）</td>
+          <td><span class="pill pill-new">新车11-13</span></td>
+          <td class="num">0.297</td>
+          <td>505激光雷达版 8.68万 → <b>0.360</b> ★</td>
+          <td class="num">27,247（总榜#3）</td>
+          <td>甜点是「低价大屏+终身质保」；8.68万顶配才是完全体：10万内唯一量产城区NOA＋8295</td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td><b>MONA L03纯电</b> <span class="pill pill-car">轿车</span></td>
+          <td>525 Max · 13.48万指导</td>
+          <td><span class="pill pill-new">新车11-13</span></td>
+          <td class="num" style="color:var(--accent)">0.291</td>
+          <td>同款（甜点即峰值）→ <b>0.291</b></td>
+          <td class="num">16,563（总榜#9▲）</td>
+          <td>正价新车最值：后驱五连杆＋AI可变阻尼＋6kW＋城市NOA；400V系官方明示取舍</td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td><b>启源Q06</b> <span class="pill pill-suv">SUV</span></td>
+          <td>602智享型 · 14.59万限时权益（指导14.99）</td>
+          <td><span class="pill pill-new">新车11-13</span></td>
+          <td class="num">0.280</td>
+          <td>同款（甜点即峰值）→ <b>0.280</b></td>
+          <td class="num">10,105（SUV#25▲）</td>
+          <td>当量4.09全场最高、输在14.59万分母；NOA兑现书面锁；602越享版无智驾</td>
+        </tr>
+        <tr>
+          <td class="num">8</td>
+          <td><b>海狮05EV</b> <span class="pill pill-suv">SUV</span></td>
+          <td>540智航版 · 12.99万（终端=指导）</td>
+          <td><span class="pill pill-new">新车11-13</span></td>
+          <td class="num">0.272</td>
+          <td>同款（甜点即峰值）→ <b>0.272</b></td>
+          <td class="num">9,033（SUV#36）</td>
+          <td>「放心的高密度」：800V闪充10-70%约5分钟＋五连杆，无修正减项</td>
+        </tr>
+        <tr>
+          <td class="num">9</td>
+          <td><b>零跑B10</b> <span class="pill pill-suv">SUV</span></td>
+          <td>540悦享版 · 终端约10.88万（指导10.98）</td>
+          <td><span class="pill pill-old">存量11-07/08</span></td>
+          <td class="num">0.270</td>
+          <td>610激光雷达版 12.58万 → <b>0.278</b></td>
+          <td class="num">9,399（SUV#29）</td>
+          <td>存量口径；峰值靠610激光版（800V）守住前排；⚠️540系＝400V避坑；城区NOA期货</td>
+        </tr>
+        <tr>
+          <td class="num">10</td>
+          <td><b>启源Q05 2027款</b> <span class="pill pill-suv">SUV</span></td>
+          <td>506畅享版 · 9.59万限时（指导10.19）</td>
+          <td><span class="pill pill-old">存量11-07/08</span></td>
+          <td class="num">0.269</td>
+          <td>同款（甜点即峰值）→ <b>0.269</b></td>
+          <td class="num">20,022（总榜#5）</td>
+          <td>低价放大器挤进前十；2026款出局基因（扭力梁＋IBCU批次）未除，密度≠推荐</td>
+        </tr>
+        <tr>
+          <td class="num">11</td>
+          <td><b>深蓝S05纯电</b> <span class="pill pill-suv">SUV</span></td>
+          <td>520智行（入门）· 11.59万限时</td>
+          <td><span class="pill pill-old">存量11-07/08</span></td>
+          <td class="num">0.266</td>
+          <td>520智臻激光 13.79万 → <b>0.272</b>（修正0.245）</td>
+          <td class="num">11,411（SUV#21▲）</td>
+          <td>锁电K1a×0.9修正后0.239~0.245；「买智驾送车」——激光版纸面反超、修正后反输入门</td>
+        </tr>
+        <tr>
+          <td class="num">12</td>
+          <td><b>元UP</b> <span class="pill pill-line">压线款</span></td>
+          <td>401活力版 · 8.48万限时（指导8.98）</td>
+          <td><span class="pill pill-new">新车11-13</span></td>
+          <td class="num">0.264</td>
+          <td>同款（甜点即峰值）→ <b>0.264</b></td>
+          <td class="num">28,514（总榜#2）</td>
+          <td>8万级首搭天神之眼C；⚠️501超越版（8.98万）反而无智驾，版型陷阱</td>
+        </tr>
+        <tr>
+          <td class="num">13</td>
+          <td><b>MG4</b> <span class="pill pill-car">轿车</span></td>
+          <td>437从容版 · 终端7.38万</td>
+          <td><span class="pill pill-old">存量11-08</span></td>
+          <td class="num">0.261</td>
+          <td>437智趣版 8.48万 → <b>0.262</b></td>
+          <td class="num">15,503（轿车#5）</td>
+          <td>终裁口径直引；密度曲线极平（0.242~0.262）「买哪档都不亏」，上限被扭力梁锁死</td>
+        </tr>
+        <tr>
+          <td class="num">14</td>
+          <td><b>元PLUS 三代</b> <span class="pill pill-suv">SUV</span></td>
+          <td>540超越版 · 12.99万（终端=指导）</td>
+          <td><span class="pill pill-new">新车11-13</span></td>
+          <td class="num">0.259</td>
+          <td>同款（甜点即峰值）→ <b>0.259</b></td>
+          <td class="num">11,954（SUV#19）</td>
+          <td>后驱＋云辇-C＋800V闪充；芯片与V2L双待核拖尾；540领先版无高阶智驾</td>
+        </tr>
+        <tr>
+          <td class="num">15</td>
+          <td><b>零跑B01 2027款</b> <span class="pill pill-car">轿车</span></td>
+          <td>550悦享版 · 10.38万指导</td>
+          <td><span class="pill pill-old">存量11-07</span></td>
+          <td class="num">0.257</td>
+          <td>670激光雷达版 11.98万 → <b>0.286</b>（修正0.272）</td>
+          <td class="num">4,399（轿车#52）</td>
+          <td>峰值全靠670激光版；幽灵刹车投诉×0.95修正；溜背后排顶头是空间硬伤</td>
+        </tr>
+        <tr>
+          <td class="num">16</td>
+          <td><b>极狐贝塔S3</b> <span class="pill pill-car">轿车</span></td>
+          <td>充电560 Max · 8.88万限时</td>
+          <td><span class="pill pill-new">新车11-13</span></td>
+          <td class="num">0.249</td>
+          <td>660 Ultra 10.88万 → <b>0.262</b></td>
+          <td class="num">6,892（轿车#33）</td>
+          <td>峰值版＝全场最低价「激光雷达＋城区NOA」轿车；前驱扭力梁对冲；换电版0.352不入主序</td>
+        </tr>
+        <tr>
+          <td class="num">17</td>
+          <td><b>萤火虫</b> <span class="pill pill-car">轿车</span></td>
+          <td>420自在版 · 11.98万指导</td>
+          <td><span class="pill pill-new">新车11-13</span></td>
+          <td class="num">0.248</td>
+          <td>同款（甜点即峰值）→ <b>0.248</b></td>
+          <td class="num">7,635</td>
+          <td>组内唯一「后驱五连杆＋9气囊＋杜比」越级；高速NOP付费＋充电29分钟拖尾</td>
+        </tr>
+        <tr>
+          <td class="num">18</td>
+          <td><b>ID.AURA T6</b> <span class="pill pill-suv">SUV</span></td>
+          <td>660 Max激光雷达版 · 14.99万（上市价即行情）</td>
+          <td><span class="pill pill-new">新车11-13</span></td>
+          <td class="num">0.243</td>
+          <td>同款（甜点即峰值）→ <b>0.243</b></td>
+          <td class="num">12,032（SUV#18）</td>
+          <td>智驾满血但400V＋3.3kW双短板；买T6只买Max；终身质保原文10-31到期、11月下单先书面确认</td>
+        </tr>
+        <tr>
+          <td class="num">19</td>
+          <td><b>MONA M03</b> <span class="pill pill-car">轿车</span></td>
+          <td>540长续航Max · 12.98万指导</td>
+          <td><span class="pill pill-new">新车11-13</span></td>
+          <td class="num">0.239</td>
+          <td>同款（甜点即峰值）→ <b>0.239</b></td>
+          <td class="num">7,160（轿车#29）</td>
+          <td>13万内唯一750TOPS城区NGP；⚠️同价640 Plus无智驾仅0.167，血亏陷阱</td>
+        </tr>
+        <tr>
+          <td class="num">20</td>
+          <td><b>海豚</b> <span class="pill pill-car">轿车</span></td>
+          <td>420活力版 · 终端9.18万（指导9.98）</td>
+          <td><span class="pill pill-new">新车11-13</span></td>
+          <td class="num">0.237</td>
+          <td>同款（甜点即峰值）→ <b>0.237</b></td>
+          <td class="num">17,160（总榜#8）</td>
+          <td>销量第4、密度第20：A0代步定位与密度逻辑天然错位；骑士版0.213「加钱不增密」</td>
+        </tr>
+        <tr>
+          <td class="num">21</td>
+          <td><b>零跑C10改款</b> <span class="pill pill-suv">SUV</span></td>
+          <td>660智享版 · 13.28万（终端约-0.15）</td>
+          <td><span class="pill pill-old">存量11-07/08</span></td>
+          <td class="num">0.236</td>
+          <td>660激光雷达版 14.28万 → <b>0.258</b>（修正0.240）</td>
+          <td class="num">10,802（SUV#23▲）</td>
+          <td>全域800V全系＋8295级座舱；11-13现价高于存量时点→密度回落；失动力K2c×0.93</td>
+        </tr>
+        <tr>
+          <td class="num">22</td>
+          <td><b>AION RT 2027款</b> <span class="pill pill-car">轿车</span></td>
+          <td>605智豪版 · 10.98万指导</td>
+          <td><span class="pill pill-new">新车11-13</span></td>
+          <td class="num">0.227</td>
+          <td>同款（甜点即峰值）→ <b>0.227</b></td>
+          <td class="num">5,914（轿车#39）</td>
+          <td>2027款全系取消激光改纯视觉＋扭力梁；宁德电池＋6kW是仅存亮点；710智尊加钱反降</td>
+        </tr>
+        <tr>
+          <td class="num">23</td>
+          <td><b>铂智3X</b> <span class="pill pill-suv">SUV</span></td>
+          <td>430 Air · 9.48万限时（优惠1.5万）</td>
+          <td><span class="pill pill-new">新车11-13</span></td>
+          <td class="num">0.219</td>
+          <td>520 Pro激光雷达版 12.98万 → <b>0.237</b></td>
+          <td class="num">9,101（SUV#34）</td>
+          <td>扭力梁＋400V硬伤垫底；靠激光NOA＋6kW＋丰田口碑守住尾位；买激光版不如加钱看i60</td>
+        </tr>
+      </table>
+    </div>
+    <blockquote><b>表格读法：</b>▲＝车系销量含增程/插混；△＝存在待核缺口（E5的V2L）；★＝峰值与甜点不同版本。头部三席（Lafa5／MG07／i60）全部是「限时价＋激光雷达」双杠杆产物；<b>甜点榜第10名Q05（0.269）与第23名铂智3X（0.219）之间只差0.05——10万级密度的真实分化并不悬殊，真正拉开差距的是「底盘与智驾两大物理硬约束」。</b></blockquote>
+
+    <div class="card" style="margin-top:14px;">
+      <h3>甜点版密度全景条形图（同一把尺，按组别着色）</h3>
+      <div class="legend">
+        <span><i class="dot" style="background:linear-gradient(90deg,#b45309,#e8590c)"></i>SUV组</span>
+        <span><i class="dot" style="background:linear-gradient(90deg,#2c4a7c,#3b5e97)"></i>轿车组</span>
+        <span><i class="dot" style="background:linear-gradient(90deg,#a16207,#c9971c)"></i>压线款</span>
+      </div>
+      <div class="chart">
+        <div class="ch-row"><div class="ch-label">1 Lafa5 515 Max<small>10.68万 · 存量11-07清库</small></div><div class="ch-track"><div class="ch-fill car" style="width:80.3%">0.321</div></div><div class="ch-score">0.321<small>主序王</small></div></div>
+        <div class="ch-row"><div class="ch-label">2 MG07纯电 610激光雷达版<small>12.39万 · 存量11-08</small></div><div class="ch-track"><div class="ch-fill car" style="width:78.3%">0.313</div></div><div class="ch-score">0.313<small>存量锚点</small></div></div>
+        <div class="ch-row"><div class="ch-label">3 AION i60 520宁德激光版<small>11.88万 · 新车11-13</small></div><div class="ch-track"><div class="ch-fill suv" style="width:78.0%">0.312</div></div><div class="ch-score">0.312<small>SUV王</small></div></div>
+        <div class="ch-row"><div class="ch-label">4 银河E5 550智充激光版 △<small>12.78万 · 新车11-13</small></div><div class="ch-track"><div class="ch-fill suv" style="width:74.5%">0.298</div></div><div class="ch-score">0.298<small>V2L待核</small></div></div>
+        <div class="ch-row"><div class="ch-label">5 零跑A10 505悦享（压线）<small>7.68万 · 新车11-13</small></div><div class="ch-track"><div class="ch-fill ln" style="width:74.3%">0.297</div></div><div class="ch-score">0.297<small>峰值见下榜</small></div></div>
+        <div class="ch-row"><div class="ch-label">6 MONA L03 525 Max<small>13.48万 · 新车11-13</small></div><div class="ch-track"><div class="ch-fill car" style="width:72.8%">0.291</div></div><div class="ch-score">0.291<small>正价王</small></div></div>
+        <div class="ch-row"><div class="ch-label">7 启源Q06 602智享<small>14.59万 · 新车11-13</small></div><div class="ch-track"><div class="ch-fill suv" style="width:70.0%">0.280</div></div><div class="ch-score">0.280<small>当量王</small></div></div>
+        <div class="ch-row"><div class="ch-label">8 海狮05EV 540智航<small>12.99万 · 新车11-13</small></div><div class="ch-track"><div class="ch-fill suv" style="width:68.0%">0.272</div></div><div class="ch-score">0.272<small>稳妥档</small></div></div>
+        <div class="ch-row"><div class="ch-label">9 零跑B10 540悦享<small>10.88万 · 存量11-07/08</small></div><div class="ch-track"><div class="ch-fill suv" style="width:67.5%">0.270</div></div><div class="ch-score">0.270<small>610系才800V</small></div></div>
+        <div class="ch-row"><div class="ch-label">10 启源Q05 506畅享<small>9.59万 · 存量11-07/08</small></div><div class="ch-track"><div class="ch-fill suv" style="width:67.3%">0.269</div></div><div class="ch-score">0.269<small>出局基因未除</small></div></div>
+        <div class="ch-row"><div class="ch-label">11 深蓝S05 520智行<small>11.59万 · 存量11-07/08</small></div><div class="ch-track"><div class="ch-fill suv" style="width:66.5%">0.266</div></div><div class="ch-score">0.266<small>修正0.239~0.245</small></div></div>
+        <div class="ch-row"><div class="ch-label">12 元UP 401活力（压线）<small>8.48万 · 新车11-13</small></div><div class="ch-track"><div class="ch-fill ln" style="width:66.0%">0.264</div></div><div class="ch-score">0.264<small>天神之眼C</small></div></div>
+        <div class="ch-row"><div class="ch-label">13 MG4 437从容<small>7.38万 · 存量11-08</small></div><div class="ch-track"><div class="ch-fill car" style="width:65.3%">0.261</div></div><div class="ch-score">0.261<small>终裁直引</small></div></div>
+        <div class="ch-row"><div class="ch-label">14 元PLUS 540超越<small>12.99万 · 新车11-13</small></div><div class="ch-track"><div class="ch-fill suv" style="width:64.8%">0.259</div></div><div class="ch-score">0.259<small>云辇-C</small></div></div>
+        <div class="ch-row"><div class="ch-label">15 零跑B01 550悦享<small>10.38万 · 存量11-07</small></div><div class="ch-track"><div class="ch-fill car" style="width:64.3%">0.257</div></div><div class="ch-score">0.257<small>峰值0.286</small></div></div>
+        <div class="ch-row"><div class="ch-label">16 极狐贝塔S3 充电560 Max<small>8.88万 · 新车11-13</small></div><div class="ch-track"><div class="ch-fill car" style="width:62.3%">0.249</div></div><div class="ch-score">0.249<small>峰值0.262</small></div></div>
+        <div class="ch-row"><div class="ch-label">17 萤火虫 420自在<small>11.98万 · 新车11-13</small></div><div class="ch-track"><div class="ch-fill car" style="width:62.0%">0.248</div></div><div class="ch-score">0.248<small>NOP付费</small></div></div>
+        <div class="ch-row"><div class="ch-label">18 ID.AURA T6 660 Max激光<small>14.99万 · 新车11-13</small></div><div class="ch-track"><div class="ch-fill suv" style="width:60.8%">0.243</div></div><div class="ch-score">0.243<small>400V短板</small></div></div>
+        <div class="ch-row"><div class="ch-label">19 MONA M03 540 Max<small>12.98万 · 新车11-13</small></div><div class="ch-track"><div class="ch-fill car" style="width:59.8%">0.239</div></div><div class="ch-score">0.239<small>640 Plus陷阱</small></div></div>
+        <div class="ch-row"><div class="ch-label">20 海豚 420活力<small>9.18万 · 新车11-13</small></div><div class="ch-track"><div class="ch-fill car" style="width:59.3%">0.237</div></div><div class="ch-score">0.237<small>销量#4</small></div></div>
+        <div class="ch-row"><div class="ch-label">21 零跑C10 660智享<small>13.28万 · 存量11-07/08</small></div><div class="ch-track"><div class="ch-fill suv" style="width:59.0%">0.236</div></div><div class="ch-score">0.236<small>峰值0.258</small></div></div>
+        <div class="ch-row"><div class="ch-label">22 AION RT 605智豪<small>10.98万 · 新车11-13</small></div><div class="ch-track"><div class="ch-fill car" style="width:56.8%">0.227</div></div><div class="ch-score">0.227<small>纯视觉+扭力梁</small></div></div>
+        <div class="ch-row"><div class="ch-label">23 铂智3X 430 Air<small>9.48万 · 新车11-13</small></div><div class="ch-track"><div class="ch-fill suv" style="width:54.8%">0.219</div></div><div class="ch-score">0.219<small>丰田口碑守尾</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. 密度峰值榜 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <h2>密度峰值榜（每车系最猛版本口径）</h2>
+      <div class="sub">峰值＝车系内密度最高的单一版本<br>灰底斜纹＝历史参照行，不入本榜</div>
+    </div>
+    <div class="card">
+      <div class="legend">
+        <span><i class="dot" style="background:linear-gradient(90deg,#b45309,#e8590c)"></i>SUV组</span>
+        <span><i class="dot" style="background:linear-gradient(90deg,#2c4a7c,#3b5e97)"></i>轿车组</span>
+        <span><i class="dot" style="background:linear-gradient(90deg,#a16207,#c9971c)"></i>压线款</span>
+        <span><i class="dot" style="background:repeating-linear-gradient(45deg,#9aa7b5,#9aa7b5 4px,#8494a5 4px,#8494a5 8px)"></i>历史参照（不入榜）</span>
+      </div>
+      <div class="chart">
+        <div class="ch-row"><div class="ch-label">MG07 混动245激光雷达版（历史参照）<small>11.59万 · 混动口径不入本榜</small></div><div class="ch-track"><div class="ch-fill ref" style="width:92.8%">0.371</div></div><div class="ch-score">0.371<small>全场历史峰值</small></div></div>
+        <div class="ch-row"><div class="ch-label">1 零跑A10 505激光雷达版（压线）<small>8.68万 · 征程6E＋128线激光</small></div><div class="ch-track"><div class="ch-fill ln" style="width:90.0%">0.360</div></div><div class="ch-score">0.360<small>本榜峰值王 ★</small></div></div>
+        <div class="ch-row"><div class="ch-label">领克20 545Pro（历史参照）<small>画像尺+密度尺双冠 · v1.0修正口径</small></div><div class="ch-track"><div class="ch-fill ref" style="width:88.8%">0.355</div></div><div class="ch-score">0.355<small>历史参照</small></div></div>
+        <div class="ch-row"><div class="ch-label">2 Lafa5 515 Max<small>10.68万 · 清库窗口</small></div><div class="ch-track"><div class="ch-fill car" style="width:80.3%">0.321</div></div><div class="ch-score">0.321<small>轿车峰值王</small></div></div>
+        <div class="ch-row"><div class="ch-label">3 MG07纯电 610激光雷达版<small>12.39万 · 存量锚点</small></div><div class="ch-track"><div class="ch-fill car" style="width:78.3%">0.313</div></div><div class="ch-score">0.313<small>R6交付须书面锁</small></div></div>
+        <div class="ch-row"><div class="ch-label">4 AION i60 520宁德激光版<small>11.88万 · 三项全满</small></div><div class="ch-track"><div class="ch-fill suv" style="width:78.0%">0.312</div></div><div class="ch-score">0.312<small>SUV峰值王</small></div></div>
+        <div class="ch-row"><div class="ch-label">5 银河E5 550智充激光版 △<small>12.78万 · 800V+6C</small></div><div class="ch-track"><div class="ch-fill suv" style="width:74.5%">0.298</div></div><div class="ch-score">0.298<small>确认V2L→0.306</small></div></div>
+        <div class="ch-row"><div class="ch-label">6 MONA L03 525 Max<small>13.48万 · 图灵750TOPS</small></div><div class="ch-track"><div class="ch-fill car" style="width:72.8%">0.291</div></div><div class="ch-score">0.291<small>正价最猛</small></div></div>
+        <div class="ch-row"><div class="ch-label">7 零跑B01 670激光雷达版<small>11.98万 · 幽灵刹车×0.95→0.272</small></div><div class="ch-track"><div class="ch-fill car" style="width:71.5%">0.286</div></div><div class="ch-score">0.286<small>峰值甜点落差最大</small></div></div>
+        <div class="ch-row"><div class="ch-label">8 启源Q06 602智享<small>14.59万 · 全铝双叉臂五连杆</small></div><div class="ch-track"><div class="ch-fill suv" style="width:70.0%">0.280</div></div><div class="ch-score">0.280<small>NOA书面锁</small></div></div>
+        <div class="ch-row"><div class="ch-label">9 零跑B10 610激光雷达版<small>12.58万 · 800V+3C</small></div><div class="ch-track"><div class="ch-fill suv" style="width:69.5%">0.278</div></div><div class="ch-score">0.278<small>存量时点0.287@12.18万</small></div></div>
+        <div class="ch-row"><div class="ch-label">10 深蓝S05 520智臻激光<small>13.79万 · 锁电修正0.245</small></div><div class="ch-track"><div class="ch-fill suv" style="width:68.0%">0.272</div></div><div class="ch-score">0.272<small>与海狮同分</small></div></div>
+        <div class="ch-row"><div class="ch-label">10 海狮05EV 540智航<small>12.99万 · 闪充5分钟</small></div><div class="ch-track"><div class="ch-fill suv" style="width:68.0%">0.272</div></div><div class="ch-score">0.272<small>要放心选它</small></div></div>
+        <div class="ch-row"><div class="ch-label">12 启源Q05 506畅享<small>9.59万 · 密度≠推荐</small></div><div class="ch-track"><div class="ch-fill suv" style="width:67.3%">0.269</div></div><div class="ch-score">0.269<small>低价放大器</small></div></div>
+        <div class="ch-row"><div class="ch-label">13 元UP 401活力（压线）<small>8.48万 · 8万级首搭天神之眼C</small></div><div class="ch-track"><div class="ch-fill ln" style="width:66.0%">0.264</div></div><div class="ch-score">0.264<small>别买501超越</small></div></div>
+        <div class="ch-row"><div class="ch-label">14 MG4 437智趣版<small>8.48万 · 终裁口径直引</small></div><div class="ch-track"><div class="ch-fill car" style="width:65.5%">0.262</div></div><div class="ch-score">0.262<small>与S3并列</small></div></div>
+        <div class="ch-row"><div class="ch-label">14 极狐贝塔S3 660 Ultra<small>10.88万 · 最低价激光城区NOA</small></div><div class="ch-track"><div class="ch-fill car" style="width:65.5%">0.262</div></div><div class="ch-score">0.262<small>扭力梁对冲</small></div></div>
+        <div class="ch-row"><div class="ch-label">16 元PLUS 540超越<small>12.99万 · 后驱+云辇-C</small></div><div class="ch-track"><div class="ch-fill suv" style="width:64.8%">0.259</div></div><div class="ch-score">0.259<small>双待核拖尾</small></div></div>
+        <div class="ch-row"><div class="ch-label">17 零跑C10 660激光雷达版<small>14.28万 · 修正0.240</small></div><div class="ch-track"><div class="ch-fill suv" style="width:64.5%">0.258</div></div><div class="ch-score">0.258<small>存量时点0.273</small></div></div>
+        <div class="ch-row"><div class="ch-label">18 萤火虫 420自在<small>11.98万 · NOP付费暗坑</small></div><div class="ch-track"><div class="ch-fill car" style="width:62.0%">0.248</div></div><div class="ch-score">0.248<small>BaaS纸面0.372</small></div></div>
+        <div class="ch-row"><div class="ch-label">19 ID.AURA T6 660 Max激光<small>14.99万 · 400V+3.3kW</small></div><div class="ch-track"><div class="ch-fill suv" style="width:60.8%">0.243</div></div><div class="ch-score">0.243<small>只买Max</small></div></div>
+        <div class="ch-row"><div class="ch-label">20 MONA M03 540 Max<small>12.98万 · 纯视觉满血档</small></div><div class="ch-track"><div class="ch-fill car" style="width:59.8%">0.239</div></div><div class="ch-score">0.239<small>扭力梁封顶</small></div></div>
+        <div class="ch-row"><div class="ch-label">21 海豚 420活力<small>9.18万 · A0代步</small></div><div class="ch-track"><div class="ch-fill car" style="width:59.3%">0.237</div></div><div class="ch-score">0.237<small>与铂智并列</small></div></div>
+        <div class="ch-row"><div class="ch-label">21 铂智3X 520 Pro激光版<small>12.98万 · 扭力梁+400V</small></div><div class="ch-track"><div class="ch-fill suv" style="width:59.3%">0.237</div></div><div class="ch-score">0.237<small>口碑稳尾位</small></div></div>
+        <div class="ch-row"><div class="ch-label">23 AION RT 605智豪<small>10.98万 · 全系无激光</small></div><div class="ch-track"><div class="ch-fill car" style="width:56.8%">0.227</div></div><div class="ch-score">0.227<small>宁德+6kW托底</small></div></div>
+      </div>
+      <div class="adv orange"><b>峰值榜读法：</b>① 零跑A10 505激光雷达版 <b>0.360</b> 是本榜唯一突破0.32的车——若按买断口径入全场历史49行清单可列第3，仅次于MG07混动激光0.371与领克20修正0.355（历史口径参照，灰底斜纹行）；② <b>B01是「峰值-甜点落差」最大车系</b>（0.286 vs 0.257，差0.029）——智驾激光版拉峰值、入门拉甜点，买B01只看670激光雷达版；③ 扭力梁前驱阵营（MG4／S3／M03／RT／海豚／Q05／铂智3X）峰值天花板0.269，<b>底盘维度（25%权重）就是物理天花板</b>；④ 轿车峰值头部（Lafa5/MG07）略胜SUV头部（i60/E5），但SUV阵营独有「800V+6C」供给（E5），轿车无对位。</div>
+    </div>
+  </section>
+
+  <!-- ================= 4. 双视角：销量 vs 密度 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <h2>双视角对照：销量高 ≠ 密度高</h2>
+      <div class="sub">10月销量（懂车帝车系口径）× 甜点密度<br>阈值：销量≥1万辆 · 密度≥0.27</div>
+    </div>
+    <div class="grid4">
+      <div class="dcard" style="border-top:3px solid var(--green);">
+        <h4>🟢 双高区 · 真香双料（5款）</h4>
+        <div class="why">
+          <b>零跑A10</b>（27,247 · 总榜#3 → 0.297／峰值0.360）｜<b>MONA L03</b>（16,563 · 总榜#9▲ → 0.291）｜<b>AION i60</b>（14,158 · SUV#13▲ → 0.312）｜<b>MG07纯电</b>（12,393 · 轿车#12▲ → 0.313）｜<b>启源Q06</b>（10,105 · SUV#25▲ → 0.280）
+        </div>
+        <div class="foot">销量与密度同向：热销＋每万元配置同样能打——求稳可直接在此区选</div>
+      </div>
+      <div class="dcard" style="border-top:3px solid var(--accent);">
+        <h4>🟠 密度先行区 · 叫好未叫座（4款）</h4>
+        <div class="why">
+          <b>Lafa5</b>（4,356 · 轿车#53 → <b>0.321全场第1</b>）｜<b>银河E5</b>（6,214 · SUV#48 → 0.298）｜<b>海狮05EV</b>（9,033 · SUV#36 → 0.272）｜<b>零跑B10</b>（9,399 · SUV#29 → 0.270）
+        </div>
+        <div class="foot">密度头部但销量靠后：清库窗口／新上市／渠道铺开中——「懂行的少」不等于「车不行」，但要留意窗口与口碑沉淀</div>
+      </div>
+      <div class="dcard" style="border-top:3px solid var(--gold);">
+        <h4>🟡 流量区 · 卖得多密度平（8款）</h4>
+        <div class="why">
+          <b>元UP</b>（28,514 · 总榜#2 → 0.264）｜<b>启源Q05</b>（20,022 · 总榜#5 → 0.269⚠️出局基因）｜<b>海豚</b>（17,160 · 总榜#8 → 0.237）｜<b>MG4</b>（15,503 · 轿车#5 → 0.261）｜<b>ID.AURA T6</b>（12,032 · SUV#18 → 0.243）｜<b>元PLUS</b>（11,954 · SUV#19 → 0.259）｜<b>深蓝S05</b>（11,411 · SUV#21▲ → 0.266修正更低）｜<b>零跑C10</b>（10,802 · SUV#23▲ → 0.236）
+        </div>
+        <div class="foot">代步刚需＋渠道品牌驱动销量，「热销靠的不是每万元配置」——照需求选版本、避版型陷阱</div>
+      </div>
+      <div class="dcard" style="border-top:3px solid var(--muted);">
+        <h4>⚪ 双低区 · 小众且密度平（6款）</h4>
+        <div class="why">
+          <b>铂智3X</b>（9,101 · SUV#34 → 0.219）｜<b>萤火虫</b>（7,635 → 0.248）｜<b>MONA M03</b>（7,160 · 轿车#29 → 0.239）｜<b>极狐贝塔S3</b>（6,892 · 轿车#33 → 0.249）｜<b>AION RT</b>（5,914 · 轿车#39 → 0.227）｜<b>零跑B01</b>（4,399 · 轿车#52 → 0.257）
+        </div>
+        <div class="foot">密度中低＋销量小盘：各有单项长板（换电/NGP/丰田口碑），按专项需求进场</div>
+      </div>
+    </div>
+    <div class="card tight" style="margin-top:14px;">
+      <table>
+        <tr><th style="width:50%">10月销量 Top6（10万级纯电在带车系）</th><th style="width:50%">甜点密度 Top6（本榜主序）</th></tr>
+        <tr><td>① 元UP 28,514（总榜#2）→ 密度榜<b>第12</b>（0.264）</td><td>① Lafa5 0.321 → 销量轿车<b>#53</b>（4,356辆，全榜倒数段）</td></tr>
+        <tr><td>② 零跑A10 27,247（总榜#3）→ 密度榜<b>第5</b>（0.297）✅</td><td>② MG07纯电 0.313 → 销量轿车#12（12,393辆▲）</td></tr>
+        <tr><td>③ 启源Q05 20,022（总榜#5）→ 密度榜<b>第10</b>（0.269，出局基因未除）</td><td>③ AION i60 0.312 → 销量SUV#13（14,158辆▲）✅</td></tr>
+        <tr><td>④ 海豚 17,160（总榜#8）→ 密度榜<b>第20</b>（0.237）</td><td>④ 银河E5 0.298 → 销量SUV<b>#48</b>（6,214辆）</td></tr>
+        <tr><td>⑤ MONA L03 16,563（总榜#9）→ 密度榜<b>第6</b>（0.291）✅</td><td>⑤ 零跑A10 0.297 → 销量总榜#3（27,247辆）✅</td></tr>
+        <tr><td>⑥ MG4 15,503（轿车#5）→ 密度榜<b>第13</b>（0.261）</td><td>⑥ MONA L03 0.291 → 销量总榜#9（16,563辆▲）✅</td></tr>
+      </table>
+    </div>
+    <div class="adv blue">
+      <b>双视角结论：</b>① 两个Top6的交集只有<b>3款：零跑A10、MONA L03、AION i60</b>——23款里真正的「热销＋高密度」双料真香；② <b>最大反差＝Lafa5</b>：密度全场第1，销量却是轿车组倒数第2（#53）——清库尾声＋城区CNAP期货＋换代在即，懂行的少、窗口有限；③ <b>热销三巨头（元UP／海豚／Q05）的密度真相</b>：总榜#2/#8/#5 → 密度#12/#20/#10，代步刚需与渠道驱动销量，与每万元配置弱相关；④ 密度头部普遍靠「限时价＋激光雷达下放」两大杠杆，限时过期即回落——<b>看密度榜买车，先核对当天行情价。</b>
+    </div>
+  </section>
+
+  <!-- ================= 5. 版本级密度TOP亮点 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">5</div>
+      <h2>版本级密度 TOP 亮点（含置信度/待核提示）</h2>
+      <div class="sub">置信度：●高 ／ ◐中 ／ ○待核<br>全部直引两批清单，未重算</div>
+    </div>
+    <div class="grid2">
+      <div class="dcard" style="border-top:3px solid var(--accent);">
+        <h4>⚡ 压线黑马 · 零跑A10 505激光雷达版 <span class="big">0.360</span><span class="conf conf-h">置信度 ● 高</span></h4>
+        <div class="why">8.68万＝征程6E 200TOPS＋128线激光雷达＋<b>城区+高速NOA、车位到车位43项场景</b>（10万内唯一量产城区NOA）＋8295座舱全系＋505km＋2.5C＋CTC＋整车终身质保。代价：前驱＋扭力梁＋3.3kW——「配置密度奇迹，机械素质平价」。</div>
+        <div class="foot">○待核：整车终身质保适用范围两口径冲突；无现金优惠正价销售；按历史49行口径列全场第3（次于MG07混动0.371／领克20 0.355）</div>
+      </div>
+      <div class="dcard" style="border-top:3px solid var(--accent);">
+        <h4>🏆 SUV组王 · AION i60 520宁德激光版 <span class="big">0.312</span><span class="conf conf-h">置信度 ● 高</span></h4>
+        <div class="why">11.88万限时＝组内唯一「三项全满」：192线激光＋8650（200TOPS）＋文远WRD3.0满血城区NOA ＋ 后驱五连杆全系 ＋ 6kW V2L ＋ 宁德56.68kWh（中汽研达成率105%）＋ 66L前备箱。唯一保留项＝400V平台。</div>
+        <div class="foot">○待核：新上市暂无口碑实锤；⚠️官方「13.7分钟快充」系增程版口径，勿混入纯电；限时价过期→0.292</div>
+      </div>
+      <div class="dcard" style="border-top:3px solid var(--blue);">
+        <h4>🧊 清库窗口数字 · Lafa5 515 Max <span class="big">0.321</span><span class="conf conf-m">置信度 ◐ 中高</span></h4>
+        <div class="why">10.68万限时裸车（易车/汽车之家/太平洋三方一致）＝等效128线激光＋8650＋27感知＋高速NAP＋通勤CNAP＋记忆泊车（城区领航待OTA）＋后驱＋8295P＋14.6英寸2.5K。⚠️在售款＝400V（11-10勘误，上市通稿「800V」作废）。</div>
+        <div class="foot">○待核：2027款（800V＋660km＋8295＋17.3英寸3K）已到店待官宣——0.321是清库尾声窗口数字，「买旧抓紧、买新观望」；605 Pro趴窝拒退换投诉在案</div>
+      </div>
+      <div class="dcard" style="border-top:3px solid var(--blue);">
+        <h4>🔖 存量锚点 · MG07纯电 610激光雷达版 <span class="big">0.313</span><span class="conf conf-h">数据 ● 高 ／ ◐ 智驾兑现</span></h4>
+        <div class="why">12.39万限时＝激光雷达＋X7芯片（约272TOPS）＋高速/城区NOA＋104项 ＋ 前驱多连杆＋全系mCDC电磁悬架 ＋ 清陶半固态67kWh ＋ 8295P＋5G＋21扬声器 ＋ 6.6kW V2L全系 ＋ 无框车门电动尾翼。媒体共识「全系性价比锚点」。</div>
+        <div class="foot">◐待核：智驾宣传R7实车交付R6（官方已道歉）——下单书面锁智驾版本与OTA节点；镀银玻璃集体投诉＋车质网192宗跟踪中；11-08存量时点</div>
+      </div>
+      <div class="dcard" style="border-top:3px solid var(--gold);">
+        <h4>△ 三电密度王 · 银河E5 550智充激光版 <span class="big">0.298△</span><span class="conf conf-m">置信度 ◐ 中（V2L缺口）</span></h4>
+        <div class="why">12.78万限时＝全域800V＋6C峰值460kW＋10-70%仅8分25秒 ＋ 后驱245kW＋五连杆＋CCD（限时免费权益）＋千里浩瀚H5激光＋城市NOA终身免费＋龍鹰一号Plus。组内三电断层第一。</div>
+        <div class="foot">○待核：全系V2L功率无公开数据（按1.0保守计）——<b>若确认3.3kW即0.306，将实质性再升一位</b>；限时免费23扬声器等权益延续性需门店确认</div>
+      </div>
+      <div class="dcard" style="border-top:3px solid var(--blue);">
+        <h4>🆕 正价新车王 · MONA L03 525 Max <span class="big">0.291</span><span class="conf conf-h">置信度 ● 高</span></h4>
+        <div class="why">13.48万上市正价＝图灵芯片750TOPS＋第二代VLA高速/城市NOA（纯视觉满血档）＋后驱183kW＋五连杆全系＋AI底盘＋可变阻尼 ＋ 6kW V2L ＋ 229kW峰值实测。唯一把「机械素质＋智能」给齐的正价新车。</div>
+        <div class="foot">400V＋3C系官方明示取舍（非减配，3C＋智能预热兜底）；8-31限时免费项（20扬声器/零重力副驾）是否延续需门店确认</div>
+      </div>
+      <div class="dcard" style="border-top:3px solid var(--red);">
+        <h4>🚨 反直觉样本 · 深蓝S05「买智驾送车」<span class="conf conf-l">修正后 ○ 减分</span></h4>
+        <div class="why">520智臻激光版纸面0.272＞入门0.266，但<b>OTA 3.2.0静默锁电实锤（K1a）×0.9 → 激光版修正0.239~0.245＜入门0.266</b>——激光版多花的钱几乎全砸智驾，「买智驾送车」，修正后入门版反而更稳。</div>
+        <div class="foot">存量口径11-07/08；激光版城区NOA为实打实能力（禾赛＋双征程6M 256TOPS），风险承受者可赌，求稳选入门</div>
+      </div>
+      <div class="dcard" style="border-top:3px solid var(--blue);">
+        <h4>🎯 智驾最低门槛 · 极狐贝塔S3 660 Ultra <span class="big">0.262</span><span class="conf conf-h">置信度 ● 高</span></h4>
+        <div class="why">10.88万＝<b>全场最低价「192线激光雷达＋城区NOA」轿车</b>（J6M 128TOPS＋HPA记忆泊车＋遥控泊车）＋宁德65.8kWh/660km＋热泵全系＋8155＋前排放平1.8m大床。短板＝前驱＋扭力梁，与MG4同分印证「底盘短板只能被低价对冲，无法消除」。</div>
+        <div class="foot">换电版（535 Max 6.48万）纸面0.352<b>不入主序</b>（月租399/599未折算）；660荣耀版＋535 Ultra+激光换电版11-13上市价格待官宣</div>
+      </div>
+      <div class="dcard" style="border-top:3px solid var(--muted);">
+        <h4>🧨 「纸面王」双星 · 口径教育 <span class="conf conf-m">不入主序</span></h4>
+        <div class="why">① <b>MG07混动245激光雷达版 0.371</b>——全场历史峰值，但混动口径不入本榜（本榜仅纯电）；② <b>萤火虫 BaaS 420自在 0.372／贝塔S3换电版 0.352</b>——电池租用月租（399~599元）未折算，纸面密度不可与买断口径直比。</div>
+        <div class="foot">结论：凡是「分母被租电/换电人为压低」的密度数字，只作同系内版本对照，不作跨车系排名</div>
+      </div>
+      <div class="dcard" style="border-top:3px solid var(--red);">
+        <h4>🪤 版型陷阱双星 ＋ 加钱反降 <span class="conf conf-l">血亏预警</span></h4>
+        <div class="why">① <b>MONA M03 640 Plus</b>：与540 Max同价12.98万却无智驾，密度0.167 vs 0.239（差0.072，买错血亏）；② <b>元UP 501超越版</b>：8.98万限时反而无高阶智驾（定速巡航级，0.218）——买智驾认准401活力/501卓越；③ <b>AION RT 710智尊</b>：+0.4万上高速NDA但分母拖累，0.226＜605智豪0.227。</div>
+        <div class="foot">同类陷阱：海豚骑士版0.213「加钱不增密」／T6 Pro双版0.20~0.21「买T6只买Max」／Q06 602越享无智驾0.245／E5 9.78万入门是400V前驱</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. 终局结论 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">6</div>
+      <h2>终局结论：10万级谁单位价格配置最香、什么需求选谁</h2>
+      <div class="sub">三层答案 + 需求分流 + 避坑三卡</div>
+    </div>
+    <div class="card">
+      <div class="adv orange"><b>总裁决（一句话版）：</b>10万级「每万元配置」的三层答案——<b>峰值口径全场最香＝零跑A10 505激光雷达版（0.360）</b>，8.68万把城区NOA＋8295打成10万内唯一，接受扭力梁即是8万级预算唯一真答案；<b>甜点主序最香＝Lafa5 515 Max（0.321）</b>，但它是清库窗口数字，过期即失效；<b>不怕过期的正价最香＝AION i60 520激光版（0.312，SUV王）与MONA L03 525 Max（0.291）</b>。分项王：三电＝E5（0.298）、稳妥无雷＝海狮05EV（0.272）、底盘＋智驾均衡＝L03、热销＋高密度双料＝A10／L03／i60。</div>
+      <table style="margin-top:14px;">
+        <tr><th style="width:225px">你的真实需求</th><th style="width:240px">选谁（版本 · 价格）</th><th>理由与前提</th></tr>
+        <tr><td><b>8万级 · 要满血智驾</b></td><td><span class="pill pill-star">A10 505激光雷达版</span> 8.68万</td><td>10万内唯一量产城区NOA＋8295＋整车终身质保（0.360）；前提：接受前驱扭力梁＋3.3kW，终身质保适用范围先核</td></tr>
+        <tr><td><b>8-9万 · 纯代步省钱</b></td><td><span class="pill pill-car">MG4 437从容</span> 7.38万 ／ <span class="pill pill-star">元UP 401活力</span> 8.48万</td><td>MG4座舱满血起点＋热泵全系（存量口径）；元UP＝8万级首搭天神之眼C；两车均扭力梁，元UP别碰501超越</td></tr>
+        <tr><td><b>10-11万 · 两厢掀背</b></td><td><span class="pill pill-star">Lafa5 515 Max</span> 10.68万限时</td><td>密度全场第1（0.321）；前提：清库窗口有限，2027款800V在途——买旧抓紧、买新观望；城区CNAP待OTA</td></tr>
+        <tr><td><b>12万级SUV · 满血城区NOA</b></td><td><span class="pill pill-star">AION i60 520宁德激光版</span> 11.88万</td><td>SUV组唯一「三项全满」（0.312）；新上市无口碑沉淀，先试驾再锁单</td></tr>
+        <tr><td><b>三电/补能优先</b></td><td><span class="pill pill-star">银河E5 550智充激光版</span> 12.78万</td><td>800V＋6C＋460kW＋10-70% 8分25秒＋CCD（0.298△）；V2L门店确认；⚠️别买9.78万入门（400V前驱）</td></tr>
+        <tr><td><b>机械素质＋智能均衡（正价）</b></td><td><span class="pill pill-star">MONA L03 525 Max</span> 13.48万</td><td>后驱五连杆＋图灵750TOPS＋6kW＋AI底盘（0.291）；400V是官方明示取舍，229kW实测兜底</td></tr>
+        <tr><td><b>800V刚需 · 求稳</b></td><td><span class="pill pill-star">海狮05EV 540智航</span> 12.99万（备选：B10 610系／C10 660系）</td><td>全场唯一「800V＋五连杆＋零修正减项」（0.272）；B10认准610系（540系＝400V）、C10注意11-13现价回落</td></tr>
+        <tr><td><b>激光智驾最低门槛（轿车）</b></td><td><span class="pill pill-star">贝塔S3 660 Ultra</span> 10.88万</td><td>全场最低价「激光＋城区NOA」轿车（0.262）；扭力梁对冲，底盘要求高则加钱看L03/i60</td></tr>
+        <tr><td><b>换电灵活/电池可租</b></td><td><span class="pill pill-car">萤火虫</span>（五代站104座）／贝塔S3换电版</td><td>换电3分钟/BaaS减负；月租口径纸面密度（0.372/0.352）不入主序，按持有成本单独测算</td></tr>
+        <tr><td><b>口碑稳妥 · 合资背书</b></td><td><span class="pill pill-suv">铂智3X 520 Pro激光版</span> 12.98万</td><td>丰田口碑＋Momenta领航交付即开通终身免费＋智驾事故担责（0.237）；扭力梁＋400V密度垫底段，买它图的是省心</td></tr>
+        <tr><td><b>随大流买热销</b></td><td><span class="pill pill-warn">元UP／海豚／Q05</span></td><td>销量三巨头的密度真相＝#12/#20/#10——热销可行，但务必按上表避版型陷阱（501超越／骑士版／2026款出局基因）</td></tr>
+      </table>
+      <div class="grid2" style="margin-top:14px;">
+        <div class="adv warn"><b>避坑卡① 版型陷阱：</b>同价差一代智驾/配置的坑——M03 640 Plus（0.167）、元UP 501超越（0.218）、RT 710智尊（加钱反降）、海豚骑士版（0.213）、T6 Pro双版（0.20~0.21）、Q06 602越享（0.245）、E5 9.78万入门（400V）。<b>下单前先对密度表核版本，别只看车系名。</b></div>
+        <div class="adv warn"><b>避坑卡② 平台陷阱：</b>同系混压平台别买错——B10 540系400V（610系才800V）、E5智充系才800V（全球经典版400V）、T6全系400V、Lafa5在售400V（2027款才升）、MG07 845系才800V（650/610系400V）。充电快≠800V，800V≠一定快，认「平台+倍率+峰值功率」三件套。</div>
+        <div class="adv red"><b>避坑卡③ 口径陷阱：</b>① 限时价过期密度即回落（E5 0.298→0.278、i60 0.312→0.292）；② 存量时点价已过期（C10现价回落0.015）；③ 换电/BaaS纸面密度（0.352/0.372）不可与买断直比；④ 销量为车系口径含增程/插混（标▲6款）；⑤ 密度高≠可以直接下单——Q05出局基因、S05锁电、B01幽灵刹车等口碑修正已在表中列示。</div>
+        <div class="adv"><b>给「既要又要」的最终收束：</b>预算卡死8万→A10激光版；10-11万要掀背→Lafa5抢窗口；12万要SUV满血→i60；13万要正价均衡→L03；任何场景要「零心智负担」→海狮05EV或双高区三款（A10/L03/i60）。<b>全场没有一台「六边形 density 王者」，只有「分母诚实、当量扎实」的版本选择。</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 7. 待核清单 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">7</div>
+      <h2>待核清单（下单前门店/官方核验）</h2>
+      <div class="sub">两批清单待核项合并 · 按对密度影响排序</div>
+    </div>
+    <div class="card tight">
+      <table>
+        <tr><th style="width:40px">#</th><th style="width:270px">待核项</th><th>影响与说明</th></tr>
+        <tr><td>1</td><td><b>银河E5全系V2L功率</b></td><td>本榜最大数据缺口：无公开数据按1.0保守计（0.298△）——确认3.3kW即0.306，座舱/权益延续性一并确认</td></tr>
+        <tr><td>2</td><td><b>Q06天枢领航Pro城区NOA兑现节点</b></td><td>对标启源A06「城市NOA未兑现」预警，书面锁定兑现时间入合同</td></tr>
+        <tr><td>3</td><td><b>零跑A10整车终身质保适用范围</b></td><td>两口径冲突——直接影响0.360这个「压线黑马」的含金量</td></tr>
+        <tr><td>4</td><td><b>ID.AURA T6终身质保11月延续</b></td><td>政策原文有效期至2026-10-31，11月下定先书面确认；买T6只买660 Max</td></tr>
+        <tr><td>5</td><td><b>MONA M03 61.6kWh档是否800V＋全系V2L功率</b></td><td>快充分层（26分钟 vs 15分钟）待裁；V2L官网6kW vs 媒体3.3kW，门店实测</td></tr>
+        <tr><td>6</td><td><b>MG07 R6→R7 OTA兑现＋镀银玻璃批次</b></td><td>智驾版本写入合同再付定金；车质网192宗投诉跟踪</td></tr>
+        <tr><td>7</td><td><b>Lafa5 2027款官宣节奏与价格</b></td><td>决定现款515 Max清库价0.321的窗口期与「买新买旧」决策</td></tr>
+        <tr><td>8</td><td><b>海豚车机芯片（8295/8155）＋420活力后悬</b></td><td>两口径并存；8295实锤则密度升至约0.254；扭力梁/多连杆实车确认</td></tr>
+        <tr><td>9</td><td><b>零跑B01 2027款充电平台官方字段</b></td><td>本表按400V保守计——若实为800V，B01峰值将上修</td></tr>
+        <tr><td>10</td><td><b>启源Q05畅享版激光雷达是否随车标配</b></td><td>配置库未录、官方通稿标配两说；2026款出局基因（IBCU批次）一并核查</td></tr>
+        <tr><td>11</td><td><b>元PLUS三代车机芯片＋V2L功率</b></td><td>双待核低置信项（老款3.3kW口径）；确认后密度将小幅波动</td></tr>
+        <tr><td>12</td><td><b>贝塔S3新增版本（660荣耀/535 Ultra+激光换电）＋铂智3X 2026款激光版芯片＋萤火虫NOP免费口径</b></td><td>11-13新上市/口径待官宣三项合并核验</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <b>懂车帝10万级纯电榜 · 配置密度排名（终稿 v1.0）</b> · 维护组出品 · 2026-11-13<br>
+    数据源：项目协作中归档——《懂车帝10万级纯电榜配置密度第一批（SUV组11＋压线2）》《第二批（轿车组10）》要点清单 · 《懂车帝10月纯电榜10万级车名单底稿（证据线A（参数） · 2026-11-13）》 · 《MG4 vs MG07 单位价格配置性价比终裁》（六维当量模型）<br>
+    本批为两批要点的合并与排版，密度数值全部直引原清单未重算 · 价格口径＝终端行情价（限时/权益/终端），存量车时点11-07/08、新车11-13分批标注 · 所有限时价以门店实时报价为准
+  </footer>
+
+</div>
+</body>
+</html>

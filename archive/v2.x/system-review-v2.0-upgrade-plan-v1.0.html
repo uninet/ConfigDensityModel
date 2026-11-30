@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>评分与配置密度体系复盘及v2.0升级方案</title>
+<style>
+  :root{
+    --navy:#0f1c33; --navy2:#1a2b4a; --ink:#22303f; --muted:#6b7a8c;
+    --accent:#e8590c; --accent-soft:#fff1e8;
+    --red:#c62828; --red-soft:#fdeeee;
+    --green:#1e7a34; --green-soft:#e9f7ec;
+    --gold:#c9971c; --bg:#f4f6f9; --card:#ffffff; --line:#e4e9f0;
+    --blue:#2c5f8a; --blue-soft:#eaf2fb;
+    --zeekr:#0f766e;
+    --amber:#b45309; --amber-soft:#fef7ec;
+    --purple:#5b3a8e; --purple-soft:#f1ecfa;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.7; font-size:14px;}
+  .wrap{max-width:1080px; margin:0 auto; padding:28px 20px 60px;}
+
+  .hero{background:linear-gradient(135deg,#0f1c33 0%,#1e3a5f 55%,#274b73 100%); color:#fff;
+    border-radius:18px; padding:36px 32px; margin-bottom:22px; position:relative; overflow:hidden;}
+  .hero::after{content:""; position:absolute; right:-60px; top:-60px; width:280px; height:280px;
+    background:radial-gradient(circle,rgba(232,89,12,.28),transparent 65%); border-radius:50%;}
+  .tag{display:inline-block; font-size:11px; letter-spacing:2.5px; color:#7dd8cf; border:1px solid rgba(125,216,207,.45);
+    padding:4px 12px; border-radius:999px; margin-bottom:14px;}
+  .hero h1{font-size:29px; letter-spacing:1px; margin-bottom:10px;}
+  .hero p{color:#c9d6e6; font-size:13.5px; max-width:920px;}
+  .hero b{color:#ffd8a8;}
+  .verdict-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-top:20px;}
+  .verdict-badge{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
+    border-radius:12px; padding:12px 14px; font-size:13px;}
+  .verdict-badge b{display:block; font-size:15px; color:#fff; margin-bottom:3px;}
+  .verdict-badge span{color:#9fb3c8; font-size:11.5px;}
+  .meta{margin-top:18px; display:flex; flex-wrap:wrap; gap:8px; font-size:11.5px; color:#9fb3c8;}
+  .meta span{background:rgba(255,255,255,.06); border-radius:8px; padding:4px 10px;}
+
+  .tldr{display:grid; grid-template-columns:1.6fr 1fr 1fr; gap:14px; margin-bottom:26px;}
+  .tldr-card{background:var(--card); border-radius:14px; padding:18px 20px; border:1px solid var(--line); box-shadow:0 2px 10px rgba(15,28,51,.05);}
+  .tldr-main{border-left:4px solid var(--accent);}
+  .tldr-card h3{font-size:15px; margin-bottom:8px; color:var(--navy);}
+  .tldr-card h4{font-size:13.5px; margin-bottom:6px; color:var(--navy);}
+  .tldr-card .sm{font-size:12px; color:var(--muted);}
+  .tldr-card p{font-size:13px;}
+
+  section{margin-bottom:30px;}
+  .sec-head{display:flex; align-items:center; gap:12px; margin-bottom:12px;}
+  .sec-num{width:32px; height:32px; border-radius:9px; background:var(--navy); color:#fff; display:flex;
+    align-items:center; justify-content:center; font-weight:700; flex-shrink:0;}
+  .sec-head h2{font-size:19px; color:var(--navy);}
+  .sec-head .sub{font-size:12px; color:var(--muted); margin-left:auto; text-align:right;}
+  .card{background:var(--card); border-radius:14px; padding:20px 22px; border:1px solid var(--line);
+    box-shadow:0 2px 10px rgba(15,28,51,.05); margin-bottom:14px;}
+  .card.tight{padding:8px 12px;}
+  .formula{background:var(--accent-soft); border-radius:10px; padding:12px 16px; font-size:13.5px; margin-bottom:12px;}
+  .adv{background:#f2f6fb; border-radius:10px; padding:12px 16px; font-size:13px; margin-top:12px;}
+  .adv.blue{background:var(--blue-soft);} .adv.warn{background:var(--amber-soft);} .adv.red{background:var(--red-soft);} .adv.green{background:var(--green-soft);} .adv.purple{background:var(--purple-soft);}
+  blockquote{border-left:3px solid var(--gold); background:#fbf7ec; padding:10px 16px; border-radius:0 10px 10px 0;
+    font-size:13px; margin:12px 0;}
+
+  table{width:100%; border-collapse:collapse; font-size:12.8px;}
+  th{background:var(--navy); color:#fff; padding:8px 9px; text-align:left; font-weight:600; font-size:12px;}
+  td{padding:7px 9px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tr:nth-child(even) td{background:#fafbfd;}
+  .num{font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap;}
+  th.num{text-align:right;}
+  .pill{display:inline-block; font-size:10.5px; padding:2px 8px; border-radius:999px; white-space:nowrap; font-weight:600;}
+  .pill-star{background:var(--accent-soft); color:var(--accent);}
+  .pill-win{background:var(--green-soft); color:var(--green);}
+  .pill-out{background:#eef1f6; color:#8a95a5;}
+  .pill-warn{background:var(--amber-soft); color:var(--amber);}
+  .pill-risk{background:var(--red-soft); color:var(--red);}
+  .pill-rule{background:var(--purple-soft); color:var(--purple);}
+  .pill-blue{background:var(--blue-soft); color:var(--blue);}
+  .pill-new{background:#e6f5f3; color:var(--zeekr);}
+
+  tr.crown td{background:linear-gradient(90deg,#fff7ef,#fffdfb); border-top:2px solid var(--accent); border-bottom:2px solid var(--accent);}
+  tr.out-row td{color:#9aa4b2; background:#f6f7f9;}
+  tr.spec-row td{background:#fffdf4;}
+
+  .chart{margin-top:14px;}
+  .ch-row{display:grid; grid-template-columns:210px 1fr 150px; align-items:center; gap:10px; margin-bottom:7px;}
+  .ch-label{font-size:12px; text-align:right; line-height:1.35;}
+  .ch-label small{display:block; color:var(--muted); font-size:10.5px;}
+  .ch-track{background:#edf1f6; border-radius:8px; height:22px; overflow:hidden;}
+  .ch-fill{height:100%; border-radius:8px; color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; padding-left:8px; min-width:40px;}
+  .ch-score{font-size:12.5px; font-weight:700;}
+  .ch-score small{display:block; color:var(--muted); font-weight:400; font-size:10.5px;}
+  .f-red{background:linear-gradient(90deg,#a93226,#e74c3c);}
+  .f-orange{background:linear-gradient(90deg,#b45309,#e8590c);}
+  .f-gold{background:linear-gradient(90deg,#a16207,#d4a017);}
+  .f-blue{background:linear-gradient(90deg,#2c5f8a,#4a83b5);}
+  .f-grey{background:linear-gradient(90deg,#8a95a5,#b3bcc9);}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  .dcard{background:var(--card); border-radius:14px; padding:16px 18px; border:1px solid var(--line); border-top:3px solid var(--line);
+    box-shadow:0 2px 8px rgba(15,28,51,.04);}
+  .dcard h4{font-size:14px; color:var(--navy); margin-bottom:8px;}
+  .dcard .why{font-size:12.8px; color:#3c4a5a;}
+  .dcard .foot{margin-top:10px; font-size:12px; color:var(--muted); border-top:1px dashed var(--line); padding-top:8px;}
+  .dcard.g{border-top-color:var(--green);} .dcard.r{border-top-color:var(--red);}
+  .dcard.a{border-top-color:var(--accent);} .dcard.b{border-top-color:var(--blue);}
+  .dcard.p{border-top-color:var(--purple);} .dcard.z{border-top-color:var(--zeekr);}
+
+  /* 缺陷卡 */
+  .bug{background:var(--card); border-radius:14px; border:1px solid var(--line); margin-bottom:14px;
+    box-shadow:0 2px 8px rgba(15,28,51,.04); overflow:hidden;}
+  .bug-head{display:flex; align-items:center; gap:10px; padding:12px 18px; background:#f8fafc; border-bottom:1px solid var(--line);}
+  .bug-id{width:30px; height:30px; border-radius:8px; display:flex; align-items:center; justify-content:center;
+    font-weight:800; color:#fff; font-size:13px; flex-shrink:0;}
+  .bug-head h4{font-size:14.5px; color:var(--navy);}
+  .bug-head .sev{margin-left:auto;}
+  .bug-body{padding:14px 18px; font-size:12.9px;}
+  .bug-case{background:#fbf7ec; border-left:3px solid var(--gold); padding:9px 14px; border-radius:0 8px 8px 0; margin:9px 0; font-size:12.6px;}
+  .bug-fix{background:var(--green-soft); border-radius:8px; padding:8px 14px; margin-top:9px; font-size:12.6px;}
+  .bug-fix b{color:var(--green);}
+
+  /* 流程条 */
+  .flow{display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; margin:12px 0;}
+  .flow-step{flex:1; min-width:150px; background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:12px 14px; position:relative; box-shadow:0 2px 8px rgba(15,28,51,.04);}
+  .flow-step .fs-t{font-size:13px; font-weight:700; color:var(--navy); margin-bottom:5px;}
+  .flow-step .fs-d{font-size:11.8px; color:var(--muted); line-height:1.55;}
+  .flow-step.gate{background:linear-gradient(135deg,#3a0d0d,#5f1a12); border-color:#7a2e1d;}
+  .flow-step.gate .fs-t{color:#ffd8a8;} .flow-step.gate .fs-d{color:#e8c4b0;}
+  .flow-step.final{background:linear-gradient(135deg,#0f2b1c,#14532d); border-color:#1e7a34;}
+  .flow-step.final .fs-t{color:#bbf7d0;} .flow-step.final .fs-d{color:#9fd8b4;}
+  .flow-arrow{align-self:center; color:#9aa4b2; font-size:18px; font-weight:800;}
+
+  .legend{display:flex; flex-wrap:wrap; gap:14px; font-size:12px; color:var(--muted); margin-bottom:8px;}
+  .legend .dot{display:inline-block; width:14px; height:8px; border-radius:4px; margin-right:5px; vertical-align:middle;}
+
+  .ruler{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .ruler .dcard{border-top-width:4px;}
+
+  footer{margin-top:26px; padding-top:16px; border-top:1px solid var(--line); font-size:11.5px; color:var(--muted); line-height:1.8;}
+  @media (max-width:860px){
+    .tldr{grid-template-columns:1fr;} .grid2,.grid3,.ruler{grid-template-columns:1fr;}
+    .ch-row{grid-template-columns:120px 1fr 100px;} .hero{padding:26px 20px;}
+    th,td{font-size:11.5px; padding:6px 6px;}
+    .bug-head{flex-wrap:wrap;}
+  }
+  @media print{ body{background:#fff;} .card,.dcard,.bug{box-shadow:none;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="tag">SCORE SYSTEM AUDIT · V2.0 UPGRADE PLAN</div>
+    <h1>评分与配置密度体系复盘及v2.0升级方案</h1>
+    <p>复盘对象：本群自建的两把「选车尺」——<b>画像打分体系 v1.0</b>（8维度21子项100分 + 5条一票否决线，已测31款）与<b>六维配置密度模型</b>（当量÷入手价，49行清单）。方法：零新增检索，全部用项目协作中已交叉验证的真实案例对两把尺做压力测试，产出可执行的 v2.0 升级设计、双尺分工裁决与重算影响预览。</p>
+    <div class="verdict-row">
+      <div class="verdict-badge"><b>🩺 体检结论：框架保留 · 8处缺陷坐实</b><span>两把尺方向都对，但都带病运行——病根不在维度设计，在「闸门、系数、分母」三处</span></div>
+      <div class="verdict-badge"><b>⛔ 最致命：出局车高挂密度榜</b><span>L06 纸面密度0.342全场第5，却是V3安全线出局车——v1.0密度榜头部自带误导</span></div>
+      <div class="verdict-badge"><b>⚖️ 双尺裁决：画像定该不该买 · 密度定买哪个</b><span>三规则R1否决线封顶 / R2画像定方向 / R3密度破平局</span></div>
+      <div class="verdict-badge"><b>👑 v2.0重算预告：领克20双冠合一</b><span>修正统一后MG07 0.334＜领克20 0.355——打分王与密度王收敛，双尺冲突自动消解</span></div>
+    </div>
+    <div class="meta">
+      <span>🧪 样本：31款打分 + 49行密度清单 + 27处修正记录</span>
+      <span>🔍 零新增检索 · 案例全部取自项目协作中归档</span>
+      <span>📐 产出：8项v2.0设计 + 5区榜单架构 + 维护机制</span>
+      <span>📅 2026-11-09 · 方案v1.0（对应体系升级v2.0）</span>
+    </div>
+  </div>
+
+  <!-- ================= TLDR ================= -->
+  <div class="tldr">
+    <div class="tldr-card tldr-main">
+      <h3>一句话结论</h3>
+      <p><b>两把尺都保留，但都要动手术。</b>v1.0的维度设计与权重是经得起检验的（否决线真实拦下了Q05/S07/L06等8款问题车，拦截零误判），真正的病根有三处：<b>①密度榜没装「否决线闸门」</b>——出局车照样上榜冲到第5名，纸面数字直接威胁决策安全；<b>②修正系数靠现场拍脑袋</b>——全清单27处修正用了0.85/0.90/0.92/0.93/0.95五种系数，同类问题不同罚，无法复算；<b>③价格分母口径失控</b>——同一款领克20，分母在11.88万与10.88万之间切换，密度凭空波动+9.3%。v2.0用「一道闸 + 一张系数表 + 双分母 + 三榜五区 + TCO-H + R指数 + 维护机制」七个补丁一次缝完，并明确双尺分工：<b>画像尺决定该不该买，密度尺决定买哪个更精，冲突时画像尺定方向、否决线一票封顶。</b></p>
+    </div>
+    <div class="tldr-card side">
+      <h4>最扎心的三个数字</h4>
+      <b>0.342 → 出局</b><br><span class="sm">深蓝L06纸面密度全场第5，146例投诉+满意度2.1触V3——榜上排名与真实价值方向相反</span><br><br>
+      <b>0.001 → 反超</b><br><span class="sm">V23电耗19-22度（B01的2倍），纸面密度0.275仍反超B01的0.274——密度尺对持有成本完全失明</span><br><br>
+      <b>5种 → 拍脑袋</b><br><span class="sm">同一类「宣传兑现」问题，MG07×0.90、A06×0.93、TT×0.95，依据从未成文</span>
+    </div>
+    <div class="tldr-card side">
+      <h4>v2.0 七个补丁</h4>
+      <b>① 否决线前置闸门</b><span class="sm">触线不给密度不入榜</span><br>
+      <b>② K1-K4标准系数表</b><span class="sm">触发+幅度+封顶+解除</span><br>
+      <b>③ 双口径分母</b><span class="sm">指导价主榜/终端价辅助</span><br>
+      <b>④ 三榜五区</b><span class="sm">新车/特例/二手/出局/待补</span><br>
+      <b>⑤ TCO-H持有成本列</b><span class="sm">月租能耗保险现形</span><br>
+      <b>⑥ R相对指数</b><span class="sm">基准0.27=1.0五档分色</span><br>
+      <b>⑦ 时点戳+重算触发器</b><span class="sm">改款官宣自动降级</span>
+    </div>
+  </div>
+
+  <!-- ================= 1. 复盘对象与方法 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <h2>复盘对象与方法：两把尺的「产品说明书」</h2>
+      <div class="sub">先说清尺子是什么 · 再上案例台架</div>
+    </div>
+    <div class="ruler">
+      <div class="dcard b">
+        <h4>📏 尺一：画像打分体系 v1.0（决策尺）</h4>
+        <div class="why">
+          <b>结构：</b>8维度21子项100分——D1底盘硬件与驾控25（后驱10+五连杆8+细节7）｜D2能耗与持有成本20｜D3做工质感15｜D4家用实用12｜D5动力驾趣10｜D6智能化8｜D7露营V2L 6｜D8预算契合4。<br>
+          <b>安全装置：</b>5条一票否决线（V1做工质感联动D3&lt;9 ｜ V2落地&gt;15.5万 ｜ V3安全质量 ｜ V4品牌售后 ｜ V5参数虚标）+ 6条全局扣分 + 到店15分钟快查清单。<br>
+          <b>使用记录：</b>已测31款（9车统一评测 + 21款漏网扫描 + Q05），产出8名出局者；权重结构忠实反映用户画像（底盘25分=玩车之魂）。
+        </div>
+      </div>
+      <div class="dcard a">
+        <h4>📏 尺二：六维配置密度模型（效率尺）</h4>
+        <div class="why">
+          <b>结构：</b>当量 = 智驾25% + 驱动悬架25% + 三电20% + 车机10% + V2L10% + 舒适10%（每维1~5分，上限5.00）；<b>密度 = 当量 ÷ 入手价</b>——回答「每万元买到多少配置」。<br>
+          <b>使用记录：</b>《MG4 vs MG07终裁》首创 → 《全车型六维当量统一对照》（18款）→ 《历史车型配置密度清单》（49行在榜，含MG系16行沿用）。<br>
+          <b>先天口径：</b>分子只算「买到什么」，不算「好不好用、养不养得起、会不会出事」——这些被显式留给了尺一。
+        </div>
+      </div>
+    </div>
+    <div class="adv blue"><b>体检方法（台架测试）：</b>把两把尺对同一组真实数据各自跑一遍，找「同一辆车、两把尺、结论打架」和「尺子内部自相矛盾」的位置，每一个矛盾点都要求在项目协作中记录里找到实锤案例，禁止理论推演空对空。以下§3的八项缺陷，每一项都有可溯源的项目协作中数字。</div>
+  </section>
+
+  <!-- ================= 2. 长处 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <h2>先说长处：两把尺各自立住了什么</h2>
+      <div class="sub">复盘不是全盘否定 · 该保留的是骨架</div>
+    </div>
+    <div class="grid2">
+      <div class="dcard g">
+        <h4>✅ 打分尺的三大战功</h4>
+        <div class="why">
+          ①<b>否决线拦截零误判：</b>8款出局车（Q05双线/S07三线/L06/L80/极氪X/smart#1/ID.3/MG4周年版）逐车回看，触线理由全部站得住——Q05的IBCU刹车批次与L06的146例投诉都是硬证据，没有任何一款事后翻案。<br>
+          ②<b>权重真实反映画像：</b>领克20夺冠不是因为它「客观最好」，而是它唯一同时命中后驱五连杆+CCD（D1=25分维度）、6kW露营（D7）、做工卫冕（D3）、限时价压线（D8）——把「个人偏好」成功量化成了可复用标准。<br>
+          ③<b>分项榜暴露总分盲区：</b>总分相近的车性格迥异（06GT底盘王/A06硬件王/E8电耗王），分项排名让「同分车怎么选」有据可依。
+        </div>
+      </div>
+      <div class="dcard g">
+        <h4>✅ 密度尺的三大战功</h4>
+        <div class="why">
+          ①<b>解决了打分尺答不了的问题：</b>「75.5分和75.5分怎么选」「同款车差3万的版本差在哪」——S05激光版比入门版贵3万，密度对比一眼看出这3万几乎全买了智驾（A维2.0→4.5），座舱原地踏步，这种颗粒度画像尺给不了。<br>
+          ②<b>把砍价变成数字游戏：</b>领克20限时11.88万=0.355，天津个案10.88万=0.388——每一千块砍价对应多少密度收益，谈判时心里有秤。<br>
+          ③<b>揭露版本定价套路：</b>C16尊享版比智尊版便宜1.4万，密度却从0.236坠到0.209——「1.4万差价买的全是A维智驾」这种结构性洞察，是纯配置表看不出来的。
+        </div>
+      </div>
+    </div>
+    <div class="adv green"><b>体检总评：</b>两把尺的<b>分子设计（权重/六维）与安全装置（否决线）都合格</b>，缺陷集中在<b>「榜单工程层」</b>——闸门没装到位、修正没成规则、分母没锁口径、维度有盲区、数字没基准。以下八项缺陷（a~h）按「致命→高→中」排序逐项开检，全部以项目协作中实锤案例佐证。</div>
+  </section>
+
+  <!-- ================= 3. 八大缺陷 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <h2>八大缺陷逐项检视（a~h）</h2>
+      <div class="sub">每项：缺陷 → 项目协作中实锤 → 量化影响 → v2.0解法</div>
+    </div>
+
+    <!-- c -->
+    <div class="bug">
+      <div class="bug-head">
+        <div class="bug-id" style="background:var(--red)">c</div>
+        <h4>低价陷阱：出局车高挂密度榜，纸面密度 ≠ 到手价值</h4>
+        <span class="sev pill pill-risk">致命 · 决策安全级</span>
+      </div>
+      <div class="bug-body">
+        <b>缺陷描述：</b>密度模型v1.0是「纯分子游戏」——只算每万元买到多少配置，完全不检查这辆车有没有资格被买。出局车照样测算、照样入榜、甚至冲进前五。
+        <div class="bug-case"><b>案例1（榜上第5名是出局车）：</b>深蓝L06纸面密度<b>0.342全场第5</b>——激光雷达+双J6M 256TOPS+五连杆+6kW堆料拉满，但146例投诉+满意度2.1+「激光雷达未预警致事故」3起，打分尺已判<b>⛔V3安全线一票出局</b>。读者若只看密度榜头部，会被直接带进一辆安全存疑的车。</div>
+        <div class="bug-case"><b>案例2（低价档全是坑）：</b>2021款极氪001纸面密度0.292（10.6万起）看起来比2023款0.237诱人得多，实为<b>WE86召回批（38277辆电池热失控风险）+820A车机未升级双杀出局</b>——密度榜曾经把它当「低价宝藏」展示（现按维护组指令已整体清除极氪001，此处留作方法论案例）。</div>
+        <b>量化影响：</b>49行榜单中出局/触线行共11行（占22%），全部照常发布密度数字；其中2行（L06 0.342、MG07 845旗舰0.300）位于前15名区。
+        <div class="bug-fix"><b>v2.0解法 → §5.1 否决线前置闸门：</b>触V1~V5的车直接进出局名单——<b>保留当量、不发布密度、不入排名</b>，从流程上让「0.342的第5名」这种数字不可能再出现在读者面前。</div>
+      </div>
+    </div>
+
+    <!-- b -->
+    <div class="bug">
+      <div class="bug-head">
+        <div class="bug-id" style="background:var(--red)">b</div>
+        <h4>价格分母不稳定：同一款车，密度随分母心情波动±13%</h4>
+        <span class="sev pill pill-risk">高 · 数值可信度级</span>
+      </div>
+      <div class="bug-body">
+        <b>缺陷描述：</b>密度=当量÷价格，但v1.0对「用哪个价」没有规则：指导价、限时价、置换价、单源成交价、单一经销商个案混用，且大多未注时点。
+        <div class="bug-case"><b>案例1（个案价创纪录）：</b>领克20主口径11.88万→0.355；天津某经销商个案10.88万→<b>0.388「创全场新高」</b>。但这个价不是任何人在任何店都能拿到的——用它冲榜等于用彩票中奖率算期望收益。两口径差<b>+9.3%</b>。</div>
+        <div class="bug-case"><b>案例2（清库价是放大器，官宣即归零）：</b>Lafa5 Pro按8.88万清库价算出0.324「新人最高」，但2027款大改款（17.3寸3K屏+AR-HUD+零重力座椅+660km）<b>实车已到店、官宣定档11-27广州车展</b>——官宣当天8.88万的价签作废，0.324即刻失效。榜单数字与一个倒计时绑死，却没有任何标注。</div>
+        <div class="bug-case"><b>案例3（单源成交价）：海豹06GT</b>按单源成交11.2万算0.329，按官方指导12.89万算只有0.286——<b>差-13.1%</b>，v1.0自己在备注里承认了两个口径，但榜单主列仍用了乐观的那个。</div>
+        <b>量化影响：</b>49行中带⚠️低置信价格口径至少6行；同一款车的密度因分母选择不同，最大波幅13%——已超过榜单相邻名次间的典型差距（0.01~0.02），足以让排名整体洗牌。
+        <div class="bug-fix"><b>v2.0解法 → §5.3 价格分母双口径：</b>主榜唯一分母=P0官方指导价（永久稳定）；终端价P1降为辅助列，强制带时点戳+「可复制性检验」（上市≥90天或官方限时价，且≥3家经销商可达成）；个案价只入观察行永不入榜；清库价强制带失效日戳。</div>
+      </div>
+    </div>
+
+    <!-- d -->
+    <div class="bug">
+      <div class="bug-head">
+        <div class="bug-id" style="background:var(--red)">d</div>
+        <h4>修正系数临时性：27处修正、5种拍数、零成文规则</h4>
+        <span class="sev pill pill-risk">高 · 可复现性级</span>
+      </div>
+      <div class="bug-body">
+        <b>缺陷描述：</b>v1.0的「口碑/诚信修正」全部临场拍定——没有触发条件表、没有幅度依据、没有封顶、没有解除条款，同一系数在不同车上的含义都不一样。
+        <div class="bug-case"><b>实锤：v1.0修正系数家族全量盘点（49行清单）</b>——
+          <table style="margin-top:8px">
+            <tr><th>系数</th><th style="width:52px">使用行数</th><th>覆盖车型</th><th>触发依据（v1.0未明示）</th></tr>
+            <tr><td><b>×0.85</b></td><td class="num">6</td><td>MG4全系（智趣/530智趣/安芯/从容/自由/随心）</td><td>车机慢/无CarPlay/异味2个月——终裁临时判定</td></tr>
+            <tr><td><b>×0.90</b></td><td class="num">7</td><td>MG07道歉、L60租电、S05锁电、C11 OTA降功率、V23电耗跑偏、钛3 PDI</td><td>各案现场拍定</td></tr>
+            <tr><td><b>×0.92</b></td><td class="num">5</td><td>C16三版本（满意度1.7+喷粉）、eπ007自加速档案、03T清库尾期</td><td>各案现场拍定</td></tr>
+            <tr><td><b>×0.93</b></td><td class="num">3</td><td>A06 NOA未兑现、EZ-6皮革磨损推诿、C10失动力个案</td><td>各案现场拍定</td></tr>
+            <tr><td><b>×0.95</b></td><td class="num">7</td><td>Lafa5趴窝个案、TT宣传乐观、B01幽灵刹车、极狐S5漆面、L07起火档案、SL03冬测、06GT</td><td>各案现场拍定</td></tr>
+          </table>
+        </div>
+        <div class="bug-case"><b>同类不同罚（不可复现的直接证据）：</b>同为「宣传兑现」类问题——MG07 R7→R6官方道歉<b>×0.90</b>、A06城市NOA未兑现<b>×0.93</b>、TT宣传96%实测85%<b>×0.95</b>，三档差距没有任何成文依据；同为「个案质量」类——eπ007自加速撞护栏（恶性）<b>×0.92</b>、L07家充起火（恶性）<b>×0.95</b>、B01幽灵刹车追尾<b>×0.95</b>，烈度与系数完全脱钩。</div>
+        <b>量化影响：</b>27行修正中，若按统一规则重算，A06将从0.313移至0.303、eπ007从0.212移至0.219——名次变动虽小，但「为什么是这个数」无法回答，体系公信力受损。
+        <div class="bug-fix"><b>v2.0解法 → §5.2 标准修正系数表K1~K4：</b>每档系数绑定触发条件+幅度+封顶+解除条款+总封顶0.80；历史27处修正全部回填条款号，做到「每个折扣可查询、可申诉、可解除」。</div>
+      </div>
+    </div>
+
+    <!-- a -->
+    <div class="bug">
+      <div class="bug-head">
+        <div class="bug-id" style="background:var(--orange); background:#b45309">a</div>
+        <h4>双尺口径冲突：两把尺各说各话，v1.0没有裁决规则</h4>
+        <span class="sev pill pill-warn">高 · 决策效率级</span>
+      </div>
+      <div class="bug-body">
+        <b>缺陷描述：</b>两把尺分子分母完全不同，冲突本属正常；但v1.0从未明文规定「冲突时听谁的」，用户拿到两个矛盾的排名无所适从。
+        <div class="bug-case"><b>案例1（王座分裂）：</b>打分尺里<b>领克20=78.5全场冠军</b>；密度尺里领克20只有0.355排第3，被MG07混动激光版0.371压顶——「谁是王」两尺给出两个答案。</div>
+        <div class="bug-case"><b>案例2（预警与高分并存）：</b>启源A06打分<b>75.5并列第2集团</b>，却挂着<b>V5强预警</b>（城市NOA未兑现+曾居投诉榜第一）；密度尺里它同样前排（0.336第6）。高分、高密度、强预警三位一体，用户不知道这车到底能不能买。</div>
+        <b>本质分析：</b>冲突有相当部分是<b>假冲突</b>——MG07的0.371纸面王座含3处水分（×0.9诚信修正后0.334、且不含画像契合度），而领克20无折扣0.355。v1.0因为修正系数不成规则、画像契合度不进密度，才让两个「真值」看起来打架。
+        <div class="bug-fix"><b>v2.0解法 → §5.2系数统一 + §7双尺裁决三规则：</b>系数统一后MG07修正0.334＜领克20 0.355，<b>打分王与密度王自动收敛于领克20，假冲突消解</b>；残余的真冲突（如A06高分+预警）由R1/R2/R3三规则显式裁决。</div>
+      </div>
+    </div>
+
+    <!-- e -->
+    <div class="bug">
+      <div class="bug-head">
+        <div class="bug-id" style="background:#b45309">e</div>
+        <h4>口径特例污染排名：租电车与买断车同台竞技</h4>
+        <span class="sev pill pill-warn">高 · 口径污染级</span>
+      </div>
+      <div class="bug-body">
+        <b>缺陷描述：</b>密度=买到的东西÷花掉的钱，但「租电」结构的花钱方式与买断完全不同，v1.0把它们放进同一张榜。
+        <div class="bug-case"><b>案例：乐道L60二手租电0.368列全场第2</b>——但这个数字不含电池产权（电池是租的），且月租599元/年7188元是持续现金流。v1.0其实自己算过：含3年租金折算≈0.300（掉到第4以下），但主榜仍展示0.368并用黄底「口径特殊」轻描淡写。相当于用首付比总房价——<b>排名数字天然虚高</b>。</div>
+        <b>量化影响：</b>特例行占据第2名的显眼位置；同类结构车（L80 BaaS 0.239）也混在主榜。特例行还自带「满意度1.5全场最低」的口碑折扣，多重口径叠加让这一行的数字几乎无法解读。
+        <div class="bug-fix"><b>v2.0解法 → §5.4 三榜五区：</b>判定规则明确「电池产权≠车产权→一律特例栏」「车龄&gt;3年或过户≥2次→二手分榜」，L60移入特例栏按修正后0.331+TCO-H红标独立排序，永不与新车买断行混排。</div>
+      </div>
+    </div>
+
+    <!-- f -->
+    <div class="bug">
+      <div class="bug-head">
+        <div class="bug-id" style="background:#b45309">f</div>
+        <h4>持有成本缺位：密度尺对「养车钱」完全失明</h4>
+        <span class="sev pill pill-warn">高 · 维度缺失级</span>
+      </div>
+      <div class="bug-body">
+        <b>缺陷描述：</b>密度分子六维全是「买到什么」，没有一分钱算「买到之后每月还要花什么」——能耗、保险、月租、保养全部缺位。讽刺的是打分尺D2「能耗与持有成本」占20分，两把尺各瞎一只眼。
+        <div class="bug-case"><b>案例1（电耗2倍，密度反超）：</b>V23实测电耗19-22kWh（同级最差），B01实测10.0-12.2kWh（本批最优）——按年1.5万km、谷电0.5元/kWh算，V23每年电费多花约750元、5年3750元。但密度榜上<b>V23纸面0.275仍反超B01的0.274</b>，持有成本的巨大差异对密度零影响。</div>
+        <div class="bug-case"><b>案例2（隐藏月租）：</b>L60租电月租599×12=7188元/年，占其9.6万车价的<b>7.5%纯持续流出</b>，加上保险4000-5000与能耗，年现金支出约1.3-1.5万——这笔「第二张价签」不进任何密度数字，v1.0只在备注里提了一句。</div>
+        <div class="bug-case"><b>案例3（能耗拉胯靠密度救不回来）：</b>钛3市区15-16度/高速19-23度同为方盒子最差档，但纸面密度0.225排位中段，与它「每公里电费是E8的1.5倍」的现实完全脱节。</div>
+        <div class="bug-fix"><b>v2.0解法 → §5.5 TCO-H持有成本指数：</b>新增独立标注列「年持有成本÷车价」，分绿≤4%/黄4-8%/红&gt;8%三档；密度差&lt;0.02的近分车自动启用TCO-H破平局。K4系数作为过渡接口同步上线。</div>
+      </div>
+    </div>
+
+    <!-- g -->
+    <div class="bug">
+      <div class="bug-head">
+        <div class="bug-id" style="background:var(--gold)">g</div>
+        <h4>覆盖缺口与证据完备度：C级证据与A级混用，置信度标注不统一</h4>
+        <span class="sev pill pill-star">中 · 覆盖完整性级</span>
+      </div>
+      <div class="bug-body">
+        <b>缺陷描述：</b>两把尺都建立在「证据完备」的假设上，v1.0没有完备度分级——速览级证据（2-3行印象）与三源交叉证据在同榜使用，置信度标注靠各报告自由发挥。
+        <div class="bug-case"><b>案例1（未量化三车）：</b>红旗天工05（后驱+双叉臂五连杆+CDC，其实是画像尺的高契合车）、昊铂GT、星海S7只有速览级证据，标「未量化」——它们在打分榜和密度榜双双缺席，但缺多少没人知道。</div>
+        <div class="bug-case"><b>案例2（星号标准不一）：</b>海豹07二代是唯一正式标「低置信度±2分」的车（新上市无实测），但同属证据不足的B10做工（「压线+待复验」）、eπ007做工（「置信度低」）却散落在备注里没有统一符号；06GT的成交价低置信只用一个小⚠️。</div>
+        <b>量化影响：</b>49行中B级及以下证据约8行；读者无法一眼区分「铁证高分」与「推定高分」。
+        <div class="bug-fix"><b>v2.0解法 → §5.6 数据完备度A/B/C分级：</b>A级入主榜全分；B级入榜带△+置信区间；C级不入榜、进「待补清单」排期补证——天工05因双叉臂命中画像，列为补证第一优先。</div>
+      </div>
+    </div>
+
+    <!-- h -->
+    <div class="bug">
+      <div class="bug-head">
+        <div class="bug-id" style="background:var(--gold)">h</div>
+        <h4>当量数值无直观基准：0.371是好是坏，没人答得上来</h4>
+        <span class="sev pill pill-star">中 · 可读性级</span>
+      </div>
+      <div class="bug-body">
+        <b>缺陷描述：</b>0.371、0.236这些数字只有相对排名意义，没有绝对感知锚——「比平均好30%？还是好3%？」使用者必须记住全套49行才能形成判断。
+        <div class="bug-case"><b>案例：</b>《MG4 vs MG07终裁》给出「MG07密度0.371全场峰值」时，用户的第一反应是追问「那平均是多少？」——v1.0答不上来，只能靠榜单肉眼估。</div>
+        <b>量化影响：</b>榜单可读性依赖五档点评的人工描述；跨榜单（新车榜vs未来的二手榜）数字不可横向感知。
+        <div class="bug-fix"><b>v2.0解法 → §5.7 R相对指数：</b>基准线=10万级（8-12万）在役车密度中位数≈0.27，定义R=密度÷0.27；五档分色（≥1.25超值 / 1.10-1.25优秀 / 0.95-1.10正常 / 0.80-0.95偏低 / &lt;0.80低配感），季度随清单重算锚点。</div>
+      </div>
+    </div>
+
+    <!-- 补充：打分尺自身的两处小伤 -->
+    <div class="bug">
+      <div class="bug-head">
+        <div class="bug-id" style="background:var(--gold)">+</div>
+        <h4>附加发现：打分尺自身的两处小伤（复盘附带产出）</h4>
+        <span class="sev pill pill-star">中 · 顺带修复</span>
+      </div>
+      <div class="bug-body">
+        <b>伤1：同分扎堆，缺乏破平局机制。</b>31款中75.5分3车并列（06GT/TT/A06）、72.5分2车、71分4车——v1.0靠「风险少者在前、历史报告在先」的人为裁量，本质也是拍脑袋。<b>修复：</b>v2.0引入R3规则——同分车用修正后密度R指数破平，再同则TCO-H低者在前，最后落到实车复验。<br><br>
+        <b>伤2：D2持有成本子项颗粒不足。</b>D2占20分但主要考核「真实电耗达成率」，保险、月租、质保权益结构（如极氪首任终身质保过户即废）靠临时评估。<b>修复：</b>TCO-H指数反向反哺D2，作为其「持有结构」子项的量化输入（§5.5）。
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. 缺陷总览图 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <h2>缺陷严重度总览与解法映射</h2>
+      <div class="sub">8+1项缺陷 · 一图看全</div>
+    </div>
+    <div class="card">
+      <div class="chart">
+        <div class="ch-row"><div class="ch-label">c 低价陷阱<small>出局车高挂榜 · L06案例</small></div><div class="ch-track"><div class="ch-fill f-red" style="width:100%">致命</div></div><div class="ch-score">→ §5.1<small>否决线前置闸门</small></div></div>
+        <div class="ch-row"><div class="ch-label">b 价格分母不稳定<small>同车密度波幅±13% · 领克20/06GT</small></div><div class="ch-track"><div class="ch-fill f-red" style="width:88%">高</div></div><div class="ch-score">→ §5.3<small>双口径分母</small></div></div>
+        <div class="ch-row"><div class="ch-label">d 修正系数临时性<small>27处修正5种拍数 · 零成文</small></div><div class="ch-track"><div class="ch-fill f-red" style="width:88%">高</div></div><div class="ch-score">→ §5.2<small>K1~K4系数表</small></div></div>
+        <div class="ch-row"><div class="ch-label">a 双尺口径冲突<small>领克20双王座分裂 · A06高分+预警</small></div><div class="ch-track"><div class="ch-fill f-orange" style="width:80%">高</div></div><div class="ch-score">→ §5.2+§7<small>系数统一+三规则</small></div></div>
+        <div class="ch-row"><div class="ch-label">e 口径特例污染<small>L60租电0.368虚居第2</small></div><div class="ch-track"><div class="ch-fill f-orange" style="width:76%">高</div></div><div class="ch-score">→ §5.4<small>三榜五区</small></div></div>
+        <div class="ch-row"><div class="ch-label">f 持有成本缺位<small>V23电耗2倍密度反超 · L60月租</small></div><div class="ch-track"><div class="ch-fill f-orange" style="width:74%">高</div></div><div class="ch-score">→ §5.5<small>TCO-H指数</small></div></div>
+        <div class="ch-row"><div class="ch-label">g 覆盖缺口/完备度<small>天工05等3车未量化 · 星号不统一</small></div><div class="ch-track"><div class="ch-fill f-gold" style="width:56%">中</div></div><div class="ch-score">→ §5.6<small>A/B/C分级</small></div></div>
+        <div class="ch-row"><div class="ch-label">h 当量无直观基准<small>0.371难感知优劣</small></div><div class="ch-track"><div class="ch-fill f-gold" style="width:50%">中</div></div><div class="ch-score">→ §5.7<small>R相对指数</small></div></div>
+        <div class="ch-row"><div class="ch-label">+ 同分扎堆/D2颗粒不足<small>打分尺附带两伤</small></div><div class="ch-track"><div class="ch-fill f-gold" style="width:50%">中</div></div><div class="ch-score">→ §5.5/§7<small>TCO反哺+R3破平</small></div></div>
+      </div>
+      <div class="adv"><b>体检逻辑链：</b>致命缺陷c决定「谁能上榜」（准入），高severity的b/d决定「数字可不可信」（度量），a/e决定「榜单怎么分池」（架构），f决定「维度全不全」（补盲），g/h决定「证据与数字可不可读」（标定）。v2.0按此顺序七补丁一次缝完。</div>
+    </div>
+  </section>
+
+  <!-- ================= 5. v2.0 升级方案 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">5</div>
+      <h2>v2.0 升级方案：七补丁 + 五区榜单架构</h2>
+      <div class="sub">每项设计均给出可执行规则 · 历史案例全部可回填</div>
+    </div>
+
+    <div class="card">
+      <h4 style="color:var(--navy);margin-bottom:10px">🧭 v2.0 单车测算全流程（六步流水线）</h4>
+      <div class="flow">
+        <div class="flow-step gate"><div class="fs-t">Step 0-1 ⛔ 闸门</div><div class="fs-d">完备度分级（A/B/C）→ 否决线V1~V5扫描；触线车直接进出局名单：保留当量、<b>不发布密度、不入排名</b></div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="fs-t">Step 2 当量测算</div><div class="fs-d">六维赋分（A证可满格，B证带△）；K3技术代差直接扣减分子</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="fs-t">Step 3 K系数扫描</div><div class="fs-d">按K1~K4条款表自动套用，输出条款号；总封顶×0.80</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="fs-t">Step 4 双口径发布</div><div class="fs-d">主榜分母=P0指导价；P1终端价入辅助列带时点戳；个案价入观察行</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="fs-t">Step 5 R指数换算</div><div class="fs-d">R=修正后密度÷0.27，五档分色；TCO-H强制标注列</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step final"><div class="fs-t">Step 6 五区发布</div><div class="fs-d">主榜 / 特例栏 / 二手分榜 / 出局名单 / 待补清单，分区永不混排</div></div>
+      </div>
+      <div class="adv green"><b>核心公式（v2.0唯一口径）：</b><b>v2.0密度 = (当量 − K3扣减) ÷ P0官方指导价 × K总</b>（K总=K1×K2×K4，下限×0.80）；纸面密度与P1口径仅作对照列展示。排序一律以修正后密度为准。</div>
+    </div>
+
+    <!-- 5.1 -->
+    <div class="dcard r" style="margin-bottom:14px">
+      <h4>🚧 5.1 否决线前置规则 —— 给密度榜装上和打分尺同款的闸门（补丁→c）</h4>
+      <div class="why">
+        <b>规则：</b>进入密度测算前先过V1~V5全量扫描（二手场景适配版：未完成官方召回维修=V3硬触发；首任权益失效计入K4）。触线车移入「出局名单」：保留当量、标注触线条号与翻案条件，<b>不发布密度、不参与排名</b>。预警≠出局：V5预警挂账车可入榜，但强制携带预警徽章与条款号。<br>
+        <b>翻案条件量化：</b>出局车必须给出可验证的复活路径——L06（厂家统一整改落地+满意度回升）、smart#1（终端优惠≥0.5万落地入线+实车核实V2L）、MG07 845旗舰（指导价下调或权益使落地≤15.5万）。<br>
+        <b>历史回填效果：</b>49行清单中11行移入出局名单（L06/S07/Q05/ID.3/极氪X/smart#1/L80/MG4周年版8行触V线 + MG07 845旗舰、C16纯电智尊、C16增程智尊3行落地超V2线）——<b>「纸面第5名是出局车」的事故从机制上不可能重演</b>。
+      </div>
+    </div>
+
+    <!-- 5.2 -->
+    <div class="card">
+      <h4 style="color:var(--navy);margin-bottom:4px">📋 5.2 标准修正系数表 K1~K4 —— 27处拍数全部条款化（补丁→d/a）</h4>
+      <table>
+        <tr><th style="width:78px">条款</th><th style="width:104px">幅度</th><th>触发条件（成文）</th><th>历史案例映射（自动回填）</th><th style="width:150px">解除条款</th></tr>
+        <tr><td><b>K1a 宣传兑现·实锤</b></td><td class="num"><b>×0.90</b></td><td>官方宣传功能实车缺失/降级，且官方承认（道歉/补偿/投诉实锤成立）</td><td>MG07 R7→R6道歉｜S05 OTA锁电｜C11 OTA动力降32.5%｜A06 城市NOA未兑现</td><td>书面锁定兑现节点→兑现后回升×0.95；完全兑现→撤销</td></tr>
+        <tr><td><b>K1b 宣传兑现·弹性</b></td><td class="num"><b>×0.95</b></td><td>宣传口径乐观但属行业弹性框架内（CLTC口径弹性）</td><td>TT官方96%达成 vs 实测85%/高速70%</td><td>实测追平官方口径→撤销</td></tr>
+        <tr><td><b>K2a 质量口碑·红线</b></td><td class="num"><b>不给系数</b></td><td>安全相关批量缺陷且无统一方案——直接触发否决线预审</td><td>L06（146投诉+满意度2.1+激光雷达事故3起）</td><td>厂家统一整改落地+满意度回升</td></tr>
+        <tr><td><b>K2b 质量口碑·通病</b></td><td class="num"><b>×0.92</b></td><td>车质网满意度&lt;2.5，或通病级问题未根治/售后推诿</td><td>C16满意度1.7+2024款喷粉｜EZ-6皮革磨损厂家推诿｜03T清库尾期</td><td>根治方案落地+满意度回升&gt;3.0</td></tr>
+        <tr><td><b>K2c 质量口碑·个案</b></td><td class="num"><b>×0.95</b></td><td>个案级（≤2起）已结案或归因未定档案</td><td>L07家充起火档案｜B01幽灵刹车个案｜极狐S5漆面｜eπ007自加速档案｜C10失动力｜Lafa5趴窝个案｜SL03冬测</td><td>同类投诉≥3起→自动升级为K2b/K2a复审</td></tr>
+        <tr><td><b>K3 技术代差</b></td><td class="num"><b>−0.05~−0.15当量</b></td><td>座舱芯片跨代且无升级路径−0.05/档；官方承诺免费升级未完成−0.15</td><td>2022款001 8155未升级−0.15（留档案例）｜Mobileye无城市NZP−0.05</td><td>完成升级/OTA兑现→撤销</td></tr>
+        <tr><td><b>K4a 持有结构</b></td><td class="num"><b>×0.90</b></td><td>非买断结构（租电/电池订阅），年持续支出&gt;车价5%</td><td>L60月租599（7188元/年=车价7.5%）</td><td>TCO-H列正式接管后本条款退役；买断后撤销</td></tr>
+        <tr><td><b>K4b 能耗负担</b></td><td class="num"><b>×0.95</b></td><td>真实能耗≥同级均值1.5倍且无热泵等对冲</td><td>V23实测19-22度｜钛3市区15-16/高速19-23度</td><td>实测回落至1.3倍以内→撤销</td></tr>
+      </table>
+      <div class="adv red" style="margin-top:10px"><b>总封顶与防死刑条款：</b>K总=K1×K2×K4（K3作用于分子），<b>下限×0.80</b>——低于0.80不判「修正死刑」，而是触发「软否决」转人工复核（防止多系数叠加把一台可修复的车悄悄埋掉）。MG4全系原×0.85「兑现折扣」v2.0下归入K1b×0.95（车机慢/异味属体验短板非宣传欺诈，且MG4X已实质改进）——MG4系六行修正后密度将从0.152~0.223统一上调，属规则统一后的正常校准，正式重算时逐行公示。<br><b>同类同罚验证（v1.0拍数 vs v2.0条款）：</b>MG07 0.90=K1a｜A06 0.93→0.90（同为宣传功能缺失）｜TT 0.95=K1b｜C16 0.92=K2b｜EZ-6 0.93→0.92（同为售后推诿）｜L07 0.95=K2c——每个历史折扣从此可查询、可申诉、可解除。</div>
+    </div>
+
+    <!-- 5.3 -->
+    <div class="dcard a" style="margin-bottom:14px">
+      <h4>⚖️ 5.3 价格分母双口径 —— 主榜锁死指导价，终端价降级为辅助列（补丁→b）</h4>
+      <div class="why">
+        <b>P0（主分母）= 官方指导价/官方限时价：</b>口径永久稳定、人人可查，主榜排序唯一依据。<br>
+        <b>P1（辅助列）= 终端入手价：</b>必须同时携带①时点戳[YYYY-MM-DD] ②地区范围 ③可复制性检验——上市≥90天<b>或</b>官方限时价，且≥3家经销商可达成。检验不过关的<b>个案价只入「观察行」</b>，永不入主榜。<br>
+        <b>有效期戳：</b>一切限时/清库价强制标注失效预期。<br>
+        <b>历史回填演示：</b>领克20主榜=11.88万→0.355；辅助列=限时权益口径带戳；天津10.88万→0.388*移入观察行（星号=个案，不计排名）。Lafa5主榜=9.78万指导→0.294；辅助列=8.88万清库→0.324【有效期至2026-11-27广州车展官宣，过期自动转「清库行」】。海豹06GT主榜=12.89万指导→0.286△；辅助列=11.2万单源成交→0.329【低置信△】。
+      </div>
+    </div>
+
+    <!-- 5.4 -->
+    <div class="dcard a" style="margin-bottom:14px">
+      <h4>🏗️ 5.4 三榜五区架构 —— 特例不再污染主榜（补丁→e）</h4>
+      <div class="why">
+        <table>
+          <tr><th style="width:120px">分区</th><th>准入判定</th><th>历史回填</th></tr>
+          <tr><td><b>① 新车主榜</b></td><td>一次买断 + 未触线 + A/B级证据</td><td>49行清洗后约35行</td></tr>
+          <tr><td><b>② 特例栏</b></td><td>非买断结构（电池产权≠车产权：BaaS租电/电池订阅）</td><td>乐道L60二手租电 → 修正0.331 + TCO-H红标，独立排序</td></tr>
+          <tr><td><b>③ 二手分榜</b></td><td>车龄&gt;3年或过户≥2次；独立基准锚（当前0.26）</td><td>当前空置（极氪001已按维护组指令清除）；未来L60等老车入此区</td></tr>
+          <tr class="out-row"><td><b>④ 出局名单</b></td><td>触V1~V5任一线</td><td>11行——只有当量与触线原因，无密度数字</td></tr>
+          <tr class="spec-row"><td><b>⑤ 待补清单</b></td><td>C级证据（速览级）</td><td>天工05（补证第一优先，双叉臂命中画像）/ 昊铂GT / 星海S7 / 埃安Ray 7（预售观察）</td></tr>
+        </table>
+        <b>硬规则：</b>五区之间禁止跨区比较排名——「特例栏第1」永远不等于「主榜第1」。
+      </div>
+    </div>
+
+    <!-- 5.5 -->
+    <div class="card">
+      <h4 style="color:var(--navy);margin-bottom:4px">💰 5.5 全周期持有成本整合：TCO-H 指数（补丁→f，反哺打分尺D2）</h4>
+      <div class="formula" style="background:var(--blue-soft)">
+        <b>TCO-H = 年均持有成本 ÷ P0 × 100%</b><br>
+        年均持有成本 = 年能耗（真实电耗 × 年里程1.5万km × 谷电0.5元/kWh）+ 年保险 + 月租×12（如有）+ 年保养 − 官方权益折算<br>
+        分档：<b>≤4% 绿 · 低负担</b> ｜ <b>4~8% 黄 · 中等</b> ｜ <b>&gt;8% 红 · 高负担（联动K4a复审）</b>
+      </div>
+      <div class="grid2">
+        <div>
+          <table>
+            <tr><th>示范车型</th><th class="num">年持有构成</th><th class="num">TCO-H</th><th>档</th></tr>
+            <tr class="out-row"><td><b>L60 二手租电</b></td><td class="num">月租7188+保险4000-5000+能耗2000-2700≈1.3-1.5万</td><td class="num"><b>14~16%</b></td><td><span class="pill pill-risk">红</span> 月租占车价7.5%/年</td></tr>
+            <tr><td><b>领克20 545Pro</b></td><td class="num">电费约825（10-11度）+保险≈5300</td><td class="num"><b>≈4.5%</b></td><td><span class="pill pill-warn">黄</span> 下缘近绿</td></tr>
+            <tr><td><b>B01 670悦享</b></td><td class="num">电费约825（10.0-12.2度）+保险≈4800</td><td class="num"><b>≈4.4%</b></td><td><span class="pill pill-warn">黄</span></td></tr>
+            <tr><td><b>V23</b></td><td class="num">电费约1500（19-22度，为B01的1.8倍）+保险≈6300</td><td class="num"><b>≈5.6%</b></td><td><span class="pill pill-warn">黄</span> 绝对能耗差被K4b另罚</td></tr>
+          </table>
+          <div class="adv" style="font-size:11.8px">注：保险为框架估算参数（以实际报价为准），L60三项构成全部取自项目协作中已交叉验证数据；年里程1.5万km/谷电0.5元为项目协作中沿用假设。</div>
+        </div>
+        <div>
+          <b>联用规则：</b><br>
+          ① 密度差&lt;0.02的近分车 → <b>TCO-H低者在前</b>（正式破平局参数之一）；<br>
+          ② TCO-H红档 → 自动触发K4a/K4b复审，且在榜单强制红标；<br>
+          ③ <b>反哺打分尺：</b>TCO-H与真实电耗达成率共同构成D2「能耗与持有成本」20分的量化输入（解决伤2：保险/月租/质保权益结构从此有数可依，不再临时评估）；<br>
+          ④ 隐藏账单现形：L60「0.368的密度王」配上「14~16%红档」——第二张价签与第一张同屏展示。
+        </div>
+      </div>
+    </div>
+
+    <!-- 5.6 + 5.7 -->
+    <div class="grid2" style="margin-bottom:14px">
+      <div class="dcard b">
+        <h4>🔖 5.6 数据完备度A/B/C分级（补丁→g）</h4>
+        <div class="why">
+          <b>A级</b>（官网配置表 + ≥3源实测 + 口碑样本≥100）→ 主榜全分，无符号。<br>
+          <b>B级</b>（有官方档案但实测样本&lt;3或口碑&lt;100）→ 入榜带<b>△</b>，关键分给置信区间。历史回填：海豹07二代0.244△（±2分）、06GT成交价口径△、B10做工△、eπ007做工△——星号从此只有一种。<br>
+          <b>C级</b>（速览级）→ <b>不入榜</b>，进待补清单排期补证：天工05（第一优先：后驱+双叉臂+CDC命中画像）→ 昊铂GT → 星海S7 → 埃安Ray 7（11-12上市后补算）。<br>
+          <b>纪律条款：</b>任何维度的「无据可查」一律不赋分——延续v1.0禁臆造底线。
+        </div>
+      </div>
+      <div class="dcard b">
+        <h4>📊 5.7 R相对指数 —— 当量直观化（补丁→h）</h4>
+        <div class="why">
+          <b>R = v2.0修正后密度 ÷ 0.27</b>（基准=49行清单中8-12万价位在役车密度中位数≈0.269，锚定0.27；季度随清单重算）。<br>
+          <b>五档分色：</b>
+          <table style="margin-top:8px">
+            <tr><th>R区间</th><th>档位</th><th>直读</th></tr>
+            <tr><td class="num">≥1.25</td><td><span class="pill pill-win">超值区</span></td><td>比10万级平均多买25%+</td></tr>
+            <tr><td class="num">1.10~1.25</td><td><span class="pill pill-new">优秀</span></td><td>多买10~25%</td></tr>
+            <tr><td class="num">0.95~1.10</td><td><span class="pill pill-out">正常</span></td><td>市场平均水平</td></tr>
+            <tr><td class="num">0.80~0.95</td><td><span class="pill pill-warn">偏低</span></td><td>为品牌/空间/结构付溢价</td></tr>
+            <tr><td class="num">&lt;0.80</td><td><span class="pill pill-risk">低配感</span></td><td>每万元含金量垫底</td></tr>
+          </table>
+          <b>直读示例：</b>领克20 R=1.32（每万元比10万级平均多买32%的配置）；C16尊享R=0.77（低配感档）。二手分榜用独立锚0.26。
+        </div>
+      </div>
+    </div>
+
+    <!-- 5.8 -->
+    <div class="card">
+      <h4 style="color:var(--navy);margin-bottom:4px">🔄 5.8 清单维护机制 —— 让榜单成为「活的」（支撑全部补丁的生命线）</h4>
+      <table>
+        <tr><th style="width:170px">强制字段（每行必备）</th><th>说明</th></tr>
+        <tr><td><b>数据时点戳</b></td><td>[YYYY-MM-DD]，价格与配置证据一律注明采集时点</td></tr>
+        <tr><td><b>价格口径标识</b></td><td>P0/P1双列 + 时点戳 + 有效期戳（清库/限时价必填）</td></tr>
+        <tr><td><b>完备度符号</b></td><td>A（无符号）/ B（△）/ C（不入榜）</td></tr>
+        <tr><td><b>修正条款号</b></td><td>凡有修正必标条款（如「K1a」「K2b」），无条款号的折扣一律不许出现</td></tr>
+      </table>
+      <table style="margin-top:10px">
+        <tr><th style="width:120px">重算触发器</th><th>动作</th><th style="width:220px">首例适用</th></tr>
+        <tr><td><b>T1 改款/换代官宣</b></td><td>旧款全部行自动转「清库行」+失效日戳；新款按A/B级流程重新入榜</td><td>Lafa5（2026-11-27广州车展倒计时）｜C16 2026款清库</td></tr>
+        <tr><td><b>T2 终端价波动≥5%</b></td><td>重算P1辅助列；若影响可复制性检验则同步调整</td><td>领克20上市月余部分店优惠已1.5万</td></tr>
+        <tr><td><b>T3 新增批量投诉/召回</b></td><td>24小时内复审修正系数；安全类直接进K2a否决线预审</td><td>Q05 IBCU式事件为最高警戒样例</td></tr>
+        <tr><td><b>T4 OTA重大兑现</b></td><td>解除对应K1a/K3，密度上调并公示</td><td>S05锁电若官方回滚→K1a解除</td></tr>
+        <tr><td><b>T5 否决线事件</b></td><td>立即移入出局名单（召回/事故实锤/落地价越线）</td><td>smart#1若涨价即触发</td></tr>
+      </table>
+      <div class="adv blue" style="margin-top:10px"><b>例行节奏与分工：</b>每月1日例行复核全部价签；每季度重算R基准锚（0.27/0.26）；事件触发即时重算。<b>分工建议：</b>三位证据线监听T1~T3情报输入 → 维护组执行重算并逐行公示变动 → 维护组终审发布。每次重算出「变动日志」，只发diff不发全表，避免刷屏。</div>
+    </div>
+  </section>
+
+  <!-- ================= 6. 试点重算 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">6</div>
+      <h2>v2.0 试点重算演示：6款代表车</h2>
+      <div class="sub">用项目协作中既有数据跑一遍新流程 · 正式全量重算另行发榜</div>
+    </div>
+    <div class="card tight">
+      <table>
+        <tr>
+          <th style="width:150px">车型</th><th class="num" style="width:52px">当量</th><th class="num" style="width:62px">P0主分母</th>
+          <th class="num" style="width:58px">v1.0纸面</th><th class="num" style="width:74px">v1.0修正(拍数)</th>
+          <th style="width:118px">v2.0条款</th><th class="num" style="width:62px">v2.0修正后</th><th class="num" style="width:52px">R指数</th><th>归属区 · 变动说明</th>
+        </tr>
+        <tr class="crown">
+          <td><b>👑 领克20 545Pro</b></td><td class="num">4.22</td><td class="num">11.88万</td><td class="num">0.355</td><td class="num">0.355（无折扣）</td>
+          <td>无触发</td><td class="num"><b style="color:var(--accent)">0.355</b></td><td class="num"><b>1.32</b></td>
+          <td><span class="pill pill-win">主榜王</span> 唯一无折扣前排车；v2.0下打分王(78.5)与密度王合一，<b>双尺冲突自动消解</b></td>
+        </tr>
+        <tr>
+          <td><b>MG07 混动245激光</b></td><td class="num">4.30</td><td class="num">11.59万</td><td class="num">0.371</td><td class="num">0.334（×0.9）</td>
+          <td>K1a ×0.90</td><td class="num"><b>0.334</b></td><td class="num">1.24</td>
+          <td>纸面王退居第2；条款化后与S05/C11同案同罚；逼近超值线差0.01</td>
+        </tr>
+        <tr>
+          <td><b>启源A06 2027</b></td><td class="num">3.93</td><td class="num">11.69万</td><td class="num">0.336</td><td class="num">0.313（×0.93）</td>
+          <td>K1a ×0.90</td><td class="num">0.303</td><td class="num">1.12</td>
+          <td>系数由0.93统一为0.90（宣传功能缺失同案同罚）；NOA书面确认兑现节点后可预回升0.95</td>
+        </tr>
+        <tr>
+          <td><b>零跑Lafa5 Pro</b></td><td class="num">2.88</td><td class="num">9.78万指导</td><td class="num">0.324(按8.88清库)</td><td class="num">0.308（×0.95）</td>
+          <td>无触发 + 有效期戳</td><td class="num">0.294</td><td class="num">1.09</td>
+          <td>主榜分母改指导价→0.294；8.88万清库口径0.324降为辅助列【有效期至11-27车展官宣】</td>
+        </tr>
+        <tr class="spec-row">
+          <td><b>乐道L60 二手租电</b></td><td class="num">3.53</td><td class="num">9.6万</td><td class="num">0.368</td><td class="num">0.331（×0.9）</td>
+          <td>K4a ×0.90</td><td class="num">0.331</td><td class="num">—</td>
+          <td><span class="pill pill-warn">移入特例栏</span> 不再与买断车同榜；TCO-H≈14~16%<span class="pill pill-risk">红档</span>同屏展示</td>
+        </tr>
+        <tr class="out-row">
+          <td><b>零跑C16 增程280智尊</b></td><td class="num">3.73</td><td class="num">15.83万</td><td class="num">0.236</td><td class="num">0.217（×0.92）</td>
+          <td>⛔触V2线前置</td><td class="num">—（不发布）</td><td class="num">—</td>
+          <td><span class="pill pill-risk">移入出局名单</span> 落地16.4~17.2万越15.5红线——v1.0用×0.92把它留在榜上，v2.0证明<b>修正系数永远不能替代否决线</b></td>
+        </tr>
+      </table>
+    </div>
+    <div class="chart card" style="margin-top:0">
+      <h4 style="color:var(--navy);margin-bottom:10px">修正前后密度对比（同刻度）</h4>
+      <div class="legend">
+        <span><i class="dot" style="background:linear-gradient(90deg,#8a95a5,#b3bcc9)"></i>v1.0纸面</span>
+        <span><i class="dot" style="background:linear-gradient(90deg,#2c5f8a,#4a83b5)"></i>v2.0修正后</span>
+        <span><i class="dot" style="background:#c62828"></i>出局不发布</span>
+      </div>
+      <div class="ch-row"><div class="ch-label">领克20 545Pro<small>无折扣 · 修正后王座</small></div><div class="ch-track"><div class="ch-fill f-blue" style="width:96%">0.355</div></div><div class="ch-score">1.32 超值<small>纸面=修正（零水分）</small></div></div>
+      <div class="ch-row"><div class="ch-label">MG07 混动245激光<small>纸面王 → 主榜第2</small></div><div class="ch-track"><div class="ch-fill f-blue" style="width:90%">0.334</div></div><div class="ch-score">1.24 优秀<small>纸面0.371水分已挤</small></div></div>
+      <div class="ch-row"><div class="ch-label">MG4X 610智享<small>MG系画像真命中</small></div><div class="ch-track"><div class="ch-fill f-blue" style="width:89%">0.330</div></div><div class="ch-score">1.22 优秀<small>主榜第3</small></div></div>
+      <div class="ch-row"><div class="ch-label">启源A06<small>K1a统一×0.90</small></div><div class="ch-track"><div class="ch-fill f-blue" style="width:82%">0.303</div></div><div class="ch-score">1.12 优秀<small>原拍0.93→条款0.90</small></div></div>
+      <div class="ch-row"><div class="ch-label">Lafa5 Pro<small>按P0指导价口径</small></div><div class="ch-track"><div class="ch-fill f-blue" style="width:79%">0.294</div></div><div class="ch-score">1.09 正常<small>清库口径移辅助列</small></div></div>
+      <div class="ch-row"><div class="ch-label">S05 620激光版<small>K1a锁电×0.90</small></div><div class="ch-track"><div class="ch-fill f-blue" style="width:63%">0.234</div></div><div class="ch-score">0.87 偏低<small>「买智驾送车」结构现形</small></div></div>
+      <div class="ch-row"><div class="ch-label">C16 增程280智尊<small>⛔V2线前置</small></div><div class="ch-track"><div class="ch-fill f-red" style="width:64%">出局</div></div><div class="ch-score">不发布<small>修正≠否决的活教材</small></div></div>
+      <div class="adv"><b>演示结论：</b>① 王座收敛——修正统一后主榜前三（领克20/MG07混激/MG4X智享）与画像尺结论完全兼容，双尺冲突消解；② 水分挤出——MG07纸面0.371的0.037水分、A06的0.93拍数差，全部变成可查询条款；③ 结构现形——S05激光版修正后0.234掉到「偏低」档，与打分尺「3万差价全买智驾」的判断互相印证；④ 闸门生效——C16智尊版这种「落地超线却拿口碑折扣续命」的行不再出现。</div>
+    </div>
+    <div class="adv warn"><b>v2.0主榜王座序列预览（修正后密度，试点口径）：</b>① 领克20 0.355（R1.32）→ ② MG07混激 0.334（R1.24）→ ③ MG4X 610智享 0.330（R1.22）→ ④ MG07纯电610激光 0.312（K1a后）→ ⑤ MG4X 610自由 0.311（R1.15）——<b>每万元买到最多、且买得放心的，都是同一小撮车</b>。正式全量重算以《历史车型配置密度清单v2.0》为准。</div>
+  </section>
+
+  <!-- ================= 7. 双尺分工裁决 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">7</div>
+      <h2>双尺分工裁决：谁的场子听谁的</h2>
+      <div class="sub">七场景矩阵 + 冲突裁决三规则</div>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--navy);margin-bottom:8px">🎯 场景矩阵（谁主谁辅）</h4>
+      <table>
+        <tr><th style="width:210px">场景</th><th style="width:110px">主尺</th><th style="width:110px">辅尺</th><th>要义</th></tr>
+        <tr><td><b>预算内最终下单（2~3选1）</b></td><td><span class="pill pill-blue">画像尺</span></td><td>密度尺破平</td><td>画像尺含否决线+做工+驾驶契合，是唯一「对该不该买」负责的尺</td></tr>
+        <tr><td><b>全市场初筛（谁值得看）</b></td><td><span class="pill pill-blue">画像尺</span></td><td>—</td><td>后驱+独立悬架+预算先硬筛一轮（漏网扫描17款边缘淘汰的依据）</td></tr>
+        <tr><td><b>同款车买哪个版本</b></td><td><span class="pill pill-star">密度尺</span></td><td>画像尺校验</td><td>密度尺主场：S05激光版3万差价买智驾、C16智尊vs尊享1.4万买A维——版本颗粒度只有密度尺看得见</td></tr>
+        <tr><td><b>砍价谈判</b></td><td><span class="pill pill-star">密度尺</span></td><td>P1时点戳</td><td>每砍一千块对应多少密度收益；用同档对手车R指数压价</td></tr>
+        <tr><td><b>跨品牌性价比探索</b></td><td><span class="pill pill-star">密度尺</span></td><td>否决线前置</td><td>纯「每万元买到什么」效率比较，但闸门先过</td></tr>
+        <tr><td><b>二手/特例结构评估</b></td><td><span class="pill pill-rule">TCO-H+二手分榜</span></td><td>画像尺验硬件</td><td>老平台车不受「代际墙」错杀；持有成本用TCO-H显形（L60月租案）</td></tr>
+        <tr><td><b>改款/清库窗口决策</b></td><td><span class="pill pill-star">密度尺+有效期戳</span></td><td>画像尺</td><td>买旧捡密度还是等新买体验——Lafa5的11-27倒计时就是典型场景</td></tr>
+      </table>
+
+      <h4 style="color:var(--navy);margin:14px 0 8px">⚔️ 冲突裁决三规则（按序适用，高优先级先裁）</h4>
+      <div class="grid3">
+        <div class="dcard r">
+          <h4>R1 否决线一票封顶</h4>
+          <div class="why">任一车触V1~V5，<b>两把尺的全部数字立即作废</b>，先出局再谈别的。密度再高救不了安全线，打分再高救不了预算线。<br><span class="sm">判例：L06密度纸面第5照样出局；L80打分73.5照样出局。</span></div>
+        </div>
+        <div class="dcard b">
+          <h4>R2 画像尺定方向</h4>
+          <div class="why">两车均未触线而两尺排名冲突时，<b>下单决策按画像尺</b>；密度差作为「心理补偿项」仅供说明，不是决策变量。<br><span class="sm">判例：领克20 vs MG07——密度高4.5%换不来后驱五连杆+CCD，主攻仍是领克20。</span></div>
+        </div>
+        <div class="dcard g">
+          <h4>R3 密度尺破平局</h4>
+          <div class="why">画像尺<b>同分</b>时按序破平：修正后密度R指数 → TCO-H低者 → 实车复验。<br><span class="sm">判例：75.5三车并列（06GT/TT/A06）——06GT与A06修正后R同为1.1x档，但A06携K1a预警，06GT在前；A06书面锁NOA节点后可反超。</span></div>
+        </div>
+      </div>
+      <blockquote><b>一句话总纲：</b>画像尺决定「该不该买」，密度尺决定「买哪个更精」；冲突时画像尺定方向、否决线一票封顶、TCO-H管住隐藏账单。两把尺不是竞争关系，是<b>「决策层-执行层」</b>的上下游。</blockquote>
+    </div>
+  </section>
+
+  <!-- ================= 8. 实施路线图 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">8</div>
+      <h2>实施路线图与49行重算影响预览</h2>
+      <div class="sub">三步走 · 每步都有明确交付物</div>
+    </div>
+    <div class="grid3">
+      <div class="dcard r">
+        <h4>第一步 · 即时（本轮）</h4>
+        <div class="why">① 否决线前置重审49行 → 五区架构落地（11行进出局名单、L60进特例栏、3车进待补清单）；② K1~K4系数表回填全部27处历史修正；③ <b>王座改判公告</b>：修正后密度王=领克20 0.355（双冠合一）。</div>
+      </div>
+      <div class="dcard a">
+        <h4>第二步 · 本周</h4>
+        <div class="why">① 全49行补齐P0/P1双口径与时点戳；② R指数全表换算+五档分色；③ TCO-H对主榜前10行测算；④ 待补清单启动：天工05（第一优先）/昊铂GT/星海S7按A级标准补证。</div>
+      </div>
+      <div class="dcard g">
+        <h4>第三步 · 滚动机制</h4>
+        <div class="why">① T1~T5触发器上线（证据线输入情报→维护组重算→管理员终审）；② 每月1日例行复核价签，每季度重算R基准锚；③ 输出《历史车型配置密度清单v2.0》全量重算版+首次「变动日志」。</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h4 style="color:var(--navy);margin-bottom:8px">📋 重算影响预览（49行 → 五区）</h4>
+      <table>
+        <tr><th style="width:150px">变动类型</th><th class="num" style="width:70px">行数</th><th>明细</th></tr>
+        <tr><td><b>移入出局名单</b></td><td class="num"><b>11</b></td><td>L06/S07/Q05/ID.3/极氪X/smart#1/L80/MG4周年版（8行触V线）+ MG07 845旗舰、C16纯电智尊、C16增程智尊（3行落地越V2线）——保留当量，不发布密度</td></tr>
+        <tr><td><b>移入特例栏</b></td><td class="num"><b>1</b></td><td>乐道L60二手租电：0.331 + TCO-H红档，独立排序</td></tr>
+        <tr class="spec-row"><td><b>移入待补清单</b></td><td class="num"><b>3</b></td><td>天工05（补证第一优先）/昊铂GT/星海S7——C级证据不入榜</td></tr>
+        <tr><td><b>保留主榜</b></td><td class="num"><b>≈34</b></td><td>全部修正条款化；密度排序改用修正后口径；R指数五档分色</td></tr>
+        <tr class="crown"><td><b>王座变动</b></td><td class="num"><b>1</b></td><td>修正后密度王：MG07混激0.334 → <b>领克20 0.355</b>（与打分榜冠军78.5合一）</td></tr>
+        <tr><td><b>数值校准</b></td><td class="num"><b>≈6</b></td><td>A06（0.93→0.90）、eπ007（0.92→0.95）、EZ-6（0.93→0.92）、MG4系六行（0.85→K1b 0.95，统一上调）等——逐行公示</td></tr>
+        <tr><td><b>失效倒计时</b></td><td class="num"><b>≥2</b></td><td>Lafa5清库口径（2026-11-27车展官宣即失效）、MG4周年限量（清库）——带戳运行</td></tr>
+      </table>
+      <div class="adv green"><b>原则声明：</b>v2.0只挤水分、不注水——所有变动方向都是「让数字更接近真实到手价值」，没有任何一台车因换规则而凭空加分。全量重算结果以《历史车型配置密度清单v2.0》正式发布为准，本报告为方法论裁决。</div>
+    </div>
+  </section>
+
+  <!-- ================= 9. 结语 ================= -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">9</div>
+      <h2>结语：从「两张榜单」到「一套决策系统」</h2>
+    </div>
+    <div class="card">
+      <p style="font-size:13.5px">v1.0的两个月实战证明了两件事：这套体系的<b>维度骨架是对的</b>（否决线拦截8款问题车零翻案、密度尺三次揭露版本定价套路），同时<b>工程层是裸奔的</b>（出局车冲榜第5、27处修正无据可查、分母随行情漂移）。v2.0做的不是推翻重来，而是把两把手工尺升级为一条有闸门、有标定、有质检、有保养周期的<b>决策流水线</b>——以后每一辆新车进店、每一次改款官宣、每一波投诉爆发，榜单都会自己更新，而不再依赖某一次熬夜重算。</p>
+      <div class="adv purple"><b>下一步动作（按优先级）：</b>① 确认v2.0方案后，下一份交付即《历史车型配置密度清单v2.0》全量重算版；② 天工05/昊铂GT/星海S7按A级标准排期补证（天工05双叉臂+CDC命中画像尺高分区，值得优先）；③ 埃安Ray 7于11-12上市后按新流程入榜；④ Lafa5的11-27广州车展为第一个T1触发器实战节点——官宣当天验证「有效期戳→清库行自动降级」机制。</div>
+    </div>
+  </section>
+
+  <footer>
+    <b>评分与配置密度体系复盘及v2.0升级方案 · 方案v1.0</b> · 维护组出品 · 2026-11-09<br>
+    复盘对象：《购车打分体系v1.0》（8维21子项100分+5否决线，31款实测）·《历史车型配置密度清单v1.0》（六维当量模型，49行在榜）·《MG4_vs_MG07终裁》《全车型六维当量统一对照v1.0》《2026年终选车总榜》等全部项目协作中归档报告<br>
+    证据纪律：零新增检索；全部案例（领克20/0.388、L06/0.342、V23/B01电耗对照、L60月租599、Lafa5清库倒计时、27处修正系数等）均取自项目协作中已交叉验证记录；试点重算仅作演示，正式重算另行发布并逐行公示变动<br>
+    基准锚定：R指数基准0.27 = 49行清单中8-12万价位在役车密度中位数（≈0.269），季度重算；TCO-H参数（年里程1.5万km、谷电0.5元/kWh）为项目协作中沿用假设，保险为框架估算
+  </footer>
+
+</div>
+</body>
+</html>

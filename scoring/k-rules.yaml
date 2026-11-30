@@ -1,0 +1,48 @@
+# K 系数条款机器可读化（与 docs/k-coefficients.md 同源）
+# K总 = K1 × K2 × K4，下限 0.80；K3 作用于分子（当量扣减）
+in_use:            # v3.4 在用条款（作用于分子外乘法修正）
+  MG4 437智趣:
+    clause: K1b
+    factor: 0.95
+    reason: 车机卡顿+异味（行业弹性框架）；通风按摩有实证 F 上行
+on_probation:      # 预警挂账：公示不扣分，触发后按条款执行
+  - car: Q06 NOA
+    clause: K1a
+    pending: NOA 期货交付证据
+clauses:
+  K1a: {name: 宣传兑现·实锤, factor: 0.90,
+        trigger: 官方宣传功能实车缺失/降级且官方承认（道歉/补偿/投诉实锤成立）,
+        relief: 书面锁定兑现节点→兑现后×0.95；完全兑现→撤销,
+        cases: [A06城市NOA期货未兑现(289宗投诉), MG07道歉, S05 OTA锁电]}
+  K1b: {name: 宣传兑现·弹性, factor: 0.95,
+        trigger: 宣传口径乐观但属行业弹性框架（CLTC弹性/车机慢/异味等）,
+        relief: 实测追平官方口径→撤销,
+        cases: [MG4车机卡顿+异味]}
+  K2a: {name: 质量口碑·红线, factor: null,
+        trigger: 安全相关批量缺陷且无统一方案——触发否决线预审,
+        relief: 厂家统一整改落地+满意度回升,
+        cases: [L06批量投诉+激光雷达事故]}
+  K2b: {name: 质量口碑·通病, factor: 0.92,
+        trigger: 车质网满意度<2.5 或通病未根治/售后推诿,
+        relief: 根治方案落地+满意度回升>3.0,
+        cases: [C16满意度1.7, EZ-6皮革磨损推诿]}
+  K2c: {name: 质量口碑·个案, factor: 0.95,
+        trigger: 个案级（≤2起）已结案或归因未定档案,
+        relief: 同类投诉≥3起→自动升级K2b/K2a复审,
+        cases: [L07家充档案, B01幽灵刹车个案]}
+  K3:  {name: 技术代差, molecular_deduction: [-0.05, -0.15],
+        trigger: 座舱芯片跨代且无升级路径−0.05/档；官方承诺免费升级未完成−0.15,
+        relief: 完成升级/OTA兑现→撤销,
+        cases: [2022款001 8155未升级−0.15]}
+  K4a: {name: 持有结构, factor: 0.90,
+        trigger: 非买断结构（租电/电池订阅），年持续支出>车价5%,
+        relief: TCO-H列接管后退役；买断后撤销,
+        cases: [L60月租599=车价7.5%]}
+  K4b: {name: 能耗负担, factor: 0.95,
+        trigger: 真实能耗≥同级均值1.5倍且无热泵等对冲,
+        relief: 实测回落至1.3倍以内→撤销,
+        cases: [V23实测19-22度]}
+synthesis:
+  formula: "K_total = K1 * K2 * K4"
+  floor: 0.80
+  soft_veto: "K_total < 0.80 不判修正死刑，触发软否决转人工复核"
