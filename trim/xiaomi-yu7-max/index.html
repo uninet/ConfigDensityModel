@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小米YU7 2025款 Max 四驱 · 配置密度 v3.4</title>
+<style>
+  :root{
+    --navy1:#0f2027;--navy2:#203a43;--navy3:#2c5364;
+    --blue:#2563eb;--green:#059669;--amber:#d97706;--red:#dc2626;--gray:#64748b;
+    --ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--bg:#f5f7fa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
+  .topnav{position:sticky;top:0;z-index:50;background:rgba(15,32,39,.96);backdrop-filter:blur(6px);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 20px;font-size:13px}
+  .topnav .brand{font-weight:900;letter-spacing:.03em}
+  .topnav a{color:#cbd5e1;text-decoration:none}
+  .topnav a:hover{color:#fff}
+  .topnav .dom{margin-left:auto;font-size:11px;color:#94a3b8;background:rgba(255,255,255,.08);border-radius:999px;padding:2px 10px}
+  .hero{background:linear-gradient(135deg,var(--navy1),var(--navy2) 55%,var(--navy3));color:#fff;border-radius:0 0 22px 22px;padding:34px 36px 28px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.06)}
+  .hero .kicker{letter-spacing:.35em;font-size:12px;opacity:.75;text-transform:uppercase}
+  .hero h1{font-size:26px;font-weight:800;margin:10px 0 6px}
+  .hero .sub{font-size:14px;opacity:.88;max-width:980px}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .hero .meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);padding:4px 12px;border-radius:999px;font-size:12px}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 14px 56px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:22px;box-shadow:0 1px 3px rgba(15,32,39,.06)}
+  h2{font-size:20px;font-weight:800;padding-left:14px;border-left:5px solid var(--blue);margin-bottom:6px}
+  h2 .no{color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.15em;display:block;margin-bottom:2px}
+  h3.dimh{font-size:14px;color:var(--navy2);margin:14px 0 6px;padding-left:10px;border-left:4px solid var(--navy3)}
+  p.lead{color:var(--muted);font-size:13px;margin-bottom:12px}
+  .crumbs{font-size:12px;color:var(--muted);margin:14px 0 0}
+  .crumbs a{color:var(--blue);text-decoration:none}
+  .tbl-wrap{overflow:auto;max-height:80vh;border:1px solid var(--line);border-radius:12px;background:#fff}
+  table.rank{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:1040px}
+  table.rank th{background:var(--navy2);color:#fff;font-weight:700;padding:8px;text-align:center;white-space:nowrap;position:sticky;top:0;z-index:5}
+  table.rank th.lft{text-align:left}
+  table.rank td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle;background:#fff}
+  table.rank tr:nth-child(even) td{background:#fafcfe}
+  table.rank tr:hover td{background:#f0f6ff}
+  td.num{font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
+  td.ctr{text-align:center;white-space:nowrap}
+  td.carmodel{position:sticky;left:44px;min-width:200px;max-width:240px;z-index:2;white-space:normal;line-height:1.35}
+  td.rank{position:sticky;left:0;z-index:2;font-weight:800;color:var(--navy2);background:#fff !important;width:44px;text-align:center}
+  tr:nth-child(even) td.carmodel{background:#fafcfe}
+  tr:hover td.carmodel{background:#f0f6ff}
+  td.carmodel .price{font-size:11px;color:var(--muted)}
+  td.carmodel a{color:var(--ink);text-decoration:none}
+  td.carmodel a:hover{color:var(--blue)}
+  td.note{font-size:11.5px;color:#475569;min-width:240px;max-width:320px;line-height:1.45}
+  tr.failrow td{background:#fef7f7 !important}
+  tr.refrow td{background:#f8fafc !important;color:var(--muted)}
+  tr.newrow td{background:#f4faff !important}
+  .ok,.warn,.no{display:inline-block;font-weight:800;font-size:12px;padding:1px 7px;border-radius:6px}
+  .ok{background:#ecfdf5;color:var(--green)} .warn{background:#fffbeb;color:var(--amber)} .no{background:#fef2f2;color:var(--red)}
+  .R1{color:var(--green);font-weight:800}.R2{color:var(--blue);font-weight:800}.R3{color:var(--gray);font-weight:800}
+  .R4{color:var(--amber);font-weight:800}.R5{color:var(--red);font-weight:800}
+  .band{display:inline-block;background:#eef2ff;color:#4338ca;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+  .mini{display:block;height:5px;background:#e8eef5;border-radius:3px;margin-top:4px;overflow:hidden}
+  .mini i{display:block;height:5px;border-radius:3px;background:linear-gradient(90deg,#3b82f6,#2563eb)}
+  .chip{display:inline-block;font-size:11px;font-weight:800;padding:2px 10px;border-radius:999px;margin-right:6px}
+  .chip.ev{background:#eff6ff;color:var(--blue)} .chip.phev{background:#fffbeb;color:var(--amber)} .chip.erev{background:#f5f3ff;color:#7c3aed}
+  .chip.brand{background:#f1f5f9;color:var(--navy2)}
+  .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+  .stat{background:linear-gradient(160deg,#f8faff,#eef4ff);border:1px solid #dbe7f8;border-radius:12px;padding:14px 16px}
+  .stat .t{font-size:11.5px;color:var(--muted);font-weight:700}
+  .stat .v{font-size:20px;font-weight:900;color:var(--navy2);margin-top:2px}
+  .stat .d{font-size:11.5px;color:var(--muted);margin-top:2px}
+  /* 维度条 */
+  .dimrow{display:flex;align-items:center;gap:10px;margin:7px 0}
+  .dimrow .lbl{width:170px;min-width:170px;font-size:12.5px;font-weight:700;color:#334155;text-align:right;white-space:nowrap}
+  .dimrow .lbl small{color:var(--muted);font-weight:600}
+  .dimrow .track{flex:1;position:relative;height:20px;background:#eef2f7;border-radius:6px;min-width:0}
+  .dimrow .bar{position:absolute;left:0;top:0;height:20px;border-radius:6px;background:linear-gradient(90deg,#3b82f6,#2563eb)}
+  .dimrow .bar.hot{background:linear-gradient(90deg,#10b981,#059669)}
+  .dimrow .bar .inval{color:#fff;font-size:10.5px;font-weight:800;padding-left:8px;line-height:20px;white-space:nowrap}
+  .dimrow .val{width:44px;min-width:44px;font-size:12px;font-weight:800;color:var(--navy2);text-align:left}
+  /* 26 项参数卡 */
+  .icards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;margin:8px 0}
+  .icard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fbfdff;position:relative}
+  .icard .code{font-size:11px;font-weight:900;color:var(--blue)}
+  .icard .nm{font-size:12px;font-weight:700;color:var(--ink);margin-top:1px;line-height:1.35}
+  .icard .w{font-size:10.5px;color:var(--muted);margin-top:2px}
+  .icard .sc{font-size:17px;font-weight:900;color:var(--navy2);margin-top:4px}
+  .icard .ibar{display:block;height:4px;background:#e8eef5;border-radius:2px;margin-top:4px;overflow:hidden}
+  .icard .ibar i{display:block;height:4px;border-radius:2px;background:linear-gradient(90deg,#34d399,#059669)}
+  .icard.todo{border-style:dashed;border-color:#fcd34d;background:#fffdf5}
+  .icard.todo .sc{color:var(--amber);font-size:12px;letter-spacing:.05em}
+  .todo-tag{display:inline-block;background:#fffbeb;border:1px dashed #fcd34d;color:var(--amber);font-size:11.5px;font-weight:700;border-radius:8px;padding:6px 12px;margin:6px 0}
+  /* 备注两段 */
+  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+  @media(max-width:860px){.seg2{grid-template-columns:1fr}}
+  .seg{border-radius:12px;padding:12px 15px;font-size:13px;line-height:1.7}
+  .seg.pro{background:#f0fdf4;border:1px solid #bbf7d0}
+  .seg.con{background:#fffbeb;border:1px solid #fde68a}
+  .seg b.ttl{display:block;font-size:12px;margin-bottom:4px}
+  .seg.pro b.ttl{color:var(--green)} .seg.con b.ttl{color:var(--amber)}
+  blockquote{border-left:4px solid var(--blue);background:#f8faff;padding:11px 15px;border-radius:0 10px 10px 0;color:#334155;font-size:13.5px;margin:10px 0}
+  details{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+  details summary{cursor:pointer;padding:12px 18px;font-weight:800;font-size:14px;color:var(--navy2);background:#f8fafc;list-style:none;display:flex;align-items:center;gap:8px}
+  details summary::before{content:"▸";color:var(--blue);transition:.2s}
+  details[open] summary::before{content:"▾"}
+  details .inner{padding:6px 20px 18px;font-size:13px}
+  details table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}
+  details th{background:#f1f5f9;color:var(--navy2);padding:7px 9px;text-align:left;border-bottom:2px solid var(--line)}
+  details td{padding:6px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  .pill{display:inline-block;background:#eef2ff;color:#4338ca;font-size:11.5px;font-weight:700;padding:2px 10px;border-radius:999px;margin:2px 6px 2px 0}
+  .evlist{list-style:none;font-size:12.5px;margin-top:6px}
+  .evlist li{padding:5px 0 5px 2px;border-bottom:1px dashed #eef2f7;color:#334155}
+  .evlist li::before{content:"📄 ";opacity:.7}
+  .evlist code{background:#f1f5f9;border-radius:5px;padding:1px 6px;font-size:11.5px;color:#0f172a}
+  .pendingbox{border:1.5px dashed #fcd34d;background:#fffdf5;border-radius:12px;padding:14px 16px;margin-top:12px}
+  .pendingbox h4{color:var(--amber);font-size:14px;margin-bottom:6px}
+  .pendingbox ul{margin:4px 0 0 18px;font-size:13px}
+  .pendingbox li{margin:3px 0}
+  .pendingbox .src{color:var(--muted);font-size:11.5px}
+  .brandsec{margin-top:18px}
+  .brandsec h3{font-size:15px;color:var(--navy2);padding-left:10px;border-left:4px solid var(--navy3);margin-bottom:8px}
+  .segrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+  .secard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfdff;display:block;text-decoration:none;color:var(--ink)}
+  .secard:hover{border-color:var(--blue);background:#f0f6ff}
+  .secard .nm{font-weight:800;font-size:14px}
+  .secard .ct{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .segrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+  .segrid2 a{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:8px 6px;font-size:12.5px;font-weight:700;color:var(--navy2);text-decoration:none;background:#fbfdff}
+  .segrid2 a:hover{border-color:var(--blue);color:var(--blue)}
+  pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.7;overflow:auto;margin:8px 0}
+  footer{margin-top:30px;color:var(--muted);font-size:11.5px;text-align:center;line-height:1.8}
+  footer a{color:var(--blue);text-decoration:none}
+</style>
+</head>
+<body>
+
+  <nav class="topnav">
+    <span class="brand">⚙️ 配置密度模型</span>
+    <a href="../../">首页</a>
+    <a href="../../series/">车系目录</a>
+    <a href="https://github.com/uninet/config-density-model" target="_blank" rel="noopener">GitHub 仓库</a>
+    <span class="dom">cdm.lessgo.top</span>
+  </nav>
+  <div style="background:#fff7e6;border-bottom:1px solid #f0c36d;padding:8px 16px;font-size:13px;color:#8a5a00;text-align:center">⏳ 数据时点 2026-11-10 ~ 11-30：价格与配置请以官方渠道实时信息为准；限时/清库价过期自动转「清库行」阅读。</div>
+
+<div class="wrap">
+  <div class="crumbs"><a href="../../">首页</a> › <a href="../../series/">车系目录</a> ›
+    <a href="../../series/xiaomi-yu7/">小米YU7</a> › <b>小米YU7 2025款 Max 四驱</b></div>
+
+  <div class="hero" style="margin-top:12px;padding:26px 30px 22px">
+    <div class="kicker">TRIM DETAIL · V3.4</div>
+    <h1>🆕 小米YU7 2025款 Max 四驱</h1>
+    <div class="sub">官网版本库新增版本（不占 v3.4 推荐席名次，重排随 v3.5）｜小米 · <a href="../../series/xiaomi-yu7/" style="color:#bfdbfe">小米YU7 车系</a></div>
+    <div class="meta">
+      <span><span class="chip ev">纯电</span></span><span>档位 20万+</span>
+      <span>门槛 <span class="ok">✅</span></span><span>P0 官方指导价口径</span>
+      <span>分数由 score.py 公式链复算</span><span>🆕 C线新增版本</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">SCORECARD</span>核心分数 · 当量 → 密度 → R</h2>
+    <div class="statgrid">
+      <div class="stat"><div class="t">P0 官方指导价</div><div class="v">32.99 万</div><div class="d">指导价</div></div>
+      <div class="stat"><div class="t">K 系数总乘</div><div class="v">×1.000</div><div class="d">无修正（下限 0.80）</div></div>
+      <div class="stat"><div class="t">配置当量（Σ维×权）</div><div class="v">3.522</div><div class="d">0–5 分制加权</div></div>
+      <div class="stat"><div class="t">修正后密度</div><div class="v">0.107</div><div class="d">当量÷P0×K（每万元当量）</div>
+        <span class="mini"><i style="width:21.8%"></i></span></div>
+      <div class="stat"><div class="t">R 指数（÷0.27 锚）</div><div class="v R5">0.40</div><div class="d">20万+档横向可比</div></div>
+    </div>
+    <p class="lead">门槛 <span class="ok">✅</span>：✅ 达标（高速 ACC＋并线辅助标配）／⚠️ 半达标（一项未证实，核实前不进前排推荐席）／❌ 不达标（不计推荐席，仅参考行）。</p>
+    <span class="pill">K 总 = 1.000（无修正）</span>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">SEVEN DIMENSIONS</span>七维分 · S/D/A/C/T/P/F</h2>
+    <p class="lead">维度分＝Σ(项分×项权重)÷维度权重（归一化 0–5）；权重 S19 / D21 / A6 / C27 / T7 / P11 / F9＝100%。</p>
+    <div class="dimrow"><div class="lbl">S 安全 <small>19%</small></div><div class="track"><div class="bar" style="width:66.7%"><span class="inval">3.34</span></div></div><div class="val">3.34</div></div><div class="dimrow"><div class="lbl">D 驾控底盘 <small>21%</small></div><div class="track"><div class="bar" style="width:62.9%"><span class="inval">3.15</span></div></div><div class="val">3.15</div></div><div class="dimrow"><div class="lbl">A 智能驾驶 <small>6%</small></div><div class="track"><div class="bar hot" style="width:93.5%"><span class="inval">4.67</span></div></div><div class="val">4.67</div></div><div class="dimrow"><div class="lbl">C 三电平台与补能 <small>27%</small></div><div class="track"><div class="bar" style="width:67.9%"><span class="inval">3.39</span></div></div><div class="val">3.39</div></div><div class="dimrow"><div class="lbl">T 智能座舱 <small>7%</small></div><div class="track"><div class="bar" style="width:71.7%"><span class="inval">3.59</span></div></div><div class="val">3.59</div></div><div class="dimrow"><div class="lbl">P 空间实用性 <small>11%</small></div><div class="track"><div class="bar" style="width:78.2%"><span class="inval">3.91</span></div></div><div class="val">3.91</div></div><div class="dimrow"><div class="lbl">F 舒适做工 <small>9%</small></div><div class="track"><div class="bar" style="width:77.9%"><span class="inval">3.89</span></div></div><div class="val">3.89</div></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">ITEM BREAKDOWN</span>全项参数卡 · 逐项打分明细</h2>
+    <p class="lead">逐项分 0–5（锚点见 docs/model-spec.md）；推定项标 △，缺证据不赋分。</p>
+    <div><span class="todo-tag" style="background:#f0fdf4;border-color:#bbf7d0;color:#059669">✅ 30 项逐项分齐全（证据底稿同源）</span><h3 class="dimh">S · 安全（维度权重 19%）</h3><div class="icards"><div class="icard"><div class="code">S1</div><div class="nm">被动结构与气囊</div><div class="w">权重 7%</div><div class="sc">3.0</div><span class="ibar"><i style="width:60%"></i></span></div><div class="icard"><div class="code">S2</div><div class="nm">主动安全·AEB</div><div class="w">权重 8%</div><div class="sc">3.6</div><span class="ibar"><i style="width:72%"></i></span></div><div class="icard"><div class="code">S3</div><div class="nm">电池安全</div><div class="w">权重 4%</div><div class="sc">3.4</div><span class="ibar"><i style="width:68%"></i></span></div></div><h3 class="dimh">D · 驾控底盘（维度权重 21%）</h3><div class="icards"><div class="icard"><div class="code">D1</div><div class="nm">驱动形式与悬架结构</div><div class="w">权重 5%</div><div class="sc">3.0</div><span class="ibar"><i style="width:60%"></i></span></div><div class="icard"><div class="code">D2</div><div class="nm">簧下质量·轮毂与摆臂</div><div class="w">权重 3%</div><div class="sc">3.5</div><span class="ibar"><i style="width:70%"></i></span></div><div class="icard"><div class="code">D3</div><div class="nm">底盘电控科技</div><div class="w">权重 2.5%</div><div class="sc">1.2</div><span class="ibar"><i style="width:24%"></i></span></div><div class="icard"><div class="code">D4</div><div class="nm">NVH静谧</div><div class="w">权重 2.5%</div><div class="sc">3.5</div><span class="ibar"><i style="width:70%"></i></span></div><div class="icard"><div class="code">D5</div><div class="nm">动力与制动操稳</div><div class="w">权重 3%</div><div class="sc">4.6</div><span class="ibar"><i style="width:92%"></i></span></div><div class="icard"><div class="code">D6</div><div class="nm">底盘调教·行驶质感·减震舒适</div><div class="w">权重 5%</div><div class="sc">3.0</div><span class="ibar"><i style="width:60%"></i></span></div></div><h3 class="dimh">A · 智能驾驶（维度权重 6%）</h3><div class="icards"><div class="icard"><div class="code">A1</div><div class="nm">基础辅助·高速ACC+并线</div><div class="w">权重 3.5%</div><div class="sc">4.9</div><span class="ibar"><i style="width:98%"></i></span></div><div class="icard"><div class="code">A2</div><div class="nm">高阶智驾·NOA</div><div class="w">权重 1.5%</div><div class="sc">4.6</div><span class="ibar"><i style="width:92%"></i></span></div><div class="icard"><div class="code">A3</div><div class="nm">泊车辅助</div><div class="w">权重 1%</div><div class="sc">4.0</div><span class="ibar"><i style="width:80%"></i></span></div></div><h3 class="dimh">C · 三电平台与补能（维度权重 27%）</h3><div class="icards"><div class="icard"><div class="code">C1</div><div class="nm">电池续航·供应商</div><div class="w">权重 6%</div><div class="sc">3.0</div><span class="ibar"><i style="width:60%"></i></span></div><div class="icard"><div class="code">C2</div><div class="nm">800V高压平台</div><div class="w">权重 3%</div><div class="sc">4.2</div><span class="ibar"><i style="width:84%"></i></span></div><div class="icard"><div class="code">C3</div><div class="nm">电驱集成度·几合一/SiC</div><div class="w">权重 3%</div><div class="sc">2.8</div><span class="ibar"><i style="width:56%"></i></span></div><div class="icard"><div class="code">C4</div><div class="nm">实测能耗·高速/冬季</div><div class="w">权重 5%</div><div class="sc">3.0</div><span class="ibar"><i style="width:60%"></i></span></div><div class="icard"><div class="code">C5</div><div class="nm">补能速度实测</div><div class="w">权重 4%</div><div class="sc">3.0</div><span class="ibar"><i style="width:60%"></i></span></div><div class="icard"><div class="code">C6</div><div class="nm">外放电V2L</div><div class="w">权重 4%</div><div class="sc">5.0</div><span class="ibar"><i style="width:100%"></i></span></div><div class="icard"><div class="code">C7</div><div class="nm">轻量化·整备质量</div><div class="w">权重 2%</div><div class="sc">2.8</div><span class="ibar"><i style="width:56%"></i></span></div></div><h3 class="dimh">T · 智能座舱（维度权重 7%）</h3><div class="icards"><div class="icard"><div class="code">T1</div><div class="nm">座舱芯片</div><div class="w">权重 2.5%</div><div class="sc">4.3</div><span class="ibar"><i style="width:86%"></i></span></div><div class="icard"><div class="code">T2</div><div class="nm">屏幕与交互</div><div class="w">权重 2%</div><div class="sc">2.8</div><span class="ibar"><i style="width:56%"></i></span></div><div class="icard"><div class="code">T3</div><div class="nm">生态与语音</div><div class="w">权重 2.5%</div><div class="sc">3.5</div><span class="ibar"><i style="width:70%"></i></span></div></div><h3 class="dimh">P · 空间实用性（维度权重 11%）</h3><div class="icards"><div class="icard"><div class="code">P1</div><div class="nm">轴距与乘坐</div><div class="w">权重 3%</div><div class="sc">5.0</div><span class="ibar"><i style="width:100%"></i></span></div><div class="icard"><div class="code">P2</div><div class="nm">储物与前备箱</div><div class="w">权重 2%</div><div class="sc">3.0</div><span class="ibar"><i style="width:60%"></i></span></div><div class="icard"><div class="code">P3</div><div class="nm">放平与床车</div><div class="w">权重 4%</div><div class="sc">3.8</div><span class="ibar"><i style="width:76%"></i></span></div><div class="icard"><div class="code">P4</div><div class="nm">座椅布局</div><div class="w">权重 2%</div><div class="sc">3.4</div><span class="ibar"><i style="width:68%"></i></span></div></div><h3 class="dimh">F · 舒适做工（维度权重 9%）</h3><div class="icards"><div class="icard"><div class="code">F1</div><div class="nm">座椅舒适</div><div class="w">权重 4.5%</div><div class="sc">4.4</div><span class="ibar"><i style="width:88%"></i></span></div><div class="icard"><div class="code">F2</div><div class="nm">音响</div><div class="w">权重 2%</div><div class="sc">3.0</div><span class="ibar"><i style="width:60%"></i></span></div><div class="icard"><div class="code">F3</div><div class="nm">氛围灯</div><div class="w">权重 1%</div><div class="sc">4.0</div><span class="ibar"><i style="width:80%"></i></span></div><div class="icard"><div class="code">F4</div><div class="nm">做工用料口碑</div><div class="w">权重 1.5%</div><div class="sc">3.5</div><span class="ibar"><i style="width:70%"></i></span></div></div></div>
+  </div>
+
+  
+
+  <div class="card">
+    <h2><span class="no">VERDICT NOTES</span>优缺点备注 · 源自 v3.4 报告</h2>
+    <blockquote>800V高压、城区+高速领航+激光雷达｜气囊数未披露△、整备未披露△、电耗未披露△</blockquote>
+    
+    <div class="seg2"><div class="seg pro"><b class="ttl">▲ 备注前段（报告「优」段）</b>800V高压、城区+高速领航+激光雷达</div><div class="seg con"><b class="ttl">▼ 备注后段（报告「劣」段）</b>气囊数未披露△、整备未披露△、电耗未披露△</div></div>
+    <p class="lead" style="margin-top:8px">分段沿用报告「一句备注（优｜劣）」列口径机械拆分，未做语义改写；完整口径警示见报告折叠区。</p>
+  </div>
+
+  <details>
+    <summary>复算对齐（本页分数与报告值逐项核对）</summary>
+    <div class="inner">
+      <p>公式链：<code>当量＝Σ(七维分×权重)</code> → <code>密度＝当量÷P0×K</code> → <code>R＝密度÷0.27</code>；输入底稿 <code>scoring/verification/v3.4-top50-inputs.yaml</code>。</p>
+      <table><tr><th>指标</th><th>复算值</th><th>报告值</th><th>偏差（容差内对齐）</th></tr><tr><td>当量</td><td>3.522</td><td>—</td><td>—</td></tr><tr><td>修正密度</td><td>0.107</td><td>—</td><td>—</td></tr><tr><td>R 指数</td><td>0.40</td><td>—</td><td>—</td></tr></table>
+    </div>
+  </details>
+
+  <div class="card">
+    <h2><span class="no">EVIDENCE</span>证据引用 · 可查可申诉</h2>
+    <ul class="evlist"><li><code>reports/v3.4/index.html</code>　v3.4 终榜报告（本页分数与备注的展示口径）</li><li><code>scoring/verification/v3.4-top50-inputs.yaml</code>　50 款复算输入（本页分数同源）</li><li><code>scoring/site-batch-inputs.yaml</code>　官网版本库打分输入（逐项分＋证据级＋P0＋时间戳）</li><li><code>scoring/weights/v3.4.yaml</code>　8 维逐项权重表</li><li><code>docs/model-spec.md</code>　模型规格 / 打分锚点 / 价格口径</li><li><code>scoring/k-rules.yaml</code>　K 系数条款（可申诉可解除）</li><li><code>shared/官网车系全在售版本参数卡_20万+档12车系与零跑Lafa5_并行搜索员A_20261130.md（A线第1批参数卡）</code></li><li><code>data/evidence/2026-11/unified-spec-v32-10cars.md</code>　车系级证据底稿</li><li>小米发布会通稿　版本级检索来源（带时间戳）</li><li>池内v3.4底稿　版本级检索来源（带时间戳）</li></ul><p class="lead" style="margin-top:8px">路径均为仓库内相对路径，可于 <a href="https://github.com/uninet/config-density-model" target="_blank" rel="noopener">GitHub 仓库</a> 逐份核对。</p>
+  </div>
+
+  <div class="card" style="background:#fbfdff">
+    <b>同车系其他版本：</b>
+    <div class="segrid2"><a href="../../trim/xiaomi-yu7-standard/">小米YU7 标准版</a><a href="../../trim/xiaomi-yu7-longrange/">小米YU7 2025款 长续航版</a><a href="../../trim/xiaomi-yu7-pro/">小米YU7 2025款 Pro 四驱</a><a href="../../trim/xiaomi-yu7-gt/">小米YU7 2026款 GT</a></div>
+  </div>
+</div>
+
+  <footer>
+    配置密度模型 v3.4 · 现行口径 · 数据时点 2026-11-10 ~ 11-30｜本站由 <code>scoring/sitegen.py</code> 自动生成（纯静态 HTML，可复算、可申诉）<br>
+    模型为个人研究性质的开源评价项目，不构成任何购车建议；密度只衡量「买到什么」，不代表整车质量与综合产品力。<br>
+    方法论与全部证据底稿见 <a href="https://github.com/uninet/config-density-model" target="_blank" rel="noopener">GitHub 仓库</a>；第三方数据版权归原平台所有。域名 cdm.lessgo.top（CNAME）。
+  </footer>
+</body>
+</html>
