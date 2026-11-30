@@ -161,6 +161,11 @@ LINE_A_SERIES = ["lafa5", "zeekr-007", "titan7", "gwm-h10", "n70", "xiaomi-su7",
                  "datangev", "lixiang-i6", "lixiang-l6", "model-3", "n90", "model-y"]
 LINE_B_FILE = "shared/15-20万档6车系全在售版本统一口径参数卡_并行搜索员B_20261130.md（B线第2批参数卡）"
 LINE_B_SERIES = ["shenlan-l07", "shenlan-s07", "songultra", "haishi06", "p7plus", "hanev"]
+LINE_C_FILE = "shared/10-15万档全在售版本_统一口径26项参数卡要点清单_搜索员C_20261130.md（C线第3批参数卡）"
+LINE_C_SERIES = ["a05", "a10", "qinplus", "lafa5", "lingke20", "haibao06", "haishi05", "mg4",
+                 "yuanplus", "mona-l03", "shenlan-l06", "galaxy-e5", "b10", "a06", "shenlan-s05",
+                 "aion-i60", "galaxy-tt", "firefly", "q06", "songultra", "mona-m03", "id-aura",
+                 "c10", "mg07", "haitun", "xingyuan"]
 EVIDENCE_SERIES = {
     "lingke20": ["scoring/cars.example.yaml（26 项逐项分底稿）",
                  "data/evidence/2026-11/lingke20-unified-spec.md",
@@ -219,15 +224,10 @@ EVIDENCE_SERIES = {
 }
 
 # ───────────────────── 待补版本占位（三路搜索员补齐后转为正式页） ─────────────────────
-# 第1批（A线）已转正：Lafa5 2027款×5、N70 Max、N90 探索版；仍在收集中：
-PENDING_DEFAULT = [
-    {"series": "galaxy-tt", "name": "银河TT 640尊贵", "slug": "galaxy-tt-640zungui",
-     "note": "指导 15.59 万；尊贵版起才有 H5+激光雷达+城市 NOA（C线，下批灌入）",
-     "source": "data/evidence/2026-11/line-b-new-car-config-check-rwd-suspension-20261114.md"},
-    {"series": "galaxy-tt", "name": "银河TT 640旗舰", "slug": "galaxy-tt-640qijian",
-     "note": "指导 16.99 万；CCD-AI 魔毯选装项目待核（C线，下批灌入）",
-     "source": "data/evidence/2026-11/line-b-new-car-config-check-rwd-suspension-20261114.md"},
-]
+# 第1批（A线）已转正：Lafa5 2027款×5、N70 Max、N90 探索版；
+# 第3批（C线）已转正：银河TT 640尊贵、640旗舰（三线收官，默认占位清空——
+# 在售未打分版本一律经 autofill pending / site-trims-pending.yaml 登记，由 sitegen 合并生成占位页）
+PENDING_DEFAULT = []
 
 # ─────────────────────────────────── 共享样式 ───────────────────────────────────
 CSS = """
@@ -568,6 +568,8 @@ def evidence_html(series_slug: str, depth: int, ev_lines=None) -> str:
         lis.append(f"<li><code>{esc(LINE_A_FILE)}</code></li>")
     if series_slug in LINE_B_SERIES:
         lis.append(f"<li><code>{esc(LINE_B_FILE)}</code></li>")
+    if series_slug in LINE_C_SERIES:
+        lis.append(f"<li><code>{esc(LINE_C_FILE)}</code></li>")
     for p in EVIDENCE_SERIES.get(series_slug, []):
         lis.append(f"<li><code>{esc(p)}</code>　车系级证据底稿</li>")
     for p in (ev_lines or []):
@@ -858,6 +860,24 @@ def render_series_index(ctx: dict) -> str:
                          f'<div class="nm">{esc(SERIES[slug][0])}{" ⏳" if pending_n else ""}</div>'
                          f'<div class="ct">{info["n"]} 款已打分{pend}｜密度王 {f3(info["best"]["density"])} · R {f2(info["best"]["r"])}</div></a>')
         secs.append(f'<div class="brandsec"><h3>{esc(brand)}</h3><div class="segrid">{"".join(cards)}</div></div>')
+    # A00 小车参考区（C线底账：不占榜位、不评分，仅版本/价格/状态底账）
+    ref = ctx.get("reference_area") or []
+    ref_html = ""
+    if ref:
+        ref_cards = "".join(
+            f'<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fbfdff">'
+            f'<b style="color:var(--navy2);font-size:14px">{esc(r["name"])}</b>'
+            f'<span style="font-size:11.5px;color:var(--muted)">　{esc(r.get("brand", ""))}｜{esc(r.get("sales", ""))}</span>'
+            f'<ul style="margin:6px 0 4px 16px;font-size:12.5px">'
+            f'{"".join(f"<li>{esc(v)}</li>" for v in r.get("versions", []))}</ul>'
+            f'<div style="font-size:12px;color:var(--ink)">{esc(r.get("points", ""))}</div>'
+            f'<div style="font-size:11.5px;color:var(--muted);margin-top:4px">来源：{esc(r.get("source", ""))}</div></div>'
+            for r in ref)
+        ref_html = (f'<div class="card" style="border-color:#fde68a;background:#fffdf5">'
+                    f'<h2 style="border-left-color:#d97706"><span class="no" style="color:#d97706">REFERENCE · A00 小车参考区</span>'
+                    f'10万以下微型代步 · {len(ref)} 车系（版本/价格/状态底账）</h2>'
+                    f'<p class="lead">A00/A0 参考区<b>不占榜位、不评分</b>，仅登记全在售版本与价格底账（C线第3批口径，密度模型不对该档赋分比价）。</p>'
+                    f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(430px,1fr));gap:12px">{ref_cards}</div></div>')
     body = f"""
 <div class="wrap">
   <div class="crumbs"><a href="{rel(depth, '')}">首页</a> › <b>车系目录</b></div>
@@ -868,6 +888,7 @@ def render_series_index(ctx: dict) -> str:
     <div class="meta"><span>v3.4 现行口径</span><span>覆盖纯电 / 插混 / 增程</span><span>数据时点 {DATA_POINT}</span></div>
   </div>
   <div class="card">{''.join(secs)}</div>
+  {ref_html}
 </div>"""
     return page_shell("车系目录 · 配置密度模型", depth, body)
 
@@ -983,7 +1004,7 @@ def render_home(ctx: dict) -> str:
 
   <div class="card" style="border-color:#bfdbfe;background:#fbfdff">
     <h2 style="border-left-color:#10b981"><span class="no" style="color:#059669">NEW TRIMS · 官网版本库</span>分线检索新增在售版本 · {len(new_rows)} 款（点车款名进版本详情页）</h2>
-    <p class="lead">v3.4 终榜 50 款之外的全在售版本（分批灌入：第 1 批 <b>A 线</b>＝20万+档 12 车系＋零跑 Lafa5；第 2 批 <b>B 线</b>＝15-20万档 6 车系（深蓝L07/S07、宋Ultra EV、海狮06EV、小鹏P7+、汉EV）；C 线留待下批）。
+    <p class="lead">v3.4 终榜 50 款之外的全在售版本（分批灌入：第 1 批 <b>A 线</b>＝20万+档 12 车系＋零跑 Lafa5；第 2 批 <b>B 线</b>＝15-20万档 6 车系（深蓝L07/S07、宋Ultra EV、海狮06EV、小鹏P7+、汉EV）；第 3 批 <b>C 线</b>＝10-15万档 24 车系＋门槛外海豚/星愿＋A00 参考区底账——<b>三线全量收官</b>）。
       分数由锚点规则逐项落分（K=1.0、证据级与冲突项标△见各版本页），不占 v3.4 推荐席名次，全量重排随 v3.5。</p>
     <div class="tbl-wrap">
       <table class="rank">
@@ -1088,12 +1109,23 @@ def main() -> int:
     clauses = load_k_clauses(REPO / "scoring/k-rules.yaml")
     example_items = load_example_items(REPO / "scoring/cars.example.yaml")
 
-    # 待补占位登记表（无文件则用内置默认）
-    pending = PENDING_DEFAULT
+    # 待补占位登记表：注册文件 ∪ 打分输入 YAML pending（slug 去重）；
+    # slug 已进入正式版本库（cars 存在同名 trim_slug）→ 视为已转正，自动剔除，防止占位页覆盖正式页
+    pending = list(PENDING_DEFAULT)
     ppath = Path(args.pending)
     if ppath.exists():
         pdata = yaml.safe_load(ppath.read_text(encoding="utf-8")) or {}
-        pending = pdata.get("pending", PENDING_DEFAULT)
+        pending = list(pdata.get("pending") or PENDING_DEFAULT)
+    scored_slugs = {c.get("trim_slug") for c in data["cars"] if c.get("trim_slug")}
+    seen_pending = set()
+    merged = []
+    for p in list(pending) + list(data.get("pending") or []):
+        s = p.get("slug")
+        if not s or s in scored_slugs or s in seen_pending:
+            continue
+        seen_pending.add(s)
+        merged.append(p)
+    pending = merged
 
     # ① 批量多版本打分：同一车系多版本并行落分（逐款独立计算）
     trims = []
@@ -1199,9 +1231,10 @@ def main() -> int:
         (out_dir / "series" / slug / "index.html").write_text(render_series_page(ctx_s), encoding="utf-8")
         n_pages += 1
 
-    # ④ 车系目录 + 首页
+    # ④ 车系目录 + 首页（车系目录附 A00 小车参考区底账）
     idx_ctx = {"by_brand": by_brand, "series_info": series_info,
-               "pending_by_series": pending_by_series, "n_trims": len(trims)}
+               "pending_by_series": pending_by_series, "n_trims": len(trims),
+               "reference_area": data.get("reference_area") or []}
     (out_dir / "series").mkdir(parents=True, exist_ok=True)
     (out_dir / "series" / "index.html").write_text(render_series_index(idx_ctx), encoding="utf-8")
     n_pages += 1
@@ -1216,13 +1249,17 @@ def main() -> int:
     (out_dir / "README.md").write_text(render_site_readme({"trims": trims, "series_info": series_info}), encoding="utf-8")
     n_pages += 2
 
-    # ⑥ 待补登记表落盘（便于搜索员后续补数）
-    if not ppath.exists():
-        ppath.parent.mkdir(parents=True, exist_ok=True)
-        with open(ppath, "w", encoding="utf-8") as f:
-            f.write("# site 待补版本登记表：三路搜索员补齐 26 项逐项分 + 证据后，\n"
-                    "# 迁入打分输入 YAML（cars:）并重跑 python scoring/sitegen.py，占位页自动转正。\n"
-                    "pending:\n")
+    # ⑥ 待补登记表落盘（自动同步合并后清单：注册文件 ∪ 输入 pending，已转正自动剔除）
+    ppath.parent.mkdir(parents=True, exist_ok=True)
+    with open(ppath, "w", encoding="utf-8") as f:
+        f.write("# site 待补版本登记表（sitegen 自动同步：注册文件 ∪ 打分输入 pending，slug 去重，"
+                "已转正条目自动剔除，请勿手改已转正行）\n"
+                "# 三路搜索员补齐 26 项逐项分 + 证据后，迁入打分输入 YAML（cars:）并重跑 "
+                "python scoring/sitegen.py，占位页自动转正。\n")
+        if not pending:
+            f.write("pending: []\n")
+        else:
+            f.write("pending:\n")
             for p in pending:
                 f.write(f"  - series: {p['series']}\n    name: {p['name']}\n    slug: {p['slug']}\n"
                         f"    note: {p['note']}\n    source: {p['source']}\n")

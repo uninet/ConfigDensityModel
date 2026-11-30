@@ -18,7 +18,7 @@
 
 用法：python scoring/autofill.py --line A     # 第1批：仅A线（20万+档12车系+Lafa5）并合并 v3.4 池内 50 款
       python scoring/autofill.py --line B     # 第2批：追加B线（15-20万档6车系），A线事实库与515Max修正始终生效
-      python scoring/autofill.py --line ALL   # 三线全量（C 线数据到位后启用）
+      python scoring/autofill.py --line ALL   # 第3批：三线全量收官（追加C线10-15万档32车系+A00参考区底账+池内标注）
 """
 import argparse
 import copy
@@ -408,7 +408,7 @@ def compute_dims(items, weights):
 def main() -> int:
     ap = argparse.ArgumentParser(description="官网全量落分引擎（分线灌入）")
     ap.add_argument("--line", default="A", choices=["A", "B", "ALL"],
-                    help="A=仅A线（第1批）；B=追加B线（第2批）；ALL=三线全量（C 线到位后启用）")
+                    help="A=仅A线（第1批）；B=追加B线（第2批）；ALL=三线全量收官（第3批，追加C线）")
     args = ap.parse_args()
     line = args.line
 
@@ -522,18 +522,39 @@ def main() -> int:
             car["expected"] = {}
             car["display"] = "Lafa5 515Max（2026款清库尾销）"
             car["note"] = ("400V平台（口径修正）+快充30min｜清库10.68万售罄即止、池内P0=9.78为515Plus起售价误记——"
-                           "按A线证据修正为11.58万指导/10.68万清库，C2/C5已按400V重落分，v3.4原榜密度0.333待v3.5重排")
+                           "按A线证据并经C线勘误交叉确证（两线一致）修正为11.58万指导/10.68万清库，C2/C5已按400V重落分，v3.4原榜密度0.333待v3.5重排")
         else:
             car.setdefault("rank", None)
+
+    # 第3批·C线池内标注（site_facts_c2.POOL_ANNOTATIONS 注册表按 rank 定位注入；已有 ann 的行不覆盖、行序与报告值不动）
+    if line == "ALL":
+        pa = FC2.POOL_ANNOTATIONS
+        rank_of = {v["rank"]: slug for slug, v in pa.items() if v.get("rank")}
+        n_pa = 0
+        for i, c in enumerate(pool_keep):
+            slug = rank_of.get(c.get("rank"))
+            if slug and c.get("rank") != 4 and not c.get("ann"):
+                d = pa[slug]
+                c = dict(c)
+                c["ann"] = d["ann"]
+                if d.get("trim_note") and not c.get("trim_note"):
+                    c["trim_note"] = d["trim_note"]
+                pool_keep[i] = c
+                n_pa += 1
+        print(f"✔ 池内 {n_pa} 行挂 C 线标注（TT640尊享无ACC冲突⚠️/海豹06EV三口径△/元PLUS540领先/L03 550Plus/L06 560Max/S05 520智行/i60 520宁德激光/E5 550激光；rank30/32/34/37 沿用B线标注、rank4 沿用A线修正行）")
+
     cars = pool_keep + line_cars
 
     if line == "ALL":
         pendings += list(FC2.PENDING_SITE)
         out = dict(
-            model_version="v3.4-site",
-            source="三线参数卡（shared/ 2026-11-28~30）→ site_facts*.py → autofill.py 锚点规则落分",
+            model_version="v3.4-site-batch3",
+            source="第3批·追加C线《10-15万档全在售版本_统一口径26项参数卡要点清单_搜索员C_20261130.md》"
+                   "→ site_facts_c1/c2.py → autofill.py --line ALL 锚点规则落分；三线全量收官，基座=v3.4池内50款"
+                   "（515Max按A/C线交叉确证口径修正、S07 600智行按15.59修正、TT640尊享无ACC⚠️/海豹06EV三口径△/元PLUS540领先/"
+                   "宋Ultra EV 605领先BSD/P7+停产/汉EV切换/L03 550Plus/L06 560Max/S05 520智行/i60 520宁德激光/E5 550激光挂池内标注）",
             weights="scoring/weights/v3.4.yaml", anchor=0.27, data_point=DATA_POINT,
-            k_note="新增版本 K=1.0（无历史档案）；池内 K 口径不变",
+            k_note="新增版本 K=1.0（无历史档案）；池内 K 口径不变；三线全量收官（A/B/C），重排随 v3.5",
             cars=cars, pending=pendings,
             reference_area=FC2.REFERENCE_AREA,
             pool_annotations=FC2.POOL_ANNOTATIONS,

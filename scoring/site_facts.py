@@ -32,6 +32,9 @@ ADAS = {
     "acc_nobsp": dict(acc=1, bsd=None, aeb=1, noa="none", lidar=0, ev="B", note="并线未标注△"),
     # 基础L2 + 并线△ + 城区NOA激光版（27/28感知）
     "laser_city": dict(acc=1, bsd=1, aeb=1, noa="city", lidar=1, ev="B", note="激光+城区NOA，并线推定△"),
+    # 激光+8650端到端但城区领航待OTA（Lafa5 2026款 Max/Ultra：高速NAP+通勤CNAP+记忆泊车现货）
+    "laser_city_ota": dict(acc=1, bsd=None, aeb=1, noa="hwy", lidar=1, ev="B",
+                           note="激光+8650，高速NAP+记忆泊车现货、城区领航待OTA△，并线未标注△"),
     # 视觉版高速领航+盲区监测齐（深蓝天枢/华为ADS SE）
     "vision_hwy": dict(acc=1, bsd=1, aeb=1, noa="hwy", lidar=0, ev="A", note="高速领航+并线✅"),
     # 全系AEB+BSD齐，Plus档=LCC+泊车

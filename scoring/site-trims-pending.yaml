@@ -1,14 +1,68 @@
-# site 待补版本登记表：三路搜索员补齐逐项分 + 证据后，
-# 迁入打分输入 YAML（scoring/site-batch-inputs.yaml cars:）并重跑 python scoring/sitegen.py，占位页自动转正。
-# 第1批（A线 2026-11-30）已转正：Lafa5 2027款×5（560Pro/560Max/640Pro/640Max/630Ultra）、N70 Max、N90 探索版。
+# site 待补版本登记表（sitegen 自动同步：注册文件 ∪ 打分输入 pending，slug 去重，已转正条目自动剔除，请勿手改已转正行）
+# 三路搜索员补齐 26 项逐项分 + 证据后，迁入打分输入 YAML（cars:）并重跑 python scoring/sitegen.py，占位页自动转正。
 pending:
-  - series: galaxy-tt
-    name: 银河TT 640尊贵
-    slug: galaxy-tt-640zungui
-    note: 指导 15.59 万；尊贵版起才有 H5+激光雷达+城市 NOA（C线，下批灌入）
-    source: data/evidence/2026-11/line-b-new-car-config-check-rwd-suspension-20261114.md
-  - series: galaxy-tt
-    name: 银河TT 640旗舰
-    slug: galaxy-tt-640qijian
-    note: 指导 16.99 万；CCD-AI 魔毯选装项目待核（C线，下批灌入）
-    source: data/evidence/2026-11/line-b-new-car-config-check-rwd-suspension-20261114.md
+  - series: xingyuan
+    name: 星愿 310向往
+    slug: xingyuan-310xiangwang
+    note: 区间6.48-9.48内逐款待官网配置表回填（限时6.18-9.18）
+    source: C线参数卡（逐款价格未列示）
+  - series: xingyuan
+    name: 星愿 310乘风
+    slug: xingyuan-310chengfeng
+    note: 逐款价格待回填
+    source: C线参数卡（逐款价格未列示）
+  - series: xingyuan
+    name: 星愿 410向往
+    slug: xingyuan-410xiangwang
+    note: 逐款价格待回填
+    source: C线参数卡（逐款价格未列示）
+  - series: xingyuan
+    name: 星愿 480探索
+    slug: xingyuan-480tansuo
+    note: 逐款价格待回填
+    source: C线参数卡（逐款价格未列示）
+  - series: xingyuan
+    name: 星愿 480探索+
+    slug: xingyuan-480tansuojia
+    note: 逐款价格待回填
+    source: C线参数卡（逐款价格未列示）
+  - series: shenlan-l06
+    name: 深蓝L06 670Max
+    slug: shenlan-l06-670max
+    note: 2027款6款之一，指导价待深蓝官网逐款回填（车系区间11.79-14.99万）
+    source: C线《10-15万档全在售版本》13节
+  - series: shenlan-l06
+    name: 深蓝L06 560Ultra激光
+    slug: shenlan-l06-560ultra-laser
+    note: 逐款价格待回填
+    source: C线13节
+  - series: shenlan-l06
+    name: 深蓝L06 670Ultra激光
+    slug: shenlan-l06-670ultra-laser2
+    note: 逐款价格待回填
+    source: C线13节
+  - series: shenlan-l06
+    name: 深蓝L06 560Ultra+激光
+    slug: shenlan-l06-560ultrajia-laser
+    note: 逐款价格待回填
+    source: C线13节
+  - series: yuanplus
+    name: 元PLUS 2025款智驾版清库5款
+    slug: yuanplus-2025-zhijia-clearance
+    note: 430/510/630系 11.58-14.58万（-0.6万），版本未逐款列示，待回填
+    source: C线11节
+  - series: mg4
+    name: MG4 2026款清库批次
+    slug: mg4-2026-clearance-batch
+    note: 『另有原2026款清库批次同价或更大优惠』版本未逐款列示，待回填
+    source: C线9节
+  - series: shenlan-s05
+    name: 深蓝S05 2026款 纯电520畅享
+    slug: shenlan-s05-520changxiang
+    note: 17.99万部分门店在售（不入10-15万档），在售范围待核
+    source: C线17节
+  - series: galaxy-e5
+    name: 银河E5 2026款（多代同堂）
+    slug: galaxy-e5-2026-clearance
+    note: 2026款10.98-14.58万同堂在售，版本未逐款列示（详见底稿11-18），待逐款回填
+    source: C线14节
