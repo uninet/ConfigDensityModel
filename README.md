@@ -1,13 +1,23 @@
 # 配置密度模型（Config Density Model）
 
 > 用一把「每万元买到多少配置当量」的尺子，横评在售车型。
-> 现行版本 **v3.4** ｜ 覆盖：懂车帝热销榜 TOP50 扩池 50 款（纯电 + 插混增程）｜ 数据时点：2026-11
+> 现行版本 **v3.4.1** ｜ 数据规模：**全在售版本建档——45 车系 / 263 款车型详情页** ｜ 数据时点：2026-11
 
 [![Model Version](https://img.shields.io/badge/model-v3.4-blue)](reports/v3.4/)
 [![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY--SA-green)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 
 ---
+
+## 官方在线版
+
+**密度选车 DensityPick** — 🔗 [https://cdm.lessgo.top/](https://cdm.lessgo.top/)
+一句话介绍：把 45 个在售车系、263 款车型的「每万元配置当量」算给你看——车系页看全版本横比，车型页看 26 项参数卡与证据底稿。
+
+站点为两级结构（纯静态、零构建依赖）：
+
+- **车系页** `/series/<车系>/`：车系概览 + 该系全部在售版本分数横比（示例：[/series/lafa5/](https://cdm.lessgo.top/series/lafa5/)）；
+- **车型页** `/trim/<版本>/`：七维分 + 当量/密度/R 指数 + 26 项参数卡 + 证据引用（示例：[/trim/lafa5-630ultra/](https://cdm.lessgo.top/trim/lafa5-630ultra/)）。
 
 ## 这是什么
 
@@ -70,7 +80,7 @@
 ```
 docs/     方法论：模型规格 / 打分规则 / K系数 / 硬门槛 / 价格口径 / R指数 / 实操指南
 scoring/  计算工具：打分脚本（支持 --json 导出）+ 批量多版本落分 + 官网生成器 + 待补登记表
-site/     官网：纯静态 HTML（首页总榜 → 车系详情 → 车型详情 26 项参数卡），CNAME=cdm.lessgo.top
+site/     官网：纯静态 HTML，全在售版本建档（45 车系页 + 263 款车型详情页，26 项参数卡），CNAME=cdm.lessgo.top
 data/     证据：权重依据调研 / 销量榜底稿 / 车型统一口径证据 / 证据截图
 reports/  成品：v3.4 终榜报告（HTML）
 archive/  历史：v1.x-v3.3 各版本报告 + 12 份专题案例（口径已冻结，仅供沿革）

@@ -6,6 +6,14 @@
 
 ## [Unreleased]
 
+## [v3.4.1] - 2026-11-30
+
+### 官网条目（口径零变化）
+- 官网正式定名「**密度选车 DensityPick**」，上线 [https://cdm.lessgo.top/](https://cdm.lessgo.top/)；
+- 数据规模达成**全在售版本建档**：45 车系详情页 / 263 款车型详情页（另有 13 款待补占位页，登记于 `scoring/site-trims-pending.yaml`）；
+- 站点两级结构：车系页 `/series/<车系>/`（示例 [/series/lafa5/](https://cdm.lessgo.top/series/lafa5/)）+ 车型页 `/trim/<版本>/`（示例 [/trim/lafa5-630ultra/](https://cdm.lessgo.top/trim/lafa5-630ultra/)）；
+- README 新增「官方在线版」区块并同步数据规模、目录导览与仓库描述。
+
 ### 站点二期 · 第1批数据灌入（A线，口径零静默改动）
 - `scoring/autofill.py --line A`：A线《官网车系全在售版本参数卡_20万+档12车系与零跑Lafa5（并行搜索员A，20261130）》→ 锚点规则逐版落分（逐项分＋证据级 A/B/△＋P0＋时间戳＋冲突 conf 标注）；输出 `site-batch-inputs.yaml`（v3.4 池内 49 款基座 ＋ A线 35 款 = 84 款）；B/C 线数据留待下批（`--line ALL` 预留）；
 - **零跑Lafa5 车系页按六版本重做**：2027款 560Pro / 560Max / 640Pro / 640Max / **630Ultra**（Groot 所述「640ultra」经三源核实实为 630Ultra，命名已修正）＋ 2026款 515Max 清库行；
