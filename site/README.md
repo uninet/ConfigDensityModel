@@ -7,7 +7,7 @@
 
 ```
 site/
-├── index.html                  首页：项目简介 + v3.4 总榜 50 款（84 款）
+├── index.html                  首页：项目简介 + v3.4 总榜 50 款（121 款）
 ├── CNAME                       GitHub Pages 自定义域名
 ├── series/index.html           车系总目录（45 车系，按品牌分组）
 ├── series/<slug>/index.html    车系详情页：车系概览 + 该系全部版本列表与分数 + 待补占位

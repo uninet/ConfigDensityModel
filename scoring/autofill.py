@@ -17,7 +17,8 @@
   - 冰箱/彩电等冗余项不计分（v3.4 冗余压缩条款）。
 
 用法：python scoring/autofill.py --line A     # 第1批：仅A线（20万+档12车系+Lafa5）并合并 v3.4 池内 50 款
-      python scoring/autofill.py --line ALL   # 三线全量（B/C 线数据到位后启用）
+      python scoring/autofill.py --line B     # 第2批：追加B线（15-20万档6车系），A线事实库与515Max修正始终生效
+      python scoring/autofill.py --line ALL   # 三线全量（C 线数据到位后启用）
 """
 import argparse
 import copy
@@ -271,6 +272,7 @@ def r_P2(f):
 def r_P3(f):
     bed = str(f.get("bed") or "")
     if not bed: return 3.0, "△", "放平口径未披露"
+    if "无纯平" in bed or "未验证" in bed: return 3.0, "△", "无纯平验证（默认中性档）"
     if any(k in bed for k in ("纯平", "大床", "平躺", "平整", "纯地板")): return 4.6, "B", bed
     if "放倒" in bed or "放平" in bed: return 3.8, "B", bed
     return 3.0, "△", "无纯平验证"
@@ -405,8 +407,8 @@ def compute_dims(items, weights):
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="官网全量落分引擎（分线灌入）")
-    ap.add_argument("--line", default="A", choices=["A", "ALL"],
-                    help="A=仅A线（第1批）；ALL=三线全量（B/C 到位后启用）")
+    ap.add_argument("--line", default="A", choices=["A", "B", "ALL"],
+                    help="A=仅A线（第1批）；B=追加B线（第2批）；ALL=三线全量（C 线到位后启用）")
     args = ap.parse_args()
     line = args.line
 
@@ -414,12 +416,15 @@ def main() -> int:
     cars, pendings = [], []
     all_series = {}
 
+    # A线事实库始终加载（含 515Max 口径修正行，池内 rank4 替换逻辑无条件生效）
     mods = [(FA, "A线")]
-    if line == "ALL":
+    if line in ("B", "ALL"):
         import site_facts_b as FB
+        mods += [(FB, "B线")]
+    if line == "ALL":
         import site_facts_c1 as FC1
         import site_facts_c2 as FC2
-        mods += [(FB, "B线"), (FC1, "C线"), (FC2, "C线")]
+        mods += [(FC1, "C线"), (FC2, "C线")]
     for mod, tag in mods:
         for k, v in mod.SERIES.items():
             v = dict(v)
@@ -470,12 +475,40 @@ def main() -> int:
 
     # 池内版本口径修正替换：A 线 515Max（c_only）→ 继承池内 rank4 席位，
     # P0/电压按 A 线证据修正（C2/C5 落 400V 口径），六维沿用 v3.4 冻结值，expected 清空（待 v3.5 重排）
+    # 第2批·B线池内标注（行序/报告值均不动，只挂 ann 标注）：
+    #   rank30 宋Ultra EV 605领先（BSD硬门槛待核）｜rank32 S07 600智行（P0分母按15.59修正）
+    #   rank34 P7+ 长续航Max（已停产，2026款615 Max旗舰同价接棒）｜rank37 汉EV 506尊贵（2026款705闪充尊贵同价接棒）
     frozen515 = next((c for c in pool if c.get("trim_slug") == "lafa5-515max" or c.get("rank") == 4), None)
-    pool_keep = []
+    pool_keep, pool_ann = [], 0
     for c in pool:
         if c.get("rank") == 4 and "Lafa5" in c["name"]:
             replaced_rank = 4
             continue
+        if c.get("rank") == 32 and "S07" in c["name"]:
+            c = dict(c)
+            c["p0"] = 15.59  # B线口径修正：官方指导价15.59（汽车之家/深蓝官网/58车三源一致）；14.99系上市限时权益价
+            c["ann"] = ("价格口径修正待v3.5重估：官方指导价 15.59 万（汽车之家车系页/深蓝官网/58车三源一致，2026-11-30核实）；"
+                        "v3.4 池内分母 14.99 万为上市限时权益价、行名『（指导）』误记 17.59 万（系 725智臻 AI激光版指导价）——"
+                        "本车型页分母已按 15.59 万修正，密度 0.254→0.244（K2b×0.92 口径），总榜行序与 v3.4 报告值冻结，随 v3.5 全量重排")
+            c["note"] = c["note"] + "｜⚠️ P0 分母已按官方指导价 15.59 万修正（原 14.99 限时价口径，v3.4 原榜密度 0.254 冻结待 v3.5 重估）"
+            pool_ann += 1
+        elif c.get("rank") == 30 and "宋Ultra" in c["name"]:
+            c = dict(c)
+            c["ann"] = ("硬门槛复核提示（B线）：605KM领先型智驾硬件仅 4摄像头+4超声波（基础 DiPilot），官网安全辅助栏含 BSD 但"
+                        "未见逐款标注并线辅助——v3.4 按 ✅ 处理存疑，若实车无 BSD 应转 ⚠️；建议到店核实后于 v3.5 重估（行值不动）")
+            pool_ann += 1
+        elif c.get("rank") == 34 and "P7+" in c["name"]:
+            c = dict(c)
+            c["ann"] = ("版本切换口径更新（B线）：池内『长续航Max 18.68万』为 2024/2025 款已停产（汽车之家 2026-11-01 在售列表仅剩 2026 款 4 款）——"
+                        "2026 款 615 Max旗舰版以同价 18.68 万接棒（全域 800V+5C+图灵芯片+DCC 全系升级），官网版本库已建页；"
+                        "池行报告值冻结，切换重估随 v3.5")
+            pool_ann += 1
+        elif c.get("rank") == 37 and "汉EV" in c["name"]:
+            c = dict(c)
+            c["ann"] = ("版本切换口径更新（B线）：506KM尊贵型仍在售（指导 17.98 万，终端 15.98 起清库-2 万，车主之家 2026-11-25 戳）；"
+                        "2026 款 705KM闪充尊贵型同指导价 17.98 万已上市（1000V 闪充+电耗 10.8+整备 1940kg，400V△条款对新版解除），"
+                        "官网版本库已建页——v3.5 双版并行或直接切换")
+            pool_ann += 1
         pool_keep.append(c)
     for car in line_cars:
         if car.get("trim_slug") == "lafa5-515max" and frozen515 is not None:
@@ -506,12 +539,19 @@ def main() -> int:
             pool_annotations=FC2.POOL_ANNOTATIONS,
         )
     else:
+        batch = {"A": ("v3.4-site-batch1",
+                       "第1批·仅A线《官网车系全在售版本参数卡_20万+档12车系与零跑Lafa5_并行搜索员A_20261130.md》"
+                       "→ site_facts.py → autofill.py --line A 锚点规则落分；基座=v3.4池内50款（515Max按A线口径修正）"),
+                 "B": ("v3.4-site-batch2",
+                       "第2批·追加B线《15-20万档6车系全在售版本统一口径参数卡_并行搜索员B_20261130.md》"
+                       "→ site_facts_b.py → autofill.py --line B 锚点规则落分；基座=v3.4池内50款"
+                       "（515Max按A线口径修正、S07 600智行P0按15.59修正、宋Ultra 605领先BSD/P7+停产/汉EV切换挂标注）")}[line]
         out = dict(
-            model_version="v3.4-site-batch1",
-            source=("第1批·仅A线《官网车系全在售版本参数卡_20万+档12车系与零跑Lafa5_并行搜索员A_20261130.md》"
-                    "→ site_facts.py → autofill.py --line A 锚点规则落分；基座=v3.4池内50款（515Max按A线口径修正）"),
+            model_version=batch[0],
+            source=batch[1],
             weights="scoring/weights/v3.4.yaml", anchor=0.27, data_point=DATA_POINT,
-            k_note="新增版本 K=1.0（无历史档案）；池内 K 口径不变；B/C 线数据留待下批灌入",
+            k_note="新增版本 K=1.0（无历史档案）；池内 K 口径不变；" +
+                   ("B/C 线数据留待下批灌入" if line == "A" else "C 线数据留待下批灌入"),
             cars=cars, pending=pendings,
         )
     op = REPO / "scoring/site-batch-inputs.yaml"
@@ -537,6 +577,8 @@ def main() -> int:
           {k: sample["items"][k] for k in list(sample["items"])[:6]})
     if replaced_rank is not None:
         print("✔ 池内 rank4 Lafa5 515Max 已按 A 线口径替换（P0=11.58/C2·C5按400V），原榜值挂 v3.5 重排标注")
+    if pool_ann:
+        print(f"✔ 池内 {pool_ann} 行挂 B 线口径标注（rank30 BSD待核 / rank32 P0→15.59修正 / rank34 停产切换 / rank37 新版接棒；行序与报告值不动）")
     return 0
 
 

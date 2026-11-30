@@ -41,6 +41,8 @@ ADAS = {
     "ads_se":    dict(acc=1, bsd=1, aeb=1, noa="hwy", lidar=0, ev="A", note="乾崑ADS SE高速NCA"),
     # 华为乾崑 ADS 4 Pro + 激光
     "ads_pro":   dict(acc=1, bsd=1, aeb=1, noa="city", lidar=1, ev="A", note="乾崑ADS 4 Pro+激光"),
+    # 深蓝AI激光智能辅助驾驶（27传感器：1激光+3 4D毫米波+12超声波+11摄像头，城区/高速/泊车，官方三件套实锤）
+    "ai_laser":  dict(acc=1, bsd=1, aeb=1, noa="city", lidar=1, ev="A", note="AI激光27传感器，城区/高速NOA+泊车"),
     # 天神之眼C（DiPilot100：ACC/BSD/AEB+高快领航）
     "tsc":       dict(acc=1, bsd=1, aeb=1, noa="hwy", lidar=0, ev="A", note="天神之眼C"),
     # 天神之眼B激光版（DiPilot300 城市NOA）

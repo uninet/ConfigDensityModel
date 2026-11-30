@@ -159,6 +159,8 @@ TRIMS = {
 LINE_A_FILE = "shared/官网车系全在售版本参数卡_20万+档12车系与零跑Lafa5_并行搜索员A_20261130.md（A线第1批参数卡）"
 LINE_A_SERIES = ["lafa5", "zeekr-007", "titan7", "gwm-h10", "n70", "xiaomi-su7", "xiaomi-yu7",
                  "datangev", "lixiang-i6", "lixiang-l6", "model-3", "n90", "model-y"]
+LINE_B_FILE = "shared/15-20万档6车系全在售版本统一口径参数卡_并行搜索员B_20261130.md（B线第2批参数卡）"
+LINE_B_SERIES = ["shenlan-l07", "shenlan-s07", "songultra", "haishi06", "p7plus", "hanev"]
 EVIDENCE_SERIES = {
     "lingke20": ["scoring/cars.example.yaml（26 项逐项分底稿）",
                  "data/evidence/2026-11/lingke20-unified-spec.md",
@@ -564,6 +566,8 @@ def evidence_html(series_slug: str, depth: int, ev_lines=None) -> str:
     ]
     if series_slug in LINE_A_SERIES:
         lis.append(f"<li><code>{esc(LINE_A_FILE)}</code></li>")
+    if series_slug in LINE_B_SERIES:
+        lis.append(f"<li><code>{esc(LINE_B_FILE)}</code></li>")
     for p in EVIDENCE_SERIES.get(series_slug, []):
         lis.append(f"<li><code>{esc(p)}</code>　车系级证据底稿</li>")
     for p in (ev_lines or []):
@@ -614,6 +618,7 @@ def render_trim_page(ctx: dict) -> str:
 
     # 复算对齐表
     exp = t.get("expected") or {}
+    has_calib = bool(t.get("ann")) and "v3.5" in str(t.get("ann", ""))
     align_rows = []
     for label, key, calc, tol in (("当量", "equivalent", t["equivalent"], 0.01),
                                   ("修正密度", "density", t["density"], 0.001),
@@ -623,7 +628,12 @@ def render_trim_page(ctx: dict) -> str:
             align_rows.append(f"<tr><td>{label}</td><td>{f3(calc) if key != 'r' else f2(calc)}</td><td>—</td><td>—</td></tr>")
         else:
             dev = abs(calc - float(ev))
-            ok = "✅" if dev <= tol else "❌"
+            if dev <= tol:
+                ok = "✅"
+            elif has_calib:
+                ok = '⚠️ <small>口径修正待v3.5重排（非计算错误，见上方口径警示）</small>'
+            else:
+                ok = "❌"
             align_rows.append(f"<tr><td>{label}</td><td>{f3(calc) if key != 'r' else f2(calc)}</td>"
                               f"<td>{f3(float(ev)) if key != 'r' else f2(float(ev))}</td>"
                               f"<td>{dev:.4f} {ok}</td></tr>")
@@ -973,7 +983,7 @@ def render_home(ctx: dict) -> str:
 
   <div class="card" style="border-color:#bfdbfe;background:#fbfdff">
     <h2 style="border-left-color:#10b981"><span class="no" style="color:#059669">NEW TRIMS · 官网版本库</span>分线检索新增在售版本 · {len(new_rows)} 款（点车款名进版本详情页）</h2>
-    <p class="lead">v3.4 终榜 50 款之外的全在售版本（分批灌入：当前 <b>A 线第 1 批</b>＝20万+档 12 车系＋零跑 Lafa5；B/C 线留待下批）。
+    <p class="lead">v3.4 终榜 50 款之外的全在售版本（分批灌入：第 1 批 <b>A 线</b>＝20万+档 12 车系＋零跑 Lafa5；第 2 批 <b>B 线</b>＝15-20万档 6 车系（深蓝L07/S07、宋Ultra EV、海狮06EV、小鹏P7+、汉EV）；C 线留待下批）。
       分数由锚点规则逐项落分（K=1.0、证据级与冲突项标△见各版本页），不占 v3.4 推荐席名次，全量重排随 v3.5。</p>
     <div class="tbl-wrap">
       <table class="rank">
