@@ -40,7 +40,12 @@ Issue 提交（用模板） → 维护者确认口径 → PR（附证据底稿�
 
 - [docs/scoring-rules.md](docs/scoring-rules.md)：锚点制、证据分级 A-B-C、△推定规则、缺证据不赋分；
 - PR 中的证据底稿请按 `data/evidence/README.md` 的命名规范归档；
-- 新数据必须带「数据时点 + 来源」文件头。
+- 新数据必须带「数据时点 + 来源」文件头；
+- 提 PR 请使用 [PR 模板](.github/PULL_REQUEST_TEMPLATE.md)（变更类型勾选 + 证据要求 + 自检清单），CI 将自动跑打分复算与站点链接自检。
+
+## 安全与敏感问题
+
+安全漏洞、隐私或敏感数据争议**请勿走公开 Issue / PR**，报告渠道与处理流程见 [SECURITY.md](SECURITY.md)；常规数据纠错仍走上方公开模板。
 
 ## 行为准则
 

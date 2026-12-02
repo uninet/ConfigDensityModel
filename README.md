@@ -3,7 +3,8 @@
 > 用一把「每万元买到多少配置当量」的尺子，横评在售车型。
 > 现行版本 **v3.4.1** ｜ 数据规模：**全在售版本建档——45 车系 / 263 款车型详情页** ｜ 数据时点：2026-11
 
-[![Model Version](https://img.shields.io/badge/model-v3.4-blue)](reports/v3.4/)
+[![CI](https://github.com/uninet/ConfigDensityModel/actions/workflows/ci.yml/badge.svg)](https://github.com/uninet/ConfigDensityModel/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/badge/release-v3.4.1-blue)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY--SA-green)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 
@@ -103,6 +104,17 @@ archive/  历史：v1.x-v3.3 各版本报告 + 12 份专题案例（口径已冻
 - 文中提及的所有品牌与车型名称，商标权归各自所有者所有；
 - 第三方数据版权归原平台所有，如有异议请联系仓库维护者处理。
 
+## 许可
+
+分层许可——不同目录适用不同条款：
+
+- `scoring/` 代码与脚本：**MIT**；
+- `docs/` `reports/` `archive/` 原创文档与报告：**CC BY-SA 4.0**；
+- `data/` 自有整理的证据底稿：**CC BY-NC-SA 4.0**（第三方引用不主张权利）。
+
+速查表见 [LICENSE](LICENSE) 分层说明；条款细则见 [LICENSES/](LICENSES/)（[文档许可](LICENSES/LICENSE-DOCS.md) / [数据声明](LICENSES/DATA-NOTICE.md)）。
+
 ## 参与贡献
 
-欢迎数据纠错、打分申诉、新车入池提案与口径讨论 → [CONTRIBUTING.md](CONTRIBUTING.md)
+欢迎数据纠错、打分申诉、新车入池提案与口径讨论 → [CONTRIBUTING.md](CONTRIBUTING.md)；
+安全漏洞与敏感数据问题请勿公开提 Issue → [SECURITY.md](SECURITY.md)

@@ -20,6 +20,6 @@
 ## 执行
 
 违反准则者将由维护者视情节采取警告、删帖、临时或永久禁言等措施。
-投诉请联系仓库维护者。
+投诉请联系仓库维护者（联系方式见 [SECURITY.md](SECURITY.md)）。
 
 本准则改编自 Contributor Covenant 通用版（https://www.contributor-covenant.org/，CC BY 4.0）。
