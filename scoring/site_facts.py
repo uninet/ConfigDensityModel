@@ -5,10 +5,10 @@
 来源（shared/，2026-11-28~30 检索）：
   A线《官网车系全在售版本参数卡_20万+档12车系与零跑Lafa5_并行搜索员A_20261130.md》
   B线《15-20万档6车系全在售版本统一口径参数卡_并行搜索员B_20261130.md》
-  C线《10-15万档全在售版本_统一口径26项参数卡要点清单_搜索员C_20261130.md》
+  C线《10-15万档全在售版本_统一口径30项参数卡要点清单_搜索员C_20261130.md》
 
-用途：scoring/autofill.py 读取本库，按 docs/model-spec.md v3.4 锚点规则逐版落 26 项分，
-生成 scoring/site-batch-inputs.yaml（26项逐项分+证据级+P0价格+时间戳）→ sitegen.py 消费。
+用途：scoring/autofill.py 读取本库，按 docs/model-spec.md v3.4 锚点规则逐版落 30 项分，
+生成 scoring/site-batch-inputs.yaml（30项逐项分+证据级+P0价格+时间戳）→ sitegen.py 消费。
 本文件只转录【事实】，不包含分数；分数一律由锚点规则推导，缺证据项按 △ 中性落分。
 
 字段速查：

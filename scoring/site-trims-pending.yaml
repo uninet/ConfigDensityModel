@@ -1,5 +1,5 @@
 # site 待补版本登记表（sitegen 自动同步：注册文件 ∪ 打分输入 pending，slug 去重，已转正条目自动剔除，请勿手改已转正行）
-# 三路搜索员补齐 26 项逐项分 + 证据后，迁入打分输入 YAML（cars:）并重跑 python scoring/sitegen.py，占位页自动转正。
+# 三路搜索员补齐 30 项逐项分 + 证据后，迁入打分输入 YAML（cars:）并重跑 python scoring/sitegen.py，占位页自动转正。
 pending:
   - series: xingyuan
     name: 星愿 310向往

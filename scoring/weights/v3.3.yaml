@@ -1,4 +1,4 @@
-# v3.3 权重（8 维 26 项）—— F 维重构四子项；A−1、T−1、F+2 腾挪守恒
+# v3.3 权重（7 维 30 项）—— F 维重构四子项；A−1、T−1、F+2 腾挪守恒
 model_version: v3.3
 anchor: 0.27
 dimension_weights: {S: 19, D: 21, A: 6, C: 27, T: 7, P: 11, F: 9}

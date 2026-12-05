@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-官网全量落分引擎（autofill）—— 三线参数卡事实 → 26 项逐项分（v3.4 锚点规则）
+官网全量落分引擎（autofill）—— 三线参数卡事实 → 30 项逐项分（7 维 30 项，v3.4 锚点规则）
 ====================================================================
 流程：scoring/site_facts*.py（事实库，仅事实不含分数）
   → 本脚本按 docs/model-spec.md §3 锚点规则逐项落分（每项带证据级 A/B/△）
-  → 生成 scoring/site-batch-inputs.yaml（26项逐项分+证据级+P0价格+时间戳+优缺点备注）
+  → 生成 scoring/site-batch-inputs.yaml（30项逐项分+证据级+P0价格+时间戳+优缺点备注）
   → scoring/sitegen.py 消费生成全站页面。
 
 落分纪律（与 docs/guides/evidence-grading.md 一致）：
   - 官方/多源一致（A）才给高档位；单源/推定标 △ 只取保守档；
   - 缺证据不臆造：气囊/整备/电耗等未披露项按中性档落分并标 △；
-  - 电池供应商四档口径（scoring-rules §7）：一线自研不罚不奖，混供 ×0.85 折价；
+    「未披露（3.0△）」与「确认无配置（按锚点低档）」自 v3.5-P0 起区分（scoring-rules §3.1）；
+  - 电池供应商四档口径（scoring-rules §7）：一线自研不罚不奖，混供 ×0.85 乘法折价（引擎已对齐乘法）；
   - 1000V/900V 按 800V 满分口径（v3.4 条款）；
   - 无第三方冬测 → C4=3.0△（不算产品缺陷）；
   - 冰箱/彩电等冗余项不计分（v3.4 冗余压缩条款）。
@@ -49,18 +50,29 @@ LINE_TAG = {"site_facts": "A线", "site_facts_b": "B线", "site_facts_c1": "C线
 DATA_POINT = "2026-11-28 ~ 11-30"
 
 
-# ───────────────────────────── 26 项锚点规则 ─────────────────────────────
+# ───────────────────────────── 30 项锚点规则（v3.5-P0 对齐版） ─────────────────────────────
+# 2026-12-05 v3.5 第1批·P0 合规修复：12 处文档↔引擎锚点漂移全部对齐（审查报告 §四总表）；
+# C3 阶梯补洞（三合一/10合1/12-15合1/超集降档）；「未披露（3.0△）vs 确认无配置（低档）」
+# 区分条款落地（scoring-rules §3.1）：字段显式缺省=确认无（A 级官方配置表全量核对），
+# 结构性未采集（susp/adas 主体缺失）=未披露 3.0△。
 def r_S1(f):
     b = f["bags"]
     if b is None: return 3.0, "△", "气囊数未披露"
     base = 4.8 if b >= 12 else 4.6 if b >= 9 else 4.2 if b >= 7 else 4.0 if b >= 6 else 3.2
     body = 0.2 if ("高强钢" in str(f.get("body_note", "")) or b and b >= 9) else 0.0
-    return min(5.0, base + body), ("A" if b else "△"), f"{b}气囊"
+    sc = min(5.0, base + body)
+    # 漂移#1 对齐：中保研/C-IASI 字段入模，G+全优+9气囊 5.0 可达（宪法锚 S1）
+    ci = str(f.get("ciasi") or "")
+    if b >= 9 and ("G+" in ci or "全优" in ci): sc = 5.0
+    return sc, ("A" if b else "△"), (f"{b}气囊" + (f"·中保研{ci}" if ci else ""))
 
 
 def r_S2(f):
     p = f.get("adas_profile") or {}
-    if not p.get("aeb"): return 1.5, p.get("ev", "A"), "无AEB口径"
+    if not p: return 2.8, "△", "AEB 口径未披露（智驾档案缺位，按未披露条款 3.0△ 口径取 2.8）"
+    if not p.get("aeb"):
+        if p.get("aeb") is None and "aeb" in p: return 2.8, "△", "AEB 待确认（漂移#2 对齐：补待确认=2.8 档）"
+        return 1.5, p.get("ev", "A"), "无AEB（确认无，低档）"
     note = str(p.get("note", "")) + str(f.get("adas_note", ""))
     return (4.0 if ("AES" in note or "130" in note or "全速" in note) else 3.6), p.get("ev", "B"), "宣传口径折价（无第三方实测）"
 
@@ -94,6 +106,8 @@ def r_D1(f):
 def r_D2(f):
     w = str(f.get("wheel") or "")
     s = str(f.get("susp") or "")
+    # 漂移#3 对齐：补组合键「全铝摆臂+五连杆/双叉臂=5.0」（宪法锚 D2 全铝摆臂+五连杆=5.0）
+    if "全铝" in s and ("五连杆" in s or "双叉臂" in s): return 5.0, "A", (w or "全铝摆臂+五连杆（组合键）")
     if not w and "全铝" not in s: return 2.8, "△", "轮毂/摆臂材质未披露"
     sc = 4.5 if "锻造" in w else 4.2 if ("全铝" in s) else 3.5 if ("铝" in w) else 3.0 if ("16" in w or "17" in w) else 1.8 if "钢" in w else 3.3
     return sc, ("B" if "未明示" in w or not w else "A"), w or "材质未明示△"
@@ -101,7 +115,11 @@ def r_D2(f):
 
 def r_D3(f):
     d = str(f.get("damp") or "")
-    if not d: return 1.2, "A", "无电控悬架口径"
+    if not d:
+        # 缺证据区分条款（scoring-rules §3.1）：悬架结构本身也未采集=未披露 3.0△；
+        # A 级官方配置表已全量核对（susp 有值）而无电控悬架口径=确认无，低档 1.2。
+        if f.get("susp") is None: return 3.0, "△", "电控悬架未披露（悬架结构亦未采集，非确认无）"
+        return 1.2, "A", "官方配置表无电控悬架口径（确认无）"
     if any(k in d for k in ("CCD", "云辇-A", "mCDC", "空气悬架+CDC")): return 4.3, "A", d
     if any(k in d for k in ("云辇-C", "CDC", "DCC", "EDC", "磁流变", "魔毯")): return 4.0, "A", d
     if "FSD" in d or "FSO" in d or "液压阻尼" in d or "自适应阻尼" in d: return 3.4 if "FSD" in d else 3.0, "A", d
@@ -121,7 +139,11 @@ def r_D5(f):
     sc = 2.4
     for cap, v in table:
         if z <= cap: sc = v; break
-    return sc, "A", f"零百{z}s"
+    # 漂移#4 对齐：引擎补麋鹿/操控字段（宪法锚 D5「6.2s+麋鹿80+=4.4-4.5」可达；
+    # elk 字段=官方麋鹿成绩 km/h，回溯底稿后生效）
+    elk = f.get("elk")
+    if elk is not None and elk >= 80 and z <= 6.5: sc = max(sc, 4.4)
+    return sc, "A", (f"零百{z}s" + (f"+麋鹿{elk:g}" if elk is not None else ""))
 
 
 def r_D6(f):
@@ -136,17 +158,23 @@ def r_A(f):
     acc, bsd, noa, ev = p.get("acc"), p.get("bsd"), p.get("noa"), p.get("ev", "B")
     # A1 基础辅助·高速ACC+并线
     if acc == 0: a1 = (1.5, ev, "无ACC")
-    elif acc and bsd == 1: a1 = (4.9 if ev == "A" else 4.4, ev, "ACC+并线+AEB 三件套齐")
+    elif acc and bsd == 1: a1 = ((5.0 if ev == "A" else 4.4), ev, "ACC+并线+AEB 三件套齐")  # 漂移#7 对齐：A 级三件套齐配补至 5.0（宪法锚）
     elif acc: a1 = (3.5, "△", "ACC✅并线待核")
     else: a1 = (2.5, "△", "辅助配置未标注")
-    # A2 高阶智驾·NOA
-    a2 = (4.6, ev, "城区+高速NOA现货") if noa == "city" else ((3.4, ev, "高速NOA") if noa == "hwy" else (1.8, ev, "无NOA"))
-    # A3 泊车辅助
+    # A2 高阶智驾·NOA（漂移#8 对齐：补期货 OTA=2.8 档，宪法锚「期货=2.8（K1a 联动）」；
+    # adas 档位整体缺位=未披露 3.0△，档案在而 noa=none=确认无 1.8）
+    if not p: a2 = (3.0, "△", "NOA 口径未披露（智驾档案缺位）")
+    elif noa == "future": a2 = (2.8, "B", "NOA 期货 OTA（K1a 联动）")
+    elif noa == "city": a2 = (4.6, ev, "城区+高速NOA现货")
+    elif noa == "hwy": a2 = (3.4, ev, "高速NOA")
+    else: a2 = (1.8, ev, "无NOA（确认无）")
+    # A3 泊车辅助（未披露/确认无区分同 A2）
     note = str(p.get("note", "")) + str(f.get("adas_note", ""))
     if noa == "city": a3 = (4.0, ev, "记忆泊车/遥控泊车档" if "记忆泊车" in note else "自动泊车档")
     elif noa == "hwy": a3 = (3.4, ev, "自动泊车")
+    elif not p: a3 = (3.0, "△", "泊车口径未披露（智驾档案缺位）")
     elif acc: a3 = (3.0, "△", "泊车口径未标注")
-    else: a3 = (1.8, ev, "无泊车辅助")
+    else: a3 = (1.8, ev, "无泊车辅助（确认无）")
     return a1, a2, a3
 
 
@@ -164,7 +192,9 @@ def r_C1(f):
         base = 4.3 if (r or 0) >= 800 else 4.1 if (r or 0) >= 700 else 3.8 if (r or 0) >= 600 else 3.5 if (r or 0) >= 500 else 3.2 if (r or 0) >= 450 else 2.7 if (r or 0) >= 420 else 2.2 if r is not None else 3.0
         txt = f"CLTC {r}km"
     ev = "A" if r is not None else "△"
-    if sup == "mix": txt += "；混供×0.85口径"
+    if sup == "mix":
+        # 漂移#12 对齐：混装处罚引擎改乘法 ×0.85（成文口径 scoring-rules §7③，原线性 −0.3 处罚力度仅一半）
+        return max(1.0, base * 0.85), ev, txt + "；混装×0.85折价（乘法口径）"
     if sup == "unknown": ev = "△"; txt += "；供应商未标注"
     return max(1.0, base + a), ev, txt
 
@@ -172,13 +202,16 @@ def r_C1(f):
 def r_C2(f):
     v = f.get("volts")
     cm = f.get("charge_min")
-    conf = " ".join(f.get("conf") or [])
+    conf = " ".join(f.get("conf") or []) + str(f.get("note") or "")
     if v in (1000, 900): return 5.0, "B", f"{v}V（按800V满分口径△）"
     if v == 800:
         if cm is not None and cm <= 12: return 5.0, "A", "800V+6C级（≤12min）"
         if cm is not None and cm <= 16: return 4.4, "A", "800V+3C级"
         return 4.2, "A", "800V（倍率未标注）"
-    if v == 400: return 1.5, "A", "400V平台"
+    if v == 400:
+        # 漂移#9 对齐：恢复 v3.1「400V+换电体系对冲=2.2」档（萤火虫 BaaS 体系补能体验成文口径）
+        if "换电" in conf: return 2.2, "B", "400V+换电体系对冲（BaaS）"
+        return 1.5, "A", "400V平台"
     if "800V存疑" in conf: return 3.0, "△", "800V存疑（快充时长矛盾）"
     return 3.0, "△", "电压平台未标注"
 
@@ -186,9 +219,22 @@ def r_C2(f):
 def r_C3(f):
     i = str(f.get("integration") or "")
     if not i: return 2.8, "△", "集成度未标注"
-    for k, sc in (("16合1", 5.0), ("18合1", 5.0), ("11合1", 4.2), ("九合一", 4.0), ("八合一", 4.0), ("七合一", 3.8), ("六合一", 3.6), ("非晶合金", 4.2)):
+    # P0-3 阶梯补洞（审查报告 §3.2）：12-15合1≥11合1>六合一 的洞补齐；
+    # 三合一=3.0 A 级基线档（不再与「未标注」同档）；「超集」等未公布几合一的体系名降 3.8△
+    # （不得高于六合一自证档，宪法锚「未标注=2.8」不再被捷径架空）；中英文数字键均按长键优先。
+    ladder = [("十八合一", 5.0), ("16合1", 5.0), ("18合1", 5.0),
+              ("十五合一", 4.5), ("十四合一", 4.5), ("十三合一", 4.5), ("十二合一", 4.5),
+              ("15合1", 4.5), ("14合1", 4.5), ("13合1", 4.5), ("12合1", 4.5),
+              ("十一合一", 4.2), ("11合1", 4.2), ("非晶合金", 4.2),
+              ("十合一", 4.0), ("10合1", 4.0), ("九合一", 4.0), ("9合1", 4.0),
+              ("八合一", 4.0), ("8合1", 4.0),
+              ("七合一", 3.8), ("7合1", 3.8),
+              ("六合一", 3.6), ("6合1", 3.6),
+              ("三合一", 3.0), ("3合1", 3.0)]
+    for k, sc in ladder:
         if k in i: return (sc, "A", i)
-    if "SiC" in i or "超集" in i: return 4.2, "A", i
+    if "SiC" in i: return 4.2, "A", i
+    if "超集" in i: return 3.8, "△", "超集电驱体系（官方未公布几合一，按六合一自证档之下△）"
     return 2.8, "△", i
 
 
@@ -200,6 +246,10 @@ def r_C4(f):
         return sc, "A", f"冬测达成{w:g}%口径"
     if f.get("energy") in ("插混", "增程"):
         return (3.3, "B", f"亏电{erel}L口径") if erel is not None else (3.0, "△", "无实测/亏电口径未披露")
+    # 漂移#10 对齐：补单源档 3.1 B（官方单源电耗口径，宪法锚 C4「单源硬数据 3.1-3.2」可达；
+    # 评分依据优先级见 scoring-rules §4：冬测达成率 > 官方低温口径 > 车主统计）
+    if f.get("kwh") is not None:
+        return 3.1, "B", "官方单源电耗口径（单源档）"
     return 3.0, "△", "无第三方实测（2026冬测未放榜）"
 
 
@@ -273,7 +323,9 @@ def r_P3(f):
     bed = str(f.get("bed") or "")
     if not bed: return 3.0, "△", "放平口径未披露"
     if "无纯平" in bed or "未验证" in bed: return 3.0, "△", "无纯平验证（默认中性档）"
-    if any(k in bed for k in ("纯平", "大床", "平躺", "平整", "纯地板")): return 4.6, "B", bed
+    if any(k in bed for k in ("纯平", "大床", "平躺", "平整", "纯地板")):
+        # 漂移#5 对齐：纯平实锤 A 级证据升 5.0 可达（宪法锚「纯平实锤=5.0」）；B 级推定维持 4.6
+        return (5.0, "A", bed) if f.get("ev") == "A" else (4.6, "B", bed)
     if "放倒" in bed or "放平" in bed: return 3.8, "B", bed
     return 3.0, "△", "无纯平验证"
 
@@ -549,7 +601,7 @@ def main() -> int:
         pendings += list(FC2.PENDING_SITE)
         out = dict(
             model_version="v3.4-site-batch3",
-            source="第3批·追加C线《10-15万档全在售版本_统一口径26项参数卡要点清单_搜索员C_20261130.md》"
+            source="第3批·追加C线《10-15万档全在售版本_统一口径30项参数卡要点清单_搜索员C_20261130.md》"
                    "→ site_facts_c1/c2.py → autofill.py --line ALL 锚点规则落分；三线全量收官，基座=v3.4池内50款"
                    "（515Max按A/C线交叉确证口径修正、S07 600智行按15.59修正、TT640尊享无ACC⚠️/海豹06EV三口径△/元PLUS540领先/"
                    "宋Ultra EV 605领先BSD/P7+停产/汉EV切换/L03 550Plus/L06 560Max/S05 520智行/i60 520宁德激光/E5 550激光挂池内标注）",

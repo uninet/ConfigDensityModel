@@ -11,7 +11,7 @@ site/
 ├── CNAME                       GitHub Pages 自定义域名
 ├── series/index.html           车系总目录（45 车系，按品牌分组）
 ├── series/<slug>/index.html    车系详情页：车系概览 + 该系全部版本列表与分数 + 待补占位
-└── trim/<slug>/index.html      车型详情页：七维分 + 当量/密度/R + 26 项参数卡 + 备注分段 + 证据引用 + 复算对齐
+└── trim/<slug>/index.html      车型详情页：七维分 + 当量/密度/R + 30 项参数卡 + 备注分段 + 证据引用 + 复算对齐
 ```
 
 URL 约定：`/series/lafa5/`、`/trim/lafa5-515max/`（车系 slug 见 `scoring/sitegen.py` 的 SERIES 表）。
@@ -25,7 +25,7 @@ python scoring/sitegen.py --check-only   # 只校验站内链接完整性
 
 ## 新增一个版本页
 
-1. 在打分输入 YAML 的 `cars:` 下追加一款（`items` 26 项逐项分或 `dims` 七维分，格式见 `scoring/cars.example.yaml`）；
+1. 在打分输入 YAML 的 `cars:` 下追加一款（`items` 30 项逐项分或 `dims` 七维分，格式见 `scoring/cars.example.yaml`）；
    可选字段：`series:`（车系 slug）、`trim_slug:`（版本 slug）、`evidence:`（车系级证据路径列表）；
 2. 新车系先在 `scoring/sitegen.py` 的 `SERIES` 表登记；
 3. 运行 `python scoring/sitegen.py`，首页 / 车系页 / 版本页自动重排；

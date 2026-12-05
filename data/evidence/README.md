@@ -26,7 +26,7 @@ line-{a|b|c}-{主题 kebab-case}[-{YYYYMMDD}].md
 
 ## 与打分的对应
 
-每份底稿服务于 26 项中的一项或多项打分（如《候选池车型轮毂材质能耗实测智驾硬件核实清单》对应 D2/C4/A1）。打分锚点见 [docs/model-spec.md](../../docs/model-spec.md)。
+每份底稿服务于 30 项中的一项或多项打分（如《候选池车型轮毂材质能耗实测智驾硬件核实清单》对应 D2/C4/A1）。打分锚点见 [docs/model-spec.md](../../docs/model-spec.md)。
 
 ## screenshots/
 

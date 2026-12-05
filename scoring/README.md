@@ -11,7 +11,7 @@
 | `site-trims-pending.yaml` | 官网待补版本登记表（在售未入池版本 → 自动生成占位页） |
 | `weights/v3.0~v3.4.yaml` | 各版本机器可读权重表（v3.4 为主用；历史版仅供复现） |
 | `k-rules.yaml` | K 系数条款机器可读化（在用条款与挂账项分列） |
-| `cars.example.yaml` | 打分输入示例：单车 26 项参数卡 |
+| `cars.example.yaml` | 打分输入示例：单车 30 项参数卡 |
 | `verification/v3.4-top50-inputs.yaml` | v3.4 终榜 50 款真实输入（含报告 expected 值） |
 
 ## 用法
@@ -39,7 +39,7 @@ python score.py --input my.yaml --weights weights/v3.1.yaml
 
 - **批量多版本**：同一车系多版本写进同一输入 YAML 即并行落分，自动归组到 `/series/<车系>/` 页；
 - **URL 约定**：`/series/lafa5/`、`/trim/lafa5-515max/`；车系 slug 需在 `sitegen.py` 的 `SERIES` 表登记；
-- **版本页内容**：七维分条 + 当量/密度/R 卡 + 26 项参数卡（有 `items` 即点亮，否则渲染「待补△」占位）+ 报告备注优｜劣分段 + K 条款卡 + 复算对齐表 + 证据引用；
+- **版本页内容**：七维分条 + 当量/密度/R 卡 + 30 项参数卡（有 `items` 即点亮，否则渲染「待补△」占位）+ 报告备注优｜劣分段 + K 条款卡 + 复算对齐表 + 证据引用；
 - **占位机制**：`site-trims-pending.yaml` 登记在售未打分版本 → 生成 `/trim/<slug>/` 占位页并在车系页挂 ⏳；补齐后迁入打分输入 YAML 重跑即自动转正；
 - **自检**：生成后自动校验站内链接完整性（断裂即退出码 1），`--check-only` 可单独执行。
 
@@ -54,5 +54,5 @@ python score.py --input my.yaml --weights weights/v3.1.yaml
 
 - **零重依赖**：仅 PyYAML；
 - 权重表加载时强制校验「合计 100%」；
-- 输入支持 `items`（26 项逐项分）或 `dims`（七维分）两种粒度，互斥；
+- 输入支持 `items`（30 项逐项分）或 `dims`（七维分）两种粒度，互斥；
 - `expected` 字段用于对齐校验，`--verify` 模式任一超容差即退出码 1（可接入 CI）。

@@ -7,7 +7,7 @@
 
     首页 index.html（项目简介 + v3.4 总榜 50 款）
       └─ 车系详情页 /series/<slug>/   （车系概览 + 该系全部版本列表与分数）
-           └─ 车型详情页 /trim/<slug>/ （七维分 + 当量/密度/R + 26 项参数卡 + 备注分段 + 证据引用 + 复算对齐）
+           └─ 车型详情页 /trim/<slug>/ （七维分 + 当量/密度/R + 30 项参数卡 + 备注分段 + 证据引用 + 复算对齐）
 
 特性：
   - 批量多版本打分：同一车系多版本在同一输入 YAML 内并行落分，逐款独立计算、自动归组；
@@ -22,7 +22,7 @@
     python scoring/sitegen.py --check-only             # 只校验链接完整性，不写文件
 
 新增一个版本页的标准流程：
-  1) 在输入 YAML 的 cars: 下追加一款（items 26 项逐项分 或 dims 七维分，格式见 cars.example.yaml），
+  1) 在输入 YAML 的 cars: 下追加一款（items 30 项逐项分 或 dims 七维分，格式见 cars.example.yaml），
      可选字段：series: <车系slug> / trim_slug: <版本slug> / evidence: [证据文件路径...]；
   2) 若为新车系，在下方 SERIES 表登记 slug/名称/品牌；
   3) 运行 python scoring/sitegen.py，首页/车系页/版本页自动重排；
@@ -161,13 +161,13 @@ LINE_A_SERIES = ["lafa5", "zeekr-007", "titan7", "gwm-h10", "n70", "xiaomi-su7",
                  "datangev", "lixiang-i6", "lixiang-l6", "model-3", "n90", "model-y"]
 LINE_B_FILE = "shared/15-20万档6车系全在售版本统一口径参数卡_并行搜索员B_20261130.md（B线第2批参数卡）"
 LINE_B_SERIES = ["shenlan-l07", "shenlan-s07", "songultra", "haishi06", "p7plus", "hanev"]
-LINE_C_FILE = "shared/10-15万档全在售版本_统一口径26项参数卡要点清单_搜索员C_20261130.md（C线第3批参数卡）"
+LINE_C_FILE = "shared/10-15万档全在售版本_统一口径30项参数卡要点清单_搜索员C_20261130.md（C线第3批参数卡）"
 LINE_C_SERIES = ["a05", "a10", "qinplus", "lafa5", "lingke20", "haibao06", "haishi05", "mg4",
                  "yuanplus", "mona-l03", "shenlan-l06", "galaxy-e5", "b10", "a06", "shenlan-s05",
                  "aion-i60", "galaxy-tt", "firefly", "q06", "songultra", "mona-m03", "id-aura",
                  "c10", "mg07", "haitun", "xingyuan"]
 EVIDENCE_SERIES = {
-    "lingke20": ["scoring/cars.example.yaml（26 项逐项分底稿）",
+    "lingke20": ["scoring/cars.example.yaml（30 项逐项分底稿）",
                  "data/evidence/2026-11/lingke20-unified-spec.md",
                  "data/evidence/2026-11/lingke20-vs-qiyuan-a06-research-notes.md",
                  "data/evidence/2026-11/lingke20-seal06gt-alfas5-b01-7items-20261110.md"],
@@ -302,7 +302,7 @@ CSS = """
   .dimrow .bar.hot{background:linear-gradient(90deg,#10b981,#059669)}
   .dimrow .bar .inval{color:#fff;font-size:10.5px;font-weight:800;padding-left:8px;line-height:20px;white-space:nowrap}
   .dimrow .val{width:44px;min-width:44px;font-size:12px;font-weight:800;color:var(--navy2);text-align:left}
-  /* 26 项参数卡 */
+  /* 30 项参数卡 */
   .icards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;margin:8px 0}
   .icard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fbfdff;position:relative}
   .icard .code{font-size:11px;font-weight:900;color:var(--blue)}
@@ -480,7 +480,7 @@ def load_k_clauses(path: Path) -> dict:
 
 
 def load_example_items(path: Path) -> dict:
-    """领克20 545Pro 的 26 项逐项分底稿（本池唯一有 items 粒度的车款）。"""
+    """领克20 545Pro 的 30 项逐项分底稿（本池唯一有 items 粒度的车款）。"""
     try:
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
         for car in data.get("cars", []):
@@ -560,7 +560,7 @@ def evidence_html(series_slug: str, depth: int, ev_lines=None) -> str:
         "<li><code>reports/v3.4/index.html</code>　v3.4 终榜报告（本页分数与备注的展示口径）</li>",
         "<li><code>scoring/verification/v3.4-top50-inputs.yaml</code>　50 款复算输入（本页分数同源）</li>",
         "<li><code>scoring/site-batch-inputs.yaml</code>　官网版本库打分输入（逐项分＋证据级＋P0＋时间戳）</li>",
-        "<li><code>scoring/weights/v3.4.yaml</code>　8 维逐项权重表</li>",
+        "<li><code>scoring/weights/v3.4.yaml</code>　7 维 30 项逐项权重表</li>",
         "<li><code>docs/model-spec.md</code>　模型规格 / 打分锚点 / 价格口径</li>",
         "<li><code>scoring/k-rules.yaml</code>　K 系数条款（可申诉可解除）</li>",
     ]
@@ -581,7 +581,7 @@ def evidence_html(series_slug: str, depth: int, ev_lines=None) -> str:
 
 # ─────────────────────────────────── 页面生成 ───────────────────────────────────
 def render_trim_page(ctx: dict) -> str:
-    """车型详情页：七维分 + 当量/密度/R + 26 项参数卡 + 备注分段 + K 卡 + 复算对齐 + 证据引用。"""
+    """车型详情页：七维分 + 当量/密度/R + 30 项参数卡 + 备注分段 + K 卡 + 复算对齐 + 证据引用。"""
     t = ctx
     depth = 2
     name = t["display"]
@@ -749,7 +749,7 @@ def render_pending_page(ctx: dict) -> str:
       <h4>待补信息（三路搜索员收集后自动生成本页完整参数卡与评分）</h4>
       <ul>
         <li>{esc(t.get('note', '官方指导价 / 在售状态'))}</li>
-        <li>26 项逐项分（格式见 <code>scoring/cars.example.yaml</code>）＋ A 级证据底稿</li>
+        <li>30 项逐项分（格式见 <code>scoring/cars.example.yaml</code>）＋ A 级证据底稿</li>
         <li>硬门槛核实（高速 ACC＋并线辅助是否标配）</li>
       </ul>
       <p class="src">线索来源：<code>{esc(t.get('source', ''))}</code></p>
@@ -884,7 +884,7 @@ def render_series_index(ctx: dict) -> str:
   <div class="hero" style="margin-top:12px;padding:26px 30px 22px">
     <div class="kicker">SERIES INDEX</div>
     <h1>全部车系目录 · {len(ctx['series_info'])} 车系 / {ctx['n_trims']} 款版本</h1>
-    <div class="sub">按品牌分组；点入车系查看「该系全部版本列表与分数」，再点入版本查看 26 项参数卡与七维分详情。</div>
+    <div class="sub">按品牌分组；点入车系查看「该系全部版本列表与分数」，再点入版本查看 30 项参数卡与七维分详情。</div>
     <div class="meta"><span>v3.4 现行口径</span><span>覆盖纯电 / 插混 / 增程</span><span>数据时点 {DATA_POINT}</span></div>
   </div>
   <div class="card">{''.join(secs)}</div>
@@ -962,10 +962,10 @@ def render_home(ctx: dict) -> str:
     <h2><span class="no">WHAT IS THIS</span>这是什么 · 模型原理速览</h2>
     <pre>逐项打分(0-5锚点) → 维度分 → 配置当量 → ÷ 官方指导价 P0 → × K系数 → 修正后密度 → R指数(÷0.27基准锚)</pre>
     <table class="rank" style="min-width:640px;max-width:760px">
-      <tr><th class="lft">八维 26 项权重（v3.4）</th>{weight_cells}</tr>
+      <tr><th class="lft">七维 30 项权重（v3.4）</th>{weight_cells}</tr>
     </table>
     <ul style="margin:10px 0 0 20px;font-size:13.5px">
-      <li><b>8 维 26 项权重体系</b>：安全 / 驾控底盘 / 智驾 / 三电 / 座舱 / 空间 / 舒适，权重源自消费者调研 × 权威评测体系 × 用户画像三源交叉；</li>
+      <li><b>7 维 30 项权重体系</b>：安全 / 驾控底盘 / 智驾 / 三电 / 座舱 / 空间 / 舒适，权重源自消费者调研 × 权威评测体系 × 用户画像三源交叉；</li>
       <li><b>K 系数条款化修正</b>：宣传兑现、质量口碑、技术代差、持有结构四类折扣，每个折扣有条款号、可查询、可申诉、可解除；</li>
       <li><b>硬门槛前置过滤</b>：高速 ACC＋并线辅助为推荐席准入线，密度再高门槛不过不进榜；</li>
       <li><b>证据分级纪律</b>：官方实锤 &gt; 车主口碑 &gt; 推定（标 △），缺证据不赋分。</li>
@@ -1055,7 +1055,7 @@ site/
 ├── CNAME                       GitHub Pages 自定义域名
 ├── series/index.html           车系总目录（{len(ctx['series_info'])} 车系，按品牌分组）
 ├── series/<slug>/index.html    车系详情页：车系概览 + 该系全部版本列表与分数 + 待补占位
-└── trim/<slug>/index.html      车型详情页：七维分 + 当量/密度/R + 26 项参数卡 + 备注分段 + 证据引用 + 复算对齐
+└── trim/<slug>/index.html      车型详情页：七维分 + 当量/密度/R + 30 项参数卡 + 备注分段 + 证据引用 + 复算对齐
 ```
 
 URL 约定：`/series/lafa5/`、`/trim/lafa5-515max/`（车系 slug 见 `scoring/sitegen.py` 的 SERIES 表）。
@@ -1069,7 +1069,7 @@ python scoring/sitegen.py --check-only   # 只校验站内链接完整性
 
 ## 新增一个版本页
 
-1. 在打分输入 YAML 的 `cars:` 下追加一款（`items` 26 项逐项分或 `dims` 七维分，格式见 `scoring/cars.example.yaml`）；
+1. 在打分输入 YAML 的 `cars:` 下追加一款（`items` 30 项逐项分或 `dims` 七维分，格式见 `scoring/cars.example.yaml`）；
    可选字段：`series:`（车系 slug）、`trim_slug:`（版本 slug）、`evidence:`（车系级证据路径列表）；
 2. 新车系先在 `scoring/sitegen.py` 的 `SERIES` 表登记；
 3. 运行 `python scoring/sitegen.py`，首页 / 车系页 / 版本页自动重排；
@@ -1254,7 +1254,7 @@ def main() -> int:
     with open(ppath, "w", encoding="utf-8") as f:
         f.write("# site 待补版本登记表（sitegen 自动同步：注册文件 ∪ 打分输入 pending，slug 去重，"
                 "已转正条目自动剔除，请勿手改已转正行）\n"
-                "# 三路搜索员补齐 26 项逐项分 + 证据后，迁入打分输入 YAML（cars:）并重跑 "
+                "# 三路搜索员补齐 30 项逐项分 + 证据后，迁入打分输入 YAML（cars:）并重跑 "
                 "python scoring/sitegen.py，占位页自动转正。\n")
         if not pending:
             f.write("pending: []\n")
