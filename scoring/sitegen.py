@@ -417,7 +417,7 @@ def page_shell(title: str, depth: int, body: str, kicker: str = "CONFIG DENSITY 
   </nav>"""
     footer = f"""
   <footer>
-    配置密度模型 v3.4 · 现行口径 · 数据时点 {DATA_POINT}｜本站由 <code>scoring/sitegen.py</code> 自动生成（纯静态 HTML，可复算、可申诉）<br>
+    配置密度模型 v3.5 · 现行口径 · 数据时点 {DATA_POINT}｜本站由 <code>scoring/sitegen.py</code> 自动生成（纯静态 HTML，可复算、可申诉）<br>
     模型为个人研究性质的开源评价项目，不构成任何购车建议；密度只衡量「买到什么」，不代表整车质量与综合产品力。<br>
     方法论与全部证据底稿见 <a href="{REPO_URL}" target="_blank" rel="noopener">GitHub 仓库</a>；第三方数据版权归原平台所有。域名 {DOMAIN}（CNAME）。
   </footer>"""
@@ -557,10 +557,10 @@ def items_section_html(weights, items: dict, depth: int) -> str:
 
 def evidence_html(series_slug: str, depth: int, ev_lines=None) -> str:
     lis = [
-        "<li><code>reports/v3.4/index.html</code>　v3.4 终榜报告（本页分数与备注的展示口径）</li>",
-        "<li><code>scoring/verification/v3.4-top50-inputs.yaml</code>　50 款复算输入（本页分数同源）</li>",
+        "<li><code>reports/v3.5/index.html</code>　v3.5 定版报告（本页分数与备注的展示口径）</li>",
+        "<li><code>scoring/verification/v3.5-inputs.yaml</code>　总榜 50 款复算输入（本页分数同源）</li>",
         "<li><code>scoring/site-batch-inputs.yaml</code>　官网版本库打分输入（逐项分＋证据级＋P0＋时间戳）</li>",
-        "<li><code>scoring/weights/v3.4.yaml</code>　7 维 30 项逐项权重表</li>",
+        "<li><code>scoring/weights/v3.5.yaml</code>　7 维 30 项逐项权重表（v3.5 定版）</li>",
         "<li><code>docs/model-spec.md</code>　模型规格 / 打分锚点 / 价格口径</li>",
         "<li><code>scoring/k-rules.yaml</code>　K 系数条款（可申诉可解除）</li>",
     ]
@@ -588,9 +588,9 @@ def render_trim_page(ctx: dict) -> str:
     series_slug = t["series"]
     series_name, brand = SERIES[series_slug]
     if t["rank"]:
-        rank_badge = f'v3.4 总榜第 {t["rank"]} 名'
+        rank_badge = f'v3.5 总榜第 {t["rank"]} 名'
     elif t.get("is_new_trim"):
-        rank_badge = '官网版本库新增版本（不占 v3.4 推荐席名次，重排随 v3.5）'
+        rank_badge = '官网版本库新增版本（不占 v3.5 推荐席名次，下批扩池重排）'
     else:
         rank_badge = "门槛外参考行（❌ 不计推荐席）"
     newtag = "🆕 " if t.get("is_new_trim") else ""
@@ -700,7 +700,7 @@ def render_trim_page(ctx: dict) -> str:
   {warn_html}
 
   <div class="card">
-    <h2><span class="no">VERDICT NOTES</span>优缺点备注 · 源自 v3.4 报告</h2>
+    <h2><span class="no">VERDICT NOTES</span>优缺点备注 · 源自 v3.5 定版口径</h2>
     <blockquote>{esc(t['note'])}</blockquote>
     {f'<blockquote style="border-left-color:#10b981;background:#f0fdf4"><b style="color:#059669">版本专属亮点：</b>{esc(t["trim_note"])}</blockquote>' if t.get("trim_note") else ''}
     {seg_html}
@@ -710,7 +710,7 @@ def render_trim_page(ctx: dict) -> str:
   <details>
     <summary>复算对齐（本页分数与报告值逐项核对）</summary>
     <div class="inner">
-      <p>公式链：<code>当量＝Σ(七维分×权重)</code> → <code>密度＝当量÷P0×K</code> → <code>R＝密度÷0.27</code>；输入底稿 <code>scoring/verification/v3.4-top50-inputs.yaml</code>。</p>
+      <p>公式链：<code>当量＝Σ(七维分×权重)</code> → <code>密度＝当量÷P0×K</code> → <code>R＝密度÷0.27</code>；输入底稿 <code>scoring/verification/v3.5-inputs.yaml</code>。</p>
       <table><tr><th>指标</th><th>复算值</th><th>报告值</th><th>偏差（容差内对齐）</th></tr>{''.join(align_rows)}</table>
     </div>
   </details>
@@ -725,7 +725,7 @@ def render_trim_page(ctx: dict) -> str:
     <div class="segrid2">{''.join(f'<a href="{rel(depth, "trim/" + s + "/")}">{esc(n)}</a>' for s, n in t['siblings'] if s != t['slug']) or '<span class="lead">本车系暂无其他已打分版本</span>'}</div>
   </div>
 </div>"""
-    return page_shell(f"{name} · 配置密度 v3.4", depth, body)
+    return page_shell(f"{name} · 配置密度 v3.5", depth, body)
 
 
 def render_pending_page(ctx: dict) -> str:
@@ -757,7 +757,7 @@ def render_pending_page(ctx: dict) -> str:
     <p class="lead" style="margin-top:10px">登记于 <code>scoring/site-trims-pending.yaml</code>；补齐后把该条目迁入打分输入 YAML 并重跑 <code>python scoring/sitegen.py</code>。</p>
   </div>
 </div>"""
-    return page_shell(f"{t['name']}（待补）· 配置密度 v3.4", depth, body)
+    return page_shell(f"{t['name']}（待补）· 配置密度 v3.5", depth, body)
 
 
 def render_series_page(ctx: dict) -> str:
@@ -810,9 +810,9 @@ def render_series_page(ctx: dict) -> str:
 <div class="wrap">
   <div class="crumbs"><a href="{rel(depth, '')}">首页</a> › <a href="{rel(depth, 'series/')}">车系目录</a> › <b>{esc(name)}</b></div>
   <div class="hero" style="margin-top:12px;padding:26px 30px 22px">
-    <div class="kicker">SERIES · V3.4</div>
+    <div class="kicker">SERIES · V3.5</div>
     <h1>{esc(name)}</h1>
-    <div class="sub">{esc(brand)} 车系 · 已入池 {len(s['trims'])} 款在打分版本（v3.4 口径）</div>
+    <div class="sub">{esc(brand)} 车系 · 已入池 {len(s['trims'])} 款在打分版本（v3.5 口径）</div>
     <div class="meta"><span>{energy_chip(s['energy'])}</span><span>档位 {esc(band_str)}</span>
       <span>门槛 {gate_txt}</span><span>车系密度王 {esc(best['display'])} {f3(best['density'])}</span></div>
   </div>
@@ -841,7 +841,7 @@ def render_series_page(ctx: dict) -> str:
     {'<h3 class="dimh">同品牌其他车系</h3><div class="segrid2">' + sibling_brands + '</div>' if sibling_brands else ''}
   </div>
 </div>"""
-    return page_shell(f"{name} 车系 · 配置密度 v3.4", depth, body)
+    return page_shell(f"{name} 车系 · 配置密度 v3.5", depth, body)
 
 
 def render_series_index(ctx: dict) -> str:
@@ -885,7 +885,7 @@ def render_series_index(ctx: dict) -> str:
     <div class="kicker">SERIES INDEX</div>
     <h1>全部车系目录 · {len(ctx['series_info'])} 车系 / {ctx['n_trims']} 款版本</h1>
     <div class="sub">按品牌分组；点入车系查看「该系全部版本列表与分数」，再点入版本查看 30 项参数卡与七维分详情。</div>
-    <div class="meta"><span>v3.4 现行口径</span><span>覆盖纯电 / 插混 / 增程</span><span>数据时点 {DATA_POINT}</span></div>
+    <div class="meta"><span>v3.5 现行口径</span><span>覆盖纯电 / 插混 / 增程</span><span>数据时点 {DATA_POINT}</span></div>
   </div>
   <div class="card">{''.join(secs)}</div>
   {ref_html}
@@ -949,10 +949,10 @@ def render_home(ctx: dict) -> str:
   <div class="hero" style="margin-top:12px">
     <div class="kicker">CONFIG DENSITY MODEL · OFFICIAL SITE</div>
     <h1>配置密度模型 · 每万元买到多少配置当量</h1>
-    <div class="sub">一把横评在售车型的「配置含金量」尺子：完全口径公开、证据可查、可申诉可复算。现行 v3.4 终榜覆盖
+    <div class="sub">一把横评在售车型的「配置含金量」尺子：完全口径公开、证据可查、可申诉可复算。现行 v3.5 定版覆盖
       <b>懂车帝热销榜 TOP50 全量扩池 50 款（纯电＋插混＋增程）</b>，数据时点 {DATA_POINT}。</div>
     <div class="meta">
-      <span>现行 v3.4</span><span>{len(ctx['trims'])} 款 / {len(ctx['series_info'])} 车系</span>
+      <span>现行 v3.5</span><span>{len(ctx['trims'])} 款 / {len(ctx['series_info'])} 车系</span>
       <span>权重 S19/D21/A6/C27/T7/P11/F9＝100%</span><span>R 基准锚 0.27</span>
       <span>门槛 31✅ / 12⚠️ / 3❌</span><span>域名 {DOMAIN}</span>
     </div>
@@ -962,7 +962,7 @@ def render_home(ctx: dict) -> str:
     <h2><span class="no">WHAT IS THIS</span>这是什么 · 模型原理速览</h2>
     <pre>逐项打分(0-5锚点) → 维度分 → 配置当量 → ÷ 官方指导价 P0 → × K系数 → 修正后密度 → R指数(÷0.27基准锚)</pre>
     <table class="rank" style="min-width:640px;max-width:760px">
-      <tr><th class="lft">七维 30 项权重（v3.4）</th>{weight_cells}</tr>
+      <tr><th class="lft">七维 30 项权重（v3.5）</th>{weight_cells}</tr>
     </table>
     <ul style="margin:10px 0 0 20px;font-size:13.5px">
       <li><b>7 维 30 项权重体系</b>：安全 / 驾控底盘 / 智驾 / 三电 / 座舱 / 空间 / 舒适，权重源自消费者调研 × 权威评测体系 × 用户画像三源交叉；</li>
