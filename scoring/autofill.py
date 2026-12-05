@@ -23,6 +23,7 @@
 """
 import argparse
 import copy
+import re
 import sys
 from pathlib import Path
 
@@ -120,10 +121,22 @@ def r_D3(f):
         # A 级官方配置表已全量核对（susp 有值）而无电控悬架口径=确认无，低档 1.2。
         if f.get("susp") is None: return 3.0, "△", "电控悬架未披露（悬架结构亦未采集，非确认无）"
         return 1.2, "A", "官方配置表无电控悬架口径（确认无）"
-    if any(k in d for k in ("CCD", "云辇-A", "mCDC", "空气悬架+CDC")): return 4.3, "A", d
-    if any(k in d for k in ("云辇-C", "CDC", "DCC", "EDC", "磁流变", "魔毯")): return 4.0, "A", d
-    if "FSD" in d or "FSO" in d or "液压阻尼" in d or "自适应阻尼" in d: return 3.4 if "FSD" in d else 3.0, "A", d
-    return 3.0, "B", d
+    ev = "B" if ("△" in d or "两说" in d or "单源" in d) else "A"
+    # v3.5-P1 D3 悬挂电控新阶梯（扭力梁/机械→FSD/CDC→电磁→空悬单腔→双腔→全封闭→磁流变，逐档分明）
+    if "磁流变" in d: sc = 4.8
+    elif ("闭式" in d or "全封闭" in d) and ("空悬" in d or "空气" in d): sc = 4.7
+    elif "双腔" in d: sc = 4.5
+    elif "单腔" in d: sc = 4.3
+    elif "mCDC" in d: sc = 4.1 if "预瞄" in d else 4.0        # 电磁阀CDC=CDC档（B线口径）
+    elif ("CCD" in d or "电磁" in d or "EDC" in d): sc = 4.3 if "预瞄" in d else 4.2   # 电磁/电控可变阻尼档
+    elif ("云辇-A" in d or "魔毯" in d or "空气悬架+CDC" in d or "空气弹簧+CDC" in d or "空悬+CDC" in d):
+        sc = 4.3                                             # 腔数未标，保守按单腔档
+    elif any(k in d for k in ("CDC", "云辇-C", "DCC", "连续可变阻尼")): sc = 4.1 if "预瞄" in d else 4.0
+    elif "FSD" in d or "FSO" in d: sc = 3.4
+    elif "液压" in d or "自适应" in d: sc = 3.0
+    elif "空悬" in d or "空气悬架" in d or "空气弹簧" in d: sc = 4.0   # 裸空悬（无电控阻尼标注）
+    else: sc = 3.0
+    return sc, ev, d
 
 
 def r_D4(f):
@@ -153,21 +166,37 @@ def r_D6(f):
     return 3.0, "△", "新车口碑未放量（默认中性档）"
 
 
+def _tops_of(hw):
+    """从智驾硬件 chip 串提取算力 TOPS。"""
+    m = re.search(r"(\d{3,4})\s*TOPS", str((hw or {}).get("chip") or ""))
+    return int(m.group(1)) if m else None
+
+
 def r_A(f):
     p = f.get("adas_profile") or {}
+    hw = f.get("hw_adas")
     acc, bsd, noa, ev = p.get("acc"), p.get("bsd"), p.get("noa"), p.get("ev", "B")
     # A1 基础辅助·高速ACC+并线
     if acc == 0: a1 = (1.5, ev, "无ACC")
     elif acc and bsd == 1: a1 = ((5.0 if ev == "A" else 4.4), ev, "ACC+并线+AEB 三件套齐")  # 漂移#7 对齐：A 级三件套齐配补至 5.0（宪法锚）
     elif acc: a1 = (3.5, "△", "ACC✅并线待核")
     else: a1 = (2.5, "△", "辅助配置未标注")
-    # A2 高阶智驾·NOA（漂移#8 对齐：补期货 OTA=2.8 档，宪法锚「期货=2.8（K1a 联动）」；
+    # A2 高阶智驾·NOA（漂移#8 对齐：期货 OTA=2.8 档，宪法锚「期货=2.8（K1a 联动）」；
     # adas 档位整体缺位=未披露 3.0△，档案在而 noa=none=确认无 1.8）
     if not p: a2 = (3.0, "△", "NOA 口径未披露（智驾档案缺位）")
     elif noa == "future": a2 = (2.8, "B", "NOA 期货 OTA（K1a 联动）")
     elif noa == "city": a2 = (4.6, ev, "城区+高速NOA现货")
     elif noa == "hwy": a2 = (3.4, ev, "高速NOA")
     else: a2 = (1.8, ev, "无NOA（确认无）")
+    # v3.5-P1 A2 智驾硬件接入引擎（hw_adas 激活）：现货 NOA ±硬件调节——
+    # 激光雷达或 ≥200TOPS +0.2；≤128TOPS 纯视觉 −0.2；上限 4.8 封顶（审查报告 §3.4 建议口径）
+    if hw and noa in ("city", "hwy"):
+        tops = _tops_of(hw); lidar = hw.get("lidar")
+        adj = 0.2 if (lidar or (tops is not None and tops >= 200)) else (-0.2 if (tops is not None and tops <= 128 and not lidar) else 0.0)
+        if adj:
+            hwtag = ("+激光×%s" % lidar if lidar else "") + (f"+{tops}TOPS" if tops else "")
+            a2 = (min(4.8, round(a2[0] + adj, 2)), hw.get("ev") or a2[1],
+                  a2[2] + ("｜硬件加成" if adj > 0 else "｜硬件折减") + hwtag)
     # A3 泊车辅助（未披露/确认无区分同 A2）
     note = str(p.get("note", "")) + str(f.get("adas_note", ""))
     if noa == "city": a3 = (4.0, ev, "记忆泊车/遥控泊车档" if "记忆泊车" in note else "自动泊车档")
@@ -202,14 +231,26 @@ def r_C1(f):
 def r_C2(f):
     v = f.get("volts")
     cm = f.get("charge_min")
+    cc = f.get("charge_c")
     conf = " ".join(f.get("conf") or []) + str(f.get("note") or "")
-    if v in (1000, 900): return 5.0, "B", f"{v}V（按800V满分口径△）"
+    # v3.5-P1 C2 电压代际阶梯（400/800/900/1000V + 充电倍率子档；900/1000V 独立代际档解除 limitations §9）
+    if v is not None and v >= 1000:
+        if cc is not None and cc >= 9.5: return 5.0, "A", f"1000V代际+{cc:g}C兆瓦闪充"
+        return 5.0, ("B" if "△" in conf else "A"), "1000V代际" + (f"+{cc:g}C" if cc is not None else "（倍率未公布△）")
+    if v is not None and 900 <= v < 1000:
+        return 4.9, ("B" if "△" in conf else "A"), f"{v:g}V代际" + (f"+{cc:g}C" if cc is not None else "")
     if v == 800:
-        if cm is not None and cm <= 12: return 5.0, "A", "800V+6C级（≤12min）"
+        if cc is not None:
+            if cc >= 9.5: return 5.0, "A", f"800V+{cc:g}C兆瓦闪充"
+            if cc >= 6: return 4.8, "A", f"800V+{cc:g}C级"
+            if cc >= 4.5: return 4.6, "A", f"800V+{cc:g}C级"
+            if cc >= 3.5: return 4.5, "A", f"800V+{cc:g}C级"
+            return 4.4, "A", f"800V+{cc:g}C级"
+        if cm is not None and cm <= 12: return 4.8, "A", "800V+6C级（≤12min）"
         if cm is not None and cm <= 16: return 4.4, "A", "800V+3C级"
         return 4.2, "A", "800V（倍率未标注）"
     if v == 400:
-        # 漂移#9 对齐：恢复 v3.1「400V+换电体系对冲=2.2」档（萤火虫 BaaS 体系补能体验成文口径）
+        # 换电对冲档（v3.1 恢复）
         if "换电" in conf: return 2.2, "B", "400V+换电体系对冲（BaaS）"
         return 1.5, "A", "400V平台"
     if "800V存疑" in conf: return 3.0, "△", "800V存疑（快充时长矛盾）"
@@ -232,10 +273,11 @@ def r_C3(f):
               ("六合一", 3.6), ("6合1", 3.6),
               ("三合一", 3.0), ("3合1", 3.0)]
     for k, sc in ladder:
-        if k in i: return (sc, "A", i)
-    if "SiC" in i: return 4.2, "A", i
-    if "超集" in i: return 3.8, "△", "超集电驱体系（官方未公布几合一，按六合一自证档之下△）"
-    return 2.8, "△", i
+        if k in i: return (sc, ("△" if "△" in i else "A"), i)
+    if "SiC" in i: return 4.2, ("△" if "△" in i else "A"), i
+    if "超集" in i or "体系" in i or "平台" in i or "电混" in i or "电驱" in i:
+        return 3.8, "△", i + "（体系名未公布几合一→未披露档，待工信部/发布会逐字核）"
+    return 2.8, "△", i + "（集成度未披露）"
 
 
 def r_C4(f):
@@ -281,9 +323,14 @@ def r_C7(f):
 def r_T1(f):
     c = str(f.get("chip") or "")
     if not c: return 2.8, "△", "座舱芯片未披露"
-    if any(k in c for k in ("8295", "MT8676", "龍鹰6P", "8 Gen3", "8797", "Thor-U", "图灵", "S1 Ultra")): return 4.3, "A", c
-    if "8155" in c: return 3.0, "A", c
-    if "778G" in c: return 2.2, "A", c
+    # v3.5-P1 T1 座舱芯片档：华为系单列（鸿蒙/麒麟旗舰=4.3△，审查报告 §3.5）
+    if any(k in c for k in ("鸿蒙", "HarmonySpace", "麒麟")): return 4.3, "B", c + "（华为系座舱单列档△）"
+    if any(k in c for k in ("8295", "MT8676", "龍鹰6P", "8 Gen3", "8797", "Thor-U", "图灵", "S1 Ultra",
+                            "8678", "D9000", "第三代骁龙", "三代骁龙")):
+        return 4.3, ("B" if "△" in c else "A"), c
+    if "8155" in c: return 3.0, ("B" if "△" in c else "A"), c
+    if "Ryzen" in c: return 3.0, "A", c
+    if "778G" in c: return 2.2, ("B" if "△" in c else "A"), c
     return 2.8, "△", c
 
 
