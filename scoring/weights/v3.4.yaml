@@ -1,5 +1,5 @@
 # 配置密度模型 v3.4 现行权重（7 维 30 项，主用）
-# 与 docs/model-spec.md 及 reports/v3.4/index.html 同源；合计 100%
+# 与 docs/model-spec.md 及 v3.4 终榜底稿同源（报告原件见 tag v3.4 / Release）；合计 100%
 model_version: v3.4
 anchor: 0.27          # R 基准锚
 dimension_weights:

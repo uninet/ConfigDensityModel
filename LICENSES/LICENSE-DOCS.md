@@ -3,8 +3,8 @@
 适用于本仓库以下目录中的原创内容：
 
 - `docs/`（方法论与实操指南）
-- `reports/`（成品榜单报告）
-- `archive/`（历史版本报告与专题案例）
+- `reports/`（版本导读与方法论文档；报告 HTML 原件见 Release 资产，同样适用 CC BY-SA 4.0）
+- `archive/`（历史口径沿革文档；历史报告 HTML 原件见 Release 资产，同样适用 CC BY-SA 4.0）
 
 > Creative Commons 署名—相同方式共享 4.0 国际许可协议（CC BY-SA 4.0）
 > 完整法律文本：https://creativecommons.org/licenses/by-sa/4.0/legalcode.zh

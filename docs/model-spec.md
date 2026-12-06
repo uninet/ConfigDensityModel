@@ -3,7 +3,7 @@
 > 本文档是模型的宪法：7 维 30 项完整权重表 + 五步公式链 + 前置闸门。
 > （2026-12-05 v3.5-P0 勘误：全库原自述「8 维 26 项」系沿袭计数错误，实际结构为 7 维 30 项，勘误依据见《算法维度与权重审查报告 2026-12-05》§2.1。）
 > **v3.5 定版**：五阶梯锚点（D3/C2/C3/A2/T1）+ 权重维内微调（C2 3→3.5、C6 4→3.5、D3 2.5→3、D4 2.5→2，维合计不变）；机器可读权重表：[scoring/weights/v3.5.yaml](../scoring/weights/v3.5.yaml)（v3.4 供历史复现）。
-> 由 v3.1 说明文档升版至 v3.4 口径；历史口径见 [archive/](../archive/) 与 [CHANGELOG](../CHANGELOG.md)。
+> 由 v3.1 说明文档升版至 v3.4 口径；历史口径见 Git Tag（v3.1~v3.4）与 [CHANGELOG](../CHANGELOG.md)，历史报告 HTML 见各版本 Release 资产。
 > 机器可读权重表：[scoring/weights/](../scoring/weights/)。
 
 ---

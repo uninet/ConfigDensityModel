@@ -6,6 +6,11 @@
 
 ## [Unreleased]
 
+### 仓库瘦身（报告 HTML 移出工作区）
+- **存档口径切换**：历史版本报告 HTML 以 **Git Tag + Release 资产**为存档口径，移出工作区以下目录——`site/`（官网，已部署 gh-pages，可随时用 `scoring/sitegen.py` 从事实库重建）、`reports/v3.4|v3.5/index.html`（保留 md 导读）、`archive/` 全部 HTML（保留 v3.1 说明原件与 v3.3 要点速览 md）；
+- 同步修订引用：README 重写（v3.5 定版口径）、docs（model-spec / k-coefficients / r-index）、scoring/README、LICENSES、SECURITY、archive 两份索引、weights 表头；`sitegen.py` 解除对报告 HTML 的硬依赖（`--report` 改可选，缺省纯事实库重建）；
+- 历史条目中提及的报告页路径为成文时点记录，原件一律见对应 Tag / Release。
+
 ## [v3.5] - 2026-12-05（定版）
 
 ### 口径变化（第2-4批合集：P0 合规修复 + P1 五阶梯 + 定版权重）

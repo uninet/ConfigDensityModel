@@ -9,10 +9,11 @@
 | `score.py` | 打分主脚本：项分→维度分→当量→密度→R 全流水线（`--json` 可导出机器可读结果） |
 | `sitegen.py` | 静态官网生成器：批量多版本落分 → `site/` 首页/车系页/版本页 + CNAME |
 | `site-trims-pending.yaml` | 官网待补版本登记表（在售未入池版本 → 自动生成占位页） |
-| `weights/v3.0~v3.4.yaml` | 各版本机器可读权重表（v3.4 为主用；历史版仅供复现） |
+| `weights/v3.0~v3.5.yaml` | 各版本机器可读权重表（v3.5 定版主用；历史版仅供复现） |
 | `k-rules.yaml` | K 系数条款机器可读化（在用条款与挂账项分列） |
 | `cars.example.yaml` | 打分输入示例：单车 30 项参数卡 |
-| `verification/v3.4-top50-inputs.yaml` | v3.4 终榜 50 款真实输入（含报告 expected 值） |
+| `verification/v3.5-inputs.yaml` | v3.5 定版总榜 50 款真实输入（含 expected 值） |
+| `verification/v3.4-top50-inputs.yaml` | v3.4 终榜 50 款真实输入（历史复现） |
 
 ## 用法
 
@@ -22,8 +23,8 @@ pip install -r requirements.txt
 # 单车打分
 python score.py --input cars.example.yaml
 
-# v3.4 终榜复算验证（50 款，与 reports/v3.4/index.html 同源对齐）
-python score.py --input verification/v3.4-top50-inputs.yaml --verify
+# v3.5 定版复算验证（总榜 50 款，0 失败承诺；注意显式指定 v3.5 权重表）
+python score.py --input verification/v3.5-inputs.yaml --weights weights/v3.5.yaml --verify
 
 # 打分结果导出 JSON（供下游管线使用）
 python score.py --input verification/v3.4-top50-inputs.yaml --json out.json
@@ -45,8 +46,8 @@ python score.py --input my.yaml --weights weights/v3.1.yaml
 
 ## 复算声明与对齐结果
 
-- **同源验证**：`verification/v3.4-top50-inputs.yaml` 的七维分、当量、密度、R 直接取自 v3.4 终榜报告主榜 50 行（推荐席 47 ＋ 门槛外 3）；
-- **对齐结果**：50 款全量复算，当量 / 密度 / R 与报告值偏差均在容差内（密度 ≤ 0.001、R ≤ 0.01，差异来源为报告两位小数舍入），**0 失败**；
+- **同源验证**：`verification/v3.5-inputs.yaml` 的 30 项逐项分、当量、密度、R 取自 v3.5 定版总榜 50 款底稿（新阶梯＋新权重全量重估口径）；
+- **对齐结果**：50 款全量复算，当量 / 密度 / R 与底稿 expected 值偏差均在容差内（密度 ≤ 0.001、R ≤ 0.01），**0 失败**；全库 266 款复算同样 0 失败；
 - 公式链：`当量 = Σ(维度分×维度权重)÷100` → `密度 = 当量÷P0×K总` → `R = 密度÷0.27`，与 [docs/model-spec.md](../docs/model-spec.md) 完全一致；
 - K 总来自报告口径（如 MG4 K1b×0.95），条款明细见 [k-rules.yaml](k-rules.yaml)。
 

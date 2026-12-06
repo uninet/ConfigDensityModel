@@ -29,7 +29,7 @@ K总下限 = ×0.80
 ## 3. v3.4 在用条款
 
 - MG4 K1b ×0.95（车机+异味，通风按摩有实证 F 上行）；
-- 历史在用与已解除案例见 archive 各版报告与 [data/evidence/](../data/evidence/) 底稿（如《深蓝S05档案核查》为 K2b 案例素材）。
+- 历史在用与已解除案例见各版本 Release 资产与 [data/evidence/](../data/evidence/) 底稿（如《深蓝S05档案核查》为 K2b 案例素材）。
 
 ## 4. 申诉路径
 
@@ -37,4 +37,4 @@ K总下限 = ×0.80
 
 ## 5. 规则源头
 
-本条款体系沿革自 v2.0 升级方案（archive/v2.x/system-review-v2.0-upgrade-plan-v1.0.html）。
+本条款体系沿革自 v2.0 升级方案（原件已随仓库瘦身移出，见 Git 历史 / Release 资产，口径沿革见 [CHANGELOG](../CHANGELOG.md)）。

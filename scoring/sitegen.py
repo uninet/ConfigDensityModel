@@ -14,7 +14,9 @@
   - 纯静态输出：HTML + 内联 CSS，零 JS、零构建依赖，风格延续 v3.4 报告配色；
   - CNAME 自动写入 cdm.lessgo.top；
   - 待补占位：site-trims-pending.yaml 中登记的未打分版本，自动生成占位页并在车系页挂「⏳」；
-  - 数据同源：分数一律由 score.py 公式链复算，备注/档位/价格展示取自 reports/v3.4/index.html。
+  - 数据同源：分数一律由 score.py 公式链复算；备注/档位/价格展示优先取自打分输入 YAML
+    （site-batch-inputs.yaml 等），--report 指定的报告 HTML 为可选补充（报告原件已归档至
+    Git Tag / Release 资产，缺失时自动跳过、不影响从事实库重建）。
 
 用法（在仓库根目录执行）：
     python scoring/sitegen.py                          # 默认：v3.4 池内 50 款 → site/
@@ -213,7 +215,7 @@ EVIDENCE_SERIES = {
     "lixiang-i6": ["data/evidence/2026-11/lixiang-i6-l6-scoring-spec.md"],
     "lixiang-l6": ["data/evidence/2026-11/lixiang-i6-l6-scoring-spec.md",
                    "data/evidence/2026-11/dongchedi-top50-phev-erev-spec.md"],
-    "firefly": ["archive/case-studies/cs-firefly-battery-rental-v1.0.html"],
+    # firefly 租电案例 HTML 已归档至 Git 历史 / Release 资产（仓库瘦身移出工作区）
     "qinplus": ["data/evidence/2026-11/dongchedi-top50-phev-erev-spec.md"],
     "haibao06": ["data/evidence/2026-11/dongchedi-top50-phev-erev-spec.md"],
     "haishi05": ["data/evidence/2026-11/dongchedi-top50-phev-erev-spec.md"],
@@ -557,7 +559,7 @@ def items_section_html(weights, items: dict, depth: int) -> str:
 
 def evidence_html(series_slug: str, depth: int, ev_lines=None) -> str:
     lis = [
-        "<li><code>reports/v3.5/index.html</code>　v3.5 定版报告（本页分数与备注的展示口径）</li>",
+        "<li><code>git tag v3.5 / Release 资产</code>　v3.5 定版报告原件（口径沿革存档）</li>",
         "<li><code>scoring/verification/v3.5-inputs.yaml</code>　总榜 50 款复算输入（本页分数同源）</li>",
         "<li><code>scoring/site-batch-inputs.yaml</code>　官网版本库打分输入（逐项分＋证据级＋P0＋时间戳）</li>",
         "<li><code>scoring/weights/v3.5.yaml</code>　7 维 30 项逐项权重表（v3.5 定版）</li>",
@@ -1093,7 +1095,8 @@ def main() -> int:
     ap.add_argument("--input", default=str(REPO / "scoring/verification/v3.4-top50-inputs.yaml"),
                     help="打分输入 YAML（批量多版本）")
     ap.add_argument("--weights", default=str(REPO / "scoring/weights/v3.4.yaml"))
-    ap.add_argument("--report", default=str(REPO / "reports/v3.4/index.html"))
+    ap.add_argument("--report", default="",
+                    help="可选：报告 HTML 路径（展示信息补充源；默认空＝纯事实库重建，历史报告见 Tag/Release）")
     ap.add_argument("--pending", default=str(REPO / "scoring/site-trims-pending.yaml"))
     ap.add_argument("--out", default=str(SITE_DEFAULT))
     ap.add_argument("--check-only", action="store_true", help="只校验站内链接，不写文件")
@@ -1105,7 +1108,7 @@ def main() -> int:
 
     weights = load_weights(Path(args.weights))
     data = yaml.safe_load(Path(args.input).read_text(encoding="utf-8"))
-    report = parse_report(Path(args.report))
+    report = parse_report(Path(args.report)) if args.report and Path(args.report).exists() else {}
     clauses = load_k_clauses(REPO / "scoring/k-rules.yaml")
     example_items = load_example_items(REPO / "scoring/cars.example.yaml")
 
