@@ -3,7 +3,7 @@
 """
 配置密度模型 · 静态官网生成器（site/）
 ====================================
-从「打分输入 YAML（批量多版本）+ 权重表 + v3.4 报告备注」一键生成纯静态官网：
+从「打分输入 YAML（批量多版本）+ 权重表 + 报告备注（--report 可选）」一键生成纯静态官网：
 
     首页 index.html（项目简介 + v3.4 总榜 50 款）
       └─ 车系详情页 /series/<slug>/   （车系概览 + 该系全部版本列表与分数）
@@ -19,7 +19,7 @@
     Git Tag / Release 资产，缺失时自动跳过、不影响从事实库重建）。
 
 用法（在仓库根目录执行）：
-    python scoring/generator/sitegen.py                          # 默认：v3.4 池内 50 款 → site/
+    python scoring/generator/sitegen.py                          # 默认：v3.5 定版全量池 → site/
     python scoring/generator/sitegen.py --input my.yaml          # 追加/替换车系版本后再生成
     python scoring/generator/sitegen.py --check-only             # 只校验链接完整性，不写文件
 
@@ -1065,7 +1065,7 @@ URL 约定：`/series/lafa5/`、`/trim/lafa5-515max/`（车系 slug 见 `scoring
 ## 重新生成
 
 ```bash
-python scoring/generator/sitegen.py                # 默认读 scoring/verification/v3.4-top50-inputs.yaml
+python scoring/generator/sitegen.py                # 默认读 scoring/inputs/v3.5-pool-inputs.yaml
 python scoring/generator/sitegen.py --check-only   # 只校验站内链接完整性
 ```
 
@@ -1092,9 +1092,9 @@ python scoring/generator/sitegen.py --check-only   # 只校验站内链接完整
 # ─────────────────────────────────── 主流程 ───────────────────────────────────
 def main() -> int:
     ap = argparse.ArgumentParser(description="配置密度模型 · 静态官网生成器")
-    ap.add_argument("--input", default=str(REPO / "scoring/verification/v3.4-top50-inputs.yaml"),
+    ap.add_argument("--input", default=str(REPO / "scoring/inputs/v3.5-pool-inputs.yaml"),
                     help="打分输入 YAML（批量多版本）")
-    ap.add_argument("--weights", default=str(REPO / "scoring/config/weights/v3.4.yaml"))
+    ap.add_argument("--weights", default=str(REPO / "scoring/config/weights/v3.5.yaml"))
     ap.add_argument("--report", default="",
                     help="可选：报告 HTML 路径（展示信息补充源；默认空＝纯事实库重建，历史报告见 Tag/Release）")
     ap.add_argument("--pending", default=str(REPO / "scoring/inputs/site-trims-pending.yaml"))

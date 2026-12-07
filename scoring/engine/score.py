@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-配置密度模型 · 打分主脚本（v3.4 公式链）
+配置密度模型 · 打分主脚本（v3.5 公式链）
 ========================================
 流水线：逐项打分 → 维度分 → 当量 → ÷ P0 → × K → 修正后密度 → R 指数（÷0.27 基准锚）
 
@@ -28,7 +28,7 @@ from pathlib import Path
 
 import yaml
 
-DEFAULT_WEIGHTS = Path(__file__).resolve().parents[1] / "config" / "weights" / "v3.4.yaml"
+DEFAULT_WEIGHTS = Path(__file__).resolve().parents[1] / "config" / "weights" / "v3.5.yaml"
 DIM_ORDER = ["S", "D", "A", "C", "T", "P", "F"]
 DIM_NAMES = {
     "S": "安全", "D": "驾控底盘", "A": "智能驾驶", "C": "三电平台与补能",
@@ -77,7 +77,7 @@ def score_car(car: dict, weights: dict) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(description="配置密度模型打分脚本")
     ap.add_argument("--input", required=True, help="打分输入 YAML")
-    ap.add_argument("--weights", default=str(DEFAULT_WEIGHTS), help="权重表 YAML（缺省 v3.4）")
+    ap.add_argument("--weights", default=str(DEFAULT_WEIGHTS), help="权重表 YAML（缺省 v3.5 定版）")
     ap.add_argument("--verify", action="store_true", help="对 expected 值做对齐校验")
     ap.add_argument("--json", default=None, help="额外导出机器可读结果 JSON 到指定路径"
                     "（批量多版本输入同样支持，供 sitegen 等下游管线使用）")
