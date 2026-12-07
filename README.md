@@ -118,7 +118,7 @@ python scoring/generator/sitegen.py
 ```
 scoring/
 ├── engine/        打分引擎 score.py（公式链全流水线）
-├── facts/         事实库 site_facts*.py ×5（纯事实不含分数）
+├── facts/         事实库 line_*.py ×5（纯事实不含分数）
 ├── generator/     sitegen.py 官网生成 · autofill.py 全量落分 · oneoff/ 一次性定版
 ├── config/        k-rules.yaml K 条款 + weights/ v3.0~v3.5 权重表
 ├── inputs/        v3.5-pool-inputs / site-batch-inputs / site-trims-pending / cars.example

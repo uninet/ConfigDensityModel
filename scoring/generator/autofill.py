@@ -3,7 +3,7 @@
 """
 官网全量落分引擎（autofill）—— 三线参数卡事实 → 30 项逐项分（7 维 30 项，v3.4 锚点规则）
 ====================================================================
-流程：scoring/facts/site_facts*.py（事实库，仅事实不含分数）
+流程：scoring/facts/line_*.py（事实库，仅事实不含分数）
   → 本脚本按 docs/model-spec.md §3 锚点规则逐项落分（每项带证据级 A/B/△）
   → 生成 scoring/inputs/site-batch-inputs.yaml（30项逐项分+证据级+P0价格+时间戳+优缺点备注）
   → scoring/generator/sitegen.py 消费生成全站页面。
@@ -32,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))  # 兼�
 import yaml
 
 from score import DIM_ORDER, DIM_NAMES
-import site_facts as FA
+import line_a as FA
 
 REPO = Path(__file__).resolve().parents[2]
 SERIES_NAMES = {  # site series slug → (车系名, 品牌)，与 sitegen.SERIES 同源
@@ -48,7 +48,7 @@ SERIES_NAMES = {  # site series slug → (车系名, 品牌)，与 sitegen.SERIE
     "n70": "小米澎程N70", "n90": "小米澎程N90", "lixiang-i6": "理想i6", "lixiang-l6": "理想L6",
     "model-3": "Model 3", "model-y": "Model Y", "gwm-h10": "长城H10",
 }
-LINE_TAG = {"site_facts": "A线", "site_facts_b": "B线", "site_facts_c1": "C线", "site_facts_c2": "C线"}
+LINE_TAG = {"line_a": "A线", "line_b": "B线", "line_c1": "C线", "line_c2": "C线"}
 DATA_POINT = "2026-11-28 ~ 11-30"
 
 
@@ -519,11 +519,11 @@ def main() -> int:
     # A线事实库始终加载（含 515Max 口径修正行，池内 rank4 替换逻辑无条件生效）
     mods = [(FA, "A线")]
     if line in ("B", "ALL"):
-        import site_facts_b as FB
+        import line_b as FB
         mods += [(FB, "B线")]
     if line == "ALL":
-        import site_facts_c1 as FC1
-        import site_facts_c2 as FC2
+        import line_c1 as FC1
+        import line_c2 as FC2
         mods += [(FC1, "C线"), (FC2, "C线")]
     for mod, tag in mods:
         for k, v in mod.SERIES.items():
@@ -626,7 +626,7 @@ def main() -> int:
         else:
             car.setdefault("rank", None)
 
-    # 第3批·C线池内标注（site_facts_c2.POOL_ANNOTATIONS 注册表按 rank 定位注入；已有 ann 的行不覆盖、行序与报告值不动）
+    # 第3批·C线池内标注（line_c2.POOL_ANNOTATIONS 注册表按 rank 定位注入；已有 ann 的行不覆盖、行序与报告值不动）
     if line == "ALL":
         pa = FC2.POOL_ANNOTATIONS
         rank_of = {v["rank"]: slug for slug, v in pa.items() if v.get("rank")}
@@ -650,7 +650,7 @@ def main() -> int:
         out = dict(
             model_version="v3.4-site-batch3",
             source="第3批·追加C线《10-15万档全在售版本_统一口径30项参数卡要点清单_搜索员C_20261130.md》"
-                   "→ site_facts_c1/c2.py → autofill.py --line ALL 锚点规则落分；三线全量收官，基座=v3.4池内50款"
+                   "→ line_c1/c2.py → autofill.py --line ALL 锚点规则落分；三线全量收官，基座=v3.4池内50款"
                    "（515Max按A/C线交叉确证口径修正、S07 600智行按15.59修正、TT640尊享无ACC⚠️/海豹06EV三口径△/元PLUS540领先/"
                    "宋Ultra EV 605领先BSD/P7+停产/汉EV切换/L03 550Plus/L06 560Max/S05 520智行/i60 520宁德激光/E5 550激光挂池内标注）",
             weights="scoring/config/weights/v3.4.yaml", anchor=0.27, data_point=DATA_POINT,
@@ -662,10 +662,10 @@ def main() -> int:
     else:
         batch = {"A": ("v3.4-site-batch1",
                        "第1批·仅A线《官网车系全在售版本参数卡_20万+档12车系与零跑Lafa5_并行搜索员A_20261130.md》"
-                       "→ site_facts.py → autofill.py --line A 锚点规则落分；基座=v3.4池内50款（515Max按A线口径修正）"),
+                       "→ line_a.py → autofill.py --line A 锚点规则落分；基座=v3.4池内50款（515Max按A线口径修正）"),
                  "B": ("v3.4-site-batch2",
                        "第2批·追加B线《15-20万档6车系全在售版本统一口径参数卡_并行搜索员B_20261130.md》"
-                       "→ site_facts_b.py → autofill.py --line B 锚点规则落分；基座=v3.4池内50款"
+                       "→ line_b.py → autofill.py --line B 锚点规则落分；基座=v3.4池内50款"
                        "（515Max按A线口径修正、S07 600智行P0按15.59修正、宋Ultra 605领先BSD/P7+停产/汉EV切换挂标注）")}[line]
         out = dict(
             model_version=batch[0],

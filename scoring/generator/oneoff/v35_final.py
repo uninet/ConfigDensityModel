@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """v3.5 定版收官脚本：
-1) 池内 50 款按新阶梯 + v3.5 权重全量重落分（site_facts_pool.POOL_TRIMS 映射车系事实库；
+1) 池内 50 款按新阶梯 + v3.5 权重全量重落分（pool_map.POOL_TRIMS 映射车系事实库；
    宋Pro/银河E8 无事实库 → 沿用 v3.4 冻结值）；S07 P0=15.59 正式生效。
 2) 合并分线 214 款 → scoring/inputs/v3.5-pool-inputs.yaml（weights=v3.5.yaml，263 款）；
    scoring/verification/v3.5-inputs.yaml（50 款含 expected，供复算与官网总榜）。
@@ -14,7 +14,7 @@ REPO = Path(__file__).resolve().parents[3]
 for _sub in ("generator", "facts", "engine"):
     sys.path.insert(0, str(REPO / "scoring" / _sub))  # 兼容垫片：分层后跨目录导入
 import autofill as A
-import site_facts, site_facts_b, site_facts_c1, site_facts_c2, site_facts_pool as FP
+import line_a, line_b, line_c1, line_c2, pool_map as FP
 from score import load_weights
 
 W35 = load_weights(REPO / "scoring/config/weights/v3.4.yaml")  # 结构占位，实际用 v3.5 raw
@@ -38,8 +38,8 @@ def equivalent(dims):
 
 
 def main():
-    all_series = dict(site_facts.SERIES)
-    for mod in (site_facts_b, site_facts_c1, site_facts_c2):
+    all_series = dict(line_a.SERIES)
+    for mod in (line_b, line_c1, line_c2):
         for k, v in mod.SERIES.items():
             all_series[k] = v
     pool = yaml.safe_load((REPO / "scoring/verification/v3.4-top50-inputs.yaml").read_text(encoding="utf-8"))["cars"]
@@ -141,7 +141,7 @@ def main():
     # 合并全量输入（v3.5）
     out = dict(
         model_version="v3.5",
-        source="v3.5 定版：池内 50 款按新阶梯（D3/C3/C2/A2/T1）+ v3.5 权重全量重落分（site_facts_pool 映射车系事实库；"
+        source="v3.5 定版：池内 50 款按新阶梯（D3/C3/C2/A2/T1）+ v3.5 权重全量重落分（pool_map 映射车系事实库；"
                "宋Pro/银河E8 无事实库沿用冻结值）＋三线分线 214 款（v3.5-P1 引擎重落分）；数据时点 2026-11-10 ~ 12-05",
         weights="scoring/config/weights/v3.5.yaml", anchor=0.27, data_point="2026-11-10 ~ 12-05",
         k_note="池内 K 口径沿用 v3.4（条款见 k-rules.yaml）；新增版本 K=1.0",

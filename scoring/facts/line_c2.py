@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """官网落分事实库 · C线-2（L06/E5/B10/A06/S05/i60/TT/萤火虫/Q06/宋UltraDMi/M03/ID.AURA/C10/MG07/海豚/星愿）
 + A00参考区底账 + 池内行官网标注。仅事实不含分数。"""
-from site_facts import ADAS, COMFORT, SERIES  # noqa: F401
+from line_a import ADAS, COMFORT, SERIES  # noqa: F401
 
 SERIES["shenlan-l06-2027"] = dict(
     site_series="shenlan-l06", gen="2027款", energy="纯电", band="10-15万", ev="A",

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """官网落分事实库 · B线（15-20万档6车系，shared/并行搜索员B_20261130）——结构化转录，仅事实不含分数。"""
-from site_facts import ADAS, COMFORT, SERIES  # noqa: F401
+from line_a import ADAS, COMFORT, SERIES  # noqa: F401
 
 SERIES["shenlan-l07-2026"] = dict(
     site_series="shenlan-l07", gen="", energy="纯电", band="15-20万", ev="A",

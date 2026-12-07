@@ -8,7 +8,7 @@
 | 层 | 目录 | 内容 |
 |---|---|---|
 | ① 引擎 | `engine/` | `score.py` 打分主脚本：项分→维度分→当量→密度→R 全流水线（`--json` 可导出机器可读结果） |
-| ② 事实库 | `facts/` | `site_facts*.py` ×5：三线参数卡结构化转录 + 池内映射，**纯事实不含分数** |
+| ② 事实库 | `facts/` | `line_*.py` ×5：三线参数卡结构化转录 + 池内映射，**纯事实不含分数** |
 | ③ 生成器 | `generator/` | `sitegen.py` 静态官网生成、`autofill.py` 全量落分引擎；`oneoff/` 收纳一次性定版脚本 |
 | ④ 规则配置 | `config/` | `k-rules.yaml` K 条款机器可读化 + `weights/` 各版本机器可读权重表 |
 | ⑤ 批次输入 | `inputs/` | 全量池输入、官网版本库打分输入、待补版本登记表、单车示例 |
@@ -22,13 +22,13 @@
 |---|---|
 | `engine/score.py` | 打分主脚本：项分→维度分→当量→密度→R 全流水线（`--json` 可导出机器可读结果） |
 | `generator/sitegen.py` | 静态官网生成器：批量多版本落分 → `site/` 首页/车系页/版本页 + CNAME |
-| `generator/autofill.py` | 官网全量落分引擎：事实库（facts/site_facts*.py）→ 按 docs/model-spec 锚点规则逐版落 30 项分 + 证据级 → `inputs/site-batch-inputs.yaml`（`--line A/B/ALL` 分批） |
+| `generator/autofill.py` | 官网全量落分引擎：事实库（facts/line_*.py）→ 按 docs/model-spec 锚点规则逐版落 30 项分 + 证据级 → `inputs/site-batch-inputs.yaml`（`--line A/B/ALL` 分批） |
 | `generator/oneoff/v35_final.py` | v3.5 定版收官脚本（一次性留档）：池内 50 款新阶梯重估 → `inputs/v3.5-pool-inputs.yaml` + `verification/` 两件 |
-| `facts/site_facts.py` | 事实库 · A 线基座（20万+ 档 12 车系 + Lafa5；SERIES/ADAS/COMFORT 定义处） |
-| `facts/site_facts_b.py` | 事实库 · B 线（15-20 万档 6 车系） |
-| `facts/site_facts_c1.py` | 事实库 · C 线-1（10-15 万档 11 车系） |
-| `facts/site_facts_c2.py` | 事实库 · C 线-2（10-15 万档 17 车系 + A00 参考区底账 + 池内标注） |
-| `facts/site_facts_pool.py` | 事实库 · 池内 50 款映射表（v3.4 池行 → 车系事实库键 + 版本级覆盖） |
+| `facts/line_a.py` | 事实库 · A 线基座（20万+ 档 12 车系 + Lafa5；SERIES/ADAS/COMFORT 定义处） |
+| `facts/line_b.py` | 事实库 · B 线（15-20 万档 6 车系） |
+| `facts/line_c1.py` | 事实库 · C 线-1（10-15 万档 11 车系） |
+| `facts/line_c2.py` | 事实库 · C 线-2（10-15 万档 17 车系 + A00 参考区底账 + 池内标注） |
+| `facts/pool_map.py` | 事实库 · 池内 50 款映射表（v3.4 池行 → 车系事实库键 + 版本级覆盖） |
 | `inputs/v3.5-pool-inputs.yaml` | v3.5 全量池打分输入（270 条，含门槛外参考行；原 `v3.5-inputs.yaml` 改名消歧） |
 | `inputs/site-batch-inputs.yaml` | 官网版本库打分输入（autofill 产物，267 条逐项分 + 证据级 + P0 + 时间戳） |
 | `inputs/site-trims-pending.yaml` | 官网待补版本登记表（在售未入池版本 → 自动生成占位页） |
@@ -76,10 +76,22 @@ python scoring/engine/score.py --input my.yaml --weights scoring/config/weights/
 - 公式链：`当量 = Σ(维度分×维度权重)÷100` → `密度 = 当量÷P0×K总` → `R = 密度÷0.27`，与 [docs/model-spec.md](../docs/model-spec.md) 完全一致；
 - K 总来自报告口径（如 MG4 K1b×0.95），条款明细见 [config/k-rules.yaml](config/k-rules.yaml)。
 
+### 口径速查（计数统一，2026-12-07 按数据实数核对）
+
+| 数字 | 口径 | 出处 |
+|---|---|---|
+| **266 款** | v3.5 全量池打分输入记录数（badge「复算 266 款 0 失败」即此口径） | `inputs/v3.5-pool-inputs.yaml` cars 计数 |
+| 53 条 | 全量池中带 expected 的对齐记录（50 总榜 + 3 张池内对齐行） | 同上 |
+| **50 款** | v3.5 定版总榜（全部带 expected 对齐校验） | `verification/v3.5-inputs.yaml` |
+| 263 页 + 13 页 | 官网车型详情页数 + 待补占位页数（sitegen 产物口径） | site/ 与 CHANGELOG |
+| 4 款 | A00 参考区底账行（reference_area，不进推荐席） | 同上 pool 输入 |
+
+> 注意：`- name:` 文本行数（270）≠ cars 记录数（266）——差额为 pending/参考区条目，请以 YAML 解析计数为准。
+
 ## 设计约定
 
 - **零重依赖**：仅 PyYAML；
-- **分层兼容垫片**：`generator/` 三个脚本头部通过 `sys.path` 注入 `facts/` 与 `engine/`（标准库 pathlib 实现），使 `import site_facts`、`from score import …` 等导入语句与直接脚本调用方式保持不变——垫片勿删；
+- **分层兼容垫片**：`generator/` 三个脚本头部通过 `sys.path` 注入 `facts/` 与 `engine/`（标准库 pathlib 实现），使 `import line_a`、`from score import …` 等导入语句与直接脚本调用方式保持不变——垫片勿删；
 - 权重表加载时强制校验「合计 100%」；
 - 输入支持 `items`（30 项逐项分）或 `dims`（七维分）两种粒度，互斥；
 - `expected` 字段用于对齐校验，`--verify` 模式任一超容差即退出码 1（可接入 CI）；

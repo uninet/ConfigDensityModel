@@ -11,7 +11,7 @@
   <text x="48" y="110" font-size="12" font-weight="bold" fill="#57606a">① 数据层</text>
   <rect x="48" y="120" width="260" height="84" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
   <text x="178" y="146" font-size="15" font-weight="bold" fill="#14532d" text-anchor="middle">事实库 facts/</text>
-  <text x="178" y="166" font-size="12" fill="#374151" text-anchor="middle">site_facts*.py ×5</text>
+  <text x="178" y="166" font-size="12" fill="#374151" text-anchor="middle">line_*.py ×5</text>
   <text x="178" y="184" font-size="12" fill="#374151" text-anchor="middle">三线转录＋池映射 · 仅事实不含分数</text>
 
   <rect x="340" y="120" width="260" height="84" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>

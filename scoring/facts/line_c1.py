@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """官网落分事实库 · C线-1（10-15万档：A05/A10/秦PLUS/领克20/海豹06 DM-i/海豹06EV/海狮05/MG4/MG4X/元PLUS/MONA L03）——仅事实不含分数。"""
-from site_facts import ADAS, COMFORT, SERIES  # noqa: F401
+from line_a import ADAS, COMFORT, SERIES  # noqa: F401
 
 SERIES["a05-2026"] = dict(
     site_series="a05", gen="2026款", energy="纯电", band="10-15万", ev="B",
