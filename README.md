@@ -12,7 +12,7 @@
 **配置密度 = 每一万元官方指导价「买到多少配置当量」**，再经 K 系数条款化修正后与市场基准锚（0.27）对比得出 R 指数。它不回答「哪台车好」，只回答「这台车的价格里装了多少配置」。
 
 - 官方在线版：**密度选车 DensityPick** — [hhttps://cdm.lessgo.top/](https://cdm.lessgo.top/)（车系页横比全版本，车型页看 30 项参数卡与证据底稿）；
-- 官网由 `scoring/sitegen.py` 从事实库一键重建，本仓库不含生成产物（见[快速开始](#快速开始)）。
+- 官网由 `scoring/generator/sitegen.py` 从事实库一键重建，本仓库不含生成产物（见[快速开始](#快速开始)）。
 
 ## 模型架构：7 维 30 项 + 五步公式链
 
@@ -24,7 +24,7 @@
 |---|---|---|---|---|---|---|---|
 | 权重 | 19% | 21% | 6% | 27% | 7% | 11% | 9% |
 
-30 个计分项覆盖被动结构/AEB/电池安全（S）、悬架与簧下/底盘电控（D）、ACC+并线/NOA/泊车（A）、电池与电驱/能耗/补能（C）、芯片与交互（T）、轴距/储物/放平（P）、座椅/音响/用料（F）；权重源自**消费者调研 × 权威评测体系 × 用户画像**三源交叉，机器可读权重表见 [scoring/weights/v3.5.yaml](scoring/weights/v3.5.yaml)（合计 100% 脚本强制验算）。
+30 个计分项覆盖被动结构/AEB/电池安全（S）、悬架与簧下/底盘电控（D）、ACC+并线/NOA/泊车（A）、电池与电驱/能耗/补能（C）、芯片与交互（T）、轴距/储物/放平（P）、座椅/音响/用料（F）；权重源自**消费者调研 × 权威评测体系 × 用户画像**三源交叉，机器可读权重表见 [scoring/config/weights/v3.5.yaml](scoring/config/weights/v3.5.yaml)（合计 100% 脚本强制验算）。
 
 **v3.5 五阶梯锚点**（核心硬件从「有无」细化为「代际档位」）：
 
@@ -47,16 +47,16 @@
 pip install -r scoring/requirements.txt
 
 # 2. 复算 v3.5 定版总榜 50 款（含 expected 对齐校验，0 失败承诺）
-python scoring/score.py --input scoring/verification/v3.5-inputs.yaml --weights scoring/weights/v3.5.yaml --verify
+python scoring/engine/score.py --input scoring/verification/v3.5-inputs.yaml --weights scoring/config/weights/v3.5.yaml --verify
 
 # 3. 给一台新车打分（按 docs/guides/quickstart.md 走查清单填 30 项参数卡）
-python scoring/score.py --input scoring/cars.example.yaml
+python scoring/engine/score.py --input scoring/inputs/cars.example.yaml
 
 # 4. 从事实库重建静态官网（输出 site/，含车系页/版本页/占位页与链接自检）
-python scoring/sitegen.py
+python scoring/generator/sitegen.py
 ```
 
-历史口径复现：`python scoring/score.py --input <yaml> --weights scoring/weights/v3.1.yaml`。
+历史口径复现：`python scoring/engine/score.py --input <yaml> --weights scoring/config/weights/v3.1.yaml`。
 
 ## 数据口径与版本
 
@@ -70,7 +70,7 @@ python scoring/sitegen.py
 
 ```
 docs/     方法论宪法：模型规格 / 打分规则 / K系数 / 硬门槛 / 价格口径 / R指数 / 实操指南
-scoring/  计算工具：score.py 打分流水线 + weights/ 权重表 + verification/ 复算底稿 + sitegen.py 官网生成器
+scoring/  计算工具：engine/ 打分引擎 + facts/ 事实库 + generator/ 生成器 + config/ 权重与 K 条款 + inputs/ 批次输入 + verification/ 复算底稿
 data/     事实库：车型统一口径证据（YAML）+ 证据截图 + 权重依据调研 + 销量榜底稿
 reports/  版本导读与方法论文档（报告 HTML 原件见 Tag / Release）
 archive/  历史口径沿革（v3.1 说明原件、案例索引；原始 HTML 存 Git 历史）

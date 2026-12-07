@@ -10,15 +10,16 @@ import sys, json
 from pathlib import Path
 import yaml
 
-REPO = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(REPO / "scoring"))
+REPO = Path(__file__).resolve().parents[3]
+for _sub in ("generator", "facts", "engine"):
+    sys.path.insert(0, str(REPO / "scoring" / _sub))  # 兼容垫片：分层后跨目录导入
 import autofill as A
 import site_facts, site_facts_b, site_facts_c1, site_facts_c2, site_facts_pool as FP
 from score import load_weights
 
-W35 = load_weights(REPO / "scoring/weights/v3.4.yaml")  # 结构占位，实际用 v3.5 raw
+W35 = load_weights(REPO / "scoring/config/weights/v3.4.yaml")  # 结构占位，实际用 v3.5 raw
 import yaml as _y
-W35RAW = _y.safe_load((REPO / "scoring/weights/v3.5.yaml").read_text(encoding="utf-8"))
+W35RAW = _y.safe_load((REPO / "scoring/config/weights/v3.5.yaml").read_text(encoding="utf-8"))
 IW = {k: float(v["weight"] if isinstance(v, dict) else v) for k, v in W35RAW["item_weights"].items()}
 DW = {k: float(v) for k, v in W35RAW["dimension_weights"].items()}
 
@@ -42,7 +43,7 @@ def main():
         for k, v in mod.SERIES.items():
             all_series[k] = v
     pool = yaml.safe_load((REPO / "scoring/verification/v3.4-top50-inputs.yaml").read_text(encoding="utf-8"))["cars"]
-    batch = yaml.safe_load((REPO / "scoring/site-batch-inputs.yaml").read_text(encoding="utf-8"))
+    batch = yaml.safe_load((REPO / "scoring/inputs/site-batch-inputs.yaml").read_text(encoding="utf-8"))
     line_cars = [c for c in batch["cars"] if not c.get("rank")]
     batch_by_slug = {c.get("trim_slug"): c for c in batch["cars"]}
     line_by_slug = {c.get("trim_slug"): c for c in line_cars}
@@ -142,7 +143,7 @@ def main():
         model_version="v3.5",
         source="v3.5 定版：池内 50 款按新阶梯（D3/C3/C2/A2/T1）+ v3.5 权重全量重落分（site_facts_pool 映射车系事实库；"
                "宋Pro/银河E8 无事实库沿用冻结值）＋三线分线 214 款（v3.5-P1 引擎重落分）；数据时点 2026-11-10 ~ 12-05",
-        weights="scoring/weights/v3.5.yaml", anchor=0.27, data_point="2026-11-10 ~ 12-05",
+        weights="scoring/config/weights/v3.5.yaml", anchor=0.27, data_point="2026-11-10 ~ 12-05",
         k_note="池内 K 口径沿用 v3.4（条款见 k-rules.yaml）；新增版本 K=1.0",
         cars=v35_pool + line_cars,
         pending=batch.get("pending", []),
@@ -151,7 +152,7 @@ def main():
     (REPO / "scoring/inputs/v3.5-pool-inputs.yaml").write_text(yaml.safe_dump(out, allow_unicode=True, sort_keys=False, width=120), encoding="utf-8")
     # 池 50 复算/总榜输入
     ver = dict(model_version="v3.5", source="v3.5 定版总榜 50 款（新阶梯+新权重重估；S07 按 15.59 正式生效）",
-               weights="scoring/weights/v3.5.yaml", anchor=0.27, cars=v35_pool)
+               weights="scoring/config/weights/v3.5.yaml", anchor=0.27, cars=v35_pool)
     (REPO / "scoring/verification/v3.5-inputs.yaml").write_text(yaml.safe_dump(ver, allow_unicode=True, sort_keys=False, width=120), encoding="utf-8")
     (REPO / "scoring/verification/v3.5-compare.json").write_text(json.dumps(cmp_rows, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"✔ v3.5 定版：池 50 款重估完成（重估 {sum(1 for r in cmp_rows if not r.get('frozen'))} / 冻结 {sum(1 for r in cmp_rows if r.get('frozen'))}）→ inputs/v3.5-pool-inputs.yaml（{len(out['cars'])} 款）+ verification/v3.5-inputs.yaml")

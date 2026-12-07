@@ -19,15 +19,15 @@
     Git Tag / Release 资产，缺失时自动跳过、不影响从事实库重建）。
 
 用法（在仓库根目录执行）：
-    python scoring/sitegen.py                          # 默认：v3.4 池内 50 款 → site/
-    python scoring/sitegen.py --input my.yaml          # 追加/替换车系版本后再生成
-    python scoring/sitegen.py --check-only             # 只校验链接完整性，不写文件
+    python scoring/generator/sitegen.py                          # 默认：v3.4 池内 50 款 → site/
+    python scoring/generator/sitegen.py --input my.yaml          # 追加/替换车系版本后再生成
+    python scoring/generator/sitegen.py --check-only             # 只校验链接完整性，不写文件
 
 新增一个版本页的标准流程：
   1) 在输入 YAML 的 cars: 下追加一款（items 30 项逐项分 或 dims 七维分，格式见 cars.example.yaml），
      可选字段：series: <车系slug> / trim_slug: <版本slug> / evidence: [证据文件路径...]；
   2) 若为新车系，在下方 SERIES 表登记 slug/名称/品牌；
-  3) 运行 python scoring/sitegen.py，首页/车系页/版本页自动重排；
+  3) 运行 python scoring/generator/sitegen.py，首页/车系页/版本页自动重排；
   4) git commit（站点页全量再生成，diff 可审）。
 """
 import argparse
@@ -39,8 +39,8 @@ from pathlib import Path
 
 import yaml
 
-REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(Path(__file__).parent))
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))  # 兼容垫片：engine/ 打分引擎
 from score import load_weights, score_car, DIM_ORDER, DIM_NAMES  # noqa: E402
 
 SITE_DEFAULT = REPO / "site"
@@ -169,7 +169,7 @@ LINE_C_SERIES = ["a05", "a10", "qinplus", "lafa5", "lingke20", "haibao06", "hais
                  "aion-i60", "galaxy-tt", "firefly", "q06", "songultra", "mona-m03", "id-aura",
                  "c10", "mg07", "haitun", "xingyuan"]
 EVIDENCE_SERIES = {
-    "lingke20": ["scoring/cars.example.yaml（30 项逐项分底稿）",
+    "lingke20": ["scoring/inputs/cars.example.yaml（30 项逐项分底稿）",
                  "data/evidence/2026-11/lingke20-unified-spec.md",
                  "data/evidence/2026-11/lingke20-vs-qiyuan-a06-research-notes.md",
                  "data/evidence/2026-11/lingke20-seal06gt-alfas5-b01-7items-20261110.md"],
@@ -419,7 +419,7 @@ def page_shell(title: str, depth: int, body: str, kicker: str = "CONFIG DENSITY 
   </nav>"""
     footer = f"""
   <footer>
-    配置密度模型 v3.5 · 现行口径 · 数据时点 {DATA_POINT}｜本站由 <code>scoring/sitegen.py</code> 自动生成（纯静态 HTML，可复算、可申诉）<br>
+    配置密度模型 v3.5 · 现行口径 · 数据时点 {DATA_POINT}｜本站由 <code>scoring/generator/sitegen.py</code> 自动生成（纯静态 HTML，可复算、可申诉）<br>
     模型为个人研究性质的开源评价项目，不构成任何购车建议；密度只衡量「买到什么」，不代表整车质量与综合产品力。<br>
     方法论与全部证据底稿见 <a href="{REPO_URL}" target="_blank" rel="noopener">GitHub 仓库</a>；第三方数据版权归原平台所有。域名 {DOMAIN}（CNAME）。
   </footer>"""
@@ -548,7 +548,7 @@ def items_section_html(weights, items: dict, depth: int) -> str:
                      f'<div class="icards">{"".join(cards)}</div>')
     n_total = len(weights["items"])
     if filled == 0:
-        tip = ('<span class="todo-tag">⏳ 逐项分待证据补齐——三路搜索员按 <code>scoring/cars.example.yaml</code> '
+        tip = ('<span class="todo-tag">⏳ 逐项分待证据补齐——三路搜索员按 <code>scoring/inputs/cars.example.yaml</code> '
                '格式回填后，本卡自动点亮</span>')
     elif filled < n_total:
         tip = f'<span class="todo-tag">△ 已有 {filled}/{n_total} 项逐项分，其余待证据补齐</span>'
@@ -564,7 +564,7 @@ def evidence_html(series_slug: str, depth: int, ev_lines=None) -> str:
         "<li><code>scoring/site-batch-inputs.yaml</code>　官网版本库打分输入（逐项分＋证据级＋P0＋时间戳）</li>",
         "<li><code>scoring/weights/v3.5.yaml</code>　7 维 30 项逐项权重表（v3.5 定版）</li>",
         "<li><code>docs/model-spec.md</code>　模型规格 / 打分锚点 / 价格口径</li>",
-        "<li><code>scoring/k-rules.yaml</code>　K 系数条款（可申诉可解除）</li>",
+        "<li><code>scoring/config/k-rules.yaml</code>　K 系数条款（可申诉可解除）</li>",
     ]
     if series_slug in LINE_A_SERIES:
         lis.append(f"<li><code>{esc(LINE_A_FILE)}</code></li>")
@@ -606,9 +606,9 @@ def render_trim_page(ctx: dict) -> str:
         factor = clause.get("factor")
         kline = (f'<span class="pill">K 条款 {kcode} · {esc(clause.get("name", ""))}'
                  + (f" ×{factor:g}" if factor else "") + "</span>"
-                 + f'<span class="lead" style="display:block;margin-top:6px">触发/解除条款见 <code>scoring/k-rules.yaml</code>；K 总按条款乘算并设下限 0.80。</span>')
+                 + f'<span class="lead" style="display:block;margin-top:6px">触发/解除条款见 <code>scoring/config/k-rules.yaml</code>；K 总按条款乘算并设下限 0.80。</span>')
     elif abs(k - 1.0) > 1e-9:
-        kline = (f'<span class="pill">K 总 ×{k:.4f}（条款明细见 <code>scoring/k-rules.yaml</code>）</span>')
+        kline = (f'<span class="pill">K 总 ×{k:.4f}（条款明细见 <code>scoring/config/k-rules.yaml</code>）</span>')
     else:
         kline = '<span class="pill">K 总 = 1.000（无修正）</span>'
 
@@ -751,12 +751,12 @@ def render_pending_page(ctx: dict) -> str:
       <h4>待补信息（三路搜索员收集后自动生成本页完整参数卡与评分）</h4>
       <ul>
         <li>{esc(t.get('note', '官方指导价 / 在售状态'))}</li>
-        <li>30 项逐项分（格式见 <code>scoring/cars.example.yaml</code>）＋ A 级证据底稿</li>
+        <li>30 项逐项分（格式见 <code>scoring/inputs/cars.example.yaml</code>）＋ A 级证据底稿</li>
         <li>硬门槛核实（高速 ACC＋并线辅助是否标配）</li>
       </ul>
       <p class="src">线索来源：<code>{esc(t.get('source', ''))}</code></p>
     </div>
-    <p class="lead" style="margin-top:10px">登记于 <code>scoring/site-trims-pending.yaml</code>；补齐后把该条目迁入打分输入 YAML 并重跑 <code>python scoring/sitegen.py</code>。</p>
+    <p class="lead" style="margin-top:10px">登记于 <code>scoring/inputs/site-trims-pending.yaml</code>；补齐后把该条目迁入打分输入 YAML 并重跑 <code>python scoring/generator/sitegen.py</code>。</p>
   </div>
 </div>"""
     return page_shell(f"{t['name']}（待补）· 配置密度 v3.5", depth, body)
@@ -802,7 +802,7 @@ def render_series_page(ctx: dict) -> str:
             for p in s["pending"])
         pending_html = (f'<div class="pendingbox"><h4>⏳ 其余在售版本 · 数据收集中（已预留版本页占位）</h4>'
                         f'<ul>{items}</ul>'
-                        f'<p class="src">三路搜索员补齐后迁入打分输入 YAML，重跑 <code>scoring/sitegen.py</code> 自动转正。</p></div>')
+                        f'<p class="src">三路搜索员补齐后迁入打分输入 YAML，重跑 <code>scoring/generator/sitegen.py</code> 自动转正。</p></div>')
 
     sibling_brands = "".join(
         f'<a href="{rel(depth, "series/" + slug + "/")}">{esc(SERIES[slug][0])}</a>'
@@ -1027,16 +1027,16 @@ def render_home(ctx: dict) -> str:
 
   <div class="card">
     <h2><span class="no">PIPELINE</span>数据管线 · 可复算可扩展</h2>
-    <p class="lead">本站全部页面由 <code>scoring/sitegen.py</code> 从打分输入 YAML 自动生成；新增版本只需追加输入行，无需手写 HTML。</p>
+    <p class="lead">本站全部页面由 <code>scoring/generator/sitegen.py</code> 从打分输入 YAML 自动生成；新增版本只需追加输入行，无需手写 HTML。</p>
     <pre># 复算 v3.4 终榜（与报告同源对齐）
-python scoring/score.py --input scoring/verification/v3.4-top50-inputs.yaml --verify
+python scoring/engine/score.py --input scoring/verification/v3.4-top50-inputs.yaml --verify
 
 # 重新生成官网（含批量多版本打分与占位页）
-python scoring/sitegen.py</pre>
+python scoring/generator/sitegen.py</pre>
     <ul style="margin:6px 0 0 20px;font-size:13.5px">
       <li>批量多版本：同一车系多版本在同一输入 YAML 内并行落分，自动归组到车系页；</li>
-      <li>待补占位：<code>scoring/site-trims-pending.yaml</code> 登记在售未打分版本，自动生成 <code>/trim/&lt;slug&gt;/</code> 占位页；</li>
-      <li>新增车系：在 <code>scoring/sitegen.py</code> 的 SERIES 表登记 slug / 名称 / 品牌即可。</li>
+      <li>待补占位：<code>scoring/inputs/site-trims-pending.yaml</code> 登记在售未打分版本，自动生成 <code>/trim/&lt;slug&gt;/</code> 占位页；</li>
+      <li>新增车系：在 <code>scoring/generator/sitegen.py</code> 的 SERIES 表登记 slug / 名称 / 品牌即可。</li>
     </ul>
   </div>
 </div>"""
@@ -1046,7 +1046,7 @@ python scoring/sitegen.py</pre>
 def render_site_readme(ctx: dict) -> str:
     return f"""# site/ · 配置密度模型官网（纯静态）
 
-> 本目录由 `scoring/sitegen.py` 自动生成，**请勿手改页面**（重新生成会覆盖）。
+> 本目录由 `scoring/generator/sitegen.py` 自动生成，**请勿手改页面**（重新生成会覆盖）。
 > 域名：`{DOMAIN}`（`CNAME` 已内置，适配 GitHub Pages）。
 
 ## 结构
@@ -1060,26 +1060,26 @@ site/
 └── trim/<slug>/index.html      车型详情页：七维分 + 当量/密度/R + 30 项参数卡 + 备注分段 + 证据引用 + 复算对齐
 ```
 
-URL 约定：`/series/lafa5/`、`/trim/lafa5-515max/`（车系 slug 见 `scoring/sitegen.py` 的 SERIES 表）。
+URL 约定：`/series/lafa5/`、`/trim/lafa5-515max/`（车系 slug 见 `scoring/generator/sitegen.py` 的 SERIES 表）。
 
 ## 重新生成
 
 ```bash
-python scoring/sitegen.py                # 默认读 scoring/verification/v3.4-top50-inputs.yaml
-python scoring/sitegen.py --check-only   # 只校验站内链接完整性
+python scoring/generator/sitegen.py                # 默认读 scoring/verification/v3.4-top50-inputs.yaml
+python scoring/generator/sitegen.py --check-only   # 只校验站内链接完整性
 ```
 
 ## 新增一个版本页
 
-1. 在打分输入 YAML 的 `cars:` 下追加一款（`items` 30 项逐项分或 `dims` 七维分，格式见 `scoring/cars.example.yaml`）；
+1. 在打分输入 YAML 的 `cars:` 下追加一款（`items` 30 项逐项分或 `dims` 七维分，格式见 `scoring/inputs/cars.example.yaml`）；
    可选字段：`series:`（车系 slug）、`trim_slug:`（版本 slug）、`evidence:`（车系级证据路径列表）；
-2. 新车系先在 `scoring/sitegen.py` 的 `SERIES` 表登记；
-3. 运行 `python scoring/sitegen.py`，首页 / 车系页 / 版本页自动重排；
+2. 新车系先在 `scoring/generator/sitegen.py` 的 `SERIES` 表登记；
+3. 运行 `python scoring/generator/sitegen.py`，首页 / 车系页 / 版本页自动重排；
 4. `git commit`（站点页全量再生成，diff 可审）。
 
 ## 待补占位机制
 
-`scoring/site-trims-pending.yaml` 登记在售但未打分的版本 → 生成 `/trim/<slug>/` 占位页并在车系页挂 ⏳；
+`scoring/inputs/site-trims-pending.yaml` 登记在售但未打分的版本 → 生成 `/trim/<slug>/` 占位页并在车系页挂 ⏳；
 数据补齐后把该条目迁入打分输入 YAML 并重跑生成器，占位页自动转为正式页。
 
 ## 部署（GitHub Pages）
@@ -1094,10 +1094,10 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="配置密度模型 · 静态官网生成器")
     ap.add_argument("--input", default=str(REPO / "scoring/verification/v3.4-top50-inputs.yaml"),
                     help="打分输入 YAML（批量多版本）")
-    ap.add_argument("--weights", default=str(REPO / "scoring/weights/v3.4.yaml"))
+    ap.add_argument("--weights", default=str(REPO / "scoring/config/weights/v3.4.yaml"))
     ap.add_argument("--report", default="",
                     help="可选：报告 HTML 路径（展示信息补充源；默认空＝纯事实库重建，历史报告见 Tag/Release）")
-    ap.add_argument("--pending", default=str(REPO / "scoring/site-trims-pending.yaml"))
+    ap.add_argument("--pending", default=str(REPO / "scoring/inputs/site-trims-pending.yaml"))
     ap.add_argument("--out", default=str(SITE_DEFAULT))
     ap.add_argument("--check-only", action="store_true", help="只校验站内链接，不写文件")
     args = ap.parse_args()
@@ -1109,8 +1109,8 @@ def main() -> int:
     weights = load_weights(Path(args.weights))
     data = yaml.safe_load(Path(args.input).read_text(encoding="utf-8"))
     report = parse_report(Path(args.report)) if args.report and Path(args.report).exists() else {}
-    clauses = load_k_clauses(REPO / "scoring/k-rules.yaml")
-    example_items = load_example_items(REPO / "scoring/cars.example.yaml")
+    clauses = load_k_clauses(REPO / "scoring/config/k-rules.yaml")
+    example_items = load_example_items(REPO / "scoring/inputs/cars.example.yaml")
 
     # 待补占位登记表：注册文件 ∪ 打分输入 YAML pending（slug 去重）；
     # slug 已进入正式版本库（cars 存在同名 trim_slug）→ 视为已转正，自动剔除，防止占位页覆盖正式页
@@ -1258,7 +1258,7 @@ def main() -> int:
         f.write("# site 待补版本登记表（sitegen 自动同步：注册文件 ∪ 打分输入 pending，slug 去重，"
                 "已转正条目自动剔除，请勿手改已转正行）\n"
                 "# 三路搜索员补齐 30 项逐项分 + 证据后，迁入打分输入 YAML（cars:）并重跑 "
-                "python scoring/sitegen.py，占位页自动转正。\n")
+                "python scoring/generator/sitegen.py，占位页自动转正。\n")
         if not pending:
             f.write("pending: []\n")
         else:

@@ -1,6 +1,6 @@
 model_version: v3.4
 source: v3.4 终榜总榜50款（推荐席47＋门槛外3，数据时点 2026-11-10~11-28；报告 HTML 已归档至 tag v3.4 / Release）
-weights: scoring/weights/v3.4.yaml
+weights: scoring/config/weights/v3.4.yaml
 anchor: 0.27
 cars:
 - name: 零跑A05 405舒享（舒享）

@@ -3,10 +3,10 @@
 """
 官网全量落分引擎（autofill）—— 三线参数卡事实 → 30 项逐项分（7 维 30 项，v3.4 锚点规则）
 ====================================================================
-流程：scoring/site_facts*.py（事实库，仅事实不含分数）
+流程：scoring/facts/site_facts*.py（事实库，仅事实不含分数）
   → 本脚本按 docs/model-spec.md §3 锚点规则逐项落分（每项带证据级 A/B/△）
-  → 生成 scoring/site-batch-inputs.yaml（30项逐项分+证据级+P0价格+时间戳+优缺点备注）
-  → scoring/sitegen.py 消费生成全站页面。
+  → 生成 scoring/inputs/site-batch-inputs.yaml（30项逐项分+证据级+P0价格+时间戳+优缺点备注）
+  → scoring/generator/sitegen.py 消费生成全站页面。
 
 落分纪律（与 docs/guides/evidence-grading.md 一致）：
   - 官方/多源一致（A）才给高档位；单源/推定标 △ 只取保守档；
@@ -17,9 +17,9 @@
   - 无第三方冬测 → C4=3.0△（不算产品缺陷）；
   - 冰箱/彩电等冗余项不计分（v3.4 冗余压缩条款）。
 
-用法：python scoring/autofill.py --line A     # 第1批：仅A线（20万+档12车系+Lafa5）并合并 v3.4 池内 50 款
-      python scoring/autofill.py --line B     # 第2批：追加B线（15-20万档6车系），A线事实库与515Max修正始终生效
-      python scoring/autofill.py --line ALL   # 第3批：三线全量收官（追加C线10-15万档32车系+A00参考区底账+池内标注）
+用法：python scoring/generator/autofill.py --line A     # 第1批：仅A线（20万+档12车系+Lafa5）并合并 v3.4 池内 50 款
+      python scoring/generator/autofill.py --line B     # 第2批：追加B线（15-20万档6车系），A线事实库与515Max修正始终生效
+      python scoring/generator/autofill.py --line ALL   # 第3批：三线全量收官（追加C线10-15万档32车系+A00参考区底账+池内标注）
 """
 import argparse
 import copy
@@ -27,13 +27,14 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "facts"))   # 兼容垫片：facts/ 事实库
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))  # 兼容垫片：engine/ 打分引擎
 import yaml
 
 from score import DIM_ORDER, DIM_NAMES
 import site_facts as FA
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 SERIES_NAMES = {  # site series slug → (车系名, 品牌)，与 sitegen.SERIES 同源
     "a05": "零跑A05", "a10": "零跑A10", "b10": "零跑B10", "c10": "零跑C10", "lafa5": "零跑Lafa5",
     "qinplus": "秦PLUS", "haibao06": "海豹06", "haishi05": "海狮05", "haishi06": "海狮06EV",
@@ -491,7 +492,7 @@ def score_items(f):
 def compute_dims(items, weights):
     """项分 → 维度分（与 score.items_to_dims 同式，仅用已落分项归一）。"""
     import yaml as _y
-    w = _y.safe_load((REPO / "scoring/weights/v3.4.yaml").read_text(encoding="utf-8"))
+    w = _y.safe_load((REPO / "scoring/config/weights/v3.4.yaml").read_text(encoding="utf-8"))
     out = {}
     for d in DIM_ORDER:
         members = [(k, float(v["weight"] if isinstance(v, dict) else v))
@@ -511,7 +512,7 @@ def main() -> int:
     args = ap.parse_args()
     line = args.line
 
-    weights = yaml.safe_load((REPO / "scoring/weights/v3.4.yaml").read_text(encoding="utf-8"))
+    weights = yaml.safe_load((REPO / "scoring/config/weights/v3.4.yaml").read_text(encoding="utf-8"))
     cars, pendings = [], []
     all_series = {}
 
@@ -652,7 +653,7 @@ def main() -> int:
                    "→ site_facts_c1/c2.py → autofill.py --line ALL 锚点规则落分；三线全量收官，基座=v3.4池内50款"
                    "（515Max按A/C线交叉确证口径修正、S07 600智行按15.59修正、TT640尊享无ACC⚠️/海豹06EV三口径△/元PLUS540领先/"
                    "宋Ultra EV 605领先BSD/P7+停产/汉EV切换/L03 550Plus/L06 560Max/S05 520智行/i60 520宁德激光/E5 550激光挂池内标注）",
-            weights="scoring/weights/v3.4.yaml", anchor=0.27, data_point=DATA_POINT,
+            weights="scoring/config/weights/v3.4.yaml", anchor=0.27, data_point=DATA_POINT,
             k_note="新增版本 K=1.0（无历史档案）；池内 K 口径不变；三线全量收官（A/B/C），重排随 v3.5",
             cars=cars, pending=pendings,
             reference_area=FC2.REFERENCE_AREA,
@@ -669,12 +670,12 @@ def main() -> int:
         out = dict(
             model_version=batch[0],
             source=batch[1],
-            weights="scoring/weights/v3.4.yaml", anchor=0.27, data_point=DATA_POINT,
+            weights="scoring/config/weights/v3.4.yaml", anchor=0.27, data_point=DATA_POINT,
             k_note="新增版本 K=1.0（无历史档案）；池内 K 口径不变；" +
                    ("B/C 线数据留待下批灌入" if line == "A" else "C 线数据留待下批灌入"),
             cars=cars, pending=pendings,
         )
-    op = REPO / "scoring/site-batch-inputs.yaml"
+    op = REPO / "scoring/inputs/site-batch-inputs.yaml"
     op.write_text(yaml.safe_dump(out, allow_unicode=True, sort_keys=False, width=120), encoding="utf-8")
     print(f"✔ line={line} 落分 {n} 款（池内基座 {len(pool_keep)} 款＋分线 {len(line_cars)} 款）→ {op.name}"
           f"（另 {len(pendings)} 款待补占位）")
@@ -684,7 +685,7 @@ def main() -> int:
         print(f"✗ 越界项分 {len(bad)} 处"); [print("  ", b) for b in bad[:10]]; return 1
     # 每款必须可被 score_car 消费（dims 全或 items 全）
     from score import load_weights
-    W = load_weights(REPO / "scoring/weights/v3.4.yaml")
+    W = load_weights(REPO / "scoring/config/weights/v3.4.yaml")
     import score as _sc
     for c in cars:
         try:

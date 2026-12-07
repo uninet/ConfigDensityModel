@@ -20,7 +20,7 @@
 - 门槛图例：✅达标（高速ACC＋并线标配）｜⚠️半达标（一项未证实，核实前不进前排）｜❌不达标（不计推荐席）；
 - R 分色：≥1.25 超值｜1.10~1.25 优秀｜0.95~1.10 正常｜0.80~0.95 偏低｜<0.80 低配感；
 - 「🆕」标记本轮新增 14 款；
-- 复算：`python scoring/score.py --input scoring/verification/v3.4-top50-inputs.yaml`。
+- 复算：`python scoring/engine/score.py --input scoring/verification/v3.4-top50-inputs.yaml`。
 
 ## 口径声明
 

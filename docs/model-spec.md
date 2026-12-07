@@ -2,9 +2,9 @@
 
 > 本文档是模型的宪法：7 维 30 项完整权重表 + 五步公式链 + 前置闸门。
 > （2026-12-05 v3.5-P0 勘误：全库原自述「8 维 26 项」系沿袭计数错误，实际结构为 7 维 30 项，勘误依据见《算法维度与权重审查报告 2026-12-05》§2.1。）
-> **v3.5 定版**：五阶梯锚点（D3/C2/C3/A2/T1）+ 权重维内微调（C2 3→3.5、C6 4→3.5、D3 2.5→3、D4 2.5→2，维合计不变）；机器可读权重表：[scoring/weights/v3.5.yaml](../scoring/weights/v3.5.yaml)（v3.4 供历史复现）。
+> **v3.5 定版**：五阶梯锚点（D3/C2/C3/A2/T1）+ 权重维内微调（C2 3→3.5、C6 4→3.5、D3 2.5→3、D4 2.5→2，维合计不变）；机器可读权重表：[scoring/config/weights/v3.5.yaml](../scoring/config/weights/v3.5.yaml)（v3.4 供历史复现）。
 > 由 v3.1 说明文档升版至 v3.4 口径；历史口径见 Git Tag（v3.1~v3.4）与 [CHANGELOG](../CHANGELOG.md)，历史报告 HTML 见各版本 Release 资产。
-> 机器可读权重表：[scoring/weights/](../scoring/weights/)。
+> 机器可读权重表：[scoring/config/weights/](../scoring/config/weights/)。
 
 ---
 
@@ -130,7 +130,7 @@ Step 5  R 指数       R = 修正后密度 ÷ 0.27（基准锚）→ 五档分�
 
 ## 5. K 系数修正（概要）
 
-`K总 = K1(宣传兑现) × K2(质量口碑) × K4(持有结构)`，下限 ×0.80；K3 作用于分子。凡有修正必标条款号，无条款号的折扣一律不允许出现。完整条款表、触发/解除条件与防死刑规则见 [k-coefficients.md](k-coefficients.md) 与 [scoring/k-rules.yaml](../scoring/k-rules.yaml)。
+`K总 = K1(宣传兑现) × K2(质量口碑) × K4(持有结构)`，下限 ×0.80；K3 作用于分子。凡有修正必标条款号，无条款号的折扣一律不允许出现。完整条款表、触发/解除条件与防死刑规则见 [k-coefficients.md](k-coefficients.md) 与 [scoring/config/k-rules.yaml](../scoring/config/k-rules.yaml)。
 
 ---
 
@@ -164,6 +164,6 @@ K 修正示例（MG4 437智趣，K1b×0.95）：纸面 2.99÷8.98=0.333 → ×0.
 
 ## 8. 复算
 
-一切结果可用 [scoring/score.py](../scoring/score.py) 复算；v3.4 终榜 50 款复算验证见 [scoring/verification/](../scoring/verification/)，误差 ≤ 0.001。
+一切结果可用 [scoring/engine/score.py](../scoring/engine/score.py) 复算；v3.4 终榜 50 款复算验证见 [scoring/verification/](../scoring/verification/)，误差 ≤ 0.001。
 
 *文档版本：v3.4-md v1.0 ｜ 维护组 ｜ 2026-11-30 ｜ 权重合计 100% 经脚本验算，公式链与 v3.4 HTML 报告同源*

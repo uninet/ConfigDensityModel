@@ -1,7 +1,7 @@
 # K 系数条款表（k-coefficients）
 
 > K 系数作用于**分子之外的乘法修正**，全部条款化：凡有修正必标条款号，无条款号的折扣一律不允许出现。每个折扣**可查询、可申诉、可解除**。
-> 机器可读版：[scoring/k-rules.yaml](../scoring/k-rules.yaml)。
+> 机器可读版：[scoring/config/k-rules.yaml](../scoring/config/k-rules.yaml)。
 
 ## 1. 标准系数表 K1~K4
 

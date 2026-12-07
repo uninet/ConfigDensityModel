@@ -2,7 +2,7 @@ model_version: v3.4-site-batch3
 source: 第3批·追加C线《10-15万档全在售版本_统一口径30项参数卡要点清单_搜索员C_20261130.md》→ site_facts_c1/c2.py → autofill.py --line ALL 锚点规则落分；三线全量收官，基座=v3.4池内50款（515Max按A/C线交叉确证口径修正、S07
   600智行按15.59修正、TT640尊享无ACC⚠️/海豹06EV三口径△/元PLUS540领先/宋Ultra EV 605领先BSD/P7+停产/汉EV切换/L03 550Plus/L06 560Max/S05 520智行/i60 520宁德激光/E5
   550激光挂池内标注）
-weights: scoring/weights/v3.4.yaml
+weights: scoring/config/weights/v3.4.yaml
 anchor: 0.27
 data_point: 2026-11-28 ~ 11-30
 k_note: 新增版本 K=1.0（无历史档案）；池内 K 口径不变；三线全量收官（A/B/C），重排随 v3.5

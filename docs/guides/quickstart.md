@@ -50,10 +50,10 @@ R = 修正后密度 ÷ 0.27
 ## Step 6 · 机检复算（强烈建议）
 
 ```bash
-python scoring/score.py --input your-car.yaml
+python scoring/engine/score.py --input your-car.yaml
 ```
 
-输入文件格式参照 [scoring/cars.example.yaml](../../scoring/cars.example.yaml)；与手算差 > 0.001 说明公式链某步出错了。
+输入文件格式参照 [scoring/inputs/cars.example.yaml](../../scoring/inputs/cars.example.yaml)；与手算差 > 0.001 说明公式链某步出错了。
 
 ## 走查清单速查（打印版）
 

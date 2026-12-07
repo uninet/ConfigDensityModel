@@ -1,6 +1,6 @@
 model_version: v3.5
 source: v3.5 定版总榜 50 款（新阶梯+新权重重估；S07 按 15.59 正式生效）
-weights: scoring/weights/v3.5.yaml
+weights: scoring/config/weights/v3.5.yaml
 anchor: 0.27
 cars:
 - name: 零跑A05 405舒享（舒享）

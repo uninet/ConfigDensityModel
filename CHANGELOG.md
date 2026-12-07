@@ -17,6 +17,12 @@
 - `scoring/v3.5-inputs.yaml`（全量池输入）改名 `scoring/inputs/v3.5-pool-inputs.yaml`，消除与 `scoring/verification/v3.5-inputs.yaml`（定版总榜 50 款复算底稿）的同名歧义；`v35_final.py` 写入路径同步；
 - `scoring/README.md` 文件清单补全至全量登记（含 autofill / v35_final / site_facts* / inputs 与 verification 全部文件）。
 
+### 目录重组 P1（scoring/ 分层，2026-12-07）
+- **分层落地（语义零变化）**：`engine/`（score.py）、`facts/`（site_facts*.py ×5）、`generator/`（sitegen.py、autofill.py；`oneoff/` 收纳 v35_final.py）、`config/`（k-rules.yaml + weights/）、`inputs/`（v3.5-pool-inputs.yaml、site-batch-inputs.yaml、site-trims-pending.yaml、cars.example.yaml）；`verification/` 原地不动；
+- **兼容垫片**：generator 三脚本头部 `sys.path` 注入 facts/ 与 engine/，导入语句与 CLI 用法不变；REPO 深度随层级同步修正；
+- **引用同步**：README / CONTRIBUTING / PR 模板 / SECURITY / docs（model-spec、k-coefficients、quickstart）/ reports v3.4 导读 / scoring/README（分层版重写）/ 4 个 YAML 内 weights 元数据字段 / sitegen 内嵌展示字符串，全部更新至新路径；
+- 历史条目中旧路径为成文时点记录，一律不改。
+
 ## [v3.5] - 2026-12-05（定版）
 
 ### 口径变化（第2-4批合集：P0 合规修复 + P1 五阶梯 + 定版权重）

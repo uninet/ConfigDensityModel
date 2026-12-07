@@ -6,15 +6,15 @@
 流水线：逐项打分 → 维度分 → 当量 → ÷ P0 → × K → 修正后密度 → R 指数（÷0.27 基准锚）
 
 用法：
-    python scoring/score.py --input scoring/cars.example.yaml
-    python scoring/score.py --input scoring/verification/v3.4-top50-inputs.yaml   # v3.4 终榜复算验证
-    python scoring/score.py --input my.yaml --weights scoring/weights/v3.1.yaml   # 历史口径复现
+    python scoring/engine/score.py --input scoring/inputs/cars.example.yaml
+    python scoring/engine/score.py --input scoring/verification/v3.4-top50-inputs.yaml   # v3.4 终榜复算验证
+    python scoring/engine/score.py --input my.yaml --weights scoring/config/weights/v3.1.yaml   # 历史口径复现
 
-输入格式（YAML）见 scoring/cars.example.yaml：
+输入格式（YAML）见 scoring/inputs/cars.example.yaml：
     cars:
       - name: 车款
         p0: 11.88        # 官方指导价（万元）
-        k: 1.0           # K 总（缺省 1.0；条款见 scoring/k-rules.yaml）
+        k: 1.0           # K 总（缺省 1.0；条款见 scoring/config/k-rules.yaml）
         gate: "✅"       # 硬门槛（✅/⚠️/❌，❌ 不计推荐席）
         items: {S1: 4.5, ...}   # 30 项逐项分（0-5）
         # 或 dims: {S: 4.39, ...}  # 直接给七维分（与 items 互斥）
@@ -28,7 +28,7 @@ from pathlib import Path
 
 import yaml
 
-DEFAULT_WEIGHTS = Path(__file__).parent / "weights" / "v3.4.yaml"
+DEFAULT_WEIGHTS = Path(__file__).resolve().parents[1] / "config" / "weights" / "v3.4.yaml"
 DIM_ORDER = ["S", "D", "A", "C", "T", "P", "F"]
 DIM_NAMES = {
     "S": "安全", "D": "驾控底盘", "A": "智能驾驶", "C": "三电平台与补能",

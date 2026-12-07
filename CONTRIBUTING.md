@@ -33,7 +33,7 @@
 
 ```
 Issue 提交（用模板） → 维护者确认口径 → PR（附证据底稿入 data/evidence/）
-→ scoring/score.py 重算 → 复核发布（CHANGELOG 记录 + 版本号）
+→ scoring/engine/score.py 重算 → 复核发布（CHANGELOG 记录 + 版本号）
 ```
 
 ## 贡献者必读

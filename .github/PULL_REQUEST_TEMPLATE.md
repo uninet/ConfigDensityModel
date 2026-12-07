@@ -27,8 +27,8 @@
 ## 自检清单（提交前逐项确认）
 
 - [ ] 证据底稿已按 `data/evidence/README.md` 命名规范归档，文件头含「数据时点 ＋ 来源」
-- [ ] 本地复算通过：`python scoring/score.py --input <输入yaml> --verify`（0 失败）
-- [ ] 改动站点或权重：已重跑 `python scoring/sitegen.py`，链接自检通过（或单独跑 `--check-only`）
+- [ ] 本地复算通过：`python scoring/engine/score.py --input <输入yaml> --verify`（0 失败）
+- [ ] 改动站点或权重：已重跑 `python scoring/generator/sitegen.py`，链接自检通过（或单独跑 `--check-only`）
 - [ ] `CHANGELOG.md` 已记录（口径变化 / 榜单影响 / 数据时点三要素）
 - [ ] 跨版本口径未直比（历史版本仅供沿革复现，现行结论以 v3.4 为准）
 - [ ] 新增文件不触碰 `.gitignore` 防御性规则（内部协作痕迹、私有画像一律不入库）
