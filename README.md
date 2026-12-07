@@ -1,28 +1,67 @@
 # 配置密度模型（Config Density Model）
 
-> 用一把「每万元买到多少配置当量」的尺子，横评在售车型——口径公开、证据可查、可申诉、可复算。
+> 用一把「每万元买到多少配置当量」的尺子，横评在售车型——口径公开、证据可查、可申诉、**任何人 30 秒可复算**。
 
 [![Release](https://img.shields.io/badge/release-v3.5-blue)](CHANGELOG.md)
 [![复算](https://img.shields.io/badge/%E5%A4%8D%E7%AE%97-266%E6%AC%BE%200%E5%A4%B1%E8%B4%A5-success)](scoring/verification/v3.5-inputs.yaml)
 [![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%20%2B%20CC%20BY--NC-green)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
+<!-- TODO(CI badge)：待 .github/workflows/verify.yml 落库后在此处启用——
+[![verify](https://github.com/uninet/config-density-model/actions/workflows/verify.yml/badge.svg)](https://github.com/uninet/config-density-model/actions/workflows/verify.yml) -->
+
+<details>
+<summary><b>English Abstract</b></summary>
+<br>
+
+The **Config Density Model (CDM)** measures how much *configuration equivalence* a car delivers per ¥10,000 of its official MSRP. Scoring covers 30 items across 7 dimensions (Safety, Dynamics, ADAS, Electrification, Cockpit, Package, Comfort), weighted by a triple-sourced consumer-research basis, then corrected by clause-based K-factors and gated by hard ADAS-entry thresholds. Every published number is reproducible: `score.py --verify` recomputes the official Top-50 from item-level evidence sheets with zero mismatches. Weights (v3.5), scoring anchors, K-clauses and evidence-grading rules are fully open under MIT / CC BY-SA / CC BY-NC-SA.
+
+</details>
 
 ## 这是什么
 
 **配置密度 = 每一万元官方指导价「买到多少配置当量」**，再经 K 系数条款化修正后与市场基准锚（0.27）对比得出 R 指数。它不回答「哪台车好」，只回答「这台车的价格里装了多少配置」。
 
-- 官方在线版：**密度选车 DensityPick** — [hhttps://cdm.lessgo.top/](https://cdm.lessgo.top/)（车系页横比全版本，车型页看 30 项参数卡与证据底稿）；
+- 官方在线版：**密度选车 DensityPick** — https://cdm.lessgo.top/（车系页横比全版本，车型页看 30 项参数卡与证据底稿）；
 - 官网由 `scoring/generator/sitegen.py` 从事实库一键重建，本仓库不含生成产物（见[快速开始](#快速开始)）。
+
+### v3.5 定版总榜 · Top 5
+
+| # | 车型 | P0（万元） | 配置密度 | R 指数 |
+|---|---|---|---|---|
+| 1 | 零跑A05 405舒享 | 6.39 | 0.441 | 1.64 |
+| 2 | 零跑A10 403悦享 | 6.98 | 0.417 | 1.54 |
+| 3 | 秦PLUS DM-i 三代（限时） | 7.99 | 0.394 | 1.46 |
+| 4 | Lafa5 515Max（2027款已上市） | 9.78 | 0.330 | 1.22 |
+| 5 | 领克20 545Pro | 11.88 | 0.318 | 1.18 |
+
+> 全榜单 50 款与逐项分底稿见 [scoring/verification/v3.5-inputs.yaml](scoring/verification/v3.5-inputs.yaml)；位次跃升最大：深蓝L06 560Max（14→6，磁流变档生效）。
+
+### 30 秒复算演示（真实输出）
+
+```bash
+python scoring/engine/score.py --input scoring/verification/v3.5-inputs.yaml \
+       --weights scoring/config/weights/v3.5.yaml --verify
+```
+
+```text
+权重表 v3.5（维度合计 100% ✅，R 基准锚 0.27）｜输入 50 款
+── 对齐校验（与报告值比对）──
+  ✅ 零跑A05 405舒享（舒享） 当量: 计算 0.0010 容差内对齐
+  ✅ 零跑A05 405舒享（舒享） 密度: 计算 0.0005 容差内对齐
+  ✅ 零跑A05 405舒享（舒享） R: 计算 0.0049 容差内对齐
+  …（50 款 × 当量/密度/R 共 150 项逐项对齐）
+复算 50 款，对齐校验失败 0 项
+```
 
 ## 模型架构：7 维 30 项 + 五步公式链
 
-```
-逐项打分(0-5锚点) → 维度分 → 配置当量 → ÷ 官方指导价 P0 → × K系数 → 修正后密度 → R指数(÷0.27基准锚)
-```
+![五步公式链](docs/assets/formula-chain.svg)
 
 | 维度 | S 安全 | D 驾控 | A 智驾 | C 三电 | T 座舱 | P 空间 | F 舒适 |
 |---|---|---|---|---|---|---|---|
 | 权重 | 19% | 21% | 6% | 27% | 7% | 11% | 9% |
+
+![七维权重](docs/assets/weights-7d.svg)
 
 30 个计分项覆盖被动结构/AEB/电池安全（S）、悬架与簧下/底盘电控（D）、ACC+并线/NOA/泊车（A）、电池与电驱/能耗/补能（C）、芯片与交互（T）、轴距/储物/放平（P）、座椅/音响/用料（F）；权重源自**消费者调研 × 权威评测体系 × 用户画像**三源交叉，机器可读权重表见 [scoring/config/weights/v3.5.yaml](scoring/config/weights/v3.5.yaml)（合计 100% 脚本强制验算）。
 
@@ -35,6 +74,8 @@
 | C3 电驱集成度 | 三合一 → 六/七合一 → 八至十合一 → 12-15 合一 → 16/18 合一（单调递增） |
 | A2 智驾硬件 | 接入算力/激光雷达引擎：≥200TOPS 或激光 +0.2、≤128TOPS −0.2，4.8 封顶 |
 | T1 座舱芯片 | 按芯片代际分档（8155 → 8295 → 8295P → D9000/第三代骁龙8 → 华为系单列） |
+
+![硬门槛与K条款](docs/assets/gate-k-flow.svg)
 
 配套机制：**K 系数条款化修正**（宣传兑现/质量口碑/技术代差/持有结构四类折扣，每条折扣有条款号、可查询、可申诉、可解除）；**硬门槛前置过滤**（高速 ACC＋并线辅助为推荐席准入线，密度再高门槛不过不进榜）；**证据分级纪律**（官方实锤 > 车主口碑 > 推定 △，缺证据不赋分）。
 
@@ -58,6 +99,38 @@ python scoring/generator/sitegen.py
 
 历史口径复现：`python scoring/engine/score.py --input <yaml> --weights scoring/config/weights/v3.1.yaml`。
 
+## 仓库导览
+
+<table>
+  <tr>
+    <td width="25%" align="center"><b>docs/</b><br><b>方法论宪法</b><br><sub>模型规格 · 打分规则 · K 系数 · 硬门槛 · 实操指南</sub></td>
+    <td width="25%" align="center"><b>scoring/</b><br><b>计算工具（六层）</b><br><sub>engine 引擎 · facts 事实库 · generator 生成器 · config 配置 · inputs 输入 · verification 复算底稿</sub></td>
+    <td width="25%" align="center"><b>data/</b><br><b>事实与证据</b><br><sub>50 份证据底稿 · 截图 · 三源调研 · 销量榜</sub></td>
+    <td width="25%" align="center"><b>reports/</b><br><b>版本导读</b><br><sub>Release Notes · 差异表 · 缺口清单（HTML 原件见 Tag / Release）</sub></td>
+  </tr>
+</table>
+
+![仓库架构](docs/assets/architecture.svg)
+
+<details>
+<summary>完整目录树</summary>
+
+```
+scoring/
+├── engine/        打分引擎 score.py（公式链全流水线）
+├── facts/         事实库 site_facts*.py ×5（纯事实不含分数）
+├── generator/     sitegen.py 官网生成 · autofill.py 全量落分 · oneoff/ 一次性定版
+├── config/        k-rules.yaml K 条款 + weights/ v3.0~v3.5 权重表
+├── inputs/        v3.5-pool-inputs / site-batch-inputs / site-trims-pending / cars.example
+└── verification/  复算底稿（定版总榜 50 款 · v3.4 终榜 · 新旧对比 JSON）
+docs/              方法论宪法 8 篇 + guides/ 4 篇 + assets/（本页图表）
+data/              evidence/ 50 份底稿 + screenshots/ + reference/ + sales-ranking/ + market/
+reports/           v3.4/ v3.5/ 版本导读（报告 HTML 原件见 Tag / Release）
+archive/           历史口径沿革（v1.x~v3.3 · Tag / Release 溯源索引）
+```
+
+</details>
+
 ## 数据口径与版本
 
 - **现行版本 v3.5（2026-12-05 定版）**：五阶梯落地 + 权重维内微调（C2 3.5 / C6 3.5 / D3 3.0 / D4 2.0，合计 100% 守恒）+ 全库 266 款复算 **0 失败**；
@@ -66,15 +139,31 @@ python scoring/generator/sitegen.py
 - **复算承诺**：榜单上每一个数字都能用上面第 2 条命令从逐项分底稿复现，偏差超容差即算失败；跨版本口径不可直比；
 - 历史版本（v1.x~v3.4）报告 HTML 以 **Git Tag + Release 资产**为存档口径，口径沿革见 [CHANGELOG.md](CHANGELOG.md)。
 
-## 数据目录
+## FAQ
 
-```
-docs/     方法论宪法：模型规格 / 打分规则 / K系数 / 硬门槛 / 价格口径 / R指数 / 实操指南
-scoring/  计算工具：engine/ 打分引擎 + facts/ 事实库 + generator/ 生成器 + config/ 权重与 K 条款 + inputs/ 批次输入 + verification/ 复算底稿
-data/     事实库：车型统一口径证据（YAML）+ 证据截图 + 权重依据调研 + 销量榜底稿
-reports/  版本导读与方法论文档（报告 HTML 原件见 Tag / Release）
-archive/  历史口径沿革（v3.1 说明原件、案例索引；原始 HTML 存 Git 历史）
-```
+### 1. 为什么燃油车不在打分范围？
+模型的配置代际锚点（800V / 智驾硬件 / 座舱芯片）以新能源为前提，燃油车不在同一口径内，硬拉对比会破坏锚点公允性。
+
+### 2. P0 和 P1 价格有什么区别？为什么主分母只用 P0？
+P0=官方指导价（限时价带时效戳），P1=终端入手价。P1 受地区 / 时点 / 谈判影响不可复现，只作辅助参考——三重检验（时点戳 / 地区范围 / 可复制性）不过关不入主榜。
+
+### 3. 为什么跨版本榜单不能直接对比？
+五阶梯等口径升级会重排历史分数，每个版本的榜单只在该版本口径内有效（各版「口径变化」见 [CHANGELOG.md](CHANGELOG.md)）。
+
+### 4. 我对某车的分数不服怎么办？
+走打分申诉：写明 K 条款号（K1a / K1b / K2a / K2b / K2c / K3 / K4a / K4b）＋附证据，用 [Issue 模板](.github/ISSUE_TEMPLATE/score-appeal.md)提交；宣传兑现可解除折扣、密度上调，全程留痕。
+
+### 5. △ 是什么意思？影响可信度吗？
+△=推定 / 待核实项，一律按保守档赋分；缺证据不赋分是铁律（[docs/scoring-rules.md §3.1](docs/scoring-rules.md)）。
+
+### 6. 为什么我的车配置更高却排名靠后？
+密度是「每万元」口径，且高速 ACC＋并线是推荐席硬门槛——门槛不过，密度再高也只进参考区、不进榜。
+
+### 7. 权重是怎么来的？会不会拍脑袋？
+三源交叉（消费者调研 × 权威评测体系 × 用户画像），调权必须附敏感性自检；权重表合计 100% 由脚本强制验算（[scoring/config/weights/v3.5.yaml](scoring/config/weights/v3.5.yaml)）。
+
+### 8. 可以商用吗？
+分层许可：`scoring/` 代码 MIT、文档 CC BY-SA 4.0、数据底稿 CC BY-NC-SA 4.0——商用前请看 [LICENSES/](LICENSES/) 细则。
 
 ## 方法论声明
 

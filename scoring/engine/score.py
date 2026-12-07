@@ -89,7 +89,7 @@ def main() -> int:
     with open(args.input, encoding="utf-8") as f:
         data = yaml.safe_load(f)
     cars = data["cars"]
-    print(f"权重表 v{weights['version']}（维度合计 100% ✅，R 基准锚 {weights['anchor']}）"
+    print(f"权重表 {weights['version']}（维度合计 100% ✅，R 基准锚 {weights['anchor']}）"
           f"｜输入 {len(cars)} 款\n")
 
     print(f"{'#':>3}  {'车款':<26}{'P0':>7}  {'当量':>6}  {'密度':>7}  {'R':>6}  门槛")

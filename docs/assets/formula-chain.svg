@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="222" viewBox="0 0 940 222" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','Source Han Sans SC','Hiragino Sans GB',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect x="12" y="12" width="916" height="198" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="34" y="48" font-size="19" font-weight="bold" fill="#1f2328">五步公式链 · 一个 R 指数是怎么算出来的</text>
+  <text x="34" y="70" font-size="12" fill="#57606a">每一步口径公开、可复算；缺证据不赋分，推定一律标 △ 取保守档</text>
+
+  <rect x="24" y="88" width="156" height="76" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="102" y="110" font-size="14" font-weight="bold" fill="#1e3a8a" text-anchor="middle">① 逐项打分</text>
+  <text x="102" y="130" font-size="11.5" fill="#374151" text-anchor="middle">30 项 · 0–5 锚点</text>
+  <text x="102" y="148" font-size="11.5" fill="#374151" text-anchor="middle">缺证据不赋分</text>
+
+  <rect x="208" y="88" width="156" height="76" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="286" y="110" font-size="14" font-weight="bold" fill="#1e3a8a" text-anchor="middle">② 维度分</text>
+  <text x="286" y="130" font-size="11.5" fill="#374151" text-anchor="middle">Σ(项分×项权重)÷维权重</text>
+  <text x="286" y="148" font-size="11.5" fill="#374151" text-anchor="middle">7 维归一 0–5</text>
+
+  <rect x="392" y="88" width="156" height="76" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="470" y="110" font-size="14" font-weight="bold" fill="#1e3a8a" text-anchor="middle">③ 配置当量</text>
+  <text x="470" y="130" font-size="11.5" fill="#374151" text-anchor="middle">Σ(维度分×维权重)÷100</text>
+  <text x="470" y="148" font-size="11.5" fill="#374151" text-anchor="middle">密度公式的分子</text>
+
+  <rect x="576" y="88" width="156" height="76" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="654" y="110" font-size="14" font-weight="bold" fill="#1e3a8a" text-anchor="middle">④ 配置密度</text>
+  <text x="654" y="130" font-size="11.5" fill="#374151" text-anchor="middle">当量 ÷ P0 × K总</text>
+  <text x="654" y="148" font-size="11.5" fill="#374151" text-anchor="middle">P0 = 官方指导价</text>
+
+  <rect x="760" y="88" width="156" height="76" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="838" y="110" font-size="14" font-weight="bold" fill="#1e3a8a" text-anchor="middle">⑤ R 指数</text>
+  <text x="838" y="130" font-size="11.5" fill="#374151" text-anchor="middle">密度 ÷ 0.27 基准锚</text>
+  <text x="838" y="148" font-size="11.5" fill="#374151" text-anchor="middle">&gt;1 即跑赢市场基准</text>
+
+  <line x1="180" y1="126" x2="206" y2="126" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="364" y1="126" x2="390" y2="126" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="548" y1="126" x2="574" y2="126" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="732" y1="126" x2="758" y2="126" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <text x="34" y="192" font-size="12" fill="#57606a">全链路可复算：python scoring/engine/score.py --verify（与报告底稿对齐，容差 密度 ≤ 0.001 · R ≤ 0.01，任一超差即失败）</text>
+</svg>
