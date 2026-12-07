@@ -3,7 +3,7 @@
 """v3.5 定版收官脚本：
 1) 池内 50 款按新阶梯 + v3.5 权重全量重落分（site_facts_pool.POOL_TRIMS 映射车系事实库；
    宋Pro/银河E8 无事实库 → 沿用 v3.4 冻结值）；S07 P0=15.59 正式生效。
-2) 合并分线 214 款 → scoring/v3.5-inputs.yaml（weights=v3.5.yaml，263 款）；
+2) 合并分线 214 款 → scoring/inputs/v3.5-pool-inputs.yaml（weights=v3.5.yaml，263 款）；
    scoring/verification/v3.5-inputs.yaml（50 款含 expected，供复算与官网总榜）。
 3) 输出 v3.4 → v3.5 对比数据（升降位/分数变化）供报告页生成。"""
 import sys, json
@@ -148,13 +148,13 @@ def main():
         pending=batch.get("pending", []),
         reference_area=batch.get("reference_area"),
     )
-    (REPO / "scoring/v3.5-inputs.yaml").write_text(yaml.safe_dump(out, allow_unicode=True, sort_keys=False, width=120), encoding="utf-8")
+    (REPO / "scoring/inputs/v3.5-pool-inputs.yaml").write_text(yaml.safe_dump(out, allow_unicode=True, sort_keys=False, width=120), encoding="utf-8")
     # 池 50 复算/总榜输入
     ver = dict(model_version="v3.5", source="v3.5 定版总榜 50 款（新阶梯+新权重重估；S07 按 15.59 正式生效）",
                weights="scoring/weights/v3.5.yaml", anchor=0.27, cars=v35_pool)
     (REPO / "scoring/verification/v3.5-inputs.yaml").write_text(yaml.safe_dump(ver, allow_unicode=True, sort_keys=False, width=120), encoding="utf-8")
     (REPO / "scoring/verification/v3.5-compare.json").write_text(json.dumps(cmp_rows, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"✔ v3.5 定版：池 50 款重估完成（重估 {sum(1 for r in cmp_rows if not r.get('frozen'))} / 冻结 {sum(1 for r in cmp_rows if r.get('frozen'))}）→ v3.5-inputs.yaml（{len(out['cars'])} 款）+ verification/v3.5-inputs.yaml")
+    print(f"✔ v3.5 定版：池 50 款重估完成（重估 {sum(1 for r in cmp_rows if not r.get('frozen'))} / 冻结 {sum(1 for r in cmp_rows if r.get('frozen'))}）→ inputs/v3.5-pool-inputs.yaml（{len(out['cars'])} 款）+ verification/v3.5-inputs.yaml")
     moved = [r for r in cmp_rows if r["old"]["d"] and r["new"]["d"] and abs(r["new"]["d"] - r["old"]["d"]) > 1e-9]
     print(f"✔ 榜值变动 {len(moved)} 款；Top 上行：", sorted(moved, key=lambda x: x['new']['d']-x['old']['d'], reverse=True)[:3])
     print("Top 下行：", sorted(moved, key=lambda x: x['new']['d']-x['old']['d'])[:3])

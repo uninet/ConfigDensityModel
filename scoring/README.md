@@ -2,18 +2,31 @@
 
 > 报告中「权重合计 100% 经脚本验算」的脚本本体。本目录为开源版相对原素材的最大增量。
 
-## 文件清单
+## 文件清单（全量登记）
+
+> 覆盖本目录全部 25 个 tracked 文件（README 本体除外）。`v3.5-inputs.yaml` 已改名 `inputs/v3.5-pool-inputs.yaml`，消除与 `verification/v3.5-inputs.yaml` 的同名歧义（前者=全量池输入 270 条，后者=定版总榜 50 款复算底稿）。
 
 | 文件 | 说明 |
 |---|---|
 | `score.py` | 打分主脚本：项分→维度分→当量→密度→R 全流水线（`--json` 可导出机器可读结果） |
 | `sitegen.py` | 静态官网生成器：批量多版本落分 → `site/` 首页/车系页/版本页 + CNAME |
+| `autofill.py` | 官网全量落分引擎：事实库（site_facts*.py）→ 按 docs/model-spec 锚点规则逐版落 30 项分 + 证据级 → `site-batch-inputs.yaml`（`--line A/B/ALL` 分批） |
+| `v35_final.py` | v3.5 定版收官脚本（一次性留档）：池内 50 款新阶梯重估 → `inputs/v3.5-pool-inputs.yaml` + `verification/` 两件 |
+| `site_facts.py` | 事实库 · A 线基座（20万+ 档 12 车系 + Lafa5；SERIES/ADAS/COMFORT 定义处） |
+| `site_facts_b.py` | 事实库 · B 线（15-20 万档 6 车系） |
+| `site_facts_c1.py` | 事实库 · C 线-1（10-15 万档 11 车系） |
+| `site_facts_c2.py` | 事实库 · C 线-2（10-15 万档 17 车系 + A00 参考区底账 + 池内标注） |
+| `site_facts_pool.py` | 事实库 · 池内 50 款映射表（v3.4 池行 → 车系事实库键 + 版本级覆盖） |
+| `inputs/v3.5-pool-inputs.yaml` | v3.5 全量池打分输入（270 条，含门槛外参考行；原 `v3.5-inputs.yaml` 改名消歧） |
+| `site-batch-inputs.yaml` | 官网版本库打分输入（autofill 产物，267 条逐项分 + 证据级 + P0 + 时间戳） |
 | `site-trims-pending.yaml` | 官网待补版本登记表（在售未入池版本 → 自动生成占位页） |
+| `cars.example.yaml` | 打分输入示例：单车 30 项参数卡 |
 | `weights/v3.0~v3.5.yaml` | 各版本机器可读权重表（v3.5 定版主用；历史版仅供复现） |
 | `k-rules.yaml` | K 系数条款机器可读化（在用条款与挂账项分列） |
-| `cars.example.yaml` | 打分输入示例：单车 30 项参数卡 |
+| `requirements.txt` | 依赖清单（仅 PyYAML，零重依赖） |
 | `verification/v3.5-inputs.yaml` | v3.5 定版总榜 50 款真实输入（含 expected 值） |
 | `verification/v3.4-top50-inputs.yaml` | v3.4 终榜 50 款真实输入（历史复现） |
+| `verification/v3.5-compare.json` | v3.4 → v3.5 新旧分数对比数据（升降位/分数变化，报告页生成用） |
 
 ## 用法
 
