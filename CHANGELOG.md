@@ -72,7 +72,7 @@
 
 ### 官网条目（口径零变化）
 - 官网正式定名「**密度选车 DensityPick**」，上线 [https://cdm.lessgo.top/](https://cdm.lessgo.top/)；
-- 数据规模达成**全在售版本建档**：45 车系详情页 / 263 款车型详情页（另有 13 款待补占位页，登记于 `scoring/site-trims-pending.yaml`）；
+- 数据规模达成**全在售版本建档**：45 车系详情页 / 263 款车型详情页（另有 13 款待补占位页，登记于 `scoring/inputs/site-trims-pending.yaml`）；
 - 站点两级结构：车系页 `/series/<车系>/`（示例 [/series/lafa5/](https://cdm.lessgo.top/series/lafa5/)）+ 车型页 `/trim/<版本>/`（示例 [/trim/lafa5-630ultra/](https://cdm.lessgo.top/trim/lafa5-630ultra/)）；
 - README 新增「官方在线版」区块并同步数据规模、目录导览与仓库描述。
 

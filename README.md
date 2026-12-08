@@ -83,8 +83,10 @@ python scoring/engine/score.py --input scoring/verification/v3.5-inputs.yaml \
 
 ## 快速开始
 
+> 环境要求：**Python ≥ 3.10**（实测 3.12 通过），依赖仅 PyYAML，零重依赖。
+
 ```bash
-# 1. 安装依赖（仅 PyYAML，零重依赖）
+# 1. 安装依赖（仅 PyYAML，零重依赖；Python ≥ 3.10）
 pip install -r scoring/requirements.txt
 
 # 2. 复算 v3.5 定版总榜 50 款（含 expected 对齐校验，0 失败承诺）
