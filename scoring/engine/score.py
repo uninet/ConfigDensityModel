@@ -5,6 +5,15 @@
 ========================================
 流水线：逐项打分 → 维度分 → 当量 → ÷ P0 → × K → 修正后密度 → R 指数（÷0.27 基准锚）
 
+── 展示层派生字段（v3.5.1，只派生、不改公式链，--verify 结果零改动）──
+    price_band：价位段（由 P0 派生）：<10 → "10万以下"；[10,15) → "10-15万"；[15,20) → "15-20万"；≥20 → "20万+"。
+    stars / tier：R 指数 → 5 星制 + 中文档位词，锚点全库分布校准后写死（与 docs 现行 R 分档口径一致）：
+        R ≥ 1.25      → ★★★★★ 超值
+        1.10 ≤ R<1.25 → ★★★★  优秀
+        0.95 ≤ R<1.10 → ★★★   良好
+        0.80 ≤ R<0.95 → ★★    偏低
+        R < 0.80      → ★      低配感
+
 用法：
     python scoring/engine/score.py --input scoring/inputs/cars.example.yaml
     python scoring/engine/score.py --input scoring/verification/v3.4-top50-inputs.yaml   # v3.4 终榜复算验证
@@ -59,6 +68,23 @@ def items_to_dims(items: dict, weights: dict) -> dict:
     return out
 
 
+def r_stars(r: float) -> tuple:
+    """R 指数 → (星级, 档位词)。锚点全库实际分布校准后写死，只作展示派生，不参与公式链。"""
+    if r >= 1.25: return "★★★★★", "超值"
+    if r >= 1.10: return "★★★★", "优秀"
+    if r >= 0.95: return "★★★", "良好"
+    if r >= 0.80: return "★★", "偏低"
+    return "★", "低配感"
+
+
+def price_band(p0: float) -> str:
+    """官方指导价 P0 → 价位段（万元）。展示派生字段，与 sitegen 价位段分榜页口径一致。"""
+    if p0 < 10: return "10万以下"
+    if p0 < 15: return "10-15万"
+    if p0 < 20: return "15-20万"
+    return "20万+"
+
+
 def score_car(car: dict, weights: dict) -> dict:
     dims = car.get("dims") or items_to_dims(car["items"], weights)
     dims = {d: float(dims[d]) for d in DIM_ORDER}
@@ -68,10 +94,12 @@ def score_car(car: dict, weights: dict) -> dict:
     paper = equivalent / p0
     density = paper * k
     r = density / weights["anchor"]
+    stars, tier = r_stars(r)
     return {"name": car.get("name", "?"), "p0": p0, "k": k,
             "gate": car.get("gate", ""), "dims": dims,
             "equivalent": equivalent, "paper_density": paper,
-            "density": density, "r": r, "expected": car.get("expected") or {}}
+            "density": density, "r": r, "expected": car.get("expected") or {},
+            "price_band": price_band(p0), "stars": stars, "tier": tier}
 
 
 def main() -> int:
@@ -92,14 +120,14 @@ def main() -> int:
     print(f"权重表 {weights['version']}（维度合计 100% ✅，R 基准锚 {weights['anchor']}）"
           f"｜输入 {len(cars)} 款\n")
 
-    print(f"{'#':>3}  {'车款':<26}{'P0':>7}  {'当量':>6}  {'密度':>7}  {'R':>6}  门槛")
-    print("-" * 66)
+    print(f"{'#':>3}  {'车款':<26}{'P0':>7}  {'当量':>6}  {'密度':>7}  {'R':>6}  {'价位段':<7} {'星级':<6} 门槛")
+    print("-" * 90)
     results = []
     for car in cars:
         res = score_car(car, weights)
         results.append(res)
         print(f"{res['name']:<26}{res['p0']:>7.2f}  {res['equivalent']:>6.3f}  "
-              f"{res['density']:>7.3f}  {res['r']:>6.2f}  {res['gate']}")
+              f"{res['density']:>7.3f}  {res['r']:>6.2f}  {res['price_band']:<7} {res['stars']} {res['tier']}  {res['gate']}")
 
     n_fail = 0
     if args.verify or any(r["expected"] for r in results):
@@ -132,7 +160,8 @@ def main() -> int:
         out = [{"name": r["name"], "p0": r["p0"], "k": r["k"], "gate": r["gate"],
                 "dims": r["dims"], "equivalent": round(r["equivalent"], 4),
                 "paper_density": round(r["paper_density"], 5),
-                "density": round(r["density"], 5), "r": round(r["r"], 4)}
+                "density": round(r["density"], 5), "r": round(r["r"], 4),
+                "price_band": r["price_band"], "stars": r["stars"], "tier": r["tier"]}
                for r in results]
         Path(args.json).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"已导出 JSON → {args.json}")

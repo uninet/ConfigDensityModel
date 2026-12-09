@@ -95,11 +95,13 @@ python scoring/engine/score.py --input scoring/verification/v3.5-inputs.yaml --w
 # 3. 给一台新车打分（按 docs/guides/quickstart.md 走查清单填 30 项参数卡）
 python scoring/engine/score.py --input scoring/inputs/cars.example.yaml
 
-# 4. 从事实库重建静态官网（输出 site/，含车系页/版本页/占位页与链接自检）
+# 4. 从事实库重建静态官网（输出 site/，含车系页/版本页/价位段分榜页/占位页与链接自检）
 python scoring/generator/sitegen.py
 ```
 
 历史口径复现：`python scoring/engine/score.py --input <yaml> --weights scoring/config/weights/v3.1.yaml`。
+
+> 展示层派生（v3.5.1，不改公式链）：`score.py` 输出附 `price_band`（四价位段）与 `stars/tier`（R 指数→5 星制＋档位词，锚点全库分布校准后写死在 `r_stars()`）；官网每款展示「星级＋档位词＋超过同价位 XX%」，并生成 `/bands/` 价位段分榜（10万以下 / 10-15万 / 15-20万 / 20万+ 各 Top10）。
 
 ## 仓库导览
 
