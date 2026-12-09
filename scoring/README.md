@@ -16,7 +16,7 @@
 
 ## 文件清单（全量登记）
 
-> 覆盖本目录全部 25 个 tracked 文件（README 本体除外）。`v3.5-inputs.yaml` 已改名 `inputs/v3.5-pool-inputs.yaml`，消除与 `verification/v3.5-inputs.yaml` 的同名歧义（前者=v3.5 定版池输入 266 条，后者=定版总榜 50 款复算底稿）。
+> 覆盖本目录全部 27 个 tracked 文件（README 本体除外；2026-12-09 覆盖审计新增 2 件）。`v3.5-inputs.yaml` 已改名 `inputs/v3.5-pool-inputs.yaml`，消除与 `verification/v3.5-inputs.yaml` 的同名歧义（前者=v3.5 定版池输入 266 条，后者=定版总榜 50 款复算底稿）。
 
 | 文件 | 说明 |
 |---|---|
@@ -24,6 +24,7 @@
 | `generator/sitegen.py` | 静态官网生成器：批量多版本落分 → `site/` 首页/车系页/版本页 + CNAME |
 | `generator/autofill.py` | 官网全量落分引擎：事实库（facts/line_*.py）→ 按 docs/model-spec 锚点规则逐版落 30 项分 + 证据级 → `inputs/site-batch-inputs.yaml`（`--line A/B/ALL` 分批） |
 | `generator/oneoff/v35_final.py` | v3.5 定版收官脚本（一次性留档）：池内 50 款新阶梯重估 → `inputs/v3.5-pool-inputs.yaml` + `verification/` 两件 |
+| `generator/oneoff/audit-coverage-340.py` | 全库覆盖审计脚本（一次性留档）：《全库覆盖审计报告》（`docs/coverage-audit-340.md`）与 `verification/coverage-340.yaml` 的生成源；扩库/补采落库后重跑即刷新矩阵 |
 | `facts/line_a.py` | 事实库 · A 线基座（20万+ 档 12 车系 + Lafa5；SERIES/ADAS/COMFORT 定义处） |
 | `facts/line_b.py` | 事实库 · B 线（15-20 万档 6 车系） |
 | `facts/line_c1.py` | 事实库 · C 线-1（10-15 万档 11 车系） |
@@ -39,6 +40,7 @@
 | `verification/v3.5-inputs.yaml` | v3.5 定版总榜 50 款真实输入（含 expected 值） |
 | `verification/v3.4-top50-inputs.yaml` | v3.4 终榜 50 款真实输入（历史复现） |
 | `verification/v3.5-compare.json` | v3.4 → v3.5 新旧分数对比数据（升降位/分数变化，报告页生成用） |
+| `verification/coverage-340.yaml` | 全库 340 款覆盖审计矩阵（2026-12-09 快照：权重表/K 系数/门槛核验 + 30 项逐项证据存在性 + 逐款 7 维覆盖与补采清单） |
 
 ## 用法（在仓库根目录执行）
 
@@ -74,7 +76,8 @@ python scoring/engine/score.py --input my.yaml --weights scoring/config/weights/
 - **同源验证**：`verification/v3.5-inputs.yaml` 的 30 项逐项分、当量、密度、R 取自 v3.5 定版总榜 50 款底稿（新阶梯＋新权重全量重估口径）；
 - **对齐结果**：50 款全量复算，当量 / 密度 / R 与底稿 expected 值偏差均在容差内（密度 ≤ 0.001、R ≤ 0.01），**0 失败**；全库 340 款复算同样 0 失败（D 线 2026 新车补充批并库后）；
 - 公式链：`当量 = Σ(维度分×维度权重)÷100` → `密度 = 当量÷P0×K总` → `R = 密度÷0.27`，与 [docs/model-spec.md](../docs/model-spec.md) 完全一致；
-- K 总来自报告口径（如 MG4 K1b×0.95），条款明细见 [config/k-rules.yaml](config/k-rules.yaml)。
+- K 总来自报告口径（如 MG4 K1b×0.95），条款明细见 [config/k-rules.yaml](config/k-rules.yaml)；
+- **覆盖审计**（2026-12-09）：全库 340 款逐款核对权重落位与 30 项证据存在性（有证据 70.1%、缺证据→中性 29.1%、冻结无逐项 0.8%），两处 v3.4 遗留 K>1.0（B10/H10）已标记待 v3.5 重排——详见 [《全库覆盖审计报告》](../docs/coverage-audit-340.md) 与 `verification/coverage-340.yaml`。
 
 ### 口径速查（计数统一，2026-12-07 按数据实数核对）
 
@@ -85,6 +88,7 @@ python scoring/engine/score.py --input my.yaml --weights scoring/config/weights/
 | **50 款** | v3.5 定版总榜（全部带 expected 对齐校验） | `verification/v3.5-inputs.yaml` |
 | 263 页 + 13 页 | 官网车型详情页数 + 待补占位页数（sitegen 产物口径） | site/ 与 CHANGELOG |
 | 4 款 | A00 参考区底账行（reference_area，不进推荐席） | 同上 pool 输入 |
+| **70.1%** | 全库 30 项证据覆盖率（2026-12-09 覆盖审计：有证据 A/B 计分格 7149/10200；最低维 D 54.7%、C 59.0%；需补采 51 款） | `verification/coverage-340.yaml`（报告见 [docs/coverage-audit-340.md](../docs/coverage-audit-340.md)） |
 
 > 注意：`- name:` 文本行数 ≠ cars 记录数（340）——差额为 pending/参考区条目，请以 YAML 解析计数为准。
 
