@@ -47,8 +47,18 @@ SERIES_NAMES = {  # site series slug → (车系名, 品牌)，与 sitegen.SERIE
     "mona-l03": "MONA L03", "titan7": "钛7EV", "xiaomi-su7": "小米SU7", "xiaomi-yu7": "小米YU7",
     "n70": "小米澎程N70", "n90": "小米澎程N90", "lixiang-i6": "理想i6", "lixiang-l6": "理想L6",
     "model-3": "Model 3", "model-y": "Model Y", "gwm-h10": "长城H10",
+    # D线 · 2026新车补充建库批（2026-12-09）
+    "bozhi3x": "铂智3X", "miniev5": "宏光MINIEV五代", "qq3ev": "奇瑞QQ3 EV", "bentao": "奔腾小马五门版",
+    "bingopro": "缤果Pro", "t03": "零跑T03", "aion-yplus": "AION Y Plus", "aion-ut": "AION UT Super",
+    "aion-rt": "AION RT", "q05": "启源Q05", "xingguang730": "五菱星光730 EV", "alfa-t7": "极狐阿尔法T7",
+    "betas3": "极狐贝塔S3", "nano01": "东风纳米01", "idera5x": "大众ID.ERA 5X", "id4crozz": "大众ID.4 CROZZ",
+    "icar-v23": "iCAR超级V23", "lingke10": "领克10", "lingke10plus": "领克10+", "m8ev": "问界新M8纯电",
+    "ix3": "宝马新世代iX3", "xp7": "小鹏P7", "g7": "小鹏G7", "zeekr-001": "极氪001", "zeekr-7x": "极氪7X",
+    "bozhi7": "铂智7", "q6letron": "奥迪Q6L e-tron", "a6letron": "奥迪A6L e-tron", "z9s": "腾势Z9S",
+    "ls8neo": "智己LS8 NEO", "nx8": "日产NX8", "glcev": "奔驰纯电GLC L", "es6": "蔚来ES6", "es8": "蔚来ES8",
+    "l80": "乐道L80", "v8ev": "享界V8纯电", "taishan": "岚图泰山", "yjx9ev": "东风奕境X9纯电",
 }
-LINE_TAG = {"line_a": "A线", "line_b": "B线", "line_c1": "C线", "line_c2": "C线"}
+LINE_TAG = {"line_a": "A线", "line_b": "B线", "line_c1": "C线", "line_c2": "C线", "line_d": "D线"}
 DATA_POINT = "2026-11-28 ~ 11-30"
 
 
@@ -524,7 +534,8 @@ def main() -> int:
     if line == "ALL":
         import line_c1 as FC1
         import line_c2 as FC2
-        mods += [(FC1, "C线"), (FC2, "C线")]
+        import line_d as FD
+        mods += [(FC1, "C线"), (FC2, "C线"), (FD, "D线")]
     for mod, tag in mods:
         for k, v in mod.SERIES.items():
             v = dict(v)
@@ -587,6 +598,7 @@ def main() -> int:
         if c.get("rank") == 32 and "S07" in c["name"]:
             c = dict(c)
             c["p0"] = 15.59  # B线口径修正：官方指导价15.59（汽车之家/深蓝官网/58车三源一致）；14.99系上市限时权益价
+            c.pop("expected", None)  # P0 分母已修正（14.99→15.59），v3.4 报告值 expected 挂旧分母——清除冻结校验，待 v3.5 重排
             c["ann"] = ("价格口径修正待v3.5重估：官方指导价 15.59 万（汽车之家车系页/深蓝官网/58车三源一致，2026-11-30核实）；"
                         "v3.4 池内分母 14.99 万为上市限时权益价、行名『（指导）』误记 17.59 万（系 725智臻 AI激光版指导价）——"
                         "本车型页分母已按 15.59 万修正，密度 0.254→0.244（K2b×0.92 口径），总榜行序与 v3.4 报告值冻结，随 v3.5 全量重排")

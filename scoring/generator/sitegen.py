@@ -101,10 +101,28 @@ SERIES = {
     "model-3":    ("Model 3",   "特斯拉"),
     "model-y":    ("Model Y",   "特斯拉"),
     "gwm-h10":    ("长城H10",   "长城"),
+    # D线 · 2026新车补充建库批（2026-12-09）
+    "bozhi3x":    ("铂智3X",    "广汽丰田"), "bozhi7": ("铂智7", "广汽丰田"),
+    "miniev5":    ("宏光MINIEV五代", "五菱"), "bingopro": ("缤果Pro", "五菱"), "xingguang730": ("五菱星光730 EV", "五菱"),
+    "qq3ev":      ("奇瑞QQ3 EV", "奇瑞"), "bentao": ("奔腾小马五门版", "一汽奔腾"), "t03": ("零跑T03", "零跑"),
+    "aion-yplus": ("AION Y Plus", "广汽埃安"), "aion-ut": ("AION UT Super", "广汽埃安"), "aion-rt": ("AION RT", "广汽埃安"),
+    "q05":        ("启源Q05",   "长安启源"), "alfa-t7": ("极狐阿尔法T7", "极狐"), "betas3": ("极狐贝塔S3", "极狐"),
+    "nano01":     ("东风纳米01", "东风纳米"), "idera5x": ("大众ID.ERA 5X", "上汽大众"), "id4crozz": ("大众ID.4 CROZZ", "一汽-大众"),
+    "icar-v23":   ("iCAR超级V23", "iCAR"), "lingke10": ("领克10", "领克"), "lingke10plus": ("领克10+", "领克"),
+    "m8ev":       ("问界新M8纯电", "鸿蒙智行·问界"), "ix3": ("宝马新世代iX3", "华晨宝马"), "xp7": ("小鹏P7", "小鹏"), "g7": ("小鹏G7", "小鹏"),
+    "zeekr-001":  ("极氪001",   "极氪"), "zeekr-7x": ("极氪7X", "极氪"),
+    "q6letron":   ("奥迪Q6L e-tron", "一汽奥迪"), "a6letron": ("奥迪A6L e-tron", "一汽奥迪"), "z9s": ("腾势Z9S", "腾势"),
+    "ls8neo":     ("智己LS8 NEO", "智己"), "nx8": ("日产NX8纯电", "东风日产"), "glcev": ("奔驰纯电GLC L", "梅赛德斯-奔驰"),
+    "es6":        ("蔚来ES6",   "蔚来"), "es8": ("蔚来ES8", "蔚来"), "l80": ("乐道L80", "乐道"),
+    "v8ev":       ("享界V8纯电", "鸿蒙智行·享界"), "taishan": ("岚图泰山", "岚图"), "yjx9ev": ("东风奕境X9纯电", "东风奕境"),
 }
 BRAND_ORDER = ["零跑", "比亚迪", "MG 名爵", "领克", "长安启源", "深蓝", "吉利银河", "吉利",
                "广汽埃安", "蔚来萤火虫", "一汽-大众", "极氪", "小鹏 MONA", "小鹏", "方程豹（比亚迪）",
-               "小米澎程", "小米", "理想", "特斯拉", "长城"]
+               "小米澎程", "小米", "理想", "特斯拉", "长城",
+               # D线新增品牌（2026-12-09）
+               "广汽丰田", "五菱", "奇瑞", "一汽奔腾", "东风纳米", "上汽大众", "iCAR", "鸿蒙智行·问界",
+               "华晨宝马", "一汽奥迪", "腾势", "智己", "东风日产", "梅赛德斯-奔驰", "蔚来", "乐道",
+               "鸿蒙智行·享界", "岚图", "东风奕境"]
 
 # ─────────────────────── 版本登记表（推荐席按名次键，门槛外按车名键） ───────────────────────
 # slug 命名沿用 /trim/<车系slug>-<版本>/ 约定（如 lafa5-515max）
@@ -1157,7 +1175,7 @@ URL 约定：`/series/lafa5/`、`/trim/lafa5-515max/`、`/bands/100k-150k/`（�
 ## 重新生成
 
 ```bash
-python scoring/generator/sitegen.py                # 默认读 scoring/inputs/v3.5-pool-inputs.yaml
+python scoring/generator/sitegen.py                # 默认读 scoring/inputs/site-batch-inputs.yaml（autofill 全量产物）
 python scoring/generator/sitegen.py --check-only   # 只校验站内链接完整性
 ```
 
@@ -1184,8 +1202,8 @@ python scoring/generator/sitegen.py --check-only   # 只校验站内链接完整
 # ─────────────────────────────────── 主流程 ───────────────────────────────────
 def main() -> int:
     ap = argparse.ArgumentParser(description="配置密度模型 · 静态官网生成器")
-    ap.add_argument("--input", default=str(REPO / "scoring/inputs/v3.5-pool-inputs.yaml"),
-                    help="打分输入 YAML（批量多版本）")
+    ap.add_argument("--input", default=str(REPO / "scoring/inputs/site-batch-inputs.yaml"),
+                    help="打分输入 YAML（默认 autofill 全量产物 site-batch-inputs.yaml；v3.5-pool-inputs.yaml 为定版50款口径）")
     ap.add_argument("--weights", default=str(REPO / "scoring/config/weights/v3.5.yaml"))
     ap.add_argument("--report", default="",
                     help="可选：报告 HTML 路径（展示信息补充源；默认空＝纯事实库重建，历史报告见 Tag/Release）")

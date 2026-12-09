@@ -3,7 +3,7 @@
 > **每万元买到多少配置当量？** 我们用一把「配置密度」尺子横评全部在售新能源车型——口径完全公开、证据逐项可查、可申诉、**任何人 30 秒可复算**。
 
 [![Release](https://img.shields.io/badge/release-v3.5-blue)](CHANGELOG.md)
-[![复算](https://img.shields.io/badge/%E5%A4%8D%E7%AE%97-266%E6%AC%BE%200%E5%A4%B1%E8%B4%A5-success)](scoring/verification/v3.5-inputs.yaml)
+[![复算](https://img.shields.io/badge/%E5%A4%8D%E7%AE%97-340%E6%AC%BE%200%E5%A4%B1%E8%B4%A5-success)](scoring/verification/v3.5-inputs.yaml)
 [![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%20%2B%20CC%20BY--NC-green)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 <!-- TODO(CI badge)：待 .github/workflows/verify.yml 落库后在此处启用——
@@ -96,7 +96,7 @@ python scoring/generator/sitegen.py
 
 ### R 指数 → 星级映射表（v3.5.1 展示层派生）
 
-锚点按全库 266 款实际分布校准后写死在 `score.py` 的 `r_stars()`，只影响展示、不影响公式链：
+锚点按全库 340 款实际分布校准后写死在 `score.py` 的 `r_stars()`，只影响展示、不影响公式链：
 
 | R 指数 | 星级 | 档位词 | 含义 |
 |---|---|---|---|
@@ -111,7 +111,7 @@ python scoring/generator/sitegen.py
 ## 成果榜
 
 - **v3.5 定版总榜 50 款**：懂车帝热销榜 TOP50 全量扩池（纯电＋插混＋增程），Top5 见上表；
-- **全库 266 款在售版本**：全部落分并复算 0 失败（推荐席 50 款之外见官网版本库）；
+- **全库 340 款在售版本（83 车系）**：全部落分并复算 0 失败（推荐席 50 款之外见官网版本库；2026-12-09 D 线并库 2026 新车补充批 38 车系）；
 - **四段价位 Top10 分榜**：10万以下（密度王 零跑A05 · R1.64）/ 10-15万（海豹06 530舒享 · R1.22）/ 15-20万（宋Ultra EV 605领先 · R0.97）/ 20万+（钛7EV 755闪充版 · R0.67），见官网 `/bands/`；
 - 历史版本（v1.x~v3.4）报告 HTML 以 **Git Tag + Release 资产**为存档口径，口径沿革见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -167,7 +167,7 @@ P0=官方指导价（限时价带时效戳），P1=终端入手价。P1 受地�
 三源交叉（消费者调研 × 权威评测体系 × 用户画像），调权必须附敏感性自检；权重表合计 100% 由脚本强制验算（[scoring/config/weights/v3.5.yaml](scoring/config/weights/v3.5.yaml)）。
 
 **8. 星级和百分位是拍脑袋的吗？**
-星级锚点按全库 266 款 R 指数实际分布校准后写死在代码中（`r_stars()`），百分位由同价位段真实排名计算——均为展示层派生，不改变任何公式链与复算结果。
+星级锚点按全库 340 款 R 指数实际分布校准后写死在代码中（`r_stars()`），百分位由同价位段真实排名计算——均为展示层派生，不改变任何公式链与复算结果。
 
 **9. 可以商用吗？**
 分层许可：`scoring/` 代码 MIT、文档 CC BY-SA 4.0、数据底稿 CC BY-NC-SA 4.0——商用前请看 [LICENSES/](LICENSES/) 细则。

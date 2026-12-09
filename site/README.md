@@ -7,9 +7,9 @@
 
 ```
 site/
-├── index.html                  首页：项目简介 + v3.5 定版总榜 50 款（266 款）
+├── index.html                  首页：项目简介 + v3.5 定版总榜 50 款（340 款）
 ├── CNAME                       GitHub Pages 自定义域名
-├── series/index.html           车系总目录（45 车系，按品牌分组）
+├── series/index.html           车系总目录（83 车系，按品牌分组）
 ├── series/<slug>/index.html    车系详情页：车系概览 + 该系全部版本列表与分数 + 待补占位
 ├── bands/index.html            价位段分榜目录（10万以下 / 10-15万 / 15-20万 / 20万+）
 ├── bands/<slug>/index.html     价位段 Top10 分榜（按 R 指数降序）
@@ -21,7 +21,7 @@ URL 约定：`/series/lafa5/`、`/trim/lafa5-515max/`、`/bands/100k-150k/`（�
 ## 重新生成
 
 ```bash
-python scoring/generator/sitegen.py                # 默认读 scoring/inputs/v3.5-pool-inputs.yaml
+python scoring/generator/sitegen.py                # 默认读 scoring/inputs/site-batch-inputs.yaml（autofill 全量产物）
 python scoring/generator/sitegen.py --check-only   # 只校验站内链接完整性
 ```
 

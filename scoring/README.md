@@ -16,7 +16,7 @@
 
 ## 文件清单（全量登记）
 
-> 覆盖本目录全部 25 个 tracked 文件（README 本体除外）。`v3.5-inputs.yaml` 已改名 `inputs/v3.5-pool-inputs.yaml`，消除与 `verification/v3.5-inputs.yaml` 的同名歧义（前者=全量池输入 270 条，后者=定版总榜 50 款复算底稿）。
+> 覆盖本目录全部 25 个 tracked 文件（README 本体除外）。`v3.5-inputs.yaml` 已改名 `inputs/v3.5-pool-inputs.yaml`，消除与 `verification/v3.5-inputs.yaml` 的同名歧义（前者=v3.5 定版池输入 266 条，后者=定版总榜 50 款复算底稿）。
 
 | 文件 | 说明 |
 |---|---|
@@ -29,8 +29,8 @@
 | `facts/line_c1.py` | 事实库 · C 线-1（10-15 万档 11 车系） |
 | `facts/line_c2.py` | 事实库 · C 线-2（10-15 万档 17 车系 + A00 参考区底账 + 池内标注） |
 | `facts/pool_map.py` | 事实库 · 池内 50 款映射表（v3.4 池行 → 车系事实库键 + 版本级覆盖） |
-| `inputs/v3.5-pool-inputs.yaml` | v3.5 全量池打分输入（270 条，含门槛外参考行；原 `v3.5-inputs.yaml` 改名消歧） |
-| `inputs/site-batch-inputs.yaml` | 官网版本库打分输入（autofill 产物，267 条逐项分 + 证据级 + P0 + 时间戳） |
+| `inputs/v3.5-pool-inputs.yaml` | v3.5 定版池打分输入（266 条，含门槛外参考行；原 `v3.5-inputs.yaml` 改名消歧） |
+| `inputs/site-batch-inputs.yaml` | 官网版本库打分输入（autofill --line ALL 产物，340 条逐项分 + 证据级 + P0 + 时间戳；D线 2026-12-09 并库后口径，sitegen 默认输入） |
 | `inputs/site-trims-pending.yaml` | 官网待补版本登记表（在售未入池版本 → 自动生成占位页） |
 | `inputs/cars.example.yaml` | 打分输入示例：单车 30 项参数卡 |
 | `config/weights/v3.0~v3.5.yaml` | 各版本机器可读权重表（v3.5 定版主用；历史版仅供复现） |
@@ -72,7 +72,7 @@ python scoring/engine/score.py --input my.yaml --weights scoring/config/weights/
 ## 复算声明与对齐结果
 
 - **同源验证**：`verification/v3.5-inputs.yaml` 的 30 项逐项分、当量、密度、R 取自 v3.5 定版总榜 50 款底稿（新阶梯＋新权重全量重估口径）；
-- **对齐结果**：50 款全量复算，当量 / 密度 / R 与底稿 expected 值偏差均在容差内（密度 ≤ 0.001、R ≤ 0.01），**0 失败**；全库 266 款复算同样 0 失败；
+- **对齐结果**：50 款全量复算，当量 / 密度 / R 与底稿 expected 值偏差均在容差内（密度 ≤ 0.001、R ≤ 0.01），**0 失败**；全库 340 款复算同样 0 失败（D 线 2026 新车补充批并库后）；
 - 公式链：`当量 = Σ(维度分×维度权重)÷100` → `密度 = 当量÷P0×K总` → `R = 密度÷0.27`，与 [docs/model-spec.md](../docs/model-spec.md) 完全一致；
 - K 总来自报告口径（如 MG4 K1b×0.95），条款明细见 [config/k-rules.yaml](config/k-rules.yaml)。
 
@@ -80,13 +80,13 @@ python scoring/engine/score.py --input my.yaml --weights scoring/config/weights/
 
 | 数字 | 口径 | 出处 |
 |---|---|---|
-| **266 款** | v3.5 全量池打分输入记录数（badge「复算 266 款 0 失败」即此口径） | `inputs/v3.5-pool-inputs.yaml` cars 计数 |
+| **340 款** | 全量池打分输入记录数（badge「复算 340 款 0 失败」即此口径；2026-12-09 D 线并库后） | `inputs/site-batch-inputs.yaml` cars 计数 |
 | 53 条 | 全量池中带 expected 的对齐记录（50 总榜 + 3 张池内对齐行） | 同上 |
 | **50 款** | v3.5 定版总榜（全部带 expected 对齐校验） | `verification/v3.5-inputs.yaml` |
 | 263 页 + 13 页 | 官网车型详情页数 + 待补占位页数（sitegen 产物口径） | site/ 与 CHANGELOG |
 | 4 款 | A00 参考区底账行（reference_area，不进推荐席） | 同上 pool 输入 |
 
-> 注意：`- name:` 文本行数（270）≠ cars 记录数（266）——差额为 pending/参考区条目，请以 YAML 解析计数为准。
+> 注意：`- name:` 文本行数 ≠ cars 记录数（340）——差额为 pending/参考区条目，请以 YAML 解析计数为准。
 
 ## 设计约定
 
