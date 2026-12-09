@@ -5,13 +5,13 @@
 ====================================
 从「打分输入 YAML（批量多版本）+ 权重表 + 报告备注（--report 可选）」一键生成纯静态官网：
 
-    首页 index.html（项目简介 + v3.4 总榜 50 款）
+    首页 index.html（项目简介 + v3.5 定版总榜 50 款）
       └─ 车系详情页 /series/<slug>/   （车系概览 + 该系全部版本列表与分数）
            └─ 车型详情页 /trim/<slug>/ （七维分 + 当量/密度/R + 30 项参数卡 + 备注分段 + 证据引用 + 复算对齐）
 
 特性：
   - 批量多版本打分：同一车系多版本在同一输入 YAML 内并行落分，逐款独立计算、自动归组；
-  - 纯静态输出：HTML + 内联 CSS，零 JS、零构建依赖，风格延续 v3.4 报告配色；
+  - 纯静态输出：HTML + 内联 CSS，零 JS、零构建依赖；
   - CNAME 自动写入 cdm.lessgo.top；
   - 待补占位：site-trims-pending.yaml 中登记的未打分版本，自动生成占位页并在车系页挂「⏳」；
   - 数据同源：分数一律由 score.py 公式链复算；备注/档位/价格展示优先取自打分输入 YAML
@@ -965,13 +965,13 @@ def render_home(ctx: dict) -> str:
 <div class="wrap">
   <div class="hero" style="margin-top:12px">
     <div class="kicker">CONFIG DENSITY MODEL · OFFICIAL SITE</div>
-    <h1>配置密度模型 · 每万元买到多少配置当量</h1>
-    <div class="sub">一把横评在售车型的「配置含金量」尺子：完全口径公开、证据可查、可申诉可复算。现行 v3.5 定版覆盖
-      <b>懂车帝热销榜 TOP50 全量扩池 50 款（纯电＋插混＋增程）</b>，数据时点 {DATA_POINT}。</div>
+    <h1>密度选车 DensityPick · 一把尺子横评在售车</h1>
+    <div class="sub">每万元官方指导价买到多少配置当量？我们把它算成 R 指数——口径完全公开、证据逐项可查、可申诉、任何人 30 秒可复算。
+      现行 v3.5 定版覆盖<b>懂车帝热销榜 TOP50 全量扩池（纯电＋插混＋增程）</b>，数据时点 {DATA_POINT}。</div>
     <div class="meta">
       <span>现行 v3.5</span><span>{len(ctx['trims'])} 款 / {len(ctx['series_info'])} 车系</span>
-      <span>权重 S19/D21/A6/C27/T7/P11/F9＝100%</span><span>R 基准锚 0.27</span>
-      <span>门槛 31✅ / 12⚠️ / 3❌</span><span>域名 {DOMAIN}</span>
+      <span>星级＋档位词 · 同价位百分位 · 四段价位 Top10 分榜</span>
+      <span>复算 0 失败</span><span>域名 {DOMAIN}</span>
     </div>
   </div>
 
@@ -991,19 +991,19 @@ def render_home(ctx: dict) -> str:
   </div>
 
   <div class="card">
-    <h2><span class="no">HIGHLIGHTS</span>v3.4 终榜速览</h2>
+    <h2><span class="no">HIGHLIGHTS</span>v3.5 定版速览</h2>
     <div class="statgrid">
-      <div class="stat"><div class="t">全场密度王</div><div class="v">零跑A05 0.479</div><div class="d">6.39万 · R1.77 · ⚠️</div></div>
-      <div class="stat"><div class="t">10万级王座</div><div class="v">领克20 0.328</div><div class="d">11.88万 · R1.22 · ✅</div></div>
-      <div class="stat"><div class="t">插混最高密度</div><div class="v">秦PLUS DM-i 0.367</div><div class="d">7.99万限时 · R1.36 · ⚠️</div></div>
-      <div class="stat"><div class="t">20万+档密度王</div><div class="v">极氪007 0.204</div><div class="d">R0.75 · 900V+CCD全系</div></div>
-      <div class="stat"><div class="t">全池硬门槛</div><div class="v">31✅ / 12⚠️ / 3❌</div><div class="d">⚠️ 核实前不进前排推荐席</div></div>
-      <div class="stat"><div class="t">R 指数分档</div><div class="v">≥1.25 超值</div><div class="d">1.10~优秀 / 0.95~正常 / 0.80~偏低 / &lt;0.80 低配感</div></div>
+      <div class="stat"><div class="t">全场密度王</div><div class="v">零跑A05 0.441</div><div class="d">6.39万 · R1.64 · ★★★★★超值</div></div>
+      <div class="stat"><div class="t">10-15万段王</div><div class="v">海豹06 530舒享</div><div class="d">R1.22 · ★★★★优秀</div></div>
+      <div class="stat"><div class="t">插混最高密度</div><div class="v">秦PLUS DM-i 0.394</div><div class="d">7.99万限时 · R1.46</div></div>
+      <div class="stat"><div class="t">20万+段王</div><div class="v">钛7EV 755闪充版</div><div class="d">R0.67 · 800V平台</div></div>
+      <div class="stat"><div class="t">四段价位分榜</div><div class="v">每段 Top10</div><div class="d">10万以下 / 10-15万 / 15-20万 / 20万+</div></div>
+      <div class="stat"><div class="t">R 指数五档</div><div class="v">≥1.25 ★★★★★超值</div><div class="d">1.10~优秀 / 0.95~良好 / 0.80~偏低 / &lt;0.80 低配感</div></div>
     </div>
   </div>
 
   <div class="card">
-    <h2><span class="no">RANKING · 50</span>v3.4 总榜 · {len(rows)} 款（点车款名进版本详情页）</h2>
+    <h2><span class="no">RANKING · 50</span>v3.5 定版总榜 · {len(rows)} 款（点车款名进版本详情页）</h2>
     <p class="lead">七维分（S安全/D驾控/A智驾/C三电/T座舱/P空间/F舒适）→ 当量 → ×K → 修正密度 → R指数。「参」＝门槛外参考行（❌），不占推荐席位次。</p>
     <div class="legend" style="display:flex;gap:14px;font-size:12px;color:var(--muted);margin:6px 0 10px;flex-wrap:wrap">
       <b>门槛：</b><span class="ok">✅</span>达标　<span class="warn">⚠️</span>半达标　<span class="no">❌</span>不达标
@@ -1021,8 +1021,7 @@ def render_home(ctx: dict) -> str:
 
   <div class="card" style="border-color:#bfdbfe;background:#fbfdff">
     <h2 style="border-left-color:#10b981"><span class="no" style="color:#059669">NEW TRIMS · 官网版本库</span>分线检索新增在售版本 · {len(new_rows)} 款（点车款名进版本详情页）</h2>
-    <p class="lead">v3.4 终榜 50 款之外的全在售版本（分批灌入：第 1 批 <b>A 线</b>＝20万+档 12 车系＋零跑 Lafa5；第 2 批 <b>B 线</b>＝15-20万档 6 车系（深蓝L07/S07、宋Ultra EV、海狮06EV、小鹏P7+、汉EV）；第 3 批 <b>C 线</b>＝10-15万档 24 车系＋门槛外海豚/星愿＋A00 参考区底账——<b>三线全量收官</b>）。
-      分数由锚点规则逐项落分（K=1.0、证据级与冲突项标△见各版本页），不占 v3.4 推荐席名次，全量重排随 v3.5。</p>
+    <p class="lead">全库 266 款在售版本中，v3.5 定版推荐席 50 款之外的全部版本均在此列（分线检索灌入，分数由锚点规则逐项落分，K=1.0；证据级与冲突项标△见各版本页；全量重排随下一版本扩池）。</p>
     <div class="tbl-wrap">
       <table class="rank">
         <tr><th class="lft">车款 / 版本 / P0价格</th>
@@ -1051,8 +1050,8 @@ def render_home(ctx: dict) -> str:
   <div class="card">
     <h2><span class="no">PIPELINE</span>数据管线 · 可复算可扩展</h2>
     <p class="lead">本站全部页面由 <code>scoring/generator/sitegen.py</code> 从打分输入 YAML 自动生成；新增版本只需追加输入行，无需手写 HTML。</p>
-    <pre># 复算 v3.4 终榜（与报告同源对齐）
-python scoring/engine/score.py --input scoring/verification/v3.4-top50-inputs.yaml --verify
+    <pre># 复算 v3.5 定版总榜 50 款（0 失败承诺）
+python scoring/engine/score.py --input scoring/verification/v3.5-inputs.yaml --weights scoring/config/weights/v3.5.yaml --verify
 
 # 重新生成官网（含批量多版本打分与占位页）
 python scoring/generator/sitegen.py</pre>
@@ -1063,7 +1062,7 @@ python scoring/generator/sitegen.py</pre>
     </ul>
   </div>
 </div>"""
-    return page_shell("配置密度模型 · 官网（v3.4 终榜）", depth, body)
+    return page_shell("密度选车 DensityPick · 配置密度模型官网（v3.5 定版）", depth, body)
 
 
 def render_bands_index(ctx: dict) -> str:
@@ -1144,7 +1143,7 @@ def render_site_readme(ctx: dict) -> str:
 
 ```
 site/
-├── index.html                  首页：项目简介 + v3.4 总榜 50 款（{len(ctx['trims'])} 款）
+├── index.html                  首页：项目简介 + v3.5 定版总榜 50 款（{len(ctx['trims'])} 款）
 ├── CNAME                       GitHub Pages 自定义域名
 ├── series/index.html           车系总目录（{len(ctx['series_info'])} 车系，按品牌分组）
 ├── series/<slug>/index.html    车系详情页：车系概览 + 该系全部版本列表与分数 + 待补占位
