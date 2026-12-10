@@ -271,8 +271,8 @@ cars:
   ann: △ 车系结构提示：2027款智充版6款（10.78-14.78万）9-23上市，池内550激光对应旧口径——v3.5建议按2027款重估
   trim_note: 多代同堂：2027款6款+2026款+2024款公务版（政企渠道）
 - name: 零跑B10 540悦享（悦享）
-  p0: 12.58
-  k: 1.147112462006079
+  p0: 10.98
+  k: 1.0
   gate: ⚠️
   dims:
     S: 4.2
@@ -286,7 +286,7 @@ cars:
     equivalent: 3.29
     density: 0.3
     r: 1.11
-  note: v3.4 终榜第 16 名（推荐席，报告真实值）
+  note: v3.4 终榜第 16 名（推荐席，报告真实值）｜v3.6 口径修复（2026-12-10）：撤销无条款补偿乘数（原 ×1.1471），p0 分母按指导价口径 10.98 万重落，榜单值不变（分母×乘数补偿抵消）
   rank: 16
 - name: A06 630舒享
   p0: 11.69
@@ -677,8 +677,8 @@ cars:
   ann: 版本切换口径更新（B线）：506KM尊贵型仍在售（指导 17.98 万，终端 15.98 起清库-2 万，车主之家 2026-11-25 戳）；2026 款 705KM闪充尊贵型同指导价 17.98 万已上市（1000V 闪充+电耗
     10.8+整备 1940kg，400V△条款对新版解除），官网版本库已建页——v3.5 双版并行或直接切换
 - name: 长城H10 五座Max限时
-  p0: 22.38
-  k: 1.066546875
+  p0: 20.98
+  k: 1.0
   gate: ✅
   dims:
     S: 4.2
@@ -692,7 +692,7 @@ cars:
     equivalent: 3.84
     density: 0.183
     r: 0.68
-  note: v3.4 终榜第 38 名（推荐席，报告真实值）
+  note: v3.4 终榜第 38 名（推荐席，报告真实值）｜v3.6 口径修复（2026-12-10）：撤销无条款补偿乘数（原 ×1.0665），p0 分母按指导价口径 20.98 万重落，榜单值不变（分母×乘数补偿抵消）
   rank: 38
 - name: 小米澎程N70 Pro（Max ）
   p0: 20.99
@@ -1003,6 +1003,11 @@ cars:
   - 气囊/整备/CLTC电耗官方未披露△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 零跑Lafa5 2027款 560Max
   p0: 11.58
@@ -1092,6 +1097,11 @@ cars:
   - 并线辅助未逐项标注△（元戎智行28感知）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 零跑Lafa5 2027款 640Pro
   p0: 11.18
@@ -1179,6 +1189,11 @@ cars:
   conf: []
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 零跑Lafa5 2027款 640Max
   p0: 12.18
@@ -1267,6 +1282,11 @@ cars:
   - 并线辅助未逐项标注△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 零跑Lafa5 2027款 630Ultra
   p0: 13.18
@@ -1355,6 +1375,11 @@ cars:
   - 并线辅助未逐项标注△
   ann: null
   trim_note: 宁德时代全系唯一单供；4490mm+运动套件+仿麂皮座舱；Ultra可选20寸锻造轮毂
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 零跑Lafa5 2026款 515Max（清库）
   p0: 11.58
@@ -1395,6 +1420,12 @@ cars:
   - 清库行：2027款11-27已上市
   ann: 价格与电压双口径修正待v3.5重估：P0应按11.58万指导价；C2/C5按400V修正
   trim_note: 激光雷达+8650（池内A=3.69口径沿用）；四家电芯混供（C1×0.85口径）
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    disclosed: 7
+    total: 8
   c_from_facts: 1
   c_items:
     C1: 2.975
@@ -1449,7 +1480,7 @@ cars:
     C3: 4.2
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 2.8
@@ -1507,13 +1538,19 @@ cars:
     S: 3.3368421052631576
     D: 3.3333333333333335
     A: 4.783333333333333
-    C: 3.6185185185185187
+    C: 3.559259259259259
     T: 3.585714285714286
     P: 3.0727272727272723
     F: 4.294444444444444
   conf: []
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 极氪007 2026款 四驱Max 75kWh
   p0: 23.39
@@ -1541,7 +1578,7 @@ cars:
     C3: 4.2
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 2.8
@@ -1594,13 +1631,19 @@ cars:
     S: 3.3368421052631576
     D: 3.3333333333333335
     A: 4.783333333333333
-    C: 3.5074074074074075
+    C: 3.4481481481481477
     T: 3.585714285714286
     P: 3.0727272727272723
     F: 4.294444444444444
   conf: []
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 极氪007 2026款 四驱Ultra 103kWh
   p0: 24.39
@@ -1628,7 +1671,7 @@ cars:
     C3: 4.2
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 2.8
@@ -1681,13 +1724,19 @@ cars:
     S: 3.3368421052631576
     D: 3.3333333333333335
     A: 4.783333333333333
-    C: 3.6185185185185187
+    C: 3.559259259259259
     T: 3.585714285714286
     P: 3.0727272727272723
     F: 4.294444444444444
   conf: []
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 钛7EV 2026款 755km后驱闪充版
   p0: 20.98
@@ -1715,7 +1764,7 @@ cars:
     C3: 4.5
     C4: 3.0
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.3
@@ -1772,7 +1821,7 @@ cars:
     S: 3.4631578947368418
     D: 3.9095238095238094
     A: 2.9916666666666667
-    C: 3.914814814814815
+    C: 3.855555555555555
     T: 4.014285714285714
     P: 4.181818181818182
     F: 3.761111111111111
@@ -1782,6 +1831,12 @@ cars:
   - 天神之眼B选装1.2万（基础L2标配）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 钛7EV 2026款 675km四驱闪充版
   p0: 23.98
@@ -1809,7 +1864,7 @@ cars:
     C3: 4.5
     C4: 3.0
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.3
@@ -1862,7 +1917,7 @@ cars:
     S: 3.4631578947368418
     D: 3.7952380952380955
     A: 2.9916666666666667
-    C: 3.8481481481481477
+    C: 3.7888888888888888
     T: 4.014285714285714
     P: 4.181818181818182
     F: 4.072222222222222
@@ -1870,6 +1925,12 @@ cars:
   - 整备/气囊/电耗/V2L未披露△
   ann: null
   trim_note: 双电机515kW；帝瓦雷20扬
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 长城H10 2026款 Pro 六座
   p0: 21.18
@@ -1897,7 +1958,7 @@ cars:
     C3: 3.8
     C4: 3.3
     C5: 3.4
-    C6: 3.0
+    C6: 2.6
     C7: 2.4
     T1: 4.3
     T2: 4.3
@@ -1954,13 +2015,19 @@ cars:
     S: 3.7789473684210524
     D: 3.8190476190476192
     A: 4.783333333333333
-    C: 2.9925925925925925
+    C: 2.9333333333333336
     T: 4.014285714285714
     P: 3.872727272727273
     F: 3.672222222222222
   conf: []
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 长城H10 2026款 Max 六座
   p0: 22.18
@@ -1988,7 +2055,7 @@ cars:
     C3: 3.8
     C4: 3.3
     C5: 3.4
-    C6: 3.0
+    C6: 2.6
     C7: 2.4
     T1: 4.3
     T2: 4.3
@@ -2041,13 +2108,19 @@ cars:
     S: 3.7789473684210524
     D: 3.8190476190476192
     A: 4.783333333333333
-    C: 2.9925925925925925
+    C: 2.9333333333333336
     T: 4.014285714285714
     P: 3.872727272727273
     F: 3.672222222222222
   conf: []
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 长城H10 2026款 Ultra 六座
   p0: 23.18
@@ -2075,7 +2148,7 @@ cars:
     C3: 3.8
     C4: 3.3
     C5: 3.4
-    C6: 3.0
+    C6: 2.6
     C7: 2.4
     T1: 4.3
     T2: 4.3
@@ -2128,13 +2201,19 @@ cars:
     S: 3.7789473684210524
     D: 3.8190476190476192
     A: 4.783333333333333
-    C: 2.9925925925925925
+    C: 2.9333333333333336
     T: 4.014285714285714
     P: 3.872727272727273
     F: 4.072222222222222
   conf: []
   ann: null
   trim_note: 后排娱乐屏+21扬Coffee AI Sound
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 小米澎程N70 2026款 Max 四驱
   p0: 23.99
@@ -2162,7 +2241,7 @@ cars:
     C3: 3.8
     C4: 3.3
     C5: 2.8
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 2.8
@@ -2219,7 +2298,7 @@ cars:
     S: 4.0
     D: 3.457142857142857
     A: 4.783333333333333
-    C: 3.0666666666666664
+    C: 3.0074074074074075
     T: 3.7285714285714286
     P: 4.2727272727272725
     F: 3.672222222222222
@@ -2230,6 +2309,12 @@ cars:
   - 空悬腔数两说△（单腔 vs 五挡可调）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 小米SU7 2026款 Pro
   p0: 24.99
@@ -2257,7 +2342,7 @@ cars:
     C3: 2.8
     C4: 3.1
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 2.8
@@ -2315,7 +2400,7 @@ cars:
     S: 3.3368421052631576
     D: 3.3333333333333335
     A: 4.783333333333333
-    C: 3.1037037037037036
+    C: 3.044444444444444
     T: 3.585714285714286
     P: 3.8
     F: 3.894444444444444
@@ -2324,6 +2409,13 @@ cars:
   - Pro空悬与倍率未获官方口径△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    - C6
+    disclosed: 6
+    total: 8
   rank: null
 - name: 小米SU7 2026款 Max 四驱
   p0: 30.39
@@ -2351,7 +2443,7 @@ cars:
     C3: 2.8
     C4: 3.1
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 2.8
@@ -2404,13 +2496,20 @@ cars:
     S: 3.3368421052631576
     D: 3.5619047619047617
     A: 4.783333333333333
-    C: 3.4481481481481477
+    C: 3.388888888888889
     T: 3.585714285714286
     P: 3.8
     F: 3.894444444444444
   conf: []
   ann: null
   trim_note: 897V+5.2C（麒麟二代101/101.7kWh，12min 10-80%）——按800V档+5.2C子档落分
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    - C6
+    disclosed: 6
+    total: 8
   rank: null
 - name: 小米SU7 2026款 Ultra
   p0: 52.99
@@ -2429,7 +2528,7 @@ cars:
     S3: 3.4
     D1: 3.0
     D2: 3.5
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.0
     D6: 3.0
@@ -2438,7 +2537,7 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 2.8
@@ -2489,15 +2588,24 @@ cars:
   note: 800V高压、城区+高速领航+激光雷达、床车口径｜气囊数未披露△、整备未披露△、电耗未披露△
   dims_rule:
     S: 3.3368421052631576
-    D: 3.130952380952381
+    D: 2.9166666666666665
     A: 4.783333333333333
-    C: 3.140740740740741
+    C: 3.0814814814814815
     T: 3.585714285714286
     P: 3.8
     F: 3.894444444444444
   conf: []
   ann: null
   trim_note: 897V+5.2C（麒麟II 93.7kWh）；空悬未获官方口径△；性能线另一产品层级
+  disclosure:
+    label: 未披露
+    silent:
+    - C1
+    - C3
+    - C6
+    - D3
+    disclosed: 4
+    total: 8
   rank: null
 - name: 小米SU7 2026款 Ultra 竞速套装
   p0: 62.99
@@ -2516,7 +2624,7 @@ cars:
     S3: 3.4
     D1: 3.0
     D2: 3.5
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.0
     D6: 3.0
@@ -2525,7 +2633,7 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 2.8
@@ -2576,15 +2684,24 @@ cars:
   note: 800V高压、城区+高速领航+激光雷达、床车口径｜气囊数未披露△、整备未披露△、电耗未披露△
   dims_rule:
     S: 3.3368421052631576
-    D: 3.130952380952381
+    D: 2.9166666666666665
     A: 4.783333333333333
-    C: 3.140740740740741
+    C: 3.0814814814814815
     T: 3.585714285714286
     P: 3.8
     F: 3.894444444444444
   conf: []
   ann: null
   trim_note: Ultra+竞速套件
+  disclosure:
+    label: 未披露
+    silent:
+    - C1
+    - C3
+    - C6
+    - D3
+    disclosed: 4
+    total: 8
   rank: null
 - name: 小米YU7 2025款 长续航版
   p0: 25.35
@@ -2603,7 +2720,7 @@ cars:
     S3: 3.4
     D1: 3.0
     D2: 3.5
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 4.0
     D6: 3.0
@@ -2667,7 +2784,7 @@ cars:
   note: 800V高压、城区+高速领航+激光雷达｜标准/长续航版无空悬（车高1608mm侧面确证）、气囊数未披露△、整备未披露△、电耗未披露△
   dims_rule:
     S: 3.3368421052631576
-    D: 3.2738095238095237
+    D: 3.0595238095238093
     A: 4.783333333333333
     C: 3.437037037037037
     T: 3.585714285714286
@@ -2677,6 +2794,14 @@ cars:
   - 标准/长续航版无空悬（车高1608mm侧面确证）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C3
+    - D3
+    disclosed: 5
+    total: 8
   rank: null
 - name: 小米YU7 2025款 Pro 四驱
   p0: 27.99
@@ -2764,6 +2889,13 @@ cars:
   conf: []
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C3
+    disclosed: 6
+    total: 8
   rank: null
 - name: 小米YU7 2025款 Max 四驱
   p0: 32.99
@@ -2851,6 +2983,13 @@ cars:
   conf: []
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C3
+    disclosed: 6
+    total: 8
   rank: null
 - name: 小米YU7 2026款 GT
   p0: 38.99
@@ -2869,7 +3008,7 @@ cars:
     S3: 3.4
     D1: 3.0
     D2: 3.5
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.0
     D6: 3.0
@@ -2929,7 +3068,7 @@ cars:
   note: 800V高压、城区+高速领航+激光雷达｜GT空悬/倍率未获公开口径△、气囊数未披露△、整备未披露△、电耗未披露△
   dims_rule:
     S: 3.3368421052631576
-    D: 3.130952380952381
+    D: 2.9166666666666665
     A: 4.783333333333333
     C: 3.3925925925925924
     T: 3.585714285714286
@@ -2939,6 +3078,14 @@ cars:
   - GT空悬/倍率未获公开口径△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C3
+    - D3
+    disclosed: 5
+    total: 8
   rank: null
 - name: 大唐EV 2026款 950KM后驱激光旗舰型
   p0: 26.99
@@ -2966,7 +3113,7 @@ cars:
     C3: 4.5
     C4: 3.0
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.2
@@ -3023,13 +3170,19 @@ cars:
     S: 3.4631578947368418
     D: 3.9142857142857146
     A: 4.783333333333333
-    C: 3.959259259259259
+    C: 3.9
     T: 3.9857142857142853
     P: 3.9272727272727277
     F: 4.172222222222222
   conf: []
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 大唐EV 2026款 850KM四驱激光旗舰型
   p0: 28.99
@@ -3057,7 +3210,7 @@ cars:
     C3: 4.5
     C4: 3.0
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.2
@@ -3110,13 +3263,19 @@ cars:
     S: 3.4631578947368418
     D: 3.8714285714285714
     A: 4.783333333333333
-    C: 3.959259259259259
+    C: 3.9
     T: 3.9857142857142853
     P: 3.9272727272727277
     F: 4.172222222222222
   conf: []
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 大唐EV 2026款 大唐盛世版
   p0: 30.99
@@ -3144,7 +3303,7 @@ cars:
     C3: 4.5
     C4: 3.0
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.2
@@ -3197,7 +3356,7 @@ cars:
     S: 3.4631578947368418
     D: 3.8285714285714287
     A: 4.783333333333333
-    C: 3.67037037037037
+    C: 3.611111111111111
     T: 3.9857142857142853
     P: 3.9272727272727277
     F: 4.172222222222222
@@ -3205,6 +3364,13 @@ cars:
   - 动力口径两说△：950后驱370kW vs 850四驱585kW，待核
   ann: null
   trim_note: 四门电吸+电动踏板等
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C6
+    disclosed: 6
+    total: 8
   rank: null
 - name: 理想i6 2026款 四驱（+2万选装）
   p0: 26.98
@@ -3294,6 +3460,11 @@ cars:
   conf: []
   ann: null
   trim_note: 四驱公告电耗14.7kWh；整备2585kg
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: Model 3 2026款 长续航后驱
   p0: 25.95
@@ -3312,7 +3483,7 @@ cars:
     S3: 3.4
     D1: 3.0
     D2: 3.5
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 4.2
     D6: 3.0
@@ -3373,7 +3544,7 @@ cars:
   note: 床车口径｜气囊数未披露△、整备未披露△、电耗未披露△
   dims_rule:
     S: 3.3368421052631576
-    D: 3.302380952380952
+    D: 3.088095238095238
     A: 2.9916666666666667
     C: 2.811111111111111
     T: 3.5214285714285714
@@ -3382,6 +3553,12 @@ cars:
   conf: []
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - D3
+    disclosed: 7
+    total: 8
   rank: null
 - name: Model 3 2026款 长续航全驱
   p0: 28.55
@@ -3400,7 +3577,7 @@ cars:
     S3: 3.4
     D1: 3.0
     D2: 3.5
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 4.6
     D6: 3.0
@@ -3460,7 +3637,7 @@ cars:
   note: 床车口径｜气囊数未披露△、整备未披露△、电耗未披露△
   dims_rule:
     S: 3.3368421052631576
-    D: 3.3595238095238096
+    D: 3.145238095238095
     A: 2.9916666666666667
     C: 2.7666666666666666
     T: 3.5214285714285714
@@ -3469,6 +3646,12 @@ cars:
   conf: []
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - D3
+    disclosed: 7
+    total: 8
   rank: null
 - name: Model 3 2026款 高性能全驱
   p0: 33.95
@@ -3556,6 +3739,11 @@ cars:
   conf: []
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 小米澎程N90 2026款 Max 探索版（5座升顶露营）
   p0: 29.99
@@ -3583,7 +3771,7 @@ cars:
     C3: 2.8
     C4: 3.3
     C5: 2.8
-    C6: 3.0
+    C6: 2.6
     C7: 2.4
     T1: 4.3
     T2: 3.2
@@ -3638,7 +3826,7 @@ cars:
     S: 4.0736842105263165
     D: 3.8095238095238093
     A: 4.783333333333333
-    C: 2.925925925925926
+    C: 2.8666666666666667
     T: 3.8428571428571425
     P: 3.8363636363636364
     F: 4.072222222222222
@@ -3647,6 +3835,13 @@ cars:
   - V2L未披露△
   ann: null
   trim_note: 30吋巨幕投影+舒享地暖+1.7㎡木纹+壁橱化妆间；车高1925mm
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    - C6
+    disclosed: 6
+    total: 8
   rank: null
 - name: Model Y 2026款 改款长续航后驱
   p0: 28.85
@@ -3665,7 +3860,7 @@ cars:
     S3: 3.4
     D1: 3.0
     D2: 3.5
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.0
     D6: 3.0
@@ -3727,7 +3922,7 @@ cars:
   note: 按锚点中性档落分｜气囊数未披露△、整备未披露△、电耗未披露△
   dims_rule:
     S: 3.3368421052631576
-    D: 3.130952380952381
+    D: 2.9166666666666665
     A: 2.9916666666666667
     C: 2.811111111111111
     T: 3.5214285714285714
@@ -3736,6 +3931,12 @@ cars:
   conf: []
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - D3
+    disclosed: 7
+    total: 8
   rank: null
 - name: Model Y 2026款 长续航全驱
   p0: 31.35
@@ -3754,7 +3955,7 @@ cars:
     S3: 3.4
     D1: 3.0
     D2: 3.5
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 4.0
     D6: 3.0
@@ -3814,7 +4015,7 @@ cars:
   note: 按锚点中性档落分｜气囊数未披露△、整备未披露△、电耗未披露△
   dims_rule:
     S: 3.3368421052631576
-    D: 3.2738095238095237
+    D: 3.0595238095238093
     A: 2.9916666666666667
     C: 2.7666666666666666
     T: 3.5214285714285714
@@ -3823,6 +4024,12 @@ cars:
   conf: []
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - D3
+    disclosed: 7
+    total: 8
   rank: null
 - name: Model Y 2026款 Model Y L（6座）
   p0: 33.9
@@ -3841,7 +4048,7 @@ cars:
     S3: 3.4
     D1: 3.0
     D2: 3.5
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 4.0
     D6: 3.0
@@ -3901,7 +4108,7 @@ cars:
   note: 按锚点中性档落分｜气囊数未披露△、整备未披露△、电耗未披露△
   dims_rule:
     S: 3.3368421052631576
-    D: 3.2738095238095237
+    D: 3.0595238095238093
     A: 2.9916666666666667
     C: 2.6333333333333333
     T: 3.5214285714285714
@@ -3910,6 +4117,12 @@ cars:
   conf: []
   ann: null
   trim_note: Premium AWD可选7座
+  disclosure:
+    label: 部分披露
+    silent:
+    - D3
+    disclosed: 7
+    total: 8
   rank: null
 - name: Model Y 2026款 高性能全驱
   p0: 36.9
@@ -3928,7 +4141,7 @@ cars:
     S3: 3.4
     D1: 3.0
     D2: 3.5
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 4.6
     D6: 3.0
@@ -3988,7 +4201,7 @@ cars:
   note: 按锚点中性档落分｜气囊数未披露△、整备未披露△、电耗未披露△
   dims_rule:
     S: 3.3368421052631576
-    D: 3.3595238095238096
+    D: 3.145238095238095
     A: 2.9916666666666667
     C: 2.6333333333333333
     T: 3.5214285714285714
@@ -3997,6 +4210,12 @@ cars:
   conf: []
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - D3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 深蓝L07 670智臻AI激光
   p0: 16.59
@@ -4092,6 +4311,11 @@ cars:
   - AI激光版智驾芯片未公布△
   ann: null
   trim_note: 副驾零重力8点按摩+后排按摩；800V+6C（6789口径）
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 深蓝L07 240智臻AI激光（增程）
   p0: 15.59
@@ -4183,6 +4407,11 @@ cars:
   - AI激光版智驾芯片未公布△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 深蓝L07 增程240Max（ADS SE）
   p0: 14.59
@@ -4274,6 +4503,12 @@ cars:
   - AI激光版智驾芯片未公布△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 深蓝L07 增程240Ultra（ADS SE）
   p0: 15.59
@@ -4365,6 +4600,12 @@ cars:
   - AI激光版智驾芯片未公布△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 深蓝L07 纯电550Max（ADS SE）
   p0: 14.59
@@ -4456,6 +4697,12 @@ cars:
   - AI激光版智驾芯片未公布△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 深蓝L07 纯电550Ultra（ADS SE）
   p0: 15.59
@@ -4547,6 +4794,12 @@ cars:
   - AI激光版智驾芯片未公布△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 深蓝L07 纯电660Max（ADS SE）
   p0: 15.59
@@ -4638,6 +4891,12 @@ cars:
   - AI激光版智驾芯片未公布△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 深蓝L07 纯电660Ultra（ADS SE）
   p0: 16.59
@@ -4729,6 +4988,12 @@ cars:
   - AI激光版智驾芯片未公布△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 宋Ultra EV 605KM超越型
   p0: 15.99
@@ -4823,6 +5088,11 @@ cars:
   - 天神之眼B激光版为选装*
   ann: null
   trim_note: +DiLink 150/座椅功能升级
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 宋Ultra EV 710KM超越型
   p0: 16.99
@@ -4913,6 +5183,11 @@ cars:
   - 天神之眼B激光版为选装*
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 宋Ultra EV 710KM卓越型
   p0: 17.99
@@ -5003,6 +5278,11 @@ cars:
   - 天神之眼B激光版为选装*
   ann: null
   trim_note: 女王副驾+10点按摩+冷暖冰箱选装；16扬迪声△；B激光版可选*
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 深蓝S07 600智臻AI激光
   p0: 16.59
@@ -5095,6 +5375,11 @@ cars:
   - ADS SE 5款在售状态待核△（疑2025款清库）
   ann: null
   trim_note: 主驾10向/副驾14向零重力8点按摩+后排触控屏；800V+6C（6789口径）
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 深蓝S07 725智行AI激光
   p0: 16.59
@@ -5183,6 +5468,11 @@ cars:
   - ADS SE 5款在售状态待核△（疑2025款清库）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 深蓝S07 725智臻AI激光
   p0: 17.59
@@ -5271,6 +5561,11 @@ cars:
   - ADS SE 5款在售状态待核△（疑2025款清库）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 深蓝S07 增程230Max+（乾崑激光）
   p0: 15.99
@@ -5359,6 +5654,11 @@ cars:
   - ADS SE 5款在售状态待核△（疑2025款清库）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 深蓝S07 增程230Ultra（乾崑激光）
   p0: 16.99
@@ -5447,6 +5747,11 @@ cars:
   - ADS SE 5款在售状态待核△（疑2025款清库）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 深蓝S07 增程300Ultra（乾崑激光）
   p0: 17.69
@@ -5537,6 +5842,12 @@ cars:
   - ADS SE 5款在售状态待核△（疑2025款清库）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 深蓝S07 630Ultra 华为乾崑激光（纯电）
   p0: 17.49
@@ -5627,6 +5938,12 @@ cars:
   - ADS SE 5款在售状态待核△（疑2025款清库）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 海狮06EV 710远航版
   p0: 16.89
@@ -5720,6 +6037,11 @@ cars:
   - pcauto 710领航闪充版命名与官网不一致△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 海狮06EV 605旗舰版
   p0: 16.89
@@ -5809,6 +6131,11 @@ cars:
   - pcauto 710领航闪充版命名与官网不一致△
   ann: null
   trim_note: 丹拿12扬+冰箱+香氛+前排按摩+26寸W-HUD
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 海狮06EV 710远航旗舰版
   p0: 17.99
@@ -5898,6 +6225,11 @@ cars:
   - pcauto 710领航闪充版命名与官网不一致△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 海狮06EV 605领航版（天神之眼B）
   p0: 17.19
@@ -5987,6 +6319,11 @@ cars:
   - pcauto 710领航闪充版命名与官网不一致△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 海狮06EV 605旗舰版（天神之眼B）
   p0: 18.09
@@ -6076,6 +6413,11 @@ cars:
   - pcauto 710领航闪充版命名与官网不一致△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 海狮06EV 710远航版（天神之眼B）
   p0: 18.09
@@ -6165,6 +6507,11 @@ cars:
   - pcauto 710领航闪充版命名与官网不一致△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 海狮06EV 710远航旗舰版（天神之眼B）
   p0: 19.19
@@ -6254,6 +6601,11 @@ cars:
   - pcauto 710领航闪充版命名与官网不一致△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 小鹏P7+ 2026款 增程1550 Max科技版
   p0: 18.68
@@ -6346,6 +6698,12 @@ cars:
   - 725版电芯/整备待核△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 小鹏P7+ 2026款 增程1550 Max旗舰版
   p0: 19.88
@@ -6434,6 +6792,12 @@ cars:
   - 725版电芯/整备待核△
   ann: null
   trim_note: Nappa+9寸流媒体内后视镜+后排通风加热按摩+大师香氛
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 小鹏P7+ 2026款 纯电615 Max旗舰版
   p0: 18.68
@@ -6522,6 +6886,11 @@ cars:
   - 725版电芯/整备待核△
   ann: null
   trim_note: 61.7kWh亿纬动力LFP（carmu A级实锤，非宁德）
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 小鹏P7+ 2026款 纯电725 Max旗舰版
   p0: 19.88
@@ -6612,6 +6981,12 @@ cars:
   - 725版电芯/整备待核△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 汉EV 705KM闪充尊贵型（2026款）
   p0: 17.98
@@ -6641,7 +7016,7 @@ cars:
     C5: 5.0
     C6: 4.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 5.0
@@ -6696,7 +7071,7 @@ cars:
     D: 3.5214285714285714
     A: 4.333333333333333
     C: 4.114814814814815
-    T: 3.0500000000000003
+    T: 2.835714285714286
     P: 3.527272727272727
     F: 2.7944444444444443
   conf:
@@ -6708,6 +7083,12 @@ cars:
   - 2025款V2L功率△
   ann: null
   trim_note: 1000V闪充（10-70% 5min≈7.2C折算△）+云辇-C+电耗10.8+整备1940kg双源✅；天神之眼C（城市领航○选装）
+  disclosure:
+    label: 部分披露
+    silent:
+    - T1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 汉EV 705KM闪充尊荣型（2026款）
   p0: 18.78
@@ -6737,7 +7118,7 @@ cars:
     C5: 5.0
     C6: 4.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 5.0
@@ -6789,7 +7170,7 @@ cars:
     D: 3.5214285714285714
     A: 4.333333333333333
     C: 4.114814814814815
-    T: 3.0500000000000003
+    T: 2.835714285714286
     P: 3.527272727272727
     F: 3.272222222222222
   conf:
@@ -6799,6 +7180,12 @@ cars:
   - 2025款V2L功率△
   ann: null
   trim_note: 全景天窗+前排通风/加热/记忆+后排加热+丹拿12扬
+  disclosure:
+    label: 部分披露
+    silent:
+    - T1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 汉EV 635KM领航版（2026款）
   p0: 20.48
@@ -6828,7 +7215,7 @@ cars:
     C5: 2.8
     C6: 4.6
     C7: 3.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 5.0
@@ -6880,7 +7267,7 @@ cars:
     D: 3.0595238095238093
     A: 4.333333333333333
     C: 3.4074074074074074
-    T: 3.0500000000000003
+    T: 2.835714285714286
     P: 3.527272727272727
     F: 2.7944444444444443
   conf:
@@ -6894,6 +7281,12 @@ cars:
   - 2025款V2L功率△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - T1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 汉EV 635KM旗舰版（2025款清库）
   p0: 18.38
@@ -6921,7 +7314,7 @@ cars:
     C3: 4.0
     C4: 3.0
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.2
     T2: 2.8
@@ -6974,7 +7367,7 @@ cars:
     S: 4.126315789473685
     D: 3.0595238095238093
     A: 4.333333333333333
-    C: 3.4037037037037035
+    C: 3.3444444444444446
     T: 2.835714285714286
     P: 3.527272727272727
     F: 2.7944444444444443
@@ -6985,6 +7378,12 @@ cars:
   - 2025款V2L功率△
   ann: null
   trim_note: 清库行；400V△前驱；冬测64.6%系-5℃温和口径勿混用
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 汉EV 605KM尊荣型（2025款清库）
   p0: 18.98
@@ -7012,7 +7411,7 @@ cars:
     C3: 4.0
     C4: 3.0
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.2
     T2: 2.8
@@ -7065,7 +7464,7 @@ cars:
     S: 4.126315789473685
     D: 3.0595238095238093
     A: 4.333333333333333
-    C: 3.4037037037037035
+    C: 3.3444444444444446
     T: 2.835714285714286
     P: 3.527272727272727
     F: 2.7944444444444443
@@ -7076,6 +7475,12 @@ cars:
   - 2025款V2L功率△
   ann: null
   trim_note: 清库行；冬测64.6%系-5℃温和口径勿混用
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 汉EV 635KM激光雷达旗舰型（2025款清库）
   p0: 19.58
@@ -7103,7 +7508,7 @@ cars:
     C3: 4.0
     C4: 3.0
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.2
     T2: 2.8
@@ -7156,7 +7561,7 @@ cars:
     S: 4.126315789473685
     D: 3.0595238095238093
     A: 4.783333333333333
-    C: 3.4037037037037035
+    C: 3.3444444444444446
     T: 2.835714285714286
     P: 3.527272727272727
     F: 2.7944444444444443
@@ -7167,6 +7572,12 @@ cars:
   - 2025款V2L功率△
   ann: null
   trim_note: 清库行
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 汉EV 705KM激光雷达旗舰型（2025款清库）
   p0: 21.58
@@ -7194,7 +7605,7 @@ cars:
     C3: 4.0
     C4: 3.0
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.2
     T2: 2.8
@@ -7247,7 +7658,7 @@ cars:
     S: 4.126315789473685
     D: 3.0595238095238093
     A: 4.783333333333333
-    C: 3.4703703703703703
+    C: 3.411111111111111
     T: 2.835714285714286
     P: 3.527272727272727
     F: 2.7944444444444443
@@ -7258,6 +7669,12 @@ cars:
   - 2025款V2L功率△
   ann: null
   trim_note: 清库行
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 汉EV 605KM领航版（2025款清库）
   p0: 21.88
@@ -7285,7 +7702,7 @@ cars:
     C3: 4.0
     C4: 3.0
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.2
     T2: 2.8
@@ -7338,7 +7755,7 @@ cars:
     S: 4.126315789473685
     D: 3.0595238095238093
     A: 4.333333333333333
-    C: 3.4037037037037035
+    C: 3.3444444444444446
     T: 2.835714285714286
     P: 3.527272727272727
     F: 2.7944444444444443
@@ -7349,6 +7766,12 @@ cars:
   - 2025款V2L功率△
   ann: null
   trim_note: 清库行
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑A05 2026款 405悦享
   p0: 6.79
@@ -7440,6 +7863,12 @@ cars:
   - 座舱芯片口径分歧△（官方通稿8295全系 vs 配置解读分款）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑A05 2026款 510悦享
   p0: 7.59
@@ -7528,6 +7957,12 @@ cars:
   - 座舱芯片口径分歧△（官方通稿8295全系 vs 配置解读分款）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑A05 2026款 510激光雷达版
   p0: 8.59
@@ -7617,6 +8052,12 @@ cars:
   - 座舱芯片口径分歧△（官方通稿8295全系 vs 配置解读分款）
   ann: null
   trim_note: 禾赛128线+8650（200TOPS）+元戎启行
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑A05 2026款 510S
   p0: 9.09
@@ -7705,6 +8146,12 @@ cars:
   - 座舱芯片口径分歧△（官方通稿8295全系 vs 配置解读分款）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑A10 2026款 403舒享
   p0: 6.58
@@ -7795,6 +8242,12 @@ cars:
   conf: []
   ann: null
   trim_note: 无L2（4摄像头/4超声波）、无气帘
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑A10 2026款 505悦享
   p0: 7.68
@@ -7882,6 +8335,12 @@ cars:
   conf: []
   ann: null
   trim_note: 基础L2（无毫米波，并线未标注△）；天幕+遮阳帘/电动尾门
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑A10 2026款 505激光雷达版
   p0: 8.68
@@ -7970,6 +8429,12 @@ cars:
   - 并线辅助未逐项标注△
   ann: null
   trim_note: 8650（200TOPS）+等效128线激光+27感知
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑A10 2026款 505S
   p0: 9.28
@@ -8058,6 +8523,12 @@ cars:
   - 并线辅助未逐项标注△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑Lafa5 2026款 515Plus（清库）
   p0: 9.78
@@ -8087,7 +8558,7 @@ cars:
     C5: 2.2
     C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 3.3
@@ -8142,7 +8613,7 @@ cars:
     D: 3.2023809523809526
     A: 2.9916666666666667
     C: 2.7425925925925925
-    T: 3.0500000000000003
+    T: 2.835714285714286
     P: 3.3545454545454545
     F: 2.9833333333333334
   conf:
@@ -8152,6 +8623,12 @@ cars:
   - 清库价随时点变动（11-28行情戳）
   ann: null
   trim_note: 入门版：132kW/175N·m、零百8.7s；首任非营运整车+三电终身质保；竞速灰内饰选装基金3000元
+  disclosure:
+    label: 部分披露
+    silent:
+    - T1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑Lafa5 2026款 515Pro（清库）
   p0: 10.58
@@ -8181,7 +8658,7 @@ cars:
     C5: 2.2
     C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 3.3
@@ -8233,7 +8710,7 @@ cars:
     D: 3.330952380952381
     A: 2.9916666666666667
     C: 2.7425925925925925
-    T: 3.0500000000000003
+    T: 2.835714285714286
     P: 3.3545454545454545
     F: 2.9833333333333334
   conf:
@@ -8244,6 +8721,12 @@ cars:
   - 清库价随时点变动（11-28行情戳）
   ann: null
   trim_note: 160kW/240N·m；弹射起步+模拟声浪；市区实测9.5-10.8kWh达成约1:1（22组社区实测汇总）
+  disclosure:
+    label: 部分披露
+    silent:
+    - T1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑Lafa5 2026款 605Pro（清库）
   p0: 11.18
@@ -8273,7 +8756,7 @@ cars:
     C5: 2.2
     C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 3.3
@@ -8325,7 +8808,7 @@ cars:
     D: 3.2833333333333337
     A: 2.9916666666666667
     C: 2.799259259259259
-    T: 3.0500000000000003
+    T: 2.835714285714286
     P: 3.3545454545454545
     F: 2.9833333333333334
   conf:
@@ -8336,6 +8819,12 @@ cars:
   - 清库价随时点变动（11-28行情戳）
   ann: null
   trim_note: 160kW；Pro档智驾（无领航）
+  disclosure:
+    label: 部分披露
+    silent:
+    - T1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑Lafa5 2026款 605Max（清库）
   p0: 12.18
@@ -8365,7 +8854,7 @@ cars:
     C5: 2.2
     C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 3.3
@@ -8417,7 +8906,7 @@ cars:
     D: 3.330952380952381
     A: 3.4583333333333335
     C: 2.799259259259259
-    T: 3.0500000000000003
+    T: 2.835714285714286
     P: 3.3545454545454545
     F: 2.9833333333333334
   conf:
@@ -8427,6 +8916,12 @@ cars:
   - 清库价随时点变动（11-28行情戳）
   ann: null
   trim_note: Leapmotor Pilot：等效128线激光雷达+8650+27感知，高速NAP+通勤CNAP+记忆泊车现货、城区领航待OTA
+  disclosure:
+    label: 部分披露
+    silent:
+    - T1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑Lafa5 2026款 500Ultra（清库）
   p0: 12.38
@@ -8456,7 +8951,7 @@ cars:
     C5: 2.2
     C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 3.3
@@ -8508,7 +9003,7 @@ cars:
     D: 3.4023809523809527
     A: 3.4583333333333335
     C: 2.7425925925925925
-    T: 3.0500000000000003
+    T: 2.835714285714286
     P: 3.3545454545454545
     F: 2.9833333333333334
   conf:
@@ -8519,6 +9014,12 @@ cars:
   - 清库价随时点变动（11-28行情戳）
   ann: null
   trim_note: 180kW顶动力档
+  disclosure:
+    label: 部分披露
+    silent:
+    - T1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑Lafa5 2026款 600Ultra（清库）
   p0: 12.98
@@ -8548,7 +9049,7 @@ cars:
     C5: 2.2
     C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 3.3
@@ -8600,7 +9101,7 @@ cars:
     D: 3.4023809523809527
     A: 3.4583333333333335
     C: 2.799259259259259
-    T: 3.0500000000000003
+    T: 2.835714285714286
     P: 3.3545454545454545
     F: 2.9833333333333334
   conf:
@@ -8611,6 +9112,12 @@ cars:
   - 清库价随时点变动（11-28行情戳）
   ann: null
   trim_note: 180kW；2026款顶配（600 Ultra杭州裸车10.88万个案口径△）
+  disclosure:
+    label: 部分披露
+    silent:
+    - T1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 秦PLUS 三代 220KM超越型
   p0: 8.99
@@ -8629,7 +9136,7 @@ cars:
     S3: 4.0
     D1: 3.0
     D2: 3.5
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.4
     D6: 3.0
@@ -8693,7 +9200,7 @@ cars:
   note: 按锚点中性档落分｜悬架结构本轮未披露，沿用v3.4后扭力梁口径△、指导价区间7.99-10.09 vs 媒体顶配9.99分歧△、DiLink 150（官方通稿）vs DiLink 100（部分媒体）分歧△、整备未披露△
   dims_rule:
     S: 3.831578947368421
-    D: 3.1880952380952383
+    D: 2.973809523809524
     A: 2.9916666666666667
     C: 2.874074074074074
     T: 3.25
@@ -8705,6 +9212,12 @@ cars:
   - DiLink 150（官方通稿）vs DiLink 100（部分媒体）分歧△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - D3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 秦PLUS 三代 220KM卓越型
   p0: 9.99
@@ -8723,7 +9236,7 @@ cars:
     S3: 4.0
     D1: 3.0
     D2: 3.5
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.4
     D6: 3.0
@@ -8783,7 +9296,7 @@ cars:
   note: 高速领航｜DiLink 150（官方通稿）vs DiLink 100（部分媒体）分歧△、整备未披露△、电耗未披露△
   dims_rule:
     S: 3.831578947368421
-    D: 3.1880952380952383
+    D: 2.973809523809524
     A: 4.333333333333333
     C: 2.874074074074074
     T: 3.25
@@ -8793,6 +9306,12 @@ cars:
   - DiLink 150（官方通稿）vs DiLink 100（部分媒体）分歧△
   ann: null
   trim_note: 标配天神之眼C（高快领航+车道巡航+全场景泊车）；+选装天神之眼B激光（享1年城市领航兜底）
+  disclosure:
+    label: 部分披露
+    silent:
+    - D3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 领克20 2026款 545长续航Max
   p0: 13.38
@@ -8820,7 +9339,7 @@ cars:
     C3: 5.0
     C4: 3.1
     C5: 4.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.3
@@ -8876,7 +9395,7 @@ cars:
     S: 3.905263157894737
     D: 3.4023809523809527
     A: 4.783333333333333
-    C: 3.685185185185185
+    C: 3.625925925925926
     T: 4.1571428571428575
     P: 3.4454545454545453
     F: 4.094444444444445
@@ -8885,6 +9404,12 @@ cars:
   - 前备箱125L为指定版本/选装权益△
   ann: null
   trim_note: 23扬声器Lynk Sound 1920W 7.1.4；前排加热/通风/按摩/腰托
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 领克20 2026款 630超长续航Max
   p0: 14.38
@@ -8912,7 +9437,7 @@ cars:
     C3: 5.0
     C4: 3.1
     C5: 4.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.3
@@ -8965,7 +9490,7 @@ cars:
     S: 3.905263157894737
     D: 3.4023809523809527
     A: 4.783333333333333
-    C: 3.7518518518518515
+    C: 3.692592592592592
     T: 4.1571428571428575
     P: 3.4454545454545453
     F: 4.094444444444445
@@ -8974,6 +9499,12 @@ cars:
   - 前备箱125L为指定版本/选装权益△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 领克20 2026款 630超长续航Ultra
   p0: 15.38
@@ -9001,7 +9532,7 @@ cars:
     C3: 5.0
     C4: 3.1
     C5: 4.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.3
@@ -9054,7 +9585,7 @@ cars:
     S: 3.905263157894737
     D: 3.7595238095238095
     A: 4.783333333333333
-    C: 3.7518518518518515
+    C: 3.692592592592592
     T: 4.1571428571428575
     P: 3.4454545454545453
     F: 4.094444444444445
@@ -9063,6 +9594,12 @@ cars:
   - 前备箱125L为指定版本/选装权益△
   ann: null
   trim_note: CCD；37.5L前备箱冰柜选装2999元；6.8L中扶手冷暖冰箱限时0元
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 领克20 2026款 飞驰版
   p0: 16.38
@@ -9090,7 +9627,7 @@ cars:
     C3: 5.0
     C4: 3.1
     C5: 4.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.3
@@ -9143,7 +9680,7 @@ cars:
     S: 3.905263157894737
     D: 3.7595238095238095
     A: 4.783333333333333
-    C: 3.7518518518518515
+    C: 3.692592592592592
     T: 4.1571428571428575
     P: 3.4454545454545453
     F: 4.094444444444445
@@ -9152,6 +9689,12 @@ cars:
   - 前备箱125L为指定版本/选装权益△
   ann: null
   trim_note: 车长4520mm+驭风套件+碳纤维尾翼500N下压力
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 海豹06 2026款 128KM智享型
   p0: 10.68
@@ -9170,7 +9713,7 @@ cars:
     S3: 4.0
     D1: 3.0
     D2: 3.5
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.4
     D6: 3.0
@@ -9233,7 +9776,7 @@ cars:
   note: 高速领航、床车口径｜在榜口径A/C两线冲突△（v3.4已标）、2026款尺寸/后悬口径△、整备未披露△、电耗未披露△
   dims_rule:
     S: 3.831578947368421
-    D: 3.1880952380952383
+    D: 2.973809523809524
     A: 4.333333333333333
     C: 2.77037037037037
     T: 3.164285714285714
@@ -9244,6 +9787,12 @@ cars:
   - 2026款尺寸/后悬口径△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - D3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 海豹06 2026款 210KM尊享型
   p0: 11.68
@@ -9262,7 +9811,7 @@ cars:
     S3: 4.0
     D1: 3.0
     D2: 3.5
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.4
     D6: 3.0
@@ -9322,7 +9871,7 @@ cars:
   note: 高速领航、床车口径｜在榜口径A/C两线冲突△（v3.4已标）、2026款尺寸/后悬口径△、整备未披露△、电耗未披露△
   dims_rule:
     S: 3.831578947368421
-    D: 3.1880952380952383
+    D: 2.973809523809524
     A: 4.333333333333333
     C: 2.903703703703704
     T: 3.164285714285714
@@ -9333,6 +9882,12 @@ cars:
   - 2026款尺寸/后悬口径△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - D3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 海豹06 2026款 210KM旗舰型
   p0: 12.68
@@ -9351,7 +9906,7 @@ cars:
     S3: 4.0
     D1: 3.0
     D2: 3.5
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.4
     D6: 3.0
@@ -9411,7 +9966,7 @@ cars:
   note: 高速领航、床车口径｜在榜口径A/C两线冲突△（v3.4已标）、2026款尺寸/后悬口径△、整备未披露△、电耗未披露△
   dims_rule:
     S: 3.831578947368421
-    D: 3.1880952380952383
+    D: 2.973809523809524
     A: 4.333333333333333
     C: 2.903703703703704
     T: 3.164285714285714
@@ -9422,6 +9977,12 @@ cars:
   - 2026款尺寸/后悬口径△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - D3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 海豹06 2027款 230KM舒享
   p0: 9.99
@@ -9512,6 +10073,11 @@ cars:
   - 2026款尺寸/后悬口径△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 海豹06 2027款 230KM智享
   p0: 10.99
@@ -9601,6 +10167,11 @@ cars:
   - 2026款尺寸/后悬口径△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 海豹06 2027款 230KM尊享
   p0: 11.99
@@ -9690,6 +10261,11 @@ cars:
   - 2026款尺寸/后悬口径△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 海豹06 2027款 320KM智享
   p0: 11.89
@@ -9779,6 +10355,11 @@ cars:
   - 2026款尺寸/后悬口径△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 海豹06 2027款 320KM尊享
   p0: 12.89
@@ -9868,6 +10449,11 @@ cars:
   - 2026款尺寸/后悬口径△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 海豹06 2027款 320KM旗舰
   p0: 14.19
@@ -9957,6 +10543,11 @@ cars:
   - 2026款尺寸/后悬口径△
   ann: null
   trim_note: 顶配云辇-C+前排按摩+车载冰箱
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 海豹06 2025款 80KM豪华（清库）
   p0: 9.98
@@ -9975,7 +10566,7 @@ cars:
     S3: 4.0
     D1: 3.0
     D2: 3.5
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.4
     D6: 3.0
@@ -10035,7 +10626,7 @@ cars:
   note: 床车口径｜在榜口径A/C两线冲突△（v3.4已标）、2026款尺寸/后悬口径△、整备未披露△、电耗未披露△
   dims_rule:
     S: 3.831578947368421
-    D: 3.1880952380952383
+    D: 2.973809523809524
     A: 2.9916666666666667
     C: 2.6814814814814816
     T: 3.164285714285714
@@ -10046,6 +10637,12 @@ cars:
   - 2026款尺寸/后悬口径△
   ann: null
   trim_note: 清库行
+  disclosure:
+    label: 部分披露
+    silent:
+    - D3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 海豹06 2025款 80KM尊贵（清库）
   p0: 10.98
@@ -10064,7 +10661,7 @@ cars:
     S3: 4.0
     D1: 3.0
     D2: 3.5
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.4
     D6: 3.0
@@ -10124,7 +10721,7 @@ cars:
   note: 高速领航、床车口径｜在榜口径A/C两线冲突△（v3.4已标）、2026款尺寸/后悬口径△、整备未披露△、电耗未披露△
   dims_rule:
     S: 3.831578947368421
-    D: 3.1880952380952383
+    D: 2.973809523809524
     A: 4.333333333333333
     C: 2.6814814814814816
     T: 3.164285714285714
@@ -10135,6 +10732,12 @@ cars:
   - 2026款尺寸/后悬口径△
   ann: null
   trim_note: 清库行
+  disclosure:
+    label: 部分披露
+    silent:
+    - D3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 海豹06 2025款 120KM尊荣（清库）
   p0: 11.98
@@ -10153,7 +10756,7 @@ cars:
     S3: 4.0
     D1: 3.0
     D2: 3.5
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.4
     D6: 3.0
@@ -10213,7 +10816,7 @@ cars:
   note: 高速领航、床车口径｜在榜口径A/C两线冲突△（v3.4已标）、2026款尺寸/后悬口径△、整备未披露△、电耗未披露△
   dims_rule:
     S: 3.831578947368421
-    D: 3.1880952380952383
+    D: 2.973809523809524
     A: 4.333333333333333
     C: 2.77037037037037
     T: 3.164285714285714
@@ -10224,6 +10827,12 @@ cars:
   - 2026款尺寸/后悬口径△
   ann: null
   trim_note: 清库行
+  disclosure:
+    label: 部分披露
+    silent:
+    - D3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 海豹06 2025款 120KM尊享（清库）
   p0: 12.98
@@ -10242,7 +10851,7 @@ cars:
     S3: 4.0
     D1: 3.0
     D2: 3.5
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.4
     D6: 3.0
@@ -10302,7 +10911,7 @@ cars:
   note: 高速领航、床车口径｜在榜口径A/C两线冲突△（v3.4已标）、2026款尺寸/后悬口径△、整备未披露△、电耗未披露△
   dims_rule:
     S: 3.831578947368421
-    D: 3.1880952380952383
+    D: 2.973809523809524
     A: 4.333333333333333
     C: 2.77037037037037
     T: 3.164285714285714
@@ -10313,6 +10922,12 @@ cars:
   - 2026款尺寸/后悬口径△
   ann: null
   trim_note: 清库行
+  disclosure:
+    label: 部分披露
+    silent:
+    - D3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 海豹06 2025款 120KM旗舰（清库）
   p0: 13.98
@@ -10331,7 +10946,7 @@ cars:
     S3: 4.0
     D1: 3.0
     D2: 3.5
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.4
     D6: 3.0
@@ -10391,7 +11006,7 @@ cars:
   note: 高速领航、床车口径｜在榜口径A/C两线冲突△（v3.4已标）、2026款尺寸/后悬口径△、整备未披露△、电耗未披露△
   dims_rule:
     S: 3.831578947368421
-    D: 3.1880952380952383
+    D: 2.973809523809524
     A: 4.333333333333333
     C: 2.77037037037037
     T: 3.164285714285714
@@ -10402,6 +11017,12 @@ cars:
   - 2026款尺寸/后悬口径△
   ann: null
   trim_note: 清库行
+  disclosure:
+    label: 部分披露
+    silent:
+    - D3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 海豹06 2025款 545KM尊享
   p0: 11.98
@@ -10429,7 +11050,7 @@ cars:
     C3: 4.0
     C4: 3.0
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.2
     T2: 2.8
@@ -10485,7 +11106,7 @@ cars:
     S: 4.126315789473685
     D: 3.4166666666666665
     A: 4.333333333333333
-    C: 3.337037037037037
+    C: 3.2777777777777777
     T: 2.835714285714286
     P: 3.4545454545454546
     F: 3.272222222222222
@@ -10494,6 +11115,12 @@ cars:
   - 2025款三处口径冲突△（见545尊享行）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 海豹06 2025款 545KM旗舰
   p0: 12.98
@@ -10521,7 +11148,7 @@ cars:
     C3: 4.0
     C4: 3.0
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.2
     T2: 2.8
@@ -10574,7 +11201,7 @@ cars:
     S: 4.126315789473685
     D: 3.4166666666666665
     A: 4.333333333333333
-    C: 3.337037037037037
+    C: 3.2777777777777777
     T: 2.835714285714286
     P: 3.4545454545454546
     F: 3.272222222222222
@@ -10584,6 +11211,12 @@ cars:
   - 2025款三处口径冲突△（见545尊享行）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 海豹06 2027款 530KM舒享
   p0: 10.99
@@ -10611,7 +11244,7 @@ cars:
     C3: 4.5
     C4: 3.1
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.8
     T2: 2.8
@@ -10664,7 +11297,7 @@ cars:
     S: 3.831578947368421
     D: 3.4166666666666665
     A: 4.333333333333333
-    C: 3.7777777777777777
+    C: 3.718518518518519
     T: 3.0500000000000003
     P: 3.4545454545454546
     F: 3.272222222222222
@@ -10672,6 +11305,12 @@ cars:
   - 2025款三处口径冲突△（见545尊享行）
   ann: null
   trim_note: 原生闪充平台800V（10-70%仅5分钟≈7.2C折算△）
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 海豹06 2027款 530KM智享
   p0: 11.99
@@ -10699,7 +11338,7 @@ cars:
     C3: 4.5
     C4: 3.1
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.8
     T2: 2.8
@@ -10752,7 +11391,7 @@ cars:
     S: 3.831578947368421
     D: 3.4166666666666665
     A: 4.333333333333333
-    C: 3.7777777777777777
+    C: 3.718518518518519
     T: 3.0500000000000003
     P: 3.4545454545454546
     F: 3.272222222222222
@@ -10760,6 +11399,12 @@ cars:
   - 2025款三处口径冲突△（见545尊享行）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 海豹06 2027款 530KM尊享
   p0: 12.99
@@ -10787,7 +11432,7 @@ cars:
     C3: 4.5
     C4: 3.1
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.8
     T2: 2.8
@@ -10840,7 +11485,7 @@ cars:
     S: 3.831578947368421
     D: 3.4166666666666665
     A: 4.333333333333333
-    C: 3.7777777777777777
+    C: 3.718518518518519
     T: 3.0500000000000003
     P: 3.4545454545454546
     F: 3.272222222222222
@@ -10848,6 +11493,12 @@ cars:
   - 2025款三处口径冲突△（见545尊享行）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 海豹06 2027款 630KM智享
   p0: 13.29
@@ -10875,7 +11526,7 @@ cars:
     C3: 4.5
     C4: 3.1
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.8
     T2: 2.8
@@ -10928,7 +11579,7 @@ cars:
     S: 3.831578947368421
     D: 3.4166666666666665
     A: 4.333333333333333
-    C: 3.8444444444444446
+    C: 3.7851851851851848
     T: 3.0500000000000003
     P: 3.4545454545454546
     F: 3.272222222222222
@@ -10936,6 +11587,12 @@ cars:
   - 2025款三处口径冲突△（见545尊享行）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 海豹06 2027款 630KM尊享
   p0: 14.29
@@ -10963,7 +11620,7 @@ cars:
     C3: 4.5
     C4: 3.1
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.8
     T2: 2.8
@@ -11016,7 +11673,7 @@ cars:
     S: 3.831578947368421
     D: 3.4166666666666665
     A: 4.333333333333333
-    C: 3.8444444444444446
+    C: 3.7851851851851848
     T: 3.0500000000000003
     P: 3.4545454545454546
     F: 3.272222222222222
@@ -11024,6 +11681,12 @@ cars:
   - 2025款三处口径冲突△（见545尊享行）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 海豹06 2027款 630KM旗舰
   p0: 15.59
@@ -11051,7 +11714,7 @@ cars:
     C3: 4.5
     C4: 3.1
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.8
     T2: 2.8
@@ -11104,7 +11767,7 @@ cars:
     S: 3.831578947368421
     D: 3.75
     A: 4.783333333333333
-    C: 3.8444444444444446
+    C: 3.7851851851851848
     T: 3.0500000000000003
     P: 3.4545454545454546
     F: 3.272222222222222
@@ -11112,6 +11775,12 @@ cars:
   - 2025款三处口径冲突△（见545尊享行）
   ann: null
   trim_note: 2027款高配天神之眼B激光版（城市领航）+顶配云辇-C
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 海狮05 2026款 220KM领航
   p0: 10.79
@@ -11139,7 +11808,7 @@ cars:
     C3: 3.8
     C4: 3.3
     C5: 2.8
-    C6: 3.0
+    C6: 2.6
     C7: 3.8
     T1: 2.8
     T2: 4.2
@@ -11196,7 +11865,7 @@ cars:
     S: 3.905263157894737
     D: 3.3452380952380953
     A: 2.9916666666666667
-    C: 3.0074074074074075
+    C: 2.9481481481481477
     T: 3.4499999999999997
     P: 3.190909090909091
     F: 3.272222222222222
@@ -11204,6 +11873,12 @@ cars:
   - 220领航智驾档位待核△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 海狮05 2026款 220KM智航
   p0: 11.79
@@ -11231,7 +11906,7 @@ cars:
     C3: 3.8
     C4: 3.3
     C5: 2.8
-    C6: 3.0
+    C6: 2.6
     C7: 3.8
     T1: 2.8
     T2: 4.2
@@ -11284,13 +11959,19 @@ cars:
     S: 3.905263157894737
     D: 3.3452380952380953
     A: 4.333333333333333
-    C: 3.0074074074074075
+    C: 2.9481481481481477
     T: 3.4499999999999997
     P: 3.190909090909091
     F: 3.272222222222222
   conf: []
   ann: null
   trim_note: 标配天神之眼C（高速领航+泊车）
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 海狮05 2026款 305KM领航
   p0: 11.79
@@ -11318,7 +11999,7 @@ cars:
     C3: 3.8
     C4: 3.3
     C5: 2.8
-    C6: 3.0
+    C6: 2.6
     C7: 3.8
     T1: 2.8
     T2: 4.2
@@ -11371,7 +12052,7 @@ cars:
     S: 3.905263157894737
     D: 3.3452380952380953
     A: 2.9916666666666667
-    C: 3.140740740740741
+    C: 3.0814814814814815
     T: 3.4499999999999997
     P: 3.190909090909091
     F: 3.272222222222222
@@ -11379,6 +12060,12 @@ cars:
   - 305领航智驾档位待核△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 海狮05 2026款 305KM智航
   p0: 12.79
@@ -11406,7 +12093,7 @@ cars:
     C3: 3.8
     C4: 3.3
     C5: 2.8
-    C6: 3.0
+    C6: 2.6
     C7: 3.8
     T1: 2.8
     T2: 4.2
@@ -11459,13 +12146,19 @@ cars:
     S: 3.905263157894737
     D: 3.3452380952380953
     A: 4.333333333333333
-    C: 3.140740740740741
+    C: 3.0814814814814815
     T: 3.4499999999999997
     P: 3.190909090909091
     F: 3.272222222222222
   conf: []
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: MG4/MG4X 2026款改款 437随心
   p0: 6.88
@@ -11555,6 +12248,11 @@ cars:
   conf: []
   ann: null
   trim_note: 倒车影像+定速巡航（无ACC）；4气囊
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: MG4/MG4X 2026款改款 437从容
   p0: 7.68
@@ -11643,6 +12341,11 @@ cars:
   - ACC/并线具体档位待核△
   ann: null
   trim_note: 360°+透明底盘；前排加热
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: MG4/MG4X 2026款改款 437自由
   p0: 8.38
@@ -11731,6 +12434,11 @@ cars:
   - 并线辅助智趣版起△
   ann: null
   trim_note: 通风+主驾8点按摩+记忆；50W无线充/全景天幕
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: MG4/MG4X 2026款改款 530周年限量版
   p0: 8.88
@@ -11818,6 +12526,11 @@ cars:
   conf: []
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: MG4/MG4X 2026款改款 530智趣
   p0: 9.68
@@ -11905,6 +12618,11 @@ cars:
   conf: []
   ann: null
   trim_note: 高速NOA（无激光雷达/城区NOA上限）；并线辅助齐
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: MG4/MG4X 2026款改款 半固态安芯版
   p0: 10.28
@@ -11992,6 +12710,11 @@ cars:
   conf: []
   ann: null
   trim_note: 上汽清陶半固态53.9kWh
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: MG4/MG4X MG4X 2026款 510半固态自由
   p0: 9.98
@@ -12019,9 +12742,9 @@ cars:
     C3: 3.6
     C4: 3.6
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 3.3
@@ -12074,13 +12797,20 @@ cars:
     S: 3.789473684210526
     D: 3.2261904761904763
     A: 4.333333333333333
-    C: 3.1296296296296298
-    T: 3.0500000000000003
+    C: 3.0703703703703704
+    T: 2.835714285714286
     P: 3.063636363636363
     F: 3.1555555555555554
   conf: []
   ann: null
   trim_note: -30℃保88%容量官方口径
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    - T1
+    disclosed: 6
+    total: 8
   rank: null
 - name: MG4/MG4X MG4X 2026款 610自由
   p0: 10.68
@@ -12108,9 +12838,9 @@ cars:
     C3: 3.6
     C4: 3.6
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 3.3
@@ -12161,13 +12891,20 @@ cars:
     S: 3.7473684210526317
     D: 3.2261904761904763
     A: 4.333333333333333
-    C: 3.218518518518519
-    T: 3.0500000000000003
+    C: 3.159259259259259
+    T: 2.835714285714286
     P: 3.063636363636363
     F: 3.1555555555555554
   conf: []
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    - T1
+    disclosed: 6
+    total: 8
   rank: null
 - name: MG4/MG4X MG4X 2026款 510半固态智享
   p0: 10.98
@@ -12195,9 +12932,9 @@ cars:
     C3: 3.6
     C4: 3.6
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 3.3
@@ -12248,13 +12985,20 @@ cars:
     S: 3.789473684210526
     D: 3.2261904761904763
     A: 4.333333333333333
-    C: 3.1296296296296298
-    T: 3.0500000000000003
+    C: 3.0703703703703704
+    T: 2.835714285714286
     P: 3.063636363636363
     F: 3.1555555555555554
   conf: []
   ann: null
   trim_note: 热泵/后雨刷/车顶架/50W无线充仅智享版
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    - T1
+    disclosed: 6
+    total: 8
   rank: null
 - name: 元PLUS 2026款三代 540KM超越
   p0: 12.99
@@ -12282,9 +13026,9 @@ cars:
     C3: 4.5
     C4: 3.0
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.2
     T3: 3.5
     P1: 3.7
@@ -12338,8 +13082,8 @@ cars:
     S: 3.905263157894737
     D: 3.5357142857142856
     A: 4.333333333333333
-    C: 3.759259259259259
-    T: 3.4499999999999997
+    C: 3.7
+    T: 3.2357142857142853
     P: 3.8272727272727276
     F: 3.272222222222222
   conf:
@@ -12348,6 +13092,13 @@ cars:
   - 2025款清库5款版本未列明
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    - T1
+    disclosed: 6
+    total: 8
   rank: null
 - name: 元PLUS 2026款三代 630KM超越
   p0: 14.29
@@ -12375,9 +13126,9 @@ cars:
     C3: 4.5
     C4: 3.0
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.2
     T3: 3.5
     P1: 3.7
@@ -12428,8 +13179,8 @@ cars:
     S: 3.905263157894737
     D: 3.5357142857142856
     A: 4.333333333333333
-    C: 3.825925925925926
-    T: 3.4499999999999997
+    C: 3.766666666666666
+    T: 3.2357142857142853
     P: 3.8272727272727276
     F: 3.272222222222222
   conf:
@@ -12437,6 +13188,13 @@ cars:
   - 2025款清库5款版本未列明
   ann: null
   trim_note: 电动尾门+冰箱
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    - T1
+    disclosed: 6
+    total: 8
   rank: null
 - name: 元PLUS 2026款三代 630KM卓越
   p0: 14.99
@@ -12464,9 +13222,9 @@ cars:
     C3: 4.5
     C4: 3.0
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.2
     T3: 3.5
     P1: 3.7
@@ -12517,8 +13275,8 @@ cars:
     S: 3.905263157894737
     D: 3.5357142857142856
     A: 4.333333333333333
-    C: 3.825925925925926
-    T: 3.4499999999999997
+    C: 3.766666666666666
+    T: 3.2357142857142853
     P: 3.8272727272727276
     F: 3.272222222222222
   conf:
@@ -12526,6 +13284,13 @@ cars:
   - 2025款清库5款版本未列明
   ann: null
   trim_note: 电动尾门+冰箱
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    - T1
+    disclosed: 6
+    total: 8
   rank: null
 - name: MONA L03 2026款 650Plus
   p0: 13.38
@@ -12549,7 +13314,7 @@ cars:
     D5: 3.4
     D6: 3.0
     C1: 3.4
-    C2: 3.0
+    C2: 1.5
     C3: 2.8
     C4: 3.0
     C5: 3.0
@@ -12608,7 +13373,7 @@ cars:
     S: 3.7052631578947373
     D: 3.330952380952381
     A: 3.8666666666666667
-    C: 3.2888888888888888
+    C: 3.1222222222222222
     T: 4.014285714285714
     P: 4.418181818181818
     F: 3.138888888888889
@@ -12618,6 +13383,14 @@ cars:
   - 懂车帝纯电+增程合榜口径△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C2
+    - C3
+    disclosed: 5
+    total: 8
   rank: null
 - name: MONA L03 2026款 525Max
   p0: 13.48
@@ -12641,7 +13414,7 @@ cars:
     D5: 3.4
     D6: 3.0
     C1: 3.1
-    C2: 3.0
+    C2: 1.5
     C3: 2.8
     C4: 3.0
     C5: 3.0
@@ -12698,7 +13471,7 @@ cars:
     S: 3.7052631578947373
     D: 3.330952380952381
     A: 4.733333333333333
-    C: 3.2222222222222223
+    C: 3.0555555555555554
     T: 4.014285714285714
     P: 4.418181818181818
     F: 3.138888888888889
@@ -12708,6 +13481,14 @@ cars:
   - 懂车帝纯电+增程合榜口径△
   ann: null
   trim_note: 单图灵750TOPS+第二代VLA Lite
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C2
+    - C3
+    disclosed: 5
+    total: 8
   rank: null
 - name: MONA L03 2026款 625Max
   p0: 14.48
@@ -12731,7 +13512,7 @@ cars:
     D5: 3.4
     D6: 3.0
     C1: 3.4
-    C2: 3.0
+    C2: 1.5
     C3: 2.8
     C4: 3.0
     C5: 3.0
@@ -12788,7 +13569,7 @@ cars:
     S: 3.7052631578947373
     D: 3.330952380952381
     A: 4.733333333333333
-    C: 3.2888888888888888
+    C: 3.1222222222222222
     T: 4.014285714285714
     P: 4.418181818181818
     F: 3.138888888888889
@@ -12798,6 +13579,14 @@ cars:
   - 懂车帝纯电+增程合榜口径△
   ann: null
   trim_note: 单图灵750TOPS+第二代VLA Lite
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C2
+    - C3
+    disclosed: 5
+    total: 8
   rank: null
 - name: MONA L03 2026款 525Ultra SE
   p0: 14.68
@@ -12821,7 +13610,7 @@ cars:
     D5: 3.4
     D6: 3.0
     C1: 3.1
-    C2: 3.0
+    C2: 1.5
     C3: 2.8
     C4: 3.0
     C5: 3.0
@@ -12878,7 +13667,7 @@ cars:
     S: 3.7052631578947373
     D: 3.330952380952381
     A: 4.733333333333333
-    C: 3.2222222222222223
+    C: 3.0555555555555554
     T: 4.014285714285714
     P: 4.418181818181818
     F: 3.138888888888889
@@ -12888,6 +13677,14 @@ cars:
   - 懂车帝纯电+增程合榜口径△
   ann: null
   trim_note: 双图灵1500TOPS+第二代VLA
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C2
+    - C3
+    disclosed: 5
+    total: 8
   rank: null
 - name: MONA L03 2026款 625Ultra SE
   p0: 15.68
@@ -12911,7 +13708,7 @@ cars:
     D5: 3.4
     D6: 3.0
     C1: 3.4
-    C2: 3.0
+    C2: 1.5
     C3: 2.8
     C4: 3.0
     C5: 3.0
@@ -12968,7 +13765,7 @@ cars:
     S: 3.7052631578947373
     D: 3.330952380952381
     A: 4.733333333333333
-    C: 3.2888888888888888
+    C: 3.1222222222222222
     T: 4.014285714285714
     P: 4.418181818181818
     F: 3.138888888888889
@@ -12978,6 +13775,14 @@ cars:
   - 懂车帝纯电+增程合榜口径△
   ann: null
   trim_note: 双图灵1500TOPS+第二代VLA
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C2
+    - C3
+    disclosed: 5
+    total: 8
   rank: null
 - name: MONA L03 2026款 1380Plus（增程）
   p0: 12.38
@@ -13001,7 +13806,7 @@ cars:
     D5: 3.7
     D6: 3.0
     C1: 3.2
-    C2: 3.0
+    C2: 1.5
     C3: 2.8
     C4: 3.0
     C5: 3.0
@@ -13058,7 +13863,7 @@ cars:
     S: 3.7052631578947373
     D: 3.3738095238095234
     A: 3.8666666666666667
-    C: 3.244444444444444
+    C: 3.0777777777777775
     T: 4.014285714285714
     P: 4.163636363636363
     F: 3.138888888888889
@@ -13068,6 +13873,14 @@ cars:
   - 懂车帝纯电+增程合榜口径△
   ann: null
   trim_note: 1.499L增程器+42L油箱（92号）
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C2
+    - C3
+    disclosed: 5
+    total: 8
   rank: null
 - name: MONA L03 2026款 1330Max（增程）
   p0: 13.48
@@ -13091,7 +13904,7 @@ cars:
     D5: 3.7
     D6: 3.0
     C1: 3.2
-    C2: 3.0
+    C2: 1.5
     C3: 2.8
     C4: 3.0
     C5: 3.0
@@ -13148,7 +13961,7 @@ cars:
     S: 3.7052631578947373
     D: 3.3738095238095234
     A: 4.733333333333333
-    C: 3.244444444444444
+    C: 3.0777777777777775
     T: 4.014285714285714
     P: 4.163636363636363
     F: 3.138888888888889
@@ -13158,6 +13971,14 @@ cars:
   - 懂车帝纯电+增程合榜口径△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C2
+    - C3
+    disclosed: 5
+    total: 8
   rank: null
 - name: MONA L03 2026款 1330Ultra SE（增程）
   p0: 14.68
@@ -13181,7 +14002,7 @@ cars:
     D5: 3.7
     D6: 3.0
     C1: 3.2
-    C2: 3.0
+    C2: 1.5
     C3: 2.8
     C4: 3.0
     C5: 3.0
@@ -13238,7 +14059,7 @@ cars:
     S: 3.7052631578947373
     D: 3.3738095238095234
     A: 4.733333333333333
-    C: 3.244444444444444
+    C: 3.0777777777777775
     T: 4.014285714285714
     P: 4.163636363636363
     F: 3.138888888888889
@@ -13248,6 +14069,14 @@ cars:
   - 懂车帝纯电+增程合榜口径△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C2
+    - C3
+    disclosed: 5
+    total: 8
   rank: null
 - name: 深蓝L06 2027款 670Ultra+激光
   p0: 14.99
@@ -13271,7 +14100,7 @@ cars:
     D5: 4.0
     D6: 3.0
     C1: 4.0
-    C2: 3.0
+    C2: 1.5
     C3: 3.8
     C4: 3.1
     C5: 3.4
@@ -13331,7 +14160,7 @@ cars:
     S: 3.7473684210526317
     D: 3.816666666666667
     A: 4.783333333333333
-    C: 3.611111111111111
+    C: 3.4444444444444446
     T: 4.014285714285714
     P: 4.418181818181818
     F: 3.272222222222222
@@ -13340,6 +14169,12 @@ cars:
   - 中间版本价格待核△
   ann: null
   trim_note: 1激光+27传感器+双地平线J6M（256TOPS）天枢领航
+  disclosure:
+    label: 部分披露
+    silent:
+    - C2
+    disclosed: 7
+    total: 8
   rank: null
 - name: 深蓝L06 2027款 530追风版
   p0: 15.49
@@ -13363,7 +14198,7 @@ cars:
     D5: 4.0
     D6: 3.0
     C1: 3.7
-    C2: 3.0
+    C2: 1.5
     C3: 3.8
     C4: 3.1
     C5: 3.4
@@ -13420,7 +14255,7 @@ cars:
     S: 3.7473684210526317
     D: 3.816666666666667
     A: 4.783333333333333
-    C: 3.5444444444444447
+    C: 3.3777777777777778
     T: 4.014285714285714
     P: 4.418181818181818
     F: 3.272222222222222
@@ -13429,6 +14264,12 @@ cars:
   - 中间版本价格待核△
   ann: null
   trim_note: 追风版2款之一
+  disclosure:
+    label: 部分披露
+    silent:
+    - C2
+    disclosed: 7
+    total: 8
   rank: null
 - name: 深蓝L06 2027款 635追风版
   p0: 16.49
@@ -13452,7 +14293,7 @@ cars:
     D5: 4.0
     D6: 3.0
     C1: 4.0
-    C2: 3.0
+    C2: 1.5
     C3: 3.8
     C4: 3.1
     C5: 3.4
@@ -13509,7 +14350,7 @@ cars:
     S: 3.7473684210526317
     D: 3.816666666666667
     A: 4.783333333333333
-    C: 3.611111111111111
+    C: 3.4444444444444446
     T: 4.014285714285714
     P: 4.418181818181818
     F: 3.272222222222222
@@ -13518,6 +14359,12 @@ cars:
   - 中间版本价格待核△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C2
+    disclosed: 7
+    total: 8
   rank: null
 - name: 银河E5 2027款智充 530全球经典
   p0: 10.78
@@ -13612,6 +14459,11 @@ cars:
   - 后备箱461-1758/1877分歧△
   ann: null
   trim_note: 400V前驱（峰值120kW）；定速巡航无ACC
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 银河E5 2027款智充 550智充启航
   p0: 11.78
@@ -13703,6 +14555,11 @@ cars:
   - 后备箱461-1758/1877分歧△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 银河E5 2027款智充 550智充探索
   p0: 12.58
@@ -13793,6 +14650,11 @@ cars:
   - 后备箱461-1758/1877分歧△
   ann: null
   trim_note: L2全速ACC+并线+AEB+泊车；加热/通风/记忆=探索版起；23扬限时权益
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 银河E5 2027款智充 635智充探索+
   p0: 13.58
@@ -13883,6 +14745,11 @@ cars:
   - 后备箱461-1758/1877分歧△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 银河E5 2027款智充 635智充激光
   p0: 14.78
@@ -13973,6 +14840,11 @@ cars:
   - 后备箱461-1758/1877分歧△
   ann: null
   trim_note: 千里浩瀚H5+激光雷达+27传感（高速/城市NOA+记忆泊车）；CCD以8000元权益赠送△
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 零跑B10 2027款 540舒享
   p0: 9.98
@@ -14064,6 +14936,12 @@ cars:
   - 电压平台三口径冲突△（新浪全系800V/易车高配800V/v3.4 540版400V）——官网按540=400V△、610=800V△分档收录
   ann: null
   trim_note: 舒享版无侧气帘（v3.4口径）；纯视觉基础L2+
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑B10 2027款 540激光雷达版
   p0: 11.98
@@ -14153,6 +15031,12 @@ cars:
   - 电压平台三口径冲突△（新浪全系800V/易车高配800V/v3.4 540版400V）——官网按540=400V△、610=800V△分档收录
   ann: null
   trim_note: 8650（200TOPS）+128线激光+27感知，车位到车位/城区NOA/记忆泊车
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑B10 2027款 610悦享
   p0: 11.58
@@ -14243,6 +15127,12 @@ cars:
   - 电压平台三口径冲突△（新浪全系800V/易车高配800V/v3.4 540版400V）——官网按540=400V△、610=800V△分档收录
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑B10 2027款 610激光雷达版
   p0: 12.58
@@ -14333,6 +15223,12 @@ cars:
   - 电压平台三口径冲突△（新浪全系800V/易车高配800V/v3.4 540版400V）——官网按540=400V△、610=800V△分档收录
   ann: null
   trim_note: 车质网11月『零重力权益变动』投诉涉610激光/悦享版——下单前确认权益条款
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑B10 2027款 540行政版
   p0: 14.98
@@ -14422,6 +15318,12 @@ cars:
   - 电压平台三口径冲突△（新浪全系800V/易车高配800V/v3.4 540版400V）——官网按540=400V△、610=800V△分档收录
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 启源A06 2027款 630尊享
   p0: 12.99
@@ -14515,6 +15417,12 @@ cars:
   - 2026款240激光Ultra+动力口径△
   ann: null
   trim_note: 座椅加热通风＋145°零压后排＋256色＋50W无线充
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 启源A06 2027款 630激光智享（电商专供）
   p0: 14.69
@@ -14604,6 +15512,12 @@ cars:
   - 2026款240激光Ultra+动力口径△
   ann: null
   trim_note: 电商专供渠道
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 启源A06 2027款 800激光远航
   p0: 14.99
@@ -14694,6 +15608,12 @@ cars:
   - 2026款240激光Ultra+动力口径△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 启源A06 2027款 800激光旗舰
   p0: 15.99
@@ -14783,6 +15703,12 @@ cars:
   - 2026款240激光Ultra+动力口径△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 启源A06 2026款 510Pro+（清库）
   p0: 10.99
@@ -14872,6 +15798,12 @@ cars:
   - 2026款240激光Ultra+动力口径△
   ann: null
   trim_note: 清库行
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 启源A06 2026款 630Pro+（清库）
   p0: 11.99
@@ -14961,6 +15893,12 @@ cars:
   - 2026款240激光Ultra+动力口径△
   ann: null
   trim_note: 清库行
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 启源A06 2026款 240激光Ultra+（清库）
   p0: 13.99
@@ -15050,6 +15988,12 @@ cars:
   - 2026款240激光Ultra+动力口径△
   ann: null
   trim_note: 清库行；240km增程/插混口径△按车型页标注
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 深蓝S05 2027款纯电+2026款增程 520智臻
   p0: 12.99
@@ -15079,7 +16023,7 @@ cars:
     C5: 3.4
     C6: 4.6
     C7: 3.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.2
     T3: 3.5
     P1: 4.6
@@ -15134,7 +16078,7 @@ cars:
     D: 3.5357142857142856
     A: 4.333333333333333
     C: 3.4333333333333336
-    T: 3.4499999999999997
+    T: 3.2357142857142853
     P: 3.4181818181818184
     F: 3.4944444444444445
   conf:
@@ -15142,6 +16086,12 @@ cars:
   - 520畅享部分门店在售未入库
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - T1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 深蓝S05 2027款纯电+2026款增程 620智臻
   p0: 13.99
@@ -15171,7 +16121,7 @@ cars:
     C5: 3.4
     C6: 4.6
     C7: 3.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.2
     T3: 3.5
     P1: 4.6
@@ -15223,7 +16173,7 @@ cars:
     D: 3.5357142857142856
     A: 4.333333333333333
     C: 3.5
-    T: 3.4499999999999997
+    T: 3.2357142857142853
     P: 3.4181818181818184
     F: 3.4944444444444445
   conf:
@@ -15231,6 +16181,12 @@ cars:
   - 520畅享部分门店在售未入库
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - T1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 深蓝S05 2027款纯电+2026款增程 520智臻激光
   p0: 14.19
@@ -15260,7 +16216,7 @@ cars:
     C5: 3.4
     C6: 4.6
     C7: 3.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.2
     T3: 3.5
     P1: 4.6
@@ -15312,7 +16268,7 @@ cars:
     D: 3.5357142857142856
     A: 4.733333333333333
     C: 3.4333333333333336
-    T: 3.4499999999999997
+    T: 3.2357142857142853
     P: 3.4181818181818184
     F: 3.4944444444444445
   conf:
@@ -15320,6 +16276,12 @@ cars:
   - 520畅享部分门店在售未入库
   ann: null
   trim_note: 禾赛128线+双J6M（256TOPS）解锁城区NCA
+  disclosure:
+    label: 部分披露
+    silent:
+    - T1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 深蓝S05 2027款纯电+2026款增程 620智臻激光
   p0: 15.19
@@ -15349,7 +16311,7 @@ cars:
     C5: 3.4
     C6: 4.6
     C7: 3.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.2
     T3: 3.5
     P1: 4.6
@@ -15401,7 +16363,7 @@ cars:
     D: 3.5357142857142856
     A: 4.733333333333333
     C: 3.5
-    T: 3.4499999999999997
+    T: 3.2357142857142853
     P: 3.4181818181818184
     F: 3.4944444444444445
   conf:
@@ -15409,6 +16371,12 @@ cars:
   - 520畅享部分门店在售未入库
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - T1
+    disclosed: 7
+    total: 8
   rank: null
 - name: 深蓝S05 2026款 增程215Max
   p0: 12.99
@@ -15438,7 +16406,7 @@ cars:
     C5: 3.4
     C6: 4.6
     C7: 3.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.2
     T3: 3.5
     P1: 4.6
@@ -15490,7 +16458,7 @@ cars:
     D: 3.5357142857142856
     A: 2.9916666666666667
     C: 3.3777777777777778
-    T: 3.4499999999999997
+    T: 3.2357142857142853
     P: 3.436363636363636
     F: 3.4944444444444445
   conf:
@@ -15499,6 +16467,12 @@ cars:
   - 520畅享部分门店在售未入库
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - T1
+    disclosed: 7
+    total: 8
   rank: null
 - name: AION i60 2027款 520宁德版
   p0: 11.48
@@ -15522,13 +16496,13 @@ cars:
     D5: 3.0
     D6: 3.0
     C1: 3.7
-    C2: 3.0
+    C2: 1.5
     C3: 4.2
     C4: 3.1
     C5: 2.5
     C6: 4.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.2
     T3: 3.5
     P1: 3.7
@@ -15583,8 +16557,8 @@ cars:
     S: 3.7473684210526317
     D: 3.0595238095238093
     A: 2.9916666666666667
-    C: 3.4555555555555553
-    T: 3.4499999999999997
+    C: 3.2888888888888888
+    T: 3.2357142857142853
     P: 3.772727272727273
     F: 2.4722222222222223
   conf:
@@ -15593,6 +16567,13 @@ cars:
   - 并线辅助未单列△（GSD版）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C2
+    - T1
+    disclosed: 6
+    total: 8
   rank: null
 - name: AION i60 2027款 700长续航版
   p0: 12.98
@@ -15616,13 +16597,13 @@ cars:
     D5: 3.0
     D6: 3.0
     C1: 4.3
-    C2: 3.0
+    C2: 1.5
     C3: 4.2
     C4: 3.1
     C5: 2.5
     C6: 4.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.2
     T3: 3.5
     P1: 3.7
@@ -15673,8 +16654,8 @@ cars:
     S: 3.7473684210526317
     D: 3.0595238095238093
     A: 2.9916666666666667
-    C: 3.5888888888888886
-    T: 3.4499999999999997
+    C: 3.422222222222222
+    T: 3.2357142857142853
     P: 3.772727272727273
     F: 2.4722222222222223
   conf:
@@ -15684,6 +16665,13 @@ cars:
   - 并线辅助未单列△（GSD版）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C2
+    - T1
+    disclosed: 6
+    total: 8
   rank: null
 - name: AION i60 2027款 700激光雷达版
   p0: 13.98
@@ -15707,13 +16695,13 @@ cars:
     D5: 3.0
     D6: 3.0
     C1: 4.3
-    C2: 3.0
+    C2: 1.5
     C3: 4.2
     C4: 3.1
     C5: 2.5
     C6: 4.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.2
     T3: 3.5
     P1: 3.7
@@ -15764,8 +16752,8 @@ cars:
     S: 3.7473684210526317
     D: 3.0595238095238093
     A: 4.433333333333334
-    C: 3.5888888888888886
-    T: 3.4499999999999997
+    C: 3.422222222222222
+    T: 3.2357142857142853
     P: 3.772727272727273
     F: 3.272222222222222
   conf:
@@ -15773,6 +16761,13 @@ cars:
   - 并线辅助未单列△（GSD版）
   ann: null
   trim_note: 27感知+192线激光+文远知行L4同源端到端（高速/城区领航）；加热/通风/按摩/方向盘加热/热泵
+  disclosure:
+    label: 部分披露
+    silent:
+    - C2
+    - T1
+    disclosed: 6
+    total: 8
   rank: null
 - name: AION i60 2027款 1738超级增程版
   p0: 13.28
@@ -15796,13 +16791,13 @@ cars:
     D5: 3.0
     D6: 3.0
     C1: 3.6
-    C2: 3.0
+    C2: 1.5
     C3: 4.2
     C4: 3.3
     C5: 2.5
     C6: 4.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.2
     T3: 3.5
     P1: 3.7
@@ -15853,8 +16848,8 @@ cars:
     S: 3.831578947368421
     D: 3.0595238095238093
     A: 2.9916666666666667
-    C: 3.4703703703703703
-    T: 3.4499999999999997
+    C: 3.303703703703704
+    T: 3.2357142857142853
     P: 3.772727272727273
     F: 3.272222222222222
   conf:
@@ -15862,6 +16857,13 @@ cars:
   - 并线辅助未单列△（GSD版）
   ann: null
   trim_note: 华为DriveONE电驱+1.5L增程器（油箱50L）
+  disclosure:
+    label: 部分披露
+    silent:
+    - C2
+    - T1
+    disclosed: 6
+    total: 8
   rank: null
 - name: AION i60 2027款 1738激光雷达版
   p0: 14.28
@@ -15885,13 +16887,13 @@ cars:
     D5: 3.0
     D6: 3.0
     C1: 3.6
-    C2: 3.0
+    C2: 1.5
     C3: 4.2
     C4: 3.3
     C5: 2.5
     C6: 4.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.2
     T3: 3.5
     P1: 3.7
@@ -15942,8 +16944,8 @@ cars:
     S: 3.831578947368421
     D: 3.0595238095238093
     A: 4.383333333333334
-    C: 3.4703703703703703
-    T: 3.4499999999999997
+    C: 3.303703703703704
+    T: 3.2357142857142853
     P: 3.772727272727273
     F: 3.272222222222222
   conf:
@@ -15951,6 +16953,13 @@ cars:
   - 并线辅助未单列△（GSD版）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C2
+    - T1
+    disclosed: 6
+    total: 8
   rank: null
 - name: 银河TT 2026款 640后驱尊贵
   p0: 14.99
@@ -15978,7 +16987,7 @@ cars:
     C3: 5.0
     C4: 3.0
     C5: 4.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.2
@@ -16036,7 +17045,7 @@ cars:
     S: 3.7473684210526317
     D: 3.9976190476190476
     A: 4.783333333333333
-    C: 3.7777777777777777
+    C: 3.718518518518519
     T: 4.128571428571428
     P: 3.8
     F: 4.094444444444445
@@ -16046,6 +17055,12 @@ cars:
   - 电耗未公布△
   ann: null
   trim_note: 千里浩瀚H5（地平线J6M+激光雷达，城市/高速NOA+自动泊车）；副驾加热通风；23扬+256色
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 银河TT 2026款 640后驱旗舰
   p0: 15.99
@@ -16073,7 +17088,7 @@ cars:
     C3: 5.0
     C4: 3.0
     C5: 4.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.2
@@ -16126,7 +17141,7 @@ cars:
     S: 3.7473684210526317
     D: 3.9976190476190476
     A: 4.783333333333333
-    C: 3.7777777777777777
+    C: 3.718518518518519
     T: 4.128571428571428
     P: 3.8
     F: 4.094444444444445
@@ -16136,6 +17151,12 @@ cars:
   - 电耗未公布△
   ann: null
   trim_note: 25.6英寸AR-HUD=旗舰起；随速电动尾翼；后排加热通风按摩=旗舰选装
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 银河TT 2026款 725后驱旗舰
   p0: 16.99
@@ -16163,7 +17184,7 @@ cars:
     C3: 5.0
     C4: 3.0
     C5: 4.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.2
@@ -16216,7 +17237,7 @@ cars:
     S: 3.7473684210526317
     D: 4.092857142857143
     A: 4.783333333333333
-    C: 3.8444444444444446
+    C: 3.7851851851851848
     T: 4.128571428571428
     P: 3.8
     F: 4.094444444444445
@@ -16226,6 +17247,12 @@ cars:
   - 电耗未公布△
   ann: null
   trim_note: CCD=725旗舰起
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 银河TT 2026款 Ultra 四驱
   p0: 19.59
@@ -16253,7 +17280,7 @@ cars:
     C3: 5.0
     C4: 3.0
     C5: 4.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.2
@@ -16306,7 +17333,7 @@ cars:
     S: 3.7473684210526317
     D: 4.097619047619047
     A: 4.783333333333333
-    C: 3.7777777777777777
+    C: 3.718518518518519
     T: 4.128571428571428
     P: 3.8
     F: 4.094444444444445
@@ -16316,6 +17343,12 @@ cars:
   - 电耗未公布△
   ann: null
   trim_note: 千里浩瀚H7（英伟达Thor-U 700TOPS+车规级激光雷达）
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 萤火虫 2026款 420发光
   p0: 12.58
@@ -16410,6 +17443,11 @@ cars:
   - V2L 3.52/3.68kW两说△
   ann: null
   trim_note: +6000元：前排通风+按摩+副驾电动+腰托+皮/翻毛皮；14扬7.1杜比+香氛+50W无线充
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 萤火虫 2026款 420栖息地
   p0: 13.33
@@ -16500,6 +17538,11 @@ cars:
   - V2L 3.52/3.68kW两说△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 萤火虫 2026款 420片刻流金特别版
   p0: 13.58
@@ -16590,6 +17633,11 @@ cars:
   - V2L 3.52/3.68kW两说△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 萤火虫 2026款 560自在
   p0: 13.68
@@ -16680,6 +17728,11 @@ cars:
   - V2L 3.52/3.68kW两说△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 萤火虫 2026款 560发光
   p0: 14.28
@@ -16770,6 +17823,11 @@ cars:
   - V2L 3.52/3.68kW两说△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 萤火虫 2026款 560栖息地
   p0: 15.03
@@ -16860,6 +17918,11 @@ cars:
   - V2L 3.52/3.68kW两说△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 萤火虫 2026款 560片刻流金特别版
   p0: 15.28
@@ -16950,6 +18013,11 @@ cars:
   - V2L 3.52/3.68kW两说△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 启源Q06 2026款 纯电602越享
   p0: 13.99
@@ -16977,7 +18045,7 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 4.8
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.8
     T2: 4.2
@@ -17032,7 +18100,7 @@ cars:
     S: 3.3368421052631576
     D: 3.8785714285714286
     A: 2.9916666666666667
-    C: 3.607407407407407
+    C: 3.548148148148148
     T: 3.4499999999999997
     P: 3.527272727272727
     F: 3.272222222222222
@@ -17043,6 +18111,13 @@ cars:
   - 增程版电压/快充口径△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    - C6
+    disclosed: 6
+    total: 8
   rank: null
 - name: 启源Q06 2026款 纯电700智享
   p0: 15.99
@@ -17070,7 +18145,7 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 4.8
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.8
     T2: 4.2
@@ -17123,7 +18198,7 @@ cars:
     S: 3.3368421052631576
     D: 3.8785714285714286
     A: 4.733333333333333
-    C: 3.6740740740740736
+    C: 3.6148148148148147
     T: 3.4499999999999997
     P: 3.527272727272727
     F: 3.272222222222222
@@ -17132,6 +18207,13 @@ cars:
   - 增程版电压/快充口径△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    - C6
+    disclosed: 6
+    total: 8
   rank: null
 - name: 启源Q06 2026款 纯电670双电机智享
   p0: 16.99
@@ -17159,7 +18241,7 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 4.8
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.8
     T2: 4.2
@@ -17212,7 +18294,7 @@ cars:
     S: 3.3368421052631576
     D: 3.7833333333333337
     A: 4.733333333333333
-    C: 3.607407407407407
+    C: 3.548148148148148
     T: 3.4499999999999997
     P: 3.527272727272727
     F: 3.272222222222222
@@ -17221,6 +18303,13 @@ cars:
   - 增程版电压/快充口径△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    - C6
+    disclosed: 6
+    total: 8
   rank: null
 - name: 启源Q06 2026款 纯电700智尊
   p0: 16.99
@@ -17248,7 +18337,7 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 4.8
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.8
     T2: 4.2
@@ -17301,7 +18390,7 @@ cars:
     S: 3.3368421052631576
     D: 3.8785714285714286
     A: 4.733333333333333
-    C: 3.6740740740740736
+    C: 3.6148148148148147
     T: 3.4499999999999997
     P: 3.527272727272727
     F: 3.272222222222222
@@ -17310,6 +18399,13 @@ cars:
   - 增程版电压/快充口径△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    - C6
+    disclosed: 6
+    total: 8
   rank: null
 - name: 启源Q06 2026款 增程1600双电机智享
   p0: 15.19
@@ -17333,11 +18429,11 @@ cars:
     D5: 3.4
     D6: 3.0
     C1: 3.0
-    C2: 3.0
+    C2: 1.5
     C3: 2.8
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.8
     T2: 4.2
@@ -17390,7 +18486,7 @@ cars:
     S: 3.3368421052631576
     D: 3.7833333333333337
     A: 4.733333333333333
-    C: 2.962962962962963
+    C: 2.7370370370370374
     T: 3.4499999999999997
     P: 3.5454545454545454
     F: 3.272222222222222
@@ -17399,6 +18495,14 @@ cars:
   - 增程版电压/快充口径△
   ann: null
   trim_note: 1.5L增程器+270kW双电机
+  disclosure:
+    label: 部分披露
+    silent:
+    - C2
+    - C3
+    - C6
+    disclosed: 5
+    total: 8
   rank: null
 - name: 宋Ultra 205KM超越
   p0: 13.99
@@ -17426,7 +18530,7 @@ cars:
     C3: 3.8
     C4: 3.3
     C5: 3.4
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.8
     T2: 4.3
@@ -17482,7 +18586,7 @@ cars:
     S: 3.905263157894737
     D: 3.4023809523809527
     A: 4.333333333333333
-    C: 3.022222222222222
+    C: 2.962962962962963
     T: 3.4785714285714286
     P: 4.163636363636363
     F: 3.672222222222222
@@ -17491,6 +18595,12 @@ cars:
   - 天神之眼C全系为媒体多源一致△（非官网逐款）
   ann: null
   trim_note: 天神之眼C全系标配（媒体多源一致△）+B激光选装1.2万（享1年城市领航兜底）
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 宋Ultra 2026款DM-i 310KM领先
   p0: 13.99
@@ -17518,7 +18628,7 @@ cars:
     C3: 3.8
     C4: 3.3
     C5: 3.4
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.8
     T2: 4.3
@@ -17571,7 +18681,7 @@ cars:
     S: 3.905263157894737
     D: 3.4023809523809527
     A: 4.333333333333333
-    C: 3.1555555555555554
+    C: 3.096296296296296
     T: 3.4785714285714286
     P: 4.163636363636363
     F: 3.672222222222222
@@ -17580,6 +18690,12 @@ cars:
   - 天神之眼C全系为媒体多源一致△（非官网逐款）
   ann: null
   trim_note: 310版82kW直流快充
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 宋Ultra 2026款DM-i 310KM超越
   p0: 14.99
@@ -17607,7 +18723,7 @@ cars:
     C3: 3.8
     C4: 3.3
     C5: 3.4
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.8
     T2: 4.3
@@ -17660,7 +18776,7 @@ cars:
     S: 3.905263157894737
     D: 3.4023809523809527
     A: 4.333333333333333
-    C: 3.1555555555555554
+    C: 3.096296296296296
     T: 3.4785714285714286
     P: 4.163636363636363
     F: 3.672222222222222
@@ -17669,6 +18785,12 @@ cars:
   - 天神之眼C全系为媒体多源一致△（非官网逐款）
   ann: null
   trim_note: 310版综合1845km
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 宋Ultra 2026款DM-i 310KM卓越
   p0: 15.99
@@ -17696,7 +18818,7 @@ cars:
     C3: 3.8
     C4: 3.3
     C5: 3.4
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.8
     T2: 4.3
@@ -17749,7 +18871,7 @@ cars:
     S: 3.905263157894737
     D: 3.4023809523809527
     A: 4.333333333333333
-    C: 3.1555555555555554
+    C: 3.096296296296296
     T: 3.4785714285714286
     P: 4.163636363636363
     F: 3.672222222222222
@@ -17758,6 +18880,12 @@ cars:
   - 天神之眼C全系为媒体多源一致△（非官网逐款）
   ann: null
   trim_note: 冷暖冰箱+女王副驾
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: MONA M03 2026款 640超长续航Plus
   p0: 12.98
@@ -17781,7 +18909,7 @@ cars:
     D5: 3.4
     D6: 3.0
     C1: 3.4
-    C2: 3.0
+    C2: 1.5
     C3: 2.8
     C4: 2.6
     C5: 2.2
@@ -17843,7 +18971,7 @@ cars:
     S: 3.3368421052631576
     D: 2.830952380952381
     A: 2.9916666666666667
-    C: 2.8
+    C: 2.6333333333333333
     T: 3.5214285714285714
     P: 3.5454545454545454
     F: 2.2944444444444443
@@ -17854,6 +18982,14 @@ cars:
   - 气囊数未确认△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C2
+    - C3
+    disclosed: 5
+    total: 8
   rank: null
 - name: MONA M03 2026款 510长续航Max
   p0: 12.98
@@ -17877,7 +19013,7 @@ cars:
     D5: 3.4
     D6: 3.0
     C1: 3.1
-    C2: 3.0
+    C2: 1.5
     C3: 2.8
     C4: 2.6
     C5: 3.4
@@ -17934,7 +19070,7 @@ cars:
     S: 3.3368421052631576
     D: 2.830952380952381
     A: 4.783333333333333
-    C: 2.911111111111111
+    C: 2.744444444444444
     T: 3.5214285714285714
     P: 3.5454545454545454
     F: 2.2944444444444443
@@ -17945,6 +19081,14 @@ cars:
   - 气囊数未确认△
   ann: null
   trim_note: 图灵AI芯片+全场景NGP（高速/城市/泊车）
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C2
+    - C3
+    disclosed: 5
+    total: 8
   rank: null
 - name: MONA M03 2026款 610超长续航Max
   p0: 13.98
@@ -17968,7 +19112,7 @@ cars:
     D5: 3.4
     D6: 3.0
     C1: 3.4
-    C2: 3.0
+    C2: 1.5
     C3: 2.8
     C4: 2.6
     C5: 3.4
@@ -18025,7 +19169,7 @@ cars:
     S: 3.3368421052631576
     D: 2.830952380952381
     A: 4.783333333333333
-    C: 2.9777777777777774
+    C: 2.811111111111111
     T: 3.5214285714285714
     P: 3.5454545454545454
     F: 2.2944444444444443
@@ -18035,6 +19179,14 @@ cars:
   - 气囊数未确认△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C2
+    - C3
+    disclosed: 5
+    total: 8
   rank: null
 - name: MONA M03 2026款 510长续航Ultra SE
   p0: 14.18
@@ -18058,7 +19210,7 @@ cars:
     D5: 3.4
     D6: 3.0
     C1: 3.1
-    C2: 3.0
+    C2: 1.5
     C3: 2.8
     C4: 2.6
     C5: 3.4
@@ -18115,7 +19267,7 @@ cars:
     S: 3.3368421052631576
     D: 2.830952380952381
     A: 4.783333333333333
-    C: 2.911111111111111
+    C: 2.744444444444444
     T: 3.5214285714285714
     P: 3.5454545454545454
     F: 2.2944444444444443
@@ -18125,6 +19277,14 @@ cars:
   - 气囊数未确认△
   ann: null
   trim_note: 双图灵满配
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C2
+    - C3
+    disclosed: 5
+    total: 8
   rank: null
 - name: MONA M03 2026款 610超长续航Ultra SE
   p0: 15.18
@@ -18148,7 +19308,7 @@ cars:
     D5: 3.4
     D6: 3.0
     C1: 3.4
-    C2: 3.0
+    C2: 1.5
     C3: 2.8
     C4: 2.6
     C5: 3.4
@@ -18205,7 +19365,7 @@ cars:
     S: 3.3368421052631576
     D: 2.830952380952381
     A: 4.783333333333333
-    C: 2.9777777777777774
+    C: 2.811111111111111
     T: 3.5214285714285714
     P: 3.5454545454545454
     F: 2.2944444444444443
@@ -18215,6 +19375,14 @@ cars:
   - 气囊数未确认△
   ann: null
   trim_note: 双图灵满配
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C2
+    - C3
+    disclosed: 5
+    total: 8
   rank: null
 - name: ID.AURA T6 2026款 660Pro
   p0: 13.99
@@ -18242,7 +19410,7 @@ cars:
     C3: 4.0
     C4: 3.1
     C5: 2.5
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.8
     T2: 2.8
@@ -18299,7 +19467,7 @@ cars:
     S: 3.378947368421053
     D: 3.6357142857142852
     A: 2.9916666666666667
-    C: 3.096296296296296
+    C: 3.037037037037037
     T: 3.0500000000000003
     P: 4.418181818181818
     F: 3.272222222222222
@@ -18311,6 +19479,12 @@ cars:
   - 终身质保有效期△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: ID.AURA T6 2026款 660Max激光雷达版
   p0: 14.99
@@ -18338,7 +19512,7 @@ cars:
     C3: 4.0
     C4: 3.1
     C5: 2.5
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.8
     T2: 2.8
@@ -18391,7 +19565,7 @@ cars:
     S: 3.378947368421053
     D: 3.6357142857142852
     A: 4.433333333333334
-    C: 3.096296296296296
+    C: 3.037037037037037
     T: 3.0500000000000003
     P: 4.418181818181818
     F: 3.272222222222222
@@ -18401,6 +19575,12 @@ cars:
   - 终身质保有效期△
   ann: null
   trim_note: 192线激光雷达+地平线征程6H，车位到车位领航+跨楼层泊车——15万内唯一带激光城区NOA的合资车
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: ID.AURA T6 2026款 660Ultra激光雷达版
   p0: 16.69
@@ -18428,7 +19608,7 @@ cars:
     C3: 4.0
     C4: 3.1
     C5: 2.5
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.8
     T2: 2.8
@@ -18481,7 +19661,7 @@ cars:
     S: 3.378947368421053
     D: 3.607142857142857
     A: 4.433333333333334
-    C: 3.096296296296296
+    C: 3.037037037037037
     T: 3.0500000000000003
     P: 4.418181818181818
     F: 3.272222222222222
@@ -18491,6 +19671,12 @@ cars:
   - 终身质保有效期△
   ann: null
   trim_note: 经销商稿：Ultra才有前排通风按摩+18扬声器AR-HUD后排加热（vs 新浪FAQ『Pro标配』口径冲突△）
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑C10 2027款+2026款清库 增程290激光雷达（2027款）
   p0: 13.58
@@ -18514,11 +19700,11 @@ cars:
     D5: 3.0
     D6: 3.0
     C1: 2.55
-    C2: 3.0
+    C2: 1.5
     C3: 3.8
     C4: 3.0
     C5: 3.4
-    C6: 3.0
+    C6: 2.6
     C7: 3.8
     T1: 4.3
     T2: 4.4
@@ -18574,7 +19760,7 @@ cars:
     S: 3.3368421052631576
     D: 3.5357142857142856
     A: 4.433333333333334
-    C: 3.107407407407407
+    C: 2.8814814814814813
     T: 4.042857142857143
     P: 3.272727272727273
     F: 3.272222222222222
@@ -18585,6 +19771,13 @@ cars:
   - V2L功率未公布△
   ann: null
   trim_note: 高通8650+28感知（车位到车位，媒体评价算法保守）
+  disclosure:
+    label: 部分披露
+    silent:
+    - C2
+    - C6
+    disclosed: 6
+    total: 8
   rank: null
 - name: 零跑C10 2027款+2026款清库 纯电660激光雷达（2027款）
   p0: 14.28
@@ -18612,7 +19805,7 @@ cars:
     C3: 3.8
     C4: 3.1
     C5: 3.4
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.4
@@ -18665,7 +19858,7 @@ cars:
     S: 3.3368421052631576
     D: 3.5357142857142856
     A: 4.433333333333334
-    C: 3.3585185185185185
+    C: 3.299259259259259
     T: 4.042857142857143
     P: 3.2545454545454544
     F: 3.272222222222222
@@ -18676,6 +19869,12 @@ cars:
   - V2L功率未公布△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑C10 2026款 530舒享（清库）
   p0: 12.28
@@ -18703,7 +19902,7 @@ cars:
     C3: 3.8
     C4: 3.1
     C5: 3.4
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.4
@@ -18756,7 +19955,7 @@ cars:
     S: 3.3368421052631576
     D: 3.2738095238095237
     A: 2.9916666666666667
-    C: 2.97962962962963
+    C: 2.92037037037037
     T: 4.042857142857143
     P: 3.2545454545454544
     F: 3.272222222222222
@@ -18767,6 +19966,12 @@ cars:
   - V2L功率未公布△
   ann: null
   trim_note: 清库行；2026款纯电为400V老平台
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑C10 2026款 增程210悦享（清库）
   p0: 12.28
@@ -18794,7 +19999,7 @@ cars:
     C3: 3.8
     C4: 3.0
     C5: 3.4
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.4
@@ -18847,7 +20052,7 @@ cars:
     S: 3.3368421052631576
     D: 3.5357142857142856
     A: 2.9916666666666667
-    C: 2.8666666666666663
+    C: 2.8074074074074074
     T: 4.042857142857143
     P: 3.272727272727273
     F: 3.272222222222222
@@ -18858,6 +20063,12 @@ cars:
   - V2L功率未公布△
   ann: null
   trim_note: 清库行
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑C10 2026款 增程210激光（清库）
   p0: 13.28
@@ -18885,7 +20096,7 @@ cars:
     C3: 3.8
     C4: 3.0
     C5: 3.4
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.4
@@ -18938,7 +20149,7 @@ cars:
     S: 3.3368421052631576
     D: 3.5357142857142856
     A: 4.433333333333334
-    C: 2.8666666666666663
+    C: 2.8074074074074074
     T: 4.042857142857143
     P: 3.272727272727273
     F: 3.272222222222222
@@ -18948,6 +20159,12 @@ cars:
   - V2L功率未公布△
   ann: null
   trim_note: 清库行
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑C10 2026款 纯电605悦享（清库）
   p0: 13.28
@@ -18975,7 +20192,7 @@ cars:
     C3: 3.8
     C4: 3.1
     C5: 3.4
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.4
@@ -19028,7 +20245,7 @@ cars:
     S: 3.3368421052631576
     D: 3.5357142857142856
     A: 2.9916666666666667
-    C: 3.036296296296296
+    C: 2.9770370370370367
     T: 4.042857142857143
     P: 3.2545454545454544
     F: 3.272222222222222
@@ -19039,6 +20256,12 @@ cars:
   - V2L功率未公布△
   ann: null
   trim_note: 清库行
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: 零跑C10 2026款 纯电605激光（清库）
   p0: 14.28
@@ -19066,7 +20289,7 @@ cars:
     C3: 3.8
     C4: 3.1
     C5: 3.4
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.4
@@ -19119,7 +20342,7 @@ cars:
     S: 3.3368421052631576
     D: 3.5357142857142856
     A: 4.433333333333334
-    C: 3.036296296296296
+    C: 2.9770370370370367
     T: 4.042857142857143
     P: 3.2545454545454544
     F: 3.272222222222222
@@ -19129,6 +20352,12 @@ cars:
   - V2L功率未公布△
   ann: null
   trim_note: 清库行
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    disclosed: 7
+    total: 8
   rank: null
 - name: MG07 2026款 混动245舒享
   p0: 10.89
@@ -19223,6 +20452,12 @@ cars:
   - 铝/钢轮毂材质未明示△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: MG07 2026款 混动245激光雷达版
   p0: 11.89
@@ -19312,6 +20547,12 @@ cars:
   - 铝/钢轮毂材质未明示△
   ann: null
   trim_note: Momenta R7（高阶功能包限时免费）
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    disclosed: 7
+    total: 8
   rank: null
 - name: MG07 2026款 纯电650舒享
   p0: 11.69
@@ -19401,6 +20642,11 @@ cars:
   - 铝/钢轮毂材质未明示△
   ann: null
   trim_note: ACC/ICA/AEB/BSD齐配（MG官网FAQ明确）→硬门槛✅；25项主动安全
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: MG07 2026款 纯电610旗舰
   p0: 13.69
@@ -19490,6 +20736,11 @@ cars:
   - 铝/钢轮毂材质未明示△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: MG07 2026款 纯电845激光雷达版
   p0: 14.99
@@ -19579,6 +20830,11 @@ cars:
   - 铝/钢轮毂材质未明示△
   ann: null
   trim_note: 800V+5C（30-80%约12分钟）
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: MG07 2026款 纯电845旗舰
   p0: 15.99
@@ -19668,6 +20924,11 @@ cars:
   - 铝/钢轮毂材质未明示△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 海豚 2026款 420自由
   p0: 10.98
@@ -19761,6 +21022,11 @@ cars:
   - 芯片8295/8155冲突已标注△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 海豚 2026款 520骑士
   p0: 12.58
@@ -19850,6 +21116,11 @@ cars:
   - 芯片8295/8155冲突已标注△
   ann: null
   trim_note: 车载冰箱（骑士）
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 海豚 2025款 420自由（清库）
   p0: 9.98
@@ -19939,6 +21210,11 @@ cars:
   - 芯片8295/8155冲突已标注△
   ann: null
   trim_note: 清库行
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 海豚 2025款 410时尚（清库）
   p0: 10.98
@@ -20028,6 +21304,11 @@ cars:
   - 芯片8295/8155冲突已标注△
   ann: null
   trim_note: 清库行
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 海豚 2025款 520骑士（清库）
   p0: 12.58
@@ -20117,6 +21398,11 @@ cars:
   - 芯片8295/8155冲突已标注△
   ann: null
   trim_note: 清库行
+  disclosure:
+    label: 全披露
+    silent: []
+    disclosed: 8
+    total: 8
   rank: null
 - name: 铂智3X 2026款 430 Air
   p0: 10.98
@@ -20211,6 +21497,13 @@ cars:
   - ⚠️ 2026-11-04召回100175辆（前悬架平衡杆拉杆螺母，S2026M0124V）
   ann: null
   trim_note: 无领航（Toyota Pilot未配）
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C3
+    disclosed: 6
+    total: 8
   rank: null
 - name: 铂智3X 2026款 520 Pro 激光雷达版
   p0: 12.98
@@ -20301,6 +21594,13 @@ cars:
   - ⚠️ 2026-11-04召回100175辆（前悬架平衡杆拉杆螺母，S2026M0124V）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C3
+    disclosed: 6
+    total: 8
   rank: null
 - name: 铂智3X 2026款 610 Max
   p0: 15.98
@@ -20391,6 +21691,13 @@ cars:
   - ⚠️ 2026-11-04召回100175辆（前悬架平衡杆拉杆螺母，S2026M0124V）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C3
+    disclosed: 6
+    total: 8
   rank: null
 - name: 宏光MINIEV五代 205km 臻享款
   p0: 4.48
@@ -20409,7 +21716,7 @@ cars:
     S3: 3.4
     D1: 3.0
     D2: 2.8
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.0
     D6: 3.0
@@ -20418,9 +21725,9 @@ cars:
     C3: 2.8
     C4: 3.1
     C5: 1.8
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 3.2
     T3: 3.5
     P1: 2.2
@@ -20474,16 +21781,26 @@ cars:
   note: 按锚点中性档落分｜悬架形式官方未细列（微车惯例前麦弗逊后整体式）△、整备未披露△
   dims_rule:
     S: 2.526315789473684
-    D: 3.030952380952381
+    D: 2.8166666666666664
     A: 1.625
-    C: 2.3703703703703702
-    T: 3.164285714285714
+    C: 2.311111111111111
+    T: 2.9499999999999997
     P: 2.7636363636363637
     F: 2.4722222222222223
   conf:
   - 悬架形式官方未细列（微车惯例前麦弗逊后整体式）△
   ann: null
   trim_note: 快充仅臻享款0.58h；ESC为臻享款配置
+  disclosure:
+    label: 未披露
+    silent:
+    - C1
+    - C3
+    - C6
+    - T1
+    - D3
+    disclosed: 3
+    total: 8
   rank: null
 - name: 宏光MINIEV五代 第五代 301km 臻享款
   p0: 5.48
@@ -20502,7 +21819,7 @@ cars:
     S3: 3.4
     D1: 3.0
     D2: 2.8
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.0
     D6: 3.0
@@ -20511,9 +21828,9 @@ cars:
     C3: 2.8
     C4: 3.1
     C5: 1.8
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 3.2
     T3: 3.5
     P1: 2.2
@@ -20562,16 +21879,26 @@ cars:
   note: 按锚点中性档落分｜悬架形式官方未细列（微车惯例前麦弗逊后整体式）△、整备未披露△
   dims_rule:
     S: 2.526315789473684
-    D: 3.030952380952381
+    D: 2.8166666666666664
     A: 1.625
-    C: 2.3703703703703702
-    T: 3.164285714285714
+    C: 2.311111111111111
+    T: 2.9499999999999997
     P: 2.7636363636363637
     F: 2.4722222222222223
   conf:
   - 悬架形式官方未细列（微车惯例前麦弗逊后整体式）△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 未披露
+    silent:
+    - C1
+    - C3
+    - C6
+    - T1
+    - D3
+    disclosed: 3
+    total: 8
   rank: null
 - name: 奇瑞QQ3 EV 2026款 310 热爱版
   p0: 5.89
@@ -20665,6 +21992,12 @@ cars:
   - ⚠️ 车质网已有高压绝缘故障/转向失效类投诉（易车2026-11）
   ann: null
   trim_note: 猎鹰500需9000元智享升级包/2000元L2包
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 奇瑞QQ3 EV 2026款 420 热爱版
   p0: 7.89
@@ -20754,6 +22087,12 @@ cars:
   - ⚠️ 车质网已有高压绝缘故障/转向失效类投诉（易车2026-11）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 奇瑞QQ3 EV 2026款 420 摩登版
   p0: 8.89
@@ -20843,6 +22182,12 @@ cars:
   - ⚠️ 车质网已有高压绝缘故障/转向失效类投诉（易车2026-11）
   ann: null
   trim_note: 猎鹰500标配：高速NOA+100+场景泊车
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 奔腾小马五门版 五门版 222km 悦享
   p0: 4.49
@@ -20861,7 +22206,7 @@ cars:
     S3: 3.6
     D1: 3.0
     D2: 2.8
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.0
     D6: 3.0
@@ -20870,9 +22215,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 2.2
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 3.2
     T3: 3.5
     P1: 2.2
@@ -20924,10 +22269,10 @@ cars:
   note: 按锚点中性档落分｜五门四座/五座两说△、悬架形式未公布（A00惯例）△、整备未披露△、电耗未披露△
   dims_rule:
     S: 2.5684210526315794
-    D: 3.030952380952381
+    D: 2.8166666666666664
     A: 1.625
-    C: 2.5444444444444447
-    T: 3.164285714285714
+    C: 2.485185185185185
+    T: 2.9499999999999997
     P: 3.0545454545454547
     F: 2.9722222222222223
   conf:
@@ -20935,6 +22280,15 @@ cars:
   - 悬架形式未公布（A00惯例）△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 未披露
+    silent:
+    - C3
+    - C6
+    - T1
+    - D3
+    disclosed: 4
+    total: 8
   rank: null
 - name: 奔腾小马五门版 五门版 328km 悦享
   p0: 5.49
@@ -20953,7 +22307,7 @@ cars:
     S3: 3.6
     D1: 3.0
     D2: 2.8
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.0
     D6: 3.0
@@ -20962,9 +22316,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 2.2
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 3.2
     T3: 3.5
     P1: 2.2
@@ -21013,10 +22367,10 @@ cars:
   note: 按锚点中性档落分｜五门四座/五座两说△、悬架形式未公布（A00惯例）△、整备未披露△、电耗未披露△
   dims_rule:
     S: 2.5684210526315794
-    D: 3.030952380952381
+    D: 2.8166666666666664
     A: 1.625
-    C: 2.5444444444444447
-    T: 3.164285714285714
+    C: 2.485185185185185
+    T: 2.9499999999999997
     P: 3.0545454545454547
     F: 2.9722222222222223
   conf:
@@ -21024,6 +22378,15 @@ cars:
   - 悬架形式未公布（A00惯例）△
   ann: null
   trim_note: 主驾电动6向+3档加热（高配）
+  disclosure:
+    label: 未披露
+    silent:
+    - C3
+    - C6
+    - T1
+    - D3
+    disclosed: 4
+    total: 8
   rank: null
 - name: 缤果Pro 330 尊享
   p0: 5.68
@@ -21042,7 +22405,7 @@ cars:
     S3: 3.4
     D1: 3.0
     D2: 2.8
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.0
     D6: 3.0
@@ -21051,9 +22414,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 2.2
@@ -21103,10 +22466,10 @@ cars:
   note: 床车口径｜悬架形式未细列△、气囊数未查得△、旗舰款可选2000元升级包（AEB+泊车）*、气囊数未披露△
   dims_rule:
     S: 2.4526315789473685
-    D: 3.030952380952381
+    D: 2.8166666666666664
     A: 1.625
-    C: 2.5296296296296297
-    T: 3.0500000000000003
+    C: 2.4703703703703703
+    T: 2.835714285714286
     P: 2.7636363636363637
     F: 2.4722222222222223
   conf:
@@ -21115,6 +22478,16 @@ cars:
   - 旗舰款可选2000元升级包（AEB+泊车）*
   ann: null
   trim_note: ''
+  disclosure:
+    label: 未披露
+    silent:
+    - C1
+    - C3
+    - C6
+    - T1
+    - D3
+    disclosed: 3
+    total: 8
   rank: null
 - name: 缤果Pro 403 旗舰
   p0: 7.08
@@ -21133,7 +22506,7 @@ cars:
     S3: 3.4
     D1: 3.0
     D2: 2.8
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.0
     D6: 3.0
@@ -21142,9 +22515,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 2.2
@@ -21193,10 +22566,10 @@ cars:
   note: 床车口径｜悬架形式未细列△、气囊数未查得△、旗舰款可选2000元升级包（AEB+泊车）*、气囊数未披露△
   dims_rule:
     S: 2.4526315789473685
-    D: 3.030952380952381
+    D: 2.8166666666666664
     A: 1.625
-    C: 2.5296296296296297
-    T: 3.0500000000000003
+    C: 2.4703703703703703
+    T: 2.835714285714286
     P: 2.7636363636363637
     F: 2.4722222222222223
   conf:
@@ -21205,6 +22578,16 @@ cars:
   - 旗舰款可选2000元升级包（AEB+泊车）*
   ann: null
   trim_note: 2026-11-24增推宁德时代电芯版
+  disclosure:
+    label: 未披露
+    silent:
+    - C1
+    - C3
+    - C6
+    - T1
+    - D3
+    disclosed: 3
+    total: 8
   rank: null
 - name: 零跑T03 200 轻享
   p0: 4.99
@@ -21223,7 +22606,7 @@ cars:
     S3: 3.6
     D1: 3.0
     D2: 2.8
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.0
     D6: 3.0
@@ -21232,9 +22615,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 1.8
-    C6: 3.0
+    C6: 2.6
     C7: 3.8
-    T1: 2.8
+    T1: 2.2
     T2: 3.2
     T3: 3.5
     P1: 3.0
@@ -21284,10 +22667,10 @@ cars:
   note: 床车口径｜悬架形式未细列△、并线辅助未标注△、气囊数未查得△、冬季403版实测180–200km△
   dims_rule:
     S: 2.494736842105263
-    D: 3.030952380952381
+    D: 2.8166666666666664
     A: 1.625
-    C: 2.559259259259259
-    T: 3.164285714285714
+    C: 2.5
+    T: 2.9499999999999997
     P: 2.9818181818181815
     F: 2.4722222222222223
   conf:
@@ -21297,6 +22680,15 @@ cars:
   - 冬季403版实测180–200km△
   ann: null
   trim_note: 无快充
+  disclosure:
+    label: 未披露
+    silent:
+    - C3
+    - C6
+    - T1
+    - D3
+    disclosed: 4
+    total: 8
   rank: null
 - name: 零跑T03 2026款 403 智驾版
   p0: 7.99
@@ -21315,7 +22707,7 @@ cars:
     S3: 3.6
     D1: 3.0
     D2: 2.8
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.0
     D6: 3.0
@@ -21324,9 +22716,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 1.8
-    C6: 3.0
+    C6: 2.6
     C7: 3.8
-    T1: 2.8
+    T1: 2.2
     T2: 3.2
     T3: 3.5
     P1: 3.0
@@ -21375,10 +22767,10 @@ cars:
   note: 床车口径｜悬架形式未细列△、并线辅助未标注△、气囊数未查得△、冬季403版实测180–200km△
   dims_rule:
     S: 3.378947368421053
-    D: 3.030952380952381
+    D: 2.8166666666666664
     A: 2.9916666666666667
-    C: 2.559259259259259
-    T: 3.164285714285714
+    C: 2.5
+    T: 2.9499999999999997
     P: 2.9818181818181815
     F: 2.4722222222222223
   conf:
@@ -21388,6 +22780,15 @@ cars:
   - 冬季403版实测180–200km△
   ann: null
   trim_note: 全系L2（5万级独一份）：ACC+车道保持+自动跟车；310版31.9kWh
+  disclosure:
+    label: 未披露
+    silent:
+    - C3
+    - C6
+    - T1
+    - D3
+    disclosed: 4
+    total: 8
   rank: null
 - name: AION Y Plus 2026款 510 智享版
   p0: 13.68
@@ -21399,14 +22800,14 @@ cars:
   band: 10-15万
   items:
     A1: 2.5
-    A2: 3.0
+    A2: 1.8
     A3: 3.0
     S1: 3.0
     S2: 2.8
     S3: 3.4
     D1: 3.0
     D2: 2.8
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.0
     D6: 3.0
@@ -21415,9 +22816,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.0
     T3: 3.5
     P1: 3.7
@@ -21468,16 +22869,28 @@ cars:
   note: 床车口径｜年款官降4.6万；智驾基础与配置梯度官网物料未逐项标注△——依赖官网配置器补齐（二轮待办）、气囊数未披露△、整备未披露△、电耗未披露△
   dims_rule:
     S: 3.0
-    D: 3.030952380952381
-    A: 2.7083333333333335
-    C: 2.8185185185185184
-    T: 3.392857142857143
+    D: 2.8166666666666664
+    A: 2.408333333333333
+    C: 2.759259259259259
+    T: 3.1785714285714284
     P: 3.1727272727272724
     F: 2.8722222222222222
   conf:
   - 年款官降4.6万；智驾基础与配置梯度官网物料未逐项标注△——依赖官网配置器补齐（二轮待办）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 未披露
+    silent:
+    - S2
+    - C1
+    - C3
+    - C6
+    - T1
+    - D3
+    - A2
+    disclosed: 1
+    total: 8
   rank: null
 - name: AION UT Super UT Super 2026款 标准版 420
   p0: 8.99
@@ -21496,7 +22909,7 @@ cars:
     S3: 3.4
     D1: 3.0
     D2: 2.8
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.0
     D6: 3.0
@@ -21505,9 +22918,9 @@ cars:
     C3: 3.8
     C4: 3.1
     C5: 2.5
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.0
     T3: 3.5
     P1: 3.7
@@ -21560,10 +22973,10 @@ cars:
   note: 按锚点中性档落分｜V2L标配/选装两说△、悬架形式未公布△、气囊数未查得△、气囊数未披露△
   dims_rule:
     S: 3.3368421052631576
-    D: 3.030952380952381
+    D: 2.8166666666666664
     A: 2.9916666666666667
-    C: 2.696296296296296
-    T: 3.392857142857143
+    C: 2.6370370370370373
+    T: 3.1785714285714284
     P: 3.463636363636364
     F: 2.4722222222222223
   conf:
@@ -21572,6 +22985,15 @@ cars:
   - 气囊数未查得△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 未披露
+    silent:
+    - C1
+    - C6
+    - T1
+    - D3
+    disclosed: 4
+    total: 8
   rank: null
 - name: AION UT Super UT Super 2026款 sport版 420
   p0: 9.38
@@ -21590,7 +23012,7 @@ cars:
     S3: 3.4
     D1: 3.0
     D2: 2.8
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.0
     D6: 3.0
@@ -21599,9 +23021,9 @@ cars:
     C3: 3.8
     C4: 3.1
     C5: 2.5
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.0
     T3: 3.5
     P1: 3.7
@@ -21650,10 +23072,10 @@ cars:
   note: 按锚点中性档落分｜V2L标配/选装两说△、悬架形式未公布△、气囊数未查得△、气囊数未披露△
   dims_rule:
     S: 3.3368421052631576
-    D: 3.030952380952381
+    D: 2.8166666666666664
     A: 2.9916666666666667
-    C: 2.696296296296296
-    T: 3.392857142857143
+    C: 2.6370370370370373
+    T: 3.1785714285714284
     P: 3.463636363636364
     F: 2.4722222222222223
   conf:
@@ -21662,6 +23084,15 @@ cars:
   - 气囊数未查得△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 未披露
+    silent:
+    - C1
+    - C6
+    - T1
+    - D3
+    disclosed: 4
+    total: 8
   rank: null
 - name: AION RT 2026款焕新 550 智享
   p0: 9.98
@@ -21680,7 +23111,7 @@ cars:
     S3: 3.6
     D1: 3.0
     D2: 2.8
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.0
     D6: 3.0
@@ -21691,7 +23122,7 @@ cars:
     C5: 2.5
     C6: 4.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.0
     T3: 3.5
     P1: 3.7
@@ -21744,10 +23175,10 @@ cars:
   note: 床车口径｜悬架形式官网未列（媒体称后扭力梁△未证实）、电耗9.9–11.7区间（吉尼斯口径8.571另说）△、整备未披露△
   dims_rule:
     S: 3.7473684210526317
-    D: 3.030952380952381
+    D: 2.8166666666666664
     A: 2.9916666666666667
     C: 3.4592592592592593
-    T: 3.392857142857143
+    T: 3.1785714285714284
     P: 3.1727272727272724
     F: 3.272222222222222
   conf:
@@ -21755,6 +23186,13 @@ cars:
   - 电耗9.9–11.7区间（吉尼斯口径8.571另说）△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - T1
+    - D3
+    disclosed: 6
+    total: 8
   rank: null
 - name: AION RT 2026款焕新 710 智尊（激光雷达）
   p0: 12.38
@@ -21773,7 +23211,7 @@ cars:
     S3: 3.6
     D1: 3.0
     D2: 2.8
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.0
     D6: 3.0
@@ -21784,7 +23222,7 @@ cars:
     C5: 2.5
     C6: 4.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.0
     T3: 3.5
     P1: 3.7
@@ -21833,10 +23271,10 @@ cars:
   note: 城区+高速领航+激光雷达、床车口径｜悬架形式官网未列（媒体称后扭力梁△未证实）、电耗9.9–11.7区间（吉尼斯口径8.571另说）△、整备未披露△
   dims_rule:
     S: 3.7473684210526317
-    D: 3.030952380952381
+    D: 2.8166666666666664
     A: 4.383333333333334
     C: 3.5925925925925926
-    T: 3.392857142857143
+    T: 3.1785714285714284
     P: 3.1727272727272724
     F: 3.272222222222222
   conf:
@@ -21844,6 +23282,13 @@ cars:
   - 电耗9.9–11.7区间（吉尼斯口径8.571另说）△
   ann: null
   trim_note: 城区/高速领航+记忆泊车；605智豪10.98/605智享10.18同链条
+  disclosure:
+    label: 部分披露
+    silent:
+    - T1
+    - D3
+    disclosed: 6
+    total: 8
   rank: null
 - name: 启源Q05 2027款 506 入门
   p0: 8.99
@@ -21862,7 +23307,7 @@ cars:
     S3: 3.6
     D1: 3.0
     D2: 2.8
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.0
     D6: 3.0
@@ -21871,9 +23316,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 3.0
@@ -21924,10 +23369,10 @@ cars:
   note: 床车口径｜2027款官网参数页复核待做（电控档位/气囊数）△、逐款价格按区间端点落分△、气囊数未披露△、整备未披露△
   dims_rule:
     S: 3.378947368421053
-    D: 3.030952380952381
+    D: 2.8166666666666664
     A: 2.9916666666666667
-    C: 2.951851851851852
-    T: 3.0500000000000003
+    C: 2.8925925925925924
+    T: 2.835714285714286
     P: 2.9818181818181815
     F: 2.8722222222222222
   conf:
@@ -21935,6 +23380,15 @@ cars:
   - 逐款价格按区间端点落分△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 未披露
+    silent:
+    - C3
+    - C6
+    - T1
+    - D3
+    disclosed: 4
+    total: 8
   rank: null
 - name: 启源Q05 2027款 506 顶配
   p0: 10.19
@@ -21953,7 +23407,7 @@ cars:
     S3: 3.6
     D1: 3.0
     D2: 2.8
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.0
     D6: 3.0
@@ -21962,9 +23416,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 3.0
@@ -22013,10 +23467,10 @@ cars:
   note: 床车口径｜2027款官网参数页复核待做（电控档位/气囊数）△、逐款价格按区间端点落分△、气囊数未披露△、整备未披露△
   dims_rule:
     S: 3.378947368421053
-    D: 3.030952380952381
+    D: 2.8166666666666664
     A: 2.9916666666666667
-    C: 2.951851851851852
-    T: 3.0500000000000003
+    C: 2.8925925925925924
+    T: 2.835714285714286
     P: 2.9818181818181815
     F: 2.8722222222222222
   conf:
@@ -22024,6 +23478,15 @@ cars:
   - 逐款价格按区间端点落分△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 未披露
+    silent:
+    - C3
+    - C6
+    - T1
+    - D3
+    disclosed: 4
+    total: 8
   rank: null
 - name: 五菱星光730 EV EV 2026款 500km 尊享型
   p0: 11.78
@@ -22051,9 +23514,9 @@ cars:
     C3: 2.8
     C4: 3.6
     C5: 2.8
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 4.6
@@ -22108,8 +23571,8 @@ cars:
     S: 3.3368421052631576
     D: 3.011904761904762
     A: 2.9916666666666667
-    C: 2.9
-    T: 3.0500000000000003
+    C: 2.840740740740741
+    T: 2.835714285714286
     P: 3.745454545454545
     F: 2.8722222222222222
   conf:
@@ -22117,6 +23580,15 @@ cars:
   - 气囊数未查得△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 未披露
+    silent:
+    - C1
+    - C3
+    - C6
+    - T1
+    disclosed: 4
+    total: 8
   rank: null
 - name: 五菱星光730 EV EV 2026款 500km 豪华型（2025款）
   p0: 10.98
@@ -22144,9 +23616,9 @@ cars:
     C3: 2.8
     C4: 3.6
     C5: 2.8
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 4.6
@@ -22197,8 +23669,8 @@ cars:
     S: 3.3368421052631576
     D: 3.011904761904762
     A: 2.9916666666666667
-    C: 2.9
-    T: 3.0500000000000003
+    C: 2.840740740740741
+    T: 2.835714285714286
     P: 3.745454545454545
     F: 2.8722222222222222
   conf:
@@ -22206,6 +23678,15 @@ cars:
   - 气囊数未查得△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 未披露
+    silent:
+    - C1
+    - C3
+    - C6
+    - T1
+    disclosed: 4
+    total: 8
   rank: null
 - name: 极狐阿尔法T7 650 PLUS
   p0: 13.68
@@ -22233,9 +23714,9 @@ cars:
     C3: 2.8
     C4: 3.6
     C5: 3.4
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.4
     T3: 3.5
     P1: 5.0
@@ -22290,8 +23771,8 @@ cars:
     S: 2.494736842105263
     D: 3.1023809523809525
     A: 1.625
-    C: 3.511111111111111
-    T: 3.507142857142857
+    C: 3.451851851851852
+    T: 3.292857142857143
     P: 4.181818181818182
     F: 3.0944444444444446
   conf:
@@ -22301,6 +23782,14 @@ cars:
   - MAX/ULTRA非乾崑版=北汽元境+1激光（非ADS）△
   ann: null
   trim_note: ⚠️ 官网标注无智能辅助驾驶系统（入门）
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    - C6
+    - T1
+    disclosed: 5
+    total: 8
   rank: null
 - name: 极狐阿尔法T7 715 MAX
   p0: 14.98
@@ -22328,7 +23817,7 @@ cars:
     C3: 2.8
     C4: 3.6
     C5: 3.4
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.8
     T2: 4.4
@@ -22381,7 +23870,7 @@ cars:
     S: 3.378947368421053
     D: 3.435714285714286
     A: 4.433333333333334
-    C: 3.5777777777777775
+    C: 3.5185185185185186
     T: 3.507142857142857
     P: 4.181818181818182
     F: 3.4944444444444445
@@ -22392,6 +23881,13 @@ cars:
   - MAX/ULTRA非乾崑版=北汽元境+1激光（非ADS）△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    - C6
+    disclosed: 6
+    total: 8
   rank: null
 - name: 极狐阿尔法T7 715 ULTRA 乾崑版
   p0: 17.28
@@ -22419,7 +23915,7 @@ cars:
     C3: 2.8
     C4: 3.6
     C5: 3.4
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.8
     T2: 4.4
@@ -22472,7 +23968,7 @@ cars:
     S: 3.378947368421053
     D: 3.435714285714286
     A: 4.783333333333333
-    C: 3.5777777777777775
+    C: 3.5185185185185186
     T: 3.507142857142857
     P: 4.181818181818182
     F: 3.4944444444444445
@@ -22483,6 +23979,13 @@ cars:
   - MAX/ULTRA非乾崑版=北汽元境+1激光（非ADS）△
   ann: null
   trim_note: ADS 5 Pro；8.2L冷暖箱+零重力座椅（高配）
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    - C6
+    disclosed: 6
+    total: 8
   rank: null
 - name: 极狐贝塔S3 αS3 535 ULTRA 激光换电版
   p0: 12.53
@@ -22576,6 +24079,12 @@ cars:
   - 充电版最高660km对应电池容量未细列△
   ann: null
   trim_note: 2026-11-13增推；99秒换电（实测94s）；月租399/599元
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 极狐贝塔S3 αS3 560 MAX 充电版
   p0: 9.28
@@ -22665,6 +24174,12 @@ cars:
   - 充电版最高660km对应电池容量未细列△
   ann: null
   trim_note: 450km版仅L2+循迹倒车
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 东风纳米01 2026款 330 智趣版
   p0: 5.98
@@ -22683,7 +24198,7 @@ cars:
     S3: 3.4
     D1: 3.0
     D2: 2.8
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.0
     D6: 3.0
@@ -22746,7 +24261,7 @@ cars:
   note: 床车口径｜悬架形式未公布△、气囊数未查得△、初心款无高级辅助（仅倒车影像+胎压）、气囊数未披露△
   dims_rule:
     S: 2.4526315789473685
-    D: 3.030952380952381
+    D: 2.8166666666666664
     A: 1.625
     C: 2.462962962962963
     T: 3.5214285714285714
@@ -22758,6 +24273,13 @@ cars:
   - 初心款无高级辅助（仅倒车影像+胎压）
   ann: null
   trim_note: 8155下放+540°影像；无ACC
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - D3
+    disclosed: 6
+    total: 8
   rank: null
 - name: 东风纳米01 2026款 430 Ultra
   p0: 8.88
@@ -22776,7 +24298,7 @@ cars:
     S3: 3.4
     D1: 3.0
     D2: 2.8
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.0
     D6: 3.0
@@ -22836,7 +24358,7 @@ cars:
   note: 床车口径｜悬架形式未公布△、气囊数未查得△、初心款无高级辅助（仅倒车影像+胎压）、气囊数未披露△
   dims_rule:
     S: 3.3368421052631576
-    D: 3.030952380952381
+    D: 2.8166666666666664
     A: 2.9916666666666667
     C: 2.574074074074074
     T: 3.5214285714285714
@@ -22848,6 +24370,13 @@ cars:
   - 初心款无高级辅助（仅倒车影像+胎压）
   ann: null
   trim_note: 自动泊车+遥控泊车+全景影像；挚爱款高配50W无线充
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - D3
+    disclosed: 6
+    total: 8
   rank: null
 - name: 大众ID.ERA 5X Pro 415
   p0: 11.99
@@ -22941,6 +24470,12 @@ cars:
   - 逐款价格按区间端点落分△（建议零售11.99–15.99，权益至2026-12-31）
   ann: null
   trim_note: APA/540°影像/哨兵；Max可9000元选装高阶包
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 大众ID.ERA 5X Ultra 520 行云智驾
   p0: 15.99
@@ -23030,6 +24565,12 @@ cars:
   - 逐款价格按区间端点落分△（建议零售11.99–15.99，权益至2026-12-31）
   ann: null
   trim_note: 城区NOA/车位到车位/SVP记忆泊车；25.8英寸W-HUD+Face ID+DMS/OMS
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 大众ID.4 CROZZ 2026款 纯享版 448
   p0: 14.99
@@ -23057,9 +24598,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 2.2
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 3.2
     T3: 3.5
     P1: 3.7
@@ -23113,8 +24654,8 @@ cars:
     S: 3.3368421052631576
     D: 3.173809523809524
     A: 2.9916666666666667
-    C: 2.522222222222222
-    T: 3.164285714285714
+    C: 2.462962962962963
+    T: 2.9499999999999997
     P: 3.463636363636364
     F: 3.0944444444444446
   conf:
@@ -23122,6 +24663,15 @@ cars:
   - 高配悬架软硬调节（DCC）档位待核△
   ann: null
   trim_note: IQ.Drive L2（ACC/车道保持/TSR）
+  disclosure:
+    label: 未披露
+    silent:
+    - C1
+    - C3
+    - C6
+    - T1
+    disclosed: 4
+    total: 8
   rank: null
 - name: 大众ID.4 CROZZ 2026款 暗黑骑士PRO 601
   p0: 20.76
@@ -23149,9 +24699,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 2.2
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 3.2
     T3: 3.5
     P1: 3.7
@@ -23202,8 +24752,8 @@ cars:
     S: 3.3368421052631576
     D: 3.173809523809524
     A: 2.9916666666666667
-    C: 2.7666666666666666
-    T: 3.164285714285714
+    C: 2.7074074074074073
+    T: 2.9499999999999997
     P: 3.463636363636364
     F: 3.494444444444445
   conf:
@@ -23211,6 +24761,15 @@ cars:
   - 高配悬架软硬调节（DCC）档位待核△
   ann: null
   trim_note: Travel Assist 3.0+交互式变道+RPA/TPA；20英寸轮圈+12向座椅
+  disclosure:
+    label: 未披露
+    silent:
+    - C1
+    - C3
+    - C6
+    - T1
+    disclosed: 4
+    total: 8
   rank: null
 - name: iCAR超级V23 超级V23 2027款 401 两驱进阶
   p0: 10.98
@@ -23305,6 +24864,13 @@ cars:
   - 401版快充0.5h / 550/501版0.33h（提速）分档△
   ann: null
   trim_note: 基础智驾
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C3
+    disclosed: 6
+    total: 8
   rank: null
 - name: iCAR超级V23 超级V23 2027款 550 两驱超级运动
   p0: 13.88
@@ -23395,6 +24961,13 @@ cars:
   - 401版快充0.5h / 550/501版0.33h（提速）分档△
   ann: null
   trim_note: 猎鹰500标配：高速NOA+自动泊车
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C3
+    disclosed: 6
+    total: 8
   rank: null
 - name: iCAR超级V23 超级V23 2027款 501 四驱巅峰
   p0: 15.48
@@ -23485,6 +25058,13 @@ cars:
   - 401版快充0.5h / 550/501版0.33h（提速）分档△
   ann: null
   trim_note: 335kW四驱4.5s
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C3
+    disclosed: 6
+    total: 8
   rank: null
 - name: 领克10 701 Max
   p0: 18.39
@@ -23512,7 +25092,7 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.3
@@ -23567,7 +25147,7 @@ cars:
     S: 3.3368421052631576
     D: 4.059523809523809
     A: 4.783333333333333
-    C: 3.6148148148148147
+    C: 3.5555555555555554
     T: 4.014285714285714
     P: 3.727272727272727
     F: 4.094444444444445
@@ -23577,6 +25157,14 @@ cars:
   - 电耗/V2L未披露△
   ann: null
   trim_note: 77kWh版10-80%至快10.5min
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C3
+    - C6
+    disclosed: 5
+    total: 8
   rank: null
 - name: 领克10 816 Ultra
   p0: 20.59
@@ -23604,7 +25192,7 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 5.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.3
@@ -23657,7 +25245,7 @@ cars:
     S: 3.3368421052631576
     D: 4.088095238095238
     A: 4.783333333333333
-    C: 3.67037037037037
+    C: 3.611111111111111
     T: 4.014285714285714
     P: 3.727272727272727
     F: 4.094444444444445
@@ -23667,6 +25255,14 @@ cars:
   - 电耗/V2L未披露△
   ann: null
   trim_note: 95kWh 10-80% 5.5min（V4桩1.32MW）
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C3
+    - C6
+    disclosed: 5
+    total: 8
   rank: null
 - name: 领克10+ 10+ 四驱运动版
   p0: 23.39
@@ -23694,7 +25290,7 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.2
@@ -23749,7 +25345,7 @@ cars:
     S: 3.3368421052631576
     D: 4.145238095238095
     A: 4.783333333333333
-    C: 3.196296296296296
+    C: 3.1370370370370373
     T: 3.9857142857142853
     P: 3.727272727272727
     F: 4.094444444444445
@@ -23757,6 +25353,14 @@ cars:
   - 电耗/气囊/储物未披露△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C3
+    - C6
+    disclosed: 5
+    total: 8
   rank: null
 - name: 领克10+ 10+ 竞速版
   p0: 24.99
@@ -23784,7 +25388,7 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.2
@@ -23837,7 +25441,7 @@ cars:
     S: 3.3368421052631576
     D: 4.145238095238095
     A: 4.783333333333333
-    C: 3.196296296296296
+    C: 3.1370370370370373
     T: 3.9857142857142853
     P: 3.727272727272727
     F: 4.094444444444445
@@ -23845,6 +25449,14 @@ cars:
   - 电耗/气囊/储物未披露△
   ann: null
   trim_note: 两段可调碳纤维尾翼（109.1kg下压力）+赛道桶椅；100-0刹停33.31m
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C3
+    - C6
+    disclosed: 5
+    total: 8
   rank: null
 - name: 问界新M8纯电 新M8纯电 Max+ 五座（100kWh）
   p0: 39.98
@@ -23872,9 +25484,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.4
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 3.2
     T3: 3.5
     P1: 5.0
@@ -23928,8 +25540,8 @@ cars:
     S: 3.378947368421053
     D: 3.8095238095238093
     A: 4.783333333333333
-    C: 3.4666666666666663
-    T: 3.164285714285714
+    C: 3.4074074074074074
+    T: 2.9499999999999997
     P: 3.8909090909090907
     F: 4.394444444444444
   conf:
@@ -23938,6 +25550,14 @@ cars:
   - 座舱芯片未披露△
   ann: null
   trim_note: 后驱227kW；±8°后轮转向Max+选装
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    - C6
+    - T1
+    disclosed: 5
+    total: 8
   rank: null
 - name: 问界新M8纯电 新M8纯电 Ultra 六座（120kWh）
   p0: 46.98
@@ -23965,9 +25585,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.4
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 3.2
     T3: 3.5
     P1: 5.0
@@ -24018,8 +25638,8 @@ cars:
     S: 3.378947368421053
     D: 3.6666666666666665
     A: 4.783333333333333
-    C: 3.511111111111111
-    T: 3.164285714285714
+    C: 3.451851851851852
+    T: 2.9499999999999997
     P: 3.9272727272727277
     F: 4.394444444444444
   conf:
@@ -24028,6 +25648,14 @@ cars:
   - 座舱芯片未披露△
   ann: null
   trim_note: 四驱387kW；±8°后轮转向Ultra标配（转弯半径4.98m）
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    - C6
+    - T1
+    disclosed: 5
+    total: 8
   rank: null
 - name: 宝马新世代iX3 新世代 30L
   p0: 26.99
@@ -24046,7 +25674,7 @@ cars:
     S3: 3.6
     D1: 3.0
     D2: 3.3
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.7
     D6: 3.0
@@ -24055,9 +25683,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 2.5
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 3.3
     T3: 3.5
     P1: 5.0
@@ -24109,10 +25737,10 @@ cars:
   note: 800V高压+快充22min、高速领航｜空悬配置缺△、V2L/电耗/冬测缺△、气囊为豪华车常规配置推定（最多11口径缺）△、整备未披露△
   dims_rule:
     S: 3.8210526315789477
-    D: 3.2023809523809526
+    D: 2.988095238095238
     A: 4.333333333333333
-    C: 3.244444444444444
-    T: 3.192857142857143
+    C: 3.185185185185185
+    T: 2.9785714285714286
     P: 3.909090909090909
     F: 3.361111111111111
   conf:
@@ -24121,6 +25749,15 @@ cars:
   - 气囊为豪华车常规配置推定（最多11口径缺）△
   ann: null
   trim_note: 后驱195kW励磁同步；3D HUD选装
+  disclosure:
+    label: 未披露
+    silent:
+    - C3
+    - C6
+    - T1
+    - D3
+    disclosed: 4
+    total: 8
   rank: null
 - name: 宝马新世代iX3 新世代 50L xDrive
   p0: 33.99
@@ -24139,7 +25776,7 @@ cars:
     S3: 3.6
     D1: 3.0
     D2: 3.3
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 4.4
     D6: 3.0
@@ -24148,9 +25785,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 2.5
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 3.3
     T3: 3.5
     P1: 5.0
@@ -24199,10 +25836,10 @@ cars:
   note: 800V高压+快充22min、高速领航｜空悬配置缺△、V2L/电耗/冬测缺△、气囊为豪华车常规配置推定（最多11口径缺）△、整备未披露△
   dims_rule:
     S: 3.8210526315789477
-    D: 3.302380952380952
+    D: 3.088095238095238
     A: 4.333333333333333
-    C: 3.355555555555555
-    T: 3.192857142857143
+    C: 3.2962962962962963
+    T: 2.9785714285714286
     P: 3.909090909090909
     F: 3.361111111111111
   conf:
@@ -24211,6 +25848,15 @@ cars:
   - 气囊为豪华车常规配置推定（最多11口径缺）△
   ann: null
   trim_note: 345kW四驱；3D HUD标配；10-80%约21-22min
+  disclosure:
+    label: 未披露
+    silent:
+    - C3
+    - C6
+    - T1
+    - D3
+    disclosed: 4
+    total: 8
   rank: null
 - name: 小鹏P7 2026款 702 Max
   p0: 20.38
@@ -24238,7 +25884,7 @@ cars:
     C3: 3.8
     C4: 3.1
     C5: 4.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.3
@@ -24293,7 +25939,7 @@ cars:
     S: 3.3368421052631576
     D: 4.1
     A: 4.783333333333333
-    C: 3.596296296296296
+    C: 3.537037037037037
     T: 4.014285714285714
     P: 3.9818181818181815
     F: 4.094444444444445
@@ -24302,6 +25948,13 @@ cars:
   - 820版三元/铁锂分档按官网口径（702/820铁锂、750三元）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C6
+    disclosed: 6
+    total: 8
   rank: null
 - name: 小鹏P7 2026款 750 四驱鹏翼 Ultra
   p0: 30.18
@@ -24329,7 +25982,7 @@ cars:
     C3: 3.8
     C4: 3.1
     C5: 4.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.3
@@ -24382,7 +26035,7 @@ cars:
     S: 3.3368421052631576
     D: 4.014285714285714
     A: 4.783333333333333
-    C: 3.596296296296296
+    C: 3.537037037037037
     T: 4.014285714285714
     P: 3.9818181818181815
     F: 4.094444444444445
@@ -24391,6 +26044,13 @@ cars:
   - 820版三元/铁锂分档按官网口径（702/820铁锂、750三元）
   ann: null
   trim_note: 437kW/695N·m四驱3.7s；鹏翼门；图灵NGP+第二代VLA满血
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C6
+    disclosed: 6
+    total: 8
   rank: null
 - name: 小鹏G7 2026款 纯电 602 Max
   p0: 19.58
@@ -24409,7 +26069,7 @@ cars:
     S3: 3.4
     D1: 3.0
     D2: 2.8
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.9
     D6: 3.0
@@ -24418,9 +26078,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 4.6
@@ -24472,16 +26132,26 @@ cars:
   note: 800V高压、城区+高速领航、床车口径｜参数密度低：电池供应商/悬架/气囊/储物/扬声器等【缺】——官网补采待办（二轮）、气囊数未披露△、整备未披露△、电耗未披露△
   dims_rule:
     S: 3.3368421052631576
-    D: 3.1595238095238094
+    D: 2.945238095238095
     A: 4.783333333333333
-    C: 3.185185185185185
-    T: 3.0500000000000003
+    C: 3.125925925925926
+    T: 2.835714285714286
     P: 3.4181818181818184
     F: 3.4722222222222223
   conf:
   - 参数密度低：电池供应商/悬架/气囊/储物/扬声器等【缺】——官网补采待办（二轮）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 未披露
+    silent:
+    - C1
+    - C3
+    - C6
+    - T1
+    - D3
+    disclosed: 3
+    total: 8
   rank: null
 - name: 小鹏G7 2026款 纯电 702 Max
   p0: 20.58
@@ -24500,7 +26170,7 @@ cars:
     S3: 3.4
     D1: 3.0
     D2: 2.8
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 3.9
     D6: 3.0
@@ -24509,9 +26179,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 4.6
@@ -24560,16 +26230,26 @@ cars:
   note: 800V高压、城区+高速领航、床车口径｜参数密度低：电池供应商/悬架/气囊/储物/扬声器等【缺】——官网补采待办（二轮）、气囊数未披露△、整备未披露△、电耗未披露△
   dims_rule:
     S: 3.3368421052631576
-    D: 3.1595238095238094
+    D: 2.945238095238095
     A: 4.783333333333333
-    C: 3.2518518518518515
-    T: 3.0500000000000003
+    C: 3.1925925925925926
+    T: 2.835714285714286
     P: 3.4181818181818184
     F: 3.4722222222222223
   conf:
   - 参数密度低：电池供应商/悬架/气囊/储物/扬声器等【缺】——官网补采待办（二轮）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 未披露
+    silent:
+    - C1
+    - C3
+    - C6
+    - T1
+    - D3
+    disclosed: 3
+    total: 8
   rank: null
 - name: 极氪001 焕新版 后驱 710（95kWh金砖）
   p0: 26.98
@@ -24663,6 +26343,13 @@ cars:
   - 官方确认2026无换代、2027 Q1推2027款
   ann: null
   trim_note: 12C 10-80%最快7min（V4桩1.32MW）
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C3
+    disclosed: 6
+    total: 8
   rank: null
 - name: 极氪001 焕新版 四驱 810（103kWh麒麟）
   p0: 32.98
@@ -24753,6 +26440,12 @@ cars:
   - 官方确认2026无换代、2027 Q1推2027款
   ann: null
   trim_note: 680kW/925Ps 2.83s极速280；Brembo六活塞（纪念版）
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    disclosed: 7
+    total: 8
   rank: null
 - name: 极氪7X 2027款 后驱 Max（85kWh）
   p0: 22.98
@@ -24780,9 +26473,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 4.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 3.0
@@ -24835,14 +26528,23 @@ cars:
     S: 3.3368421052631576
     D: 3.6500000000000004
     A: 4.783333333333333
-    C: 3.411111111111111
-    T: 3.0500000000000003
+    C: 3.3518518518518516
+    T: 2.835714285714286
     P: 2.9818181818181815
     F: 3.7722222222222226
   conf:
   - 参数密度低：扬声器/气囊数/储物/轮毂/续航全版本【缺】——官网补采待办
   ann: null
   trim_note: 新增85kWh神盾金砖5.5C（10-80%最快10.5min）
+  disclosure:
+    label: 未披露
+    silent:
+    - C1
+    - C3
+    - C6
+    - T1
+    disclosed: 4
+    total: 8
   rank: null
 - name: 极氪7X 2027款 四驱 Ultra（103kWh麒麟）
   p0: 26.98
@@ -24870,9 +26572,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 4.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 3.0
@@ -24923,14 +26625,23 @@ cars:
     S: 3.378947368421053
     D: 3.7357142857142858
     A: 4.783333333333333
-    C: 3.3666666666666667
-    T: 3.0500000000000003
+    C: 3.3074074074074074
+    T: 2.835714285714286
     P: 2.9818181818181815
     F: 3.7722222222222226
   conf:
   - 参数密度低：扬声器/气囊数/储物/轮毂/续航全版本【缺】——官网补采待办
   ann: null
   trim_note: 585kW 2.98s；离地最高230mm
+  disclosure:
+    label: 未披露
+    silent:
+    - C1
+    - C3
+    - C6
+    - T1
+    disclosed: 4
+    total: 8
   rank: null
 - name: 铂智7 600 Pro
   p0: 16.98
@@ -24960,7 +26671,7 @@ cars:
     C5: 2.5
     C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.3
     T3: 3.5
     P1: 5.0
@@ -25016,7 +26727,7 @@ cars:
     D: 3.2976190476190474
     A: 2.9916666666666667
     C: 2.8629629629629627
-    T: 3.4785714285714286
+    T: 3.2642857142857147
     P: 3.527272727272727
     F: 2.9833333333333334
   conf:
@@ -25025,6 +26736,13 @@ cars:
   - 空悬为Max/Ultra或选装——入门版按无空悬落分
   ann: null
   trim_note: Toyota Pilot L2（非激光版）
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - T1
+    disclosed: 6
+    total: 8
   rank: null
 - name: 铂智7 710 Ultra 激光雷达
   p0: 22.98
@@ -25054,7 +26772,7 @@ cars:
     C5: 2.5
     C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.3
     T3: 3.5
     P1: 5.0
@@ -25106,7 +26824,7 @@ cars:
     D: 3.6904761904761907
     A: 4.783333333333333
     C: 2.9296296296296296
-    T: 3.4785714285714286
+    T: 3.2642857142857147
     P: 3.527272727272727
     F: 4.183333333333334
   conf:
@@ -25115,6 +26833,13 @@ cars:
   - 空悬为Max/Ultra或选装——入门版按无空悬落分
   ann: null
   trim_note: 副驾双电机零重力+雅马哈23扬声器2360W；自燃/智驾泊车/电池衰减三担责
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - T1
+    disclosed: 6
+    total: 8
   rank: null
 - name: 奥迪Q6L e-tron 长续航版（95kWh）
   p0: 27.98
@@ -25142,9 +26867,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 2.8
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 3.3
     T3: 3.5
     P1: 5.0
@@ -25197,8 +26922,8 @@ cars:
     S: 3.378947368421053
     D: 3.5166666666666666
     A: 4.783333333333333
-    C: 3.355555555555555
-    T: 3.192857142857143
+    C: 3.2962962962962963
+    T: 2.9785714285714286
     P: 3.527272727272727
     F: 2.8722222222222222
   conf:
@@ -25206,6 +26931,14 @@ cars:
   - Sportback三档28.98–41.98同链条单列待办
   ann: null
   trim_note: 2026-04-10焕新上市
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    - C6
+    - T1
+    disclosed: 5
+    total: 8
   rank: null
 - name: 奥迪Q6L e-tron quattro 乾崑智驾版（107kWh）
   p0: 39.98
@@ -25233,9 +26966,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 2.8
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 3.3
     T3: 3.5
     P1: 5.0
@@ -25286,8 +27019,8 @@ cars:
     S: 3.378947368421053
     D: 3.3738095238095234
     A: 4.783333333333333
-    C: 3.2888888888888888
-    T: 3.192857142857143
+    C: 3.22962962962963
+    T: 2.9785714285714286
     P: 3.527272727272727
     F: 2.8722222222222222
   conf:
@@ -25295,6 +27028,14 @@ cars:
   - Sportback三档28.98–41.98同链条单列待办
   ann: null
   trim_note: 405kW双电机4.5s；Brembo；超长续航乾崑版33.98（709km）同链条
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    - C6
+    - T1
+    disclosed: 5
+    total: 8
   rank: null
 - name: 奥迪A6L e-tron 长续航版（95kWh）
   p0: 30.98
@@ -25322,9 +27063,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 5.0
@@ -25378,8 +27119,8 @@ cars:
     S: 4.042105263157895
     D: 3.5309523809523813
     A: 4.783333333333333
-    C: 3.385185185185185
-    T: 3.0500000000000003
+    C: 3.325925925925926
+    T: 2.835714285714286
     P: 3.527272727272727
     F: 2.8722222222222222
   conf:
@@ -25387,6 +27128,14 @@ cars:
   - 储物/扬声器数/V2L/冬测缺△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    - C6
+    - T1
+    disclosed: 5
+    total: 8
   rank: null
 - name: 奥迪A6L e-tron quattro 乾崑版（107kWh）
   p0: 43.98
@@ -25414,9 +27163,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 5.0
@@ -25467,8 +27216,8 @@ cars:
     S: 4.042105263157895
     D: 3.3738095238095234
     A: 4.783333333333333
-    C: 3.4296296296296296
-    T: 3.0500000000000003
+    C: 3.3703703703703702
+    T: 2.835714285714286
     P: 3.527272727272727
     F: 2.8722222222222222
   conf:
@@ -25476,6 +27225,14 @@ cars:
   - 储物/扬声器数/V2L/冬测缺△
   ann: null
   trim_note: 首发乾崑36.98/超长续航34.98同链条；宝华韦健（试驾口径）；扭转刚度36500
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    - C6
+    - T1
+    disclosed: 5
+    total: 8
   rank: null
 - name: 腾势Z9S 纯电版 闪充尊荣型
   p0: 25.58
@@ -25503,9 +27260,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.4
     T3: 3.5
     P1: 5.0
@@ -25558,8 +27315,8 @@ cars:
     S: 4.0
     D: 3.185714285714286
     A: 4.783333333333333
-    C: 3.2518518518518515
-    T: 3.507142857142857
+    C: 3.1925925925925926
+    T: 3.292857142857143
     P: 3.8
     F: 4.083333333333333
   conf:
@@ -25568,6 +27325,15 @@ cars:
   - 中控屏17.3 vs 15.6两说△
   ann: null
   trim_note: 1000V闪充：10-70%最快5min；-30℃下20-97%约12min
+  disclosure:
+    label: 未披露
+    silent:
+    - C1
+    - C3
+    - C6
+    - T1
+    disclosed: 4
+    total: 8
   rank: null
 - name: 腾势Z9S 纯电版 易三方性能型
   p0: 32.58
@@ -25595,9 +27361,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.4
     T3: 3.5
     P1: 5.0
@@ -25648,8 +27414,8 @@ cars:
     S: 4.0
     D: 3.4142857142857146
     A: 4.783333333333333
-    C: 3.2962962962962963
-    T: 3.507142857142857
+    C: 3.2370370370370374
+    T: 3.292857142857143
     P: 3.8
     F: 4.083333333333333
   conf:
@@ -25658,6 +27424,15 @@ cars:
   - 中控屏17.3 vs 15.6两说△
   ann: null
   trim_note: 890kW/1210PS 2.68s；双向10°后轮转向（半径4.75m）；1100km全球量产纪录
+  disclosure:
+    label: 未披露
+    silent:
+    - C1
+    - C3
+    - C6
+    - T1
+    disclosed: 4
+    total: 8
   rank: null
 - name: 智己LS8 NEO LS8 NEO 纯电 93kWh 版
   p0: 24.98
@@ -25685,9 +27460,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.2
     T3: 3.5
     P1: 5.0
@@ -25739,14 +27514,22 @@ cars:
     S: 3.378947368421053
     D: 3.030952380952381
     A: 4.783333333333333
-    C: 3.3185185185185184
-    T: 3.4499999999999997
+    C: 3.259259259259259
+    T: 3.2357142857142853
     P: 3.527272727272727
     F: 2.8722222222222222
   conf:
   - 参数密度低：正式价/悬架细节/气囊/V2L【缺】——预售口径落分△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    - C6
+    - T1
+    disclosed: 5
+    total: 8
   rank: null
 - name: 智己LS8 NEO LS8 NEO 纯电 103kWh 版
   p0: 26.98
@@ -25774,9 +27557,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.2
     T3: 3.5
     P1: 5.0
@@ -25827,14 +27610,22 @@ cars:
     S: 3.378947368421053
     D: 3.030952380952381
     A: 4.783333333333333
-    C: 3.385185185185185
-    T: 3.4499999999999997
+    C: 3.325925925925926
+    T: 3.2357142857142853
     P: 3.527272727272727
     F: 2.8722222222222222
   conf:
   - 参数密度低：正式价/悬架细节/气囊/V2L【缺】——预售口径落分△
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    - C6
+    - T1
+    disclosed: 5
+    total: 8
   rank: null
 - name: 日产NX8 纯电 650 Max
   p0: 18.49
@@ -25846,7 +27637,7 @@ cars:
   band: 15-20万
   items:
     A1: 2.5
-    A2: 3.0
+    A2: 1.8
     A3: 3.0
     S1: 3.0
     S2: 2.8
@@ -25862,9 +27653,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 4.6
@@ -25915,15 +27706,26 @@ cars:
   dims_rule:
     S: 3.0
     D: 3.173809523809524
-    A: 2.7083333333333335
-    C: 3.185185185185185
-    T: 3.0500000000000003
+    A: 2.408333333333333
+    C: 3.125925925925926
+    T: 2.835714285714286
     P: 3.4181818181818184
     F: 2.8722222222222222
   conf:
   - 参数密度低：座舱/智驾/气囊/扬声器/动力参数【缺】——官网补采待办
   ann: null
   trim_note: ''
+  disclosure:
+    label: 未披露
+    silent:
+    - S2
+    - C1
+    - C3
+    - C6
+    - T1
+    - A2
+    disclosed: 2
+    total: 8
   rank: null
 - name: 奔驰纯电GLC L 纯电GLC L 300 L 皓雅版
   p0: 26.99
@@ -25951,7 +27753,7 @@ cars:
     C3: 2.8
     C4: 3.1
     C5: 2.5
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 3.2
@@ -26007,7 +27809,7 @@ cars:
     S: 4.0
     D: 3.4214285714285713
     A: 4.333333333333333
-    C: 3.1296296296296298
+    C: 3.0703703703703704
     T: 3.6999999999999997
     P: 4.090909090909091
     F: 3.4722222222222223
@@ -26017,6 +27819,14 @@ cars:
   - 智驾分档：晖银版高速NOA、星铂版城区NOA——入门按高速档落分
   ann: null
   trim_note: 双永磁电机四驱310kW/800N·m
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C3
+    - C6
+    disclosed: 5
+    total: 8
   rank: null
 - name: 奔驰纯电GLC L 纯电GLC L 400 L 星铂版
   p0: 36.22
@@ -26044,7 +27854,7 @@ cars:
     C3: 2.8
     C4: 3.1
     C5: 2.5
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 3.2
@@ -26097,7 +27907,7 @@ cars:
     S: 4.0
     D: 3.4214285714285713
     A: 4.733333333333333
-    C: 3.1296296296296298
+    C: 3.0703703703703704
     T: 3.6999999999999997
     P: 4.090909090909091
     F: 3.4722222222222223
@@ -26107,6 +27917,14 @@ cars:
   - 智驾分档：晖银版高速NOA、星铂版城区NOA——入门按高速档落分
   ann: null
   trim_note: 城区NOA+车位到车位；2+2+2六座独立二排；PDLC电控9分区天幕
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C3
+    - C6
+    disclosed: 5
+    total: 8
   rank: null
 - name: 蔚来ES6 2026款 100kWh 版
   p0: 33.8
@@ -26125,7 +27943,7 @@ cars:
     S3: 3.4
     D1: 3.0
     D2: 2.8
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 4.4
     D6: 3.0
@@ -26134,9 +27952,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 1.8
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 3.0
@@ -26186,10 +28004,10 @@ cars:
   note: 城区+高速领航+激光雷达、床车口径｜悬架/座舱/气囊/智驾硬件细节【缺】——官网/懂车帝车型页补采待办、400V口径为快充0.6h推定△（蔚来换电体系）、气囊数未披露△、整备未披露△
   dims_rule:
     S: 3.3368421052631576
-    D: 3.2309523809523806
+    D: 3.0166666666666666
     A: 4.433333333333334
-    C: 2.785185185185185
-    T: 3.0500000000000003
+    C: 2.725925925925926
+    T: 2.835714285714286
     P: 2.9818181818181815
     F: 2.8722222222222222
   conf:
@@ -26197,6 +28015,16 @@ cars:
   - 400V口径为快充0.6h推定△（蔚来换电体系）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 未披露
+    silent:
+    - C1
+    - C3
+    - C6
+    - T1
+    - D3
+    disclosed: 3
+    total: 8
   rank: null
 - name: 蔚来ES6 2026款 自然奇境版 630
   p0: 35.0
@@ -26215,7 +28043,7 @@ cars:
     S3: 3.4
     D1: 3.0
     D2: 2.8
-    D3: 3.0
+    D3: 1.2
     D4: 3.5
     D5: 4.4
     D6: 3.0
@@ -26224,9 +28052,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 1.8
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 3.0
@@ -26275,10 +28103,10 @@ cars:
   note: 城区+高速领航+激光雷达、床车口径｜悬架/座舱/气囊/智驾硬件细节【缺】——官网/懂车帝车型页补采待办、400V口径为快充0.6h推定△（蔚来换电体系）、气囊数未披露△、整备未披露△
   dims_rule:
     S: 3.3368421052631576
-    D: 3.2309523809523806
+    D: 3.0166666666666666
     A: 4.433333333333334
-    C: 2.785185185185185
-    T: 3.0500000000000003
+    C: 2.725925925925926
+    T: 2.835714285714286
     P: 2.9818181818181815
     F: 2.8722222222222222
   conf:
@@ -26286,6 +28114,16 @@ cars:
   - 400V口径为快充0.6h推定△（蔚来换电体系）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 未披露
+    silent:
+    - C1
+    - C3
+    - C6
+    - T1
+    - D3
+    disclosed: 3
+    total: 8
   rank: null
 - name: 蔚来ES8 第三代2026款 行政豪华 5座
   p0: 38.28
@@ -26313,7 +28151,7 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.8
     T2: 2.8
@@ -26369,7 +28207,7 @@ cars:
     S: 4.0
     D: 3.7952380952380955
     A: 4.433333333333334
-    C: 3.2629629629629626
+    C: 3.2037037037037037
     T: 3.0500000000000003
     P: 4.181818181818182
     F: 4.072222222222222
@@ -26379,6 +28217,14 @@ cars:
   - 换电3min口径；BaaS立减约8万+
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C3
+    - C6
+    disclosed: 5
+    total: 8
   rank: null
 - name: 蔚来ES8 第三代2026款 签名版
   p0: 42.28
@@ -26406,7 +28252,7 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 2.8
     T2: 2.8
@@ -26459,7 +28305,7 @@ cars:
     S: 4.0
     D: 3.7952380952380955
     A: 4.433333333333334
-    C: 3.2629629629629626
+    C: 3.2037037037037037
     T: 3.0500000000000003
     P: 4.218181818181818
     F: 4.072222222222222
@@ -26469,6 +28315,14 @@ cars:
   - 换电3min口径；BaaS立减约8万+
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C1
+    - C3
+    - C6
+    disclosed: 5
+    total: 8
   rank: null
 - name: 乐道L80 Pro
   p0: 24.28
@@ -26496,7 +28350,7 @@ cars:
     C3: 2.8
     C4: 3.1
     C5: 2.5
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.4
@@ -26553,7 +28407,7 @@ cars:
     S: 3.378947368421053
     D: 3.804761904761905
     A: 4.383333333333334
-    C: 3.340740740740741
+    C: 3.281481481481481
     T: 4.042857142857143
     P: 4.181818181818182
     F: 4.294444444444444
@@ -26562,6 +28416,13 @@ cars:
   - 900V平台10-80%约25min
   ann: null
   trim_note: 2026年5月上市；换电约3min（蔚来4200+站，高速1000+）
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    - C6
+    disclosed: 6
+    total: 8
   rank: null
 - name: 乐道L80 Ultra+
   p0: 27.98
@@ -26589,7 +28450,7 @@ cars:
     C3: 2.8
     C4: 3.1
     C5: 2.5
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
     T1: 4.3
     T2: 4.4
@@ -26642,7 +28503,7 @@ cars:
     S: 3.378947368421053
     D: 3.7190476190476187
     A: 4.383333333333334
-    C: 3.274074074074074
+    C: 3.214814814814815
     T: 4.042857142857143
     P: 4.181818181818182
     F: 4.294444444444444
@@ -26651,6 +28512,13 @@ cars:
   - 900V平台10-80%约25min
   ann: null
   trim_note: 四驱440kW 4.5s；神玑NX9031；Max+ 25.98同链条
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    - C6
+    disclosed: 6
+    total: 8
   rank: null
 - name: 享界V8纯电 纯电版 纯电 Max
   p0: 34.98
@@ -26678,9 +28546,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.4
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 3.3
     T3: 3.5
     P1: 5.0
@@ -26734,8 +28602,8 @@ cars:
     S: 3.3368421052631576
     D: 3.6904761904761907
     A: 4.783333333333333
-    C: 3.3777777777777778
-    T: 3.192857142857143
+    C: 3.3185185185185184
+    T: 2.9785714285714286
     P: 3.8545454545454545
     F: 4.394444444444444
   conf:
@@ -26744,6 +28612,15 @@ cars:
   - 价格口径：指导31.98–42.98（纯电Max 34.98起）vs 预售32.98△——按分款指导价落分
   ann: null
   trim_note: ''
+  disclosure:
+    label: 未披露
+    silent:
+    - C1
+    - C3
+    - C6
+    - T1
+    disclosed: 4
+    total: 8
   rank: null
 - name: 享界V8纯电 纯电版 纯电 Ultra+
   p0: 42.98
@@ -26771,9 +28648,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 3.4
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 3.3
     T3: 3.5
     P1: 5.0
@@ -26824,8 +28701,8 @@ cars:
     S: 3.3368421052631576
     D: 3.6904761904761907
     A: 4.783333333333333
-    C: 3.3777777777777778
-    T: 3.192857142857143
+    C: 3.3185185185185184
+    T: 2.9785714285714286
     P: 3.8545454545454545
     F: 4.394444444444444
   conf:
@@ -26834,6 +28711,15 @@ cars:
   - 价格口径：指导31.98–42.98（纯电Max 34.98起）vs 预售32.98△——按分款指导价落分
   ann: null
   trim_note: ''
+  disclosure:
+    label: 未披露
+    silent:
+    - C1
+    - C3
+    - C6
+    - T1
+    disclosed: 4
+    total: 8
   rank: null
 - name: 岚图泰山 2027款纯电 旗舰版（单一配置）
   p0: 42.99
@@ -26861,9 +28747,9 @@ cars:
     C3: 2.8
     C4: 3.0
     C5: 2.8
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 4.3
     T3: 3.5
     P1: 5.0
@@ -26917,8 +28803,8 @@ cars:
     S: 3.378947368421053
     D: 3.75
     A: 4.783333333333333
-    C: 3.355555555555555
-    T: 3.4785714285714286
+    C: 3.2962962962962963
+    T: 3.2642857142857147
     P: 3.8363636363636364
     F: 4.072222222222222
   conf:
@@ -26926,6 +28812,14 @@ cars:
   - 价格42.99 vs 预售43.99两说△——按上市指导价42.99落分
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C3
+    - C6
+    - T1
+    disclosed: 5
+    total: 8
   rank: null
 - name: 东风奕境X9纯电 二代纯电版 后驱 Max+
   p0: 27.98
@@ -26953,9 +28847,9 @@ cars:
     C3: 4.2
     C4: 3.1
     C5: 4.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 5.0
@@ -27009,8 +28903,8 @@ cars:
     S: 3.378947368421053
     D: 3.7904761904761903
     A: 4.783333333333333
-    C: 3.7740740740740737
-    T: 3.0500000000000003
+    C: 3.714814814814815
+    T: 2.835714285714286
     P: 3.8363636363636364
     F: 2.8722222222222222
   conf:
@@ -27020,6 +28914,13 @@ cars:
   - 1000V千伏平台按800V满分口径（v3.4条款）
   ann: null
   trim_note: ''
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    - T1
+    disclosed: 6
+    total: 8
   rank: null
 - name: 东风奕境X9纯电 二代纯电版 四驱 Ultra+
   p0: 31.98
@@ -27047,9 +28948,9 @@ cars:
     C3: 4.2
     C4: 3.1
     C5: 4.0
-    C6: 3.0
+    C6: 2.6
     C7: 2.8
-    T1: 2.8
+    T1: 2.2
     T2: 2.8
     T3: 3.5
     P1: 5.0
@@ -27100,8 +29001,8 @@ cars:
     S: 3.378947368421053
     D: 3.7904761904761903
     A: 4.783333333333333
-    C: 3.7074074074074073
-    T: 3.0500000000000003
+    C: 3.6481481481481484
+    T: 2.835714285714286
     P: 3.8363636363636364
     F: 2.8722222222222222
   conf:
@@ -27111,6 +29012,13 @@ cars:
   - 1000V千伏平台按800V满分口径（v3.4条款）
   ann: null
   trim_note: 450kW/680N·m 4.8s；鸿蒙HarmonySpace 6首发椅背精灵
+  disclosure:
+    label: 部分披露
+    silent:
+    - C6
+    - T1
+    disclosed: 6
+    total: 8
   rank: null
 pending:
 - series: xingyuan

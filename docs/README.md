@@ -7,7 +7,7 @@
 | 文档 | 内容 | 一句话 |
 |---|---|---|
 | [model-spec.md](model-spec.md) | 模型总规格 | 7 维 30 项 + 五步公式链 + 五阶梯锚点，一切口径的母法 |
-| [scoring-rules.md](scoring-rules.md) | 打分规则 | 锚点制、证据分级 A-B-C、△ 推定规则、缺证据不赋分 |
+| [scoring-rules.md](scoring-rules.md) | 打分规则 | 锚点制、证据分级 A-B-C、△ 推定规则、缺证据取中性档、未披露分类治理（§3.2）|
 | [k-coefficients.md](k-coefficients.md) | K 系数 | 四类折扣条款表（宣传兑现/质量口碑/技术代差/持有结构），可申诉可解除 |
 | [gate-and-veto.md](gate-and-veto.md) | 硬门槛 | 推荐席准入线（高速 ACC＋并线辅助）与否决规则 |
 | [weighting-basis.md](weighting-basis.md) | 权重依据 | 三源交叉（消费者调研 × 权威评测 × 用户画像）+ 敏感性自检 |

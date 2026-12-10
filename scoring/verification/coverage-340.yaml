@@ -1,12 +1,18 @@
-generated: '2026-12-09'
-scope: scoring/inputs/site-batch-inputs.yaml 全量 340 款（2026-12-09 D线并库后口径）
-model_version: v3.5
+generated: '2026-12-10'
+scope: scoring/inputs/site-batch-inputs.yaml 全量 340 款（2026-12-10 v3.6 条款治理后口径）
+model_version: v3.6
 definitions:
   covered: 有证据赋分（证据级 A=官方/多源一致 或 B=单源/口碑），非中性档
   neutral_lack: 缺证据→中性档（证据级 △：未披露/待核/默认中性），分数有效但无实证
   no_data: 无逐项数据（v3.4 池行沿用冻结七维），计 0 覆盖
   rate_all: 有证据项 / 全部计分项（含无逐项数据行，全库口径）
   rate_scored: 有证据项 / (有证据项+缺证据项)（在有逐项数据的行内口径）
+  disclosure: 信息披露度（v3.6，scoring-rules §3.2）：披露义务 8 项（S2/C1/C2/C3/C6/T1/D3/A2）沉默 0 项=全披露 / 1-3=部分披露 / ≥4=未披露；池内冻结行无逐项分标「定版冻结」
+disclosure_distribution:
+  定版冻结(无逐项): 49
+  全披露: 58
+  部分披露: 201
+  未披露: 32
 ev_source_distribution:
   v3.5-pool(定版重估): 47
   frozen(无逐项): 2
@@ -90,8 +96,8 @@ gate_distribution:
   ✅: 233
   ❌: 18
 k_check:
-  n_k_eq_1: 330
-  n_k_nontrivial: 10
+  n_k_eq_1: 332
+  n_k_nontrivial: 8
   floor: 0.8
   rows:
   - name: MG4 437智趣
@@ -100,12 +106,6 @@ k_check:
     rank: 9
     p0: 8.98
     implied_k: 0.9491
-  - name: 零跑B10 540悦享（悦享）
-    k: 1.1471
-    gate: ⚠️
-    rank: 16
-    p0: 12.58
-    implied_k: 1.1471
   - name: A06 630舒享
     k: 0.8997
     gate: ⚠️
@@ -142,12 +142,6 @@ k_check:
     rank: 32
     p0: 15.59
     implied_k: null
-  - name: 长城H10 五座Max限时
-    k: 1.0665
-    gate: ✅
-    rank: 38
-    p0: 22.38
-    implied_k: 1.0665
   - name: 银河E8 两驱龙腾（先享）
     k: 0.9527
     gate: ❌
@@ -163,8 +157,6 @@ k_check:
     萤火虫420自在: K2c ×0.98 族（v3.3 召回个案档；现行条款表 K2c=0.95，重估时对齐）
     深蓝S07 600智行AI激光限时（指导）: K2b ×0.92 族
     银河E8 两驱龙腾（先享）: K1b ×0.95 族（入门 800V 宣传 vs 400V 实况）
-    零跑B10 540悦享（悦享）: ⚠️ ×1.1471 无条款支撑——v3.4 分母取区间上限 12.58 + 补偿乘数同型遗留（A05 1.4229 已修复先例），v3.5 重排时应改 p0=10.98 / k=1.0
-    长城H10 五座Max限时: ⚠️ ×1.0665 无条款支撑——同型 v3.4 分母补偿遗留，v3.5 重排时修正
 dim_coverage:
   global:
     S:
@@ -1259,6 +1251,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: 零跑A10 403悦享（悦享）
   source_line: 池内
@@ -1316,6 +1309,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: 秦PLUS DM-i 三代（限时）
   source_line: 池内
@@ -1374,6 +1368,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: 领克20 545Pro
   source_line: 池内
@@ -1425,6 +1420,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 充分
 - name: 海豹06 DM-i 入门
   source_line: 池内
@@ -1482,6 +1478,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: 海豹06EV 470尊荣
   source_line: 池内
@@ -1536,6 +1533,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: 海狮05 DM-i 220启航
   source_line: 池内
@@ -1591,6 +1589,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: MG4 437智趣
   source_line: 池内
@@ -1647,6 +1646,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: 宋Pro DM-i 133进取限时
   source_line: 池内
@@ -1723,6 +1723,7 @@ cars:
   - F2
   - F3
   - F4
+  disclosure: 定版冻结(无逐项)
   tier: 无逐项
 - name: MG4X 610智享
   source_line: 池内
@@ -1778,6 +1779,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: 元PLUS三代 540领先
   source_line: 池内
@@ -1832,6 +1834,7 @@ cars:
   - T1
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: MONA L03 550Plus
   source_line: 池内
@@ -1888,6 +1891,7 @@ cars:
   - C5
   - C7
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: 深蓝L06 560Max权益
   source_line: 池内
@@ -1940,6 +1944,7 @@ cars:
   - C7
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 充分
 - name: 银河E5 550激光先享
   source_line: 池内
@@ -1993,6 +1998,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: 零跑B10 540悦享（悦享）
   source_line: 池内
@@ -2048,6 +2054,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: A06 630舒享
   source_line: 池内
@@ -2101,6 +2108,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: 深蓝S05 520智行权益
   source_line: 池内
@@ -2155,6 +2163,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: AION i60 520宁德激光
   source_line: 池内
@@ -2208,6 +2217,7 @@ cars:
   - T1
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: 银河TT 640尊享先享
   source_line: 池内
@@ -2261,6 +2271,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: 萤火虫420自在
   source_line: 池内
@@ -2310,6 +2321,7 @@ cars:
   - D6
   - C7
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 充分
 - name: Q06 602智享
   source_line: 池内
@@ -2365,6 +2377,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: 宋Ultra DM-i 入门△
   source_line: 池内
@@ -2419,6 +2432,7 @@ cars:
   - T1
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: MONA M03 540Plus
   source_line: 池内
@@ -2475,6 +2489,7 @@ cars:
   - C3
   - C7
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: A06 630激光耀享
   source_line: 池内
@@ -2526,6 +2541,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 充分
 - name: ID.AURA T6 540Pro
   source_line: 池内
@@ -2581,6 +2597,7 @@ cars:
   - T2
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: 深蓝L07 670智行AI激光限时（指导）
   source_line: 池内
@@ -2632,6 +2649,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 充分
 - name: 零跑C10增程 290智享（激光版）
   source_line: 池内
@@ -2686,6 +2704,7 @@ cars:
   - C6
   - P3
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: MG07 610激光限时
   source_line: 池内
@@ -2738,6 +2757,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 充分
 - name: 宋Ultra EV 605领先
   source_line: 池内
@@ -2789,6 +2809,7 @@ cars:
   - C7
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 充分
 - name: 零跑C10 660智享
   source_line: 池内
@@ -2842,6 +2863,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: 深蓝S07 600智行AI激光限时（指导）
   source_line: 池内
@@ -2892,6 +2914,7 @@ cars:
   - C7
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 充分
 - name: 海狮06EV 605领航
   source_line: 池内
@@ -2943,6 +2966,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 充分
 - name: 小鹏P7+ 长续航Max
   source_line: 池内
@@ -2992,6 +3016,7 @@ cars:
   - D6
   - C3
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 充分
 - name: 极氪007 75后驱（权益）
   source_line: 池内
@@ -3052,6 +3077,7 @@ cars:
   - P2
   - P3
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 不足
 - name: 钛7EV 675后驱
   source_line: 池内
@@ -3107,6 +3133,7 @@ cars:
   - C6
   - C7
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: 汉EV 506尊贵
   source_line: 池内
@@ -3162,6 +3189,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: 长城H10 五座Max限时
   source_line: 池内
@@ -3212,6 +3240,7 @@ cars:
   - C3
   - C6
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 充分
 - name: 小米澎程N70 Pro（Max ）
   source_line: 池内
@@ -3267,6 +3296,7 @@ cars:
   - T2
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: 小米SU7 标准版
   source_line: 池内
@@ -3327,6 +3357,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 不足
 - name: 小米YU7 标准版
   source_line: 池内
@@ -3386,6 +3417,7 @@ cars:
   - P2
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 不足
 - name: 大唐EV 800尊荣
   source_line: 池内
@@ -3440,6 +3472,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: 理想i6 2026款后驱（权益）
   source_line: 池内
@@ -3492,6 +3525,7 @@ cars:
   - C7
   - P2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 充分
 - name: 理想L6 Ultra单版本
   source_line: 池内
@@ -3545,6 +3579,7 @@ cars:
   - T2
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: Model 3 后驱
   source_line: 池内
@@ -3604,6 +3639,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 不足
 - name: 小米澎程N90 Max（探索版）
   source_line: 池内
@@ -3654,6 +3690,7 @@ cars:
   - C3
   - C6
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 充分
 - name: Model Y 后驱
   source_line: 池内
@@ -3712,6 +3749,7 @@ cars:
   - C7
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: 银河E8 两驱龙腾（先享）
   source_line: 池内
@@ -3788,6 +3826,7 @@ cars:
   - F2
   - F3
   - F4
+  disclosure: 定版冻结(无逐项)
   tier: 无逐项
 - name: 海豚420活力
   source_line: 池内
@@ -3840,6 +3879,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 充分
 - name: 星愿410中配 △
   source_line: 池内
@@ -3894,6 +3934,7 @@ cars:
   - T1
   - F2
   none_items: []
+  disclosure: 定版冻结(无逐项)
   tier: 基本充分
 - name: 零跑Lafa5 2027款 560Pro
   source_line: C线
@@ -3949,6 +3990,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 全披露
   tier: 基本充分
 - name: 零跑Lafa5 2027款 560Max
   source_line: C线
@@ -4002,6 +4044,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 全披露
   tier: 基本充分
 - name: 零跑Lafa5 2027款 640Pro
   source_line: C线
@@ -4057,6 +4100,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 全披露
   tier: 基本充分
 - name: 零跑Lafa5 2027款 640Max
   source_line: C线
@@ -4110,6 +4154,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 全披露
   tier: 基本充分
 - name: 零跑Lafa5 2027款 630Ultra
   source_line: C线
@@ -4162,6 +4207,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 零跑Lafa5 2026款 515Max（清库）
   source_line: C线
@@ -4233,6 +4279,7 @@ cars:
   - F2
   - F3
   - F4
+  disclosure: 部分披露
   tier: 严重不足
 - name: 极氪007 2026款 后驱Max 103kWh
   source_line: C线
@@ -4293,6 +4340,7 @@ cars:
   - P2
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 不足
 - name: 极氪007 2026款 四驱Max 75kWh
   source_line: C线
@@ -4353,6 +4401,7 @@ cars:
   - P2
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 不足
 - name: 极氪007 2026款 四驱Ultra 103kWh
   source_line: C线
@@ -4413,6 +4462,7 @@ cars:
   - P2
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 不足
 - name: 钛7EV 2026款 755km后驱闪充版
   source_line: C线
@@ -4468,6 +4518,7 @@ cars:
   - C6
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 钛7EV 2026款 675km四驱闪充版
   source_line: C线
@@ -4523,6 +4574,7 @@ cars:
   - C6
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 长城H10 2026款 Pro 六座
   source_line: C线
@@ -4573,6 +4625,7 @@ cars:
   - C3
   - C6
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 长城H10 2026款 Max 六座
   source_line: C线
@@ -4623,6 +4676,7 @@ cars:
   - C3
   - C6
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 长城H10 2026款 Ultra 六座
   source_line: C线
@@ -4673,6 +4727,7 @@ cars:
   - C3
   - C6
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 小米澎程N70 2026款 Max 四驱
   source_line: C线
@@ -4727,6 +4782,7 @@ cars:
   - T2
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 小米SU7 2026款 Pro
   source_line: C线
@@ -4785,6 +4841,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 小米SU7 2026款 Max 四驱
   source_line: C线
@@ -4842,6 +4899,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 小米SU7 2026款 Ultra
   source_line: C线
@@ -4903,6 +4961,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 不足
 - name: 小米SU7 2026款 Ultra 竞速套装
   source_line: C线
@@ -4964,6 +5023,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 不足
 - name: 小米YU7 2025款 长续航版
   source_line: C线
@@ -5023,6 +5083,7 @@ cars:
   - P2
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 不足
 - name: 小米YU7 2025款 Pro 四驱
   source_line: C线
@@ -5081,6 +5142,7 @@ cars:
   - P2
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 小米YU7 2025款 Max 四驱
   source_line: C线
@@ -5139,6 +5201,7 @@ cars:
   - P2
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 小米YU7 2026款 GT
   source_line: C线
@@ -5199,6 +5262,7 @@ cars:
   - P2
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 不足
 - name: 大唐EV 2026款 950KM后驱激光旗舰型
   source_line: C线
@@ -5253,6 +5317,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 大唐EV 2026款 850KM四驱激光旗舰型
   source_line: C线
@@ -5307,6 +5372,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 大唐EV 2026款 大唐盛世版
   source_line: C线
@@ -5362,6 +5428,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 理想i6 2026款 四驱（+2万选装）
   source_line: C线
@@ -5414,6 +5481,7 @@ cars:
   - C7
   - P2
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: Model 3 2026款 长续航后驱
   source_line: C线
@@ -5473,6 +5541,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 不足
 - name: Model 3 2026款 长续航全驱
   source_line: C线
@@ -5532,6 +5601,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 不足
 - name: Model 3 2026款 高性能全驱
   source_line: C线
@@ -5590,6 +5660,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 基本充分
 - name: 小米澎程N90 2026款 Max 探索版（5座升顶露营）
   source_line: C线
@@ -5640,6 +5711,7 @@ cars:
   - C3
   - C6
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: Model Y 2026款 改款长续航后驱
   source_line: C线
@@ -5699,6 +5771,7 @@ cars:
   - C7
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 不足
 - name: Model Y 2026款 长续航全驱
   source_line: C线
@@ -5757,6 +5830,7 @@ cars:
   - C7
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: Model Y 2026款 Model Y L（6座）
   source_line: C线
@@ -5815,6 +5889,7 @@ cars:
   - C7
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: Model Y 2026款 高性能全驱
   source_line: C线
@@ -5873,6 +5948,7 @@ cars:
   - C7
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 深蓝L07 670智臻AI激光
   source_line: C线
@@ -5924,6 +6000,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 深蓝L07 240智臻AI激光（增程）
   source_line: C线
@@ -5974,6 +6051,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 深蓝L07 增程240Max（ADS SE）
   source_line: C线
@@ -6027,6 +6105,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 深蓝L07 增程240Ultra（ADS SE）
   source_line: C线
@@ -6080,6 +6159,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 深蓝L07 纯电550Max（ADS SE）
   source_line: C线
@@ -6133,6 +6213,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 深蓝L07 纯电550Ultra（ADS SE）
   source_line: C线
@@ -6186,6 +6267,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 深蓝L07 纯电660Max（ADS SE）
   source_line: C线
@@ -6238,6 +6320,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 深蓝L07 纯电660Ultra（ADS SE）
   source_line: C线
@@ -6290,6 +6373,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 宋Ultra EV 605KM超越型
   source_line: C线
@@ -6341,6 +6425,7 @@ cars:
   - C7
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 宋Ultra EV 710KM超越型
   source_line: C线
@@ -6391,6 +6476,7 @@ cars:
   - C3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 宋Ultra EV 710KM卓越型
   source_line: C线
@@ -6440,6 +6526,7 @@ cars:
   - D6
   - C3
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 深蓝S07 600智臻AI激光
   source_line: C线
@@ -6489,6 +6576,7 @@ cars:
   - D6
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 深蓝S07 725智行AI激光
   source_line: C线
@@ -6538,6 +6626,7 @@ cars:
   - D6
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 深蓝S07 725智臻AI激光
   source_line: C线
@@ -6587,6 +6676,7 @@ cars:
   - D6
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 深蓝S07 增程230Max+（乾崑激光）
   source_line: C线
@@ -6636,6 +6726,7 @@ cars:
   - D6
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 深蓝S07 增程230Ultra（乾崑激光）
   source_line: C线
@@ -6685,6 +6776,7 @@ cars:
   - D6
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 深蓝S07 增程300Ultra（乾崑激光）
   source_line: C线
@@ -6736,6 +6828,7 @@ cars:
   - C1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 深蓝S07 630Ultra 华为乾崑激光（纯电）
   source_line: C线
@@ -6787,6 +6880,7 @@ cars:
   - C1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 海狮06EV 710远航版
   source_line: C线
@@ -6838,6 +6932,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 海狮06EV 605旗舰版
   source_line: C线
@@ -6889,6 +6984,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 海狮06EV 710远航旗舰版
   source_line: C线
@@ -6940,6 +7036,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 海狮06EV 605领航版（天神之眼B）
   source_line: C线
@@ -6991,6 +7088,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 海狮06EV 605旗舰版（天神之眼B）
   source_line: C线
@@ -7042,6 +7140,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 海狮06EV 710远航版（天神之眼B）
   source_line: C线
@@ -7093,6 +7192,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 海狮06EV 710远航旗舰版（天神之眼B）
   source_line: C线
@@ -7144,6 +7244,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 小鹏P7+ 2026款 增程1550 Max科技版
   source_line: C线
@@ -7196,6 +7297,7 @@ cars:
   - C3
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 小鹏P7+ 2026款 增程1550 Max旗舰版
   source_line: C线
@@ -7248,6 +7350,7 @@ cars:
   - C3
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 小鹏P7+ 2026款 纯电615 Max旗舰版
   source_line: C线
@@ -7297,6 +7400,7 @@ cars:
   - D6
   - C3
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 小鹏P7+ 2026款 纯电725 Max旗舰版
   source_line: C线
@@ -7349,6 +7453,7 @@ cars:
   - C3
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 汉EV 705KM闪充尊贵型（2026款）
   source_line: C线
@@ -7402,6 +7507,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 汉EV 705KM闪充尊荣型（2026款）
   source_line: C线
@@ -7455,6 +7561,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 汉EV 635KM领航版（2026款）
   source_line: C线
@@ -7508,6 +7615,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 汉EV 635KM旗舰版（2025款清库）
   source_line: C线
@@ -7563,6 +7671,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 汉EV 605KM尊荣型（2025款清库）
   source_line: C线
@@ -7618,6 +7727,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 汉EV 635KM激光雷达旗舰型（2025款清库）
   source_line: C线
@@ -7673,6 +7783,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 汉EV 705KM激光雷达旗舰型（2025款清库）
   source_line: C线
@@ -7728,6 +7839,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 汉EV 605KM领航版（2025款清库）
   source_line: C线
@@ -7783,6 +7895,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑A05 2026款 405悦享
   source_line: C线
@@ -7839,6 +7952,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑A05 2026款 510悦享
   source_line: C线
@@ -7895,6 +8009,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑A05 2026款 510激光雷达版
   source_line: C线
@@ -7949,6 +8064,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑A05 2026款 510S
   source_line: C线
@@ -8005,6 +8121,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑A10 2026款 403舒享
   source_line: C线
@@ -8060,6 +8177,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑A10 2026款 505悦享
   source_line: C线
@@ -8117,6 +8235,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑A10 2026款 505激光雷达版
   source_line: C线
@@ -8172,6 +8291,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑A10 2026款 505S
   source_line: C线
@@ -8227,6 +8347,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑Lafa5 2026款 515Plus（清库）
   source_line: C线
@@ -8286,6 +8407,7 @@ cars:
   - F3
   - F4
   none_items: []
+  disclosure: 部分披露
   tier: 不足
 - name: 零跑Lafa5 2026款 515Pro（清库）
   source_line: C线
@@ -8345,6 +8467,7 @@ cars:
   - F3
   - F4
   none_items: []
+  disclosure: 部分披露
   tier: 不足
 - name: 零跑Lafa5 2026款 605Pro（清库）
   source_line: C线
@@ -8403,6 +8526,7 @@ cars:
   - F3
   - F4
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑Lafa5 2026款 605Max（清库）
   source_line: C线
@@ -8461,6 +8585,7 @@ cars:
   - F3
   - F4
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑Lafa5 2026款 500Ultra（清库）
   source_line: C线
@@ -8519,6 +8644,7 @@ cars:
   - F3
   - F4
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑Lafa5 2026款 600Ultra（清库）
   source_line: C线
@@ -8577,6 +8703,7 @@ cars:
   - F3
   - F4
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 秦PLUS 三代 220KM超越型
   source_line: C线
@@ -8633,6 +8760,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 秦PLUS 三代 220KM卓越型
   source_line: C线
@@ -8687,6 +8815,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 领克20 2026款 545长续航Max
   source_line: C线
@@ -8738,6 +8867,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 领克20 2026款 630超长续航Max
   source_line: C线
@@ -8789,6 +8919,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 领克20 2026款 630超长续航Ultra
   source_line: C线
@@ -8840,6 +8971,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 领克20 2026款 飞驰版
   source_line: C线
@@ -8891,6 +9023,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 海豹06 2026款 128KM智享型
   source_line: C线
@@ -8946,6 +9079,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 海豹06 2026款 210KM尊享型
   source_line: C线
@@ -9001,6 +9135,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 海豹06 2026款 210KM旗舰型
   source_line: C线
@@ -9056,6 +9191,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 海豹06 2027款 230KM舒享
   source_line: C线
@@ -9111,6 +9247,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 基本充分
 - name: 海豹06 2027款 230KM智享
   source_line: C线
@@ -9164,6 +9301,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 基本充分
 - name: 海豹06 2027款 230KM尊享
   source_line: C线
@@ -9217,6 +9355,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 基本充分
 - name: 海豹06 2027款 320KM智享
   source_line: C线
@@ -9270,6 +9409,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 基本充分
 - name: 海豹06 2027款 320KM尊享
   source_line: C线
@@ -9323,6 +9463,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 基本充分
 - name: 海豹06 2027款 320KM旗舰
   source_line: C线
@@ -9376,6 +9517,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 基本充分
 - name: 海豹06 2025款 80KM豪华（清库）
   source_line: C线
@@ -9433,6 +9575,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 海豹06 2025款 80KM尊贵（清库）
   source_line: C线
@@ -9488,6 +9631,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 海豹06 2025款 120KM尊荣（清库）
   source_line: C线
@@ -9543,6 +9687,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 海豹06 2025款 120KM尊享（清库）
   source_line: C线
@@ -9598,6 +9743,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 海豹06 2025款 120KM旗舰（清库）
   source_line: C线
@@ -9653,6 +9799,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 海豹06 2025款 545KM尊享
   source_line: C线
@@ -9708,6 +9855,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 海豹06 2025款 545KM旗舰
   source_line: C线
@@ -9763,6 +9911,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 海豹06 2027款 530KM舒享
   source_line: C线
@@ -9817,6 +9966,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 海豹06 2027款 530KM智享
   source_line: C线
@@ -9871,6 +10021,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 海豹06 2027款 530KM尊享
   source_line: C线
@@ -9925,6 +10076,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 海豹06 2027款 630KM智享
   source_line: C线
@@ -9979,6 +10131,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 海豹06 2027款 630KM尊享
   source_line: C线
@@ -10033,6 +10186,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 海豹06 2027款 630KM旗舰
   source_line: C线
@@ -10087,6 +10241,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 海狮05 2026款 220KM领航
   source_line: C线
@@ -10142,6 +10297,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 海狮05 2026款 220KM智航
   source_line: C线
@@ -10195,6 +10351,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 海狮05 2026款 305KM领航
   source_line: C线
@@ -10250,6 +10407,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 海狮05 2026款 305KM智航
   source_line: C线
@@ -10303,6 +10461,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: MG4/MG4X 2026款改款 437随心
   source_line: C线
@@ -10355,6 +10514,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: MG4/MG4X 2026款改款 437从容
   source_line: C线
@@ -10409,6 +10569,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 基本充分
 - name: MG4/MG4X 2026款改款 437自由
   source_line: C线
@@ -10463,6 +10624,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 基本充分
 - name: MG4/MG4X 2026款改款 530周年限量版
   source_line: C线
@@ -10515,6 +10677,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: MG4/MG4X 2026款改款 530智趣
   source_line: C线
@@ -10567,6 +10730,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: MG4/MG4X 2026款改款 半固态安芯版
   source_line: C线
@@ -10619,6 +10783,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: MG4/MG4X MG4X 2026款 510半固态自由
   source_line: C线
@@ -10674,6 +10839,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: MG4/MG4X MG4X 2026款 610自由
   source_line: C线
@@ -10729,6 +10895,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: MG4/MG4X MG4X 2026款 510半固态智享
   source_line: C线
@@ -10784,6 +10951,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 元PLUS 2026款三代 540KM超越
   source_line: C线
@@ -10838,6 +11006,7 @@ cars:
   - T1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 元PLUS 2026款三代 630KM超越
   source_line: C线
@@ -10892,6 +11061,7 @@ cars:
   - T1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 元PLUS 2026款三代 630KM卓越
   source_line: C线
@@ -10946,6 +11116,7 @@ cars:
   - T1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: MONA L03 2026款 650Plus
   source_line: C线
@@ -11002,6 +11173,7 @@ cars:
   - C5
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: MONA L03 2026款 525Max
   source_line: C线
@@ -11057,6 +11229,7 @@ cars:
   - C5
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: MONA L03 2026款 625Max
   source_line: C线
@@ -11112,6 +11285,7 @@ cars:
   - C5
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: MONA L03 2026款 525Ultra SE
   source_line: C线
@@ -11167,6 +11341,7 @@ cars:
   - C5
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: MONA L03 2026款 625Ultra SE
   source_line: C线
@@ -11222,6 +11397,7 @@ cars:
   - C5
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: MONA L03 2026款 1380Plus（增程）
   source_line: C线
@@ -11278,6 +11454,7 @@ cars:
   - C5
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: MONA L03 2026款 1330Max（增程）
   source_line: C线
@@ -11333,6 +11510,7 @@ cars:
   - C5
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: MONA L03 2026款 1330Ultra SE（增程）
   source_line: C线
@@ -11388,6 +11566,7 @@ cars:
   - C5
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 深蓝L06 2027款 670Ultra+激光
   source_line: C线
@@ -11440,6 +11619,7 @@ cars:
   - C7
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 深蓝L06 2027款 530追风版
   source_line: C线
@@ -11492,6 +11672,7 @@ cars:
   - C7
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 深蓝L06 2027款 635追风版
   source_line: C线
@@ -11544,6 +11725,7 @@ cars:
   - C7
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 银河E5 2027款智充 530全球经典
   source_line: C线
@@ -11596,6 +11778,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 银河E5 2027款智充 550智充启航
   source_line: C线
@@ -11649,6 +11832,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 基本充分
 - name: 银河E5 2027款智充 550智充探索
   source_line: C线
@@ -11702,6 +11886,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 基本充分
 - name: 银河E5 2027款智充 635智充探索+
   source_line: C线
@@ -11755,6 +11940,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 基本充分
 - name: 银河E5 2027款智充 635智充激光
   source_line: C线
@@ -11808,6 +11994,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 基本充分
 - name: 零跑B10 2027款 540舒享
   source_line: C线
@@ -11863,6 +12050,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑B10 2027款 540激光雷达版
   source_line: C线
@@ -11917,6 +12105,7 @@ cars:
   - T1
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑B10 2027款 610悦享
   source_line: C线
@@ -11972,6 +12161,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑B10 2027款 610激光雷达版
   source_line: C线
@@ -12026,6 +12216,7 @@ cars:
   - T1
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑B10 2027款 540行政版
   source_line: C线
@@ -12081,6 +12272,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 启源A06 2027款 630尊享
   source_line: C线
@@ -12134,6 +12326,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 启源A06 2027款 630激光智享（电商专供）
   source_line: C线
@@ -12185,6 +12378,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 启源A06 2027款 800激光远航
   source_line: C线
@@ -12236,6 +12430,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 启源A06 2027款 800激光旗舰
   source_line: C线
@@ -12287,6 +12482,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 启源A06 2026款 510Pro+（清库）
   source_line: C线
@@ -12340,6 +12536,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 启源A06 2026款 630Pro+（清库）
   source_line: C线
@@ -12393,6 +12590,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 启源A06 2026款 240激光Ultra+（清库）
   source_line: C线
@@ -12444,6 +12642,7 @@ cars:
   - T2
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 深蓝S05 2027款纯电+2026款增程 520智臻
   source_line: C线
@@ -12498,6 +12697,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 深蓝S05 2027款纯电+2026款增程 620智臻
   source_line: C线
@@ -12552,6 +12752,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 深蓝S05 2027款纯电+2026款增程 520智臻激光
   source_line: C线
@@ -12606,6 +12807,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 深蓝S05 2027款纯电+2026款增程 620智臻激光
   source_line: C线
@@ -12660,6 +12862,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 深蓝S05 2026款 增程215Max
   source_line: C线
@@ -12715,6 +12918,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: AION i60 2027款 520宁德版
   source_line: C线
@@ -12770,6 +12974,7 @@ cars:
   - T1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: AION i60 2027款 700长续航版
   source_line: C线
@@ -12825,6 +13030,7 @@ cars:
   - T1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: AION i60 2027款 700激光雷达版
   source_line: C线
@@ -12878,6 +13084,7 @@ cars:
   - T1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: AION i60 2027款 1738超级增程版
   source_line: C线
@@ -12933,6 +13140,7 @@ cars:
   - T1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: AION i60 2027款 1738激光雷达版
   source_line: C线
@@ -12986,6 +13194,7 @@ cars:
   - T1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 银河TT 2026款 640后驱尊贵
   source_line: C线
@@ -13038,6 +13247,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 银河TT 2026款 640后驱旗舰
   source_line: C线
@@ -13090,6 +13300,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 银河TT 2026款 725后驱旗舰
   source_line: C线
@@ -13142,6 +13353,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 银河TT 2026款 Ultra 四驱
   source_line: C线
@@ -13194,6 +13406,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 萤火虫 2026款 420发光
   source_line: C线
@@ -13243,6 +13456,7 @@ cars:
   - D6
   - C7
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 萤火虫 2026款 420栖息地
   source_line: C线
@@ -13292,6 +13506,7 @@ cars:
   - D6
   - C7
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 萤火虫 2026款 420片刻流金特别版
   source_line: C线
@@ -13341,6 +13556,7 @@ cars:
   - D6
   - C7
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 萤火虫 2026款 560自在
   source_line: C线
@@ -13390,6 +13606,7 @@ cars:
   - D6
   - C7
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 萤火虫 2026款 560发光
   source_line: C线
@@ -13439,6 +13656,7 @@ cars:
   - D6
   - C7
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 萤火虫 2026款 560栖息地
   source_line: C线
@@ -13488,6 +13706,7 @@ cars:
   - D6
   - C7
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 萤火虫 2026款 560片刻流金特别版
   source_line: C线
@@ -13537,6 +13756,7 @@ cars:
   - D6
   - C7
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 启源Q06 2026款 纯电602越享
   source_line: C线
@@ -13594,6 +13814,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 启源Q06 2026款 纯电700智享
   source_line: C线
@@ -13649,6 +13870,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 启源Q06 2026款 纯电670双电机智享
   source_line: C线
@@ -13704,6 +13926,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 启源Q06 2026款 纯电700智尊
   source_line: C线
@@ -13759,6 +13982,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 启源Q06 2026款 增程1600双电机智享
   source_line: C线
@@ -13816,6 +14040,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 宋Ultra 205KM超越
   source_line: C线
@@ -13868,6 +14093,7 @@ cars:
   - T1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 宋Ultra 2026款DM-i 310KM领先
   source_line: C线
@@ -13920,6 +14146,7 @@ cars:
   - T1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 宋Ultra 2026款DM-i 310KM超越
   source_line: C线
@@ -13972,6 +14199,7 @@ cars:
   - T1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 宋Ultra 2026款DM-i 310KM卓越
   source_line: C线
@@ -14024,6 +14252,7 @@ cars:
   - T1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: MONA M03 2026款 640超长续航Plus
   source_line: C线
@@ -14080,6 +14309,7 @@ cars:
   - C3
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: MONA M03 2026款 510长续航Max
   source_line: C线
@@ -14134,6 +14364,7 @@ cars:
   - C3
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: MONA M03 2026款 610超长续航Max
   source_line: C线
@@ -14188,6 +14419,7 @@ cars:
   - C3
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: MONA M03 2026款 510长续航Ultra SE
   source_line: C线
@@ -14242,6 +14474,7 @@ cars:
   - C3
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: MONA M03 2026款 610超长续航Ultra SE
   source_line: C线
@@ -14296,6 +14529,7 @@ cars:
   - C3
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: ID.AURA T6 2026款 660Pro
   source_line: C线
@@ -14351,6 +14585,7 @@ cars:
   - T2
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: ID.AURA T6 2026款 660Max激光雷达版
   source_line: C线
@@ -14404,6 +14639,7 @@ cars:
   - T2
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: ID.AURA T6 2026款 660Ultra激光雷达版
   source_line: C线
@@ -14457,6 +14693,7 @@ cars:
   - T2
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑C10 2027款+2026款清库 增程290激光雷达（2027款）
   source_line: C线
@@ -14511,6 +14748,7 @@ cars:
   - C6
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑C10 2027款+2026款清库 纯电660激光雷达（2027款）
   source_line: C线
@@ -14564,6 +14802,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑C10 2026款 530舒享（清库）
   source_line: C线
@@ -14619,6 +14858,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑C10 2026款 增程210悦享（清库）
   source_line: C线
@@ -14675,6 +14915,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑C10 2026款 增程210激光（清库）
   source_line: C线
@@ -14729,6 +14970,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑C10 2026款 纯电605悦享（清库）
   source_line: C线
@@ -14784,6 +15026,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑C10 2026款 纯电605激光（清库）
   source_line: C线
@@ -14837,6 +15080,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: MG07 2026款 混动245舒享
   source_line: C线
@@ -14890,6 +15134,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: MG07 2026款 混动245激光雷达版
   source_line: C线
@@ -14943,6 +15188,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: MG07 2026款 纯电650舒享
   source_line: C线
@@ -14994,6 +15240,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: MG07 2026款 纯电610旗舰
   source_line: C线
@@ -15045,6 +15292,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: MG07 2026款 纯电845激光雷达版
   source_line: C线
@@ -15096,6 +15344,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: MG07 2026款 纯电845旗舰
   source_line: C线
@@ -15147,6 +15396,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 海豚 2026款 420自由
   source_line: C线
@@ -15199,6 +15449,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 海豚 2026款 520骑士
   source_line: C线
@@ -15251,6 +15502,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 海豚 2025款 420自由（清库）
   source_line: C线
@@ -15303,6 +15555,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 海豚 2025款 410时尚（清库）
   source_line: C线
@@ -15355,6 +15608,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 海豚 2025款 520骑士（清库）
   source_line: C线
@@ -15407,6 +15661,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 全披露
   tier: 充分
 - name: 铂智3X 2026款 430 Air
   source_line: D线
@@ -15464,6 +15719,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 铂智3X 2026款 520 Pro 激光雷达版
   source_line: D线
@@ -15521,6 +15777,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 铂智3X 2026款 610 Max
   source_line: D线
@@ -15578,6 +15835,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 宏光MINIEV五代 205km 臻享款
   source_line: D线
@@ -15638,6 +15896,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 不足
 - name: 宏光MINIEV五代 第五代 301km 臻享款
   source_line: D线
@@ -15698,6 +15957,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 不足
 - name: 奇瑞QQ3 EV 2026款 310 热爱版
   source_line: D线
@@ -15749,6 +16009,7 @@ cars:
   - C7
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 奇瑞QQ3 EV 2026款 420 热爱版
   source_line: D线
@@ -15800,6 +16061,7 @@ cars:
   - C7
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 奇瑞QQ3 EV 2026款 420 摩登版
   source_line: D线
@@ -15851,6 +16113,7 @@ cars:
   - C7
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 奔腾小马五门版 五门版 222km 悦享
   source_line: D线
@@ -15909,6 +16172,7 @@ cars:
   - T1
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 基本充分
 - name: 奔腾小马五门版 五门版 328km 悦享
   source_line: D线
@@ -15967,6 +16231,7 @@ cars:
   - T1
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 基本充分
 - name: 缤果Pro 330 尊享
   source_line: D线
@@ -16031,6 +16296,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 不足
 - name: 缤果Pro 403 旗舰
   source_line: D线
@@ -16095,6 +16361,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 不足
 - name: 零跑T03 200 轻享
   source_line: D线
@@ -16155,6 +16422,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 不足
 - name: 零跑T03 2026款 403 智驾版
   source_line: D线
@@ -16217,6 +16485,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 不足
 - name: AION Y Plus 2026款 510 智享版
   source_line: D线
@@ -16285,6 +16554,7 @@ cars:
   - F1
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 严重不足
 - name: AION UT Super UT Super 2026款 标准版 420
   source_line: D线
@@ -16347,6 +16617,7 @@ cars:
   - T1
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 不足
 - name: AION UT Super UT Super 2026款 sport版 420
   source_line: D线
@@ -16409,6 +16680,7 @@ cars:
   - T1
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 不足
 - name: AION RT 2026款焕新 550 智享
   source_line: D线
@@ -16467,6 +16739,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: AION RT 2026款焕新 710 智尊（激光雷达）
   source_line: D线
@@ -16523,6 +16796,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 启源Q05 2027款 506 入门
   source_line: D线
@@ -16589,6 +16863,7 @@ cars:
   - F1
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 严重不足
 - name: 启源Q05 2027款 506 顶配
   source_line: D线
@@ -16655,6 +16930,7 @@ cars:
   - F1
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 严重不足
 - name: 五菱星光730 EV EV 2026款 500km 尊享型
   source_line: D线
@@ -16716,6 +16992,7 @@ cars:
   - F1
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 不足
 - name: 五菱星光730 EV EV 2026款 500km 豪华型（2025款）
   source_line: D线
@@ -16777,6 +17054,7 @@ cars:
   - F1
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 不足
 - name: 极狐阿尔法T7 650 PLUS
   source_line: D线
@@ -16834,6 +17112,7 @@ cars:
   - F1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 极狐阿尔法T7 715 MAX
   source_line: D线
@@ -16890,6 +17169,7 @@ cars:
   - T1
   - F1
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 极狐阿尔法T7 715 ULTRA 乾崑版
   source_line: D线
@@ -16946,6 +17226,7 @@ cars:
   - T1
   - F1
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 极狐贝塔S3 αS3 535 ULTRA 激光换电版
   source_line: D线
@@ -16997,6 +17278,7 @@ cars:
   - C3
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 极狐贝塔S3 αS3 560 MAX 充电版
   source_line: D线
@@ -17050,6 +17332,7 @@ cars:
   - C3
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 东风纳米01 2026款 330 智趣版
   source_line: D线
@@ -17110,6 +17393,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 不足
 - name: 东风纳米01 2026款 430 Ultra
   source_line: D线
@@ -17172,6 +17456,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 不足
 - name: 大众ID.ERA 5X Pro 415
   source_line: D线
@@ -17229,6 +17514,7 @@ cars:
   - F1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 大众ID.ERA 5X Ultra 520 行云智驾
   source_line: D线
@@ -17285,6 +17571,7 @@ cars:
   - F1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 大众ID.4 CROZZ 2026款 纯享版 448
   source_line: D线
@@ -17345,6 +17632,7 @@ cars:
   - C7
   - T1
   none_items: []
+  disclosure: 未披露
   tier: 不足
 - name: 大众ID.4 CROZZ 2026款 暗黑骑士PRO 601
   source_line: D线
@@ -17405,6 +17693,7 @@ cars:
   - C7
   - T1
   none_items: []
+  disclosure: 未披露
   tier: 不足
 - name: iCAR超级V23 超级V23 2027款 401 两驱进阶
   source_line: D线
@@ -17466,6 +17755,7 @@ cars:
   - F1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 不足
 - name: iCAR超级V23 超级V23 2027款 550 两驱超级运动
   source_line: D线
@@ -17525,6 +17815,7 @@ cars:
   - F1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 不足
 - name: iCAR超级V23 超级V23 2027款 501 四驱巅峰
   source_line: D线
@@ -17583,6 +17874,7 @@ cars:
   - F1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 领克10 701 Max
   source_line: D线
@@ -17639,6 +17931,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 领克10 816 Ultra
   source_line: D线
@@ -17695,6 +17988,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 领克10+ 10+ 四驱运动版
   source_line: D线
@@ -17752,6 +18046,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 领克10+ 10+ 竞速版
   source_line: D线
@@ -17809,6 +18104,7 @@ cars:
   - C7
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 问界新M8纯电 新M8纯电 Max+ 五座（100kWh）
   source_line: D线
@@ -17865,6 +18161,7 @@ cars:
   - T1
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 问界新M8纯电 新M8纯电 Ultra 六座（120kWh）
   source_line: D线
@@ -17921,6 +18218,7 @@ cars:
   - T1
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 宝马新世代iX3 新世代 30L
   source_line: D线
@@ -17977,6 +18275,7 @@ cars:
   - T1
   - P2
   none_items: []
+  disclosure: 未披露
   tier: 基本充分
 - name: 宝马新世代iX3 新世代 50L xDrive
   source_line: D线
@@ -18033,6 +18332,7 @@ cars:
   - T1
   - P2
   none_items: []
+  disclosure: 未披露
   tier: 基本充分
 - name: 小鹏P7 2026款 702 Max
   source_line: D线
@@ -18087,6 +18387,7 @@ cars:
   - C6
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 小鹏P7 2026款 750 四驱鹏翼 Ultra
   source_line: D线
@@ -18141,6 +18442,7 @@ cars:
   - C6
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 小鹏G7 2026款 纯电 602 Max
   source_line: D线
@@ -18204,6 +18506,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 不足
 - name: 小鹏G7 2026款 纯电 702 Max
   source_line: D线
@@ -18267,6 +18570,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 不足
 - name: 极氪001 焕新版 后驱 710（95kWh金砖）
   source_line: D线
@@ -18320,6 +18624,7 @@ cars:
   - C3
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 极氪001 焕新版 四驱 810（103kWh麒麟）
   source_line: D线
@@ -18371,6 +18676,7 @@ cars:
   - C3
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 充分
 - name: 极氪7X 2027款 后驱 Max（85kWh）
   source_line: D线
@@ -18433,6 +18739,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 不足
 - name: 极氪7X 2027款 四驱 Ultra（103kWh麒麟）
   source_line: D线
@@ -18493,6 +18800,7 @@ cars:
   - P3
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 不足
 - name: 铂智7 600 Pro
   source_line: D线
@@ -18554,6 +18862,7 @@ cars:
   - F2
   - F3
   none_items: []
+  disclosure: 部分披露
   tier: 不足
 - name: 铂智7 710 Ultra 激光雷达
   source_line: D线
@@ -18611,6 +18920,7 @@ cars:
   - P3
   - F3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 奥迪Q6L e-tron 长续航版（95kWh）
   source_line: D线
@@ -18669,6 +18979,7 @@ cars:
   - F1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 奥迪Q6L e-tron quattro 乾崑智驾版（107kWh）
   source_line: D线
@@ -18727,6 +19038,7 @@ cars:
   - F1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 奥迪A6L e-tron 长续航版（95kWh）
   source_line: D线
@@ -18786,6 +19098,7 @@ cars:
   - F1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 不足
 - name: 奥迪A6L e-tron quattro 乾崑版（107kWh）
   source_line: D线
@@ -18845,6 +19158,7 @@ cars:
   - F1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 不足
 - name: 腾势Z9S 纯电版 闪充尊荣型
   source_line: D线
@@ -18904,6 +19218,7 @@ cars:
   - T1
   - P3
   none_items: []
+  disclosure: 未披露
   tier: 不足
 - name: 腾势Z9S 纯电版 易三方性能型
   source_line: D线
@@ -18962,6 +19277,7 @@ cars:
   - T1
   - P3
   none_items: []
+  disclosure: 未披露
   tier: 基本充分
 - name: 智己LS8 NEO LS8 NEO 纯电 93kWh 版
   source_line: D线
@@ -19023,6 +19339,7 @@ cars:
   - F1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 不足
 - name: 智己LS8 NEO LS8 NEO 纯电 103kWh 版
   source_line: D线
@@ -19084,6 +19401,7 @@ cars:
   - F1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 不足
 - name: 日产NX8 纯电 650 Max
   source_line: D线
@@ -19151,6 +19469,7 @@ cars:
   - F1
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 严重不足
 - name: 奔驰纯电GLC L 纯电GLC L 300 L 皓雅版
   source_line: D线
@@ -19206,6 +19525,7 @@ cars:
   - C7
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 奔驰纯电GLC L 纯电GLC L 400 L 星铂版
   source_line: D线
@@ -19261,6 +19581,7 @@ cars:
   - C7
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 蔚来ES6 2026款 100kWh 版
   source_line: D线
@@ -19325,6 +19646,7 @@ cars:
   - F1
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 不足
 - name: 蔚来ES6 2026款 自然奇境版 630
   source_line: D线
@@ -19389,6 +19711,7 @@ cars:
   - F1
   - F2
   none_items: []
+  disclosure: 未披露
   tier: 不足
 - name: 蔚来ES8 第三代2026款 行政豪华 5座
   source_line: D线
@@ -19447,6 +19770,7 @@ cars:
   - T1
   - T2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 蔚来ES8 第三代2026款 签名版
   source_line: D线
@@ -19505,6 +19829,7 @@ cars:
   - T1
   - T2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 乐道L80 Pro
   source_line: D线
@@ -19558,6 +19883,7 @@ cars:
   - C6
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 乐道L80 Ultra+
   source_line: D线
@@ -19611,6 +19937,7 @@ cars:
   - C6
   - C7
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 享界V8纯电 纯电版 纯电 Max
   source_line: D线
@@ -19668,6 +19995,7 @@ cars:
   - C7
   - T1
   none_items: []
+  disclosure: 未披露
   tier: 基本充分
 - name: 享界V8纯电 纯电版 纯电 Ultra+
   source_line: D线
@@ -19725,6 +20053,7 @@ cars:
   - C7
   - T1
   none_items: []
+  disclosure: 未披露
   tier: 基本充分
 - name: 岚图泰山 2027款纯电 旗舰版（单一配置）
   source_line: D线
@@ -19780,6 +20109,7 @@ cars:
   - T1
   - P3
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 东风奕境X9纯电 二代纯电版 后驱 Max+
   source_line: D线
@@ -19837,6 +20167,7 @@ cars:
   - F1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分
 - name: 东风奕境X9纯电 二代纯电版 四驱 Ultra+
   source_line: D线
@@ -19894,4 +20225,5 @@ cars:
   - F1
   - F2
   none_items: []
+  disclosure: 部分披露
   tier: 基本充分

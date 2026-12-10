@@ -41,7 +41,7 @@ import yaml
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))  # 兼容垫片：engine/ 打分引擎
-from score import load_weights, score_car, price_band, r_stars, DIM_ORDER, DIM_NAMES  # noqa: E402
+from score import load_weights, score_car, price_band, r_stars, stars_from_pct, DIM_ORDER, DIM_NAMES  # noqa: E402
 
 # ─────────────── 价位段分榜（展示层派生：锚点口径见 score.py / docs） ───────────────
 PRICE_BANDS = ["10万以下", "10-15万", "15-20万", "20万+"]
@@ -413,10 +413,13 @@ def r_class(r: float) -> str:
     return "R5"
 
 
-def star_span(r: float) -> str:
-    """展示层派生：R → 星级+档位词（锚点写死见 score.py r_stars），复用 R 分色。"""
-    stars, tier = r_stars(r)
-    return f'<span class="{r_class(r)}" title="R={r:.2f}">{stars} {tier}</span>'
+def star_span(r: float, stars: str = None, tier: str = None, pct: int = None) -> str:
+    """展示层派生：星级+档位词（v3.6 起映射源＝同价位百分位 stars_from_pct，锚点见 score.py / docs/r-index.md）；
+    传入 stars/tier（批内派生值）时直接使用，否则回退旧 R 锚点映射（仅历史页兼容）。"""
+    if stars is None or tier is None:
+        stars, tier = r_stars(r)
+    tip = f"超过同价位 {pct}%" if pct is not None else f"R={r:.2f}"
+    return f'<span class="{r_class(r)}" title="{tip}">{stars} {tier}</span>'
 
 
 def gate_badge(gate: str) -> str:
@@ -449,7 +452,7 @@ def page_shell(title: str, depth: int, body: str, kicker: str = "CONFIG DENSITY 
   </nav>"""
     footer = f"""
   <footer>
-    配置密度模型 v3.5 · 现行口径 · 数据时点 {DATA_POINT}｜本站由 <code>scoring/generator/sitegen.py</code> 自动生成（纯静态 HTML，可复算、可申诉）<br>
+    配置密度模型 v3.6 · 现行口径（打分内核公式链沿用 v3.5 定版） · 数据时点 {DATA_POINT}｜本站由 <code>scoring/generator/sitegen.py</code> 自动生成（纯静态 HTML，可复算、可申诉）<br>
     模型为个人研究性质的开源评价项目，不构成任何购车建议；密度只衡量「买到什么」，不代表整车质量与综合产品力。<br>
     方法论与全部证据底稿见 <a href="{REPO_URL}" target="_blank" rel="noopener">GitHub 仓库</a>；第三方数据版权归原平台所有。域名 {DOMAIN}（CNAME）。
   </footer>"""
@@ -628,6 +631,19 @@ def render_trim_page(ctx: dict) -> str:
     newtag = "🆕 " if t.get("is_new_trim") else ""
     dens_w = min(100.0, t["density"] / 0.489 * 100)
 
+    # 信息披露度（v3.6，scoring-rules §3.2）：披露义务 8 项沉默计数三档
+    _DISC_COLOR = {"全披露": "#059669", "部分披露": "#d97706", "未披露": "#dc2626"}
+    disc = t.get("disclosure")
+    if disc:
+        _c = _DISC_COLOR[disc["label"]]
+        disc_label_html = f'<span style="color:{_c};font-weight:800">{esc(disc["label"])}（{disc["disclosed"]}/{disc["total"]}）</span>'
+        disc_detail = ("披露义务 8 项（S2/C1/C2/C3/C6/T1/D3/A2）沉默 " + str(len(disc["silent"])) + " 项"
+                       + (f'：{esc("、".join(disc["silent"]))}' if disc["silent"] else "")
+                       + "（口径见 scoring-rules §3.2）")
+    else:
+        disc_label_html = '<span style="color:var(--muted);font-weight:700">—</span>'
+        disc_detail = "v3.5 定版冻结行（无逐项分底稿，披露度随 v3.6 重排补齐）"
+
     # K 系数卡
     k = float(t["k"])
     kcode = find_k_code(t["note"]) or find_k_code(t.get("note_raw", ""))
@@ -683,7 +699,7 @@ def render_trim_page(ctx: dict) -> str:
                      f'口径警示 · 冲突项取径与待核标注（均标△，不静默改口径）</h2>'
                      f'{ann_html}<ul style="margin:6px 0 0 20px;font-size:13px;color:#78350f">{items_w}</ul>'
                      f'<p class="lead" style="margin-top:8px">冲突项按证据等级取口径：官方/多源一致（A）＞单源（B）＞推定（△）；'
-                     f'正式重估口径以 v3.5 全量重算为准。</p></div>')
+                     f'正式重估口径以现行 v3.6 展示层重算为准（打分内核沿用 v3.5 定版公式链）。</p></div>')
 
     new_line = f'<span>🆕 {esc(t["line"])}新增版本</span>' if (t.get("is_new_trim") and t.get("line")) else ""
 
@@ -693,12 +709,12 @@ def render_trim_page(ctx: dict) -> str:
     <a href="{rel(depth, 'series/' + series_slug + '/')}">{esc(series_name)}</a> › <b>{esc(name)}</b></div>
 
   <div class="hero" style="margin-top:12px;padding:26px 30px 22px">
-    <div class="kicker">TRIM DETAIL · V3.4</div>
+    <div class="kicker">TRIM DETAIL · V3.6</div>
     <h1>{newtag}{esc(name)}</h1>
     <div class="sub">{rank_badge}｜{esc(brand)} · <a href="{rel(depth, 'series/' + series_slug + '/')}" style="color:#bfdbfe">{esc(series_name)} 车系</a></div>
     <div class="meta">
-      <span>{energy_chip(t['energy'])}</span><span>档位 {esc(t['band'] or t['price_band'])}</span>
-      <span>{star_span(t['r'])}</span><span>{t['price_band']} 段 · 超过同价位 {t['pct']}%</span>
+      <span>{energy_chip(t['energy'])}</span><span>档位 {esc(t['price_band'])}</span>
+      <span>{star_span(t['r'], t.get('stars'), t.get('tier'), t.get('pct'))}</span><span>{t['price_band']} 段 · 超过同价位 {t['pct']}%</span>
       <span>门槛 {gate_badge(t['gate'])}</span><span>P0 官方指导价口径</span>
       <span>分数由 score.py 公式链复算</span>{new_line}
     </div>
@@ -712,9 +728,10 @@ def render_trim_page(ctx: dict) -> str:
       <div class="stat"><div class="t">配置当量（Σ维×权）</div><div class="v">{f3(t['equivalent'])}</div><div class="d">0–5 分制加权</div></div>
       <div class="stat"><div class="t">修正后密度</div><div class="v">{f3(t['density'])}</div><div class="d">当量÷P0×K（每万元当量）</div>
         <span class="mini"><i style="width:{dens_w:.1f}%"></i></span></div>
-      <div class="stat"><div class="t">R 指数（÷0.27 锚）</div><div class="v {r_class(t['r'])}">{f2(t['r'])}</div><div class="d">{esc(t['band'] or "")}档横向可比</div></div>
-      <div class="stat"><div class="t">星级 / 档位词</div><div class="v {r_class(t['r'])}" style="font-size:15px">{t['stars']} {t['tier']}</div><div class="d">R 指数 5 星制映射（锚点见 score.py）</div></div>
-      <div class="stat"><div class="t">同价位百分位</div><div class="v">{t['pct']}%</div><div class="d">超过{t['price_band']}段 {t['band_n']} 款中的 {t['pct']}%（按 R）</div></div>
+      <div class="stat"><div class="t">R 指数（÷0.27 锚）</div><div class="v {r_class(t['r'])}">{f2(t['r'])}</div><div class="d">绝对水平参考列（全库横比，不参与星级）</div></div>
+      <div class="stat"><div class="t">星级 / 档位词</div><div class="v {r_class(t['r'])}" style="font-size:15px">{t['stars']} {t['tier']}</div><div class="d">同价位百分位 5 星制映射（v3.6，锚点见 docs/r-index.md）</div></div>
+      <div class="stat"><div class="t">同价位百分位</div><div class="v">{t['pct']}%</div><div class="d">超过{t['price_band']}段 {t['band_n']} 款中的 {t['pct']}%（按 R，星级映射源）</div></div>
+      <div class="stat"><div class="t">信息披露度</div><div class="v">{disc_label_html}</div><div class="d">{disc_detail}</div></div>
     </div>
     <p class="lead">门槛 {gate_badge(t['gate'])}：✅ 达标（高速 ACC＋并线辅助标配）／⚠️ 半达标（一项未证实，核实前不进前排推荐席）／❌ 不达标（不计推荐席，仅参考行）。</p>
     {kline}
@@ -823,7 +840,7 @@ def render_series_page(ctx: dict) -> str:
             f'<td class="num">{f2(t["dims"]["T"])}</td><td class="num">{f2(t["dims"]["P"])}</td>'
             f'<td class="num">{f2(t["dims"]["F"])}</td>'
             f'<td class="num">{f3(t["equivalent"])}</td><td class="num"><b>{f3(t["density"])}</b></td>'
-            f'<td class="num">{star_span(t["r"])}<br><small style="color:var(--muted)">R {f2(t["r"])}</small></td>'
+            f'<td class="num">{star_span(t["r"], t.get("stars"), t.get("tier"), t.get("pct"))}<br><small style="color:var(--muted)">R {f2(t["r"])}</small></td>'
             f'<td class="ctr">{gate_badge(t["gate"])}</td>'
             f'<td class="note">{esc(t["note"])}</td></tr>')
 
@@ -949,7 +966,7 @@ def render_home(ctx: dict) -> str:
                 f'<td class="num">{f2(t["dims"]["F"])}</td>'
                 f'<td class="num">{f3(t["equivalent"])}</td>'
                 f'<td class="num"><b>{f3(t["density"])}</b><span class="mini"><i style="width:{min(100.0, t["density"] / 0.489 * 100):.1f}%"></i></span></td>'
-                f'<td class="num">{star_span(t["r"])}<br><small style="color:var(--muted)">R {f2(t["r"])}</small></td>'
+                f'<td class="num">{star_span(t["r"], t.get("stars"), t.get("tier"), t.get("pct"))}<br><small style="color:var(--muted)">R {f2(t["r"])}</small></td>'
                 f'<td class="ctr">{gate_badge(t["gate"])}</td><td class="ctr"><span class="band">{esc(t["band"] or "—")}</span></td>'
                 f'<td class="note">{esc(t["note"])}</td></tr>')
             continue
@@ -966,7 +983,7 @@ def render_home(ctx: dict) -> str:
             f'<td class="num">{f2(t["dims"]["F"])}</td>'
             f'<td class="num">{f3(t["equivalent"])}</td>'
             f'<td class="num"><b>{f3(t["density"])}</b><span class="mini"><i style="width:{dens_w:.1f}%"></i></span></td>'
-            f'<td class="num">{star_span(t["r"])}<br><small style="color:var(--muted)">R {f2(t["r"])}</small></td>'
+            f'<td class="num">{star_span(t["r"], t.get("stars"), t.get("tier"), t.get("pct"))}<br><small style="color:var(--muted)">R {f2(t["r"])}</small></td>'
             f'<td class="ctr">{gate_badge(t["gate"])}</td><td class="ctr"><span class="band">{esc(t["band"] or "—")}</span></td>'
             f'<td class="note">{esc(t["note"])}</td></tr>')
 
@@ -985,10 +1002,10 @@ def render_home(ctx: dict) -> str:
     <div class="kicker">CONFIG DENSITY MODEL · OFFICIAL SITE</div>
     <h1>密度选车 DensityPick · 一把尺子横评在售车</h1>
     <div class="sub">每万元官方指导价买到多少配置当量？我们把它算成 R 指数——口径完全公开、证据逐项可查、可申诉、任何人 30 秒可复算。
-      现行 v3.5 定版覆盖<b>懂车帝热销榜 TOP50 全量扩池（纯电＋插混＋增程）</b>，数据时点 {DATA_POINT}。</div>
+      现行 v3.6 覆盖<b>懂车帝热销榜 TOP50 全量扩池（纯电＋插混＋增程）＋ 2026 新车补充批</b>，数据时点 {DATA_POINT}。</div>
     <div class="meta">
-      <span>现行 v3.5</span><span>{len(ctx['trims'])} 款 / {len(ctx['series_info'])} 车系</span>
-      <span>星级＋档位词 · 同价位百分位 · 四段价位 Top10 分榜</span>
+      <span>现行 v3.6</span><span>{len(ctx['trims'])} 款 / {len(ctx['series_info'])} 车系</span>
+      <span>同价位百分位星级 · 信息披露度 · 四段价位 Top10 分榜</span>
       <span>复算 0 失败</span><span>域名 {DOMAIN}</span>
     </div>
   </div>
@@ -997,7 +1014,7 @@ def render_home(ctx: dict) -> str:
     <h2><span class="no">WHAT IS THIS</span>这是什么 · 模型原理速览</h2>
     <pre>逐项打分(0-5锚点) → 维度分 → 配置当量 → ÷ 官方指导价 P0 → × K系数 → 修正后密度 → R指数(÷0.27基准锚)</pre>
     <table class="rank" style="min-width:640px;max-width:760px">
-      <tr><th class="lft">七维 30 项权重（v3.5）</th>{weight_cells}</tr>
+      <tr><th class="lft">七维 30 项权重（v3.5 定版权重表）</th>{weight_cells}</tr>
     </table>
     <ul style="margin:10px 0 0 20px;font-size:13.5px">
       <li><b>7 维 30 项权重体系</b>：安全 / 驾控底盘 / 智驾 / 三电 / 座舱 / 空间 / 舒适，权重源自消费者调研 × 权威评测体系 × 用户画像三源交叉；</li>
@@ -1011,12 +1028,12 @@ def render_home(ctx: dict) -> str:
   <div class="card">
     <h2><span class="no">HIGHLIGHTS</span>v3.5 定版速览</h2>
     <div class="statgrid">
-      <div class="stat"><div class="t">全场密度王</div><div class="v">零跑A05 0.441</div><div class="d">6.39万 · R1.64 · ★★★★★超值</div></div>
-      <div class="stat"><div class="t">10-15万段王</div><div class="v">海豹06 530舒享</div><div class="d">R1.22 · ★★★★优秀</div></div>
-      <div class="stat"><div class="t">插混最高密度</div><div class="v">秦PLUS DM-i 0.394</div><div class="d">7.99万限时 · R1.46</div></div>
-      <div class="stat"><div class="t">20万+段王</div><div class="v">钛7EV 755闪充版</div><div class="d">R0.67 · 800V平台</div></div>
+      <div class="stat"><div class="t">全场密度王</div><div class="v">零跑A05 0.441</div><div class="d">6.39万 · R1.64 · 超同价位 89%</div></div>
+      <div class="stat"><div class="t">10-15万段王</div><div class="v">海豹06 530舒享</div><div class="d">R1.21 · 超同价位 99% · ★★★★★</div></div>
+      <div class="stat"><div class="t">插混最高密度</div><div class="v">秦PLUS DM-i 0.394</div><div class="d">7.99万限时 · R1.46 · 超同价位 61%</div></div>
+      <div class="stat"><div class="t">20万+段王</div><div class="v">钛7EV 755闪充版</div><div class="d">R0.67 · 800V · 超同价位 94% ★★★★★</div></div>
       <div class="stat"><div class="t">四段价位分榜</div><div class="v">每段 Top10</div><div class="d">10万以下 / 10-15万 / 15-20万 / 20万+</div></div>
-      <div class="stat"><div class="t">R 指数五档</div><div class="v">≥1.25 ★★★★★超值</div><div class="d">1.10~优秀 / 0.95~良好 / 0.80~偏低 / &lt;0.80 低配感</div></div>
+      <div class="stat"><div class="t">星级五档（v3.6 同价位百分位）</div><div class="v">≥90% ★★★★★超值</div><div class="d">≥75%优秀 / ≥50%良好 / ≥25%偏低 / &lt;25%落后（R 为绝对参考列）</div></div>
     </div>
   </div>
 
@@ -1025,7 +1042,7 @@ def render_home(ctx: dict) -> str:
     <p class="lead">七维分（S安全/D驾控/A智驾/C三电/T座舱/P空间/F舒适）→ 当量 → ×K → 修正密度 → R指数。「参」＝门槛外参考行（❌），不占推荐席位次。</p>
     <div class="legend" style="display:flex;gap:14px;font-size:12px;color:var(--muted);margin:6px 0 10px;flex-wrap:wrap">
       <b>门槛：</b><span class="ok">✅</span>达标　<span class="warn">⚠️</span>半达标　<span class="no">❌</span>不达标
-      <span>R分色：<span class="R1">≥1.25超值</span>｜<span class="R2">1.10~1.25优秀</span>｜<span class="R3">0.95~1.10正常</span>｜<span class="R4">0.80~0.95偏低</span>｜<span class="R5">&lt;0.80低配感</span></span>
+      <span>R分色（绝对水平参考列）：≥1.25高｜1.10~1.25偏高｜0.95~1.10正常｜0.80~0.95偏低｜&lt;0.80垫底；星级按同价位百分位另列</span>
     </div>
     <div class="tbl-wrap">
       <table class="rank">
@@ -1059,7 +1076,7 @@ def render_home(ctx: dict) -> str:
 
   <div class="card" style="border-color:#bfdbfe;background:#fbfdff">
     <h2 style="border-left-color:#2563eb"><span class="no">PRICE BANDS</span>价位段分榜 · 每段 Top10</h2>
-    <p class="lead">同价位才公平：按官方指导价分四段（10万以下 / 10-15万 / 15-20万 / 20万+），每段按 R 指数取 Top10；每款展示星级＋档位词＋「超过同价位 XX%」（展示层派生，不改公式链）。</p>
+    <p class="lead">同价位才公平：按官方指导价分四段（10万以下 / 10-15万 / 15-20万 / 20万+），每段按 R 指数取 Top10；每款展示星级＋档位词＋「超过同价位 XX%」——v3.6 起星级由同价位百分位映射（≥90% ★★★★★超值 / ≥75% ★★★★优秀 / ≥50% ★★★良好 / ≥25% ★★偏低 / <25% ★落后），R 保留为绝对水平参考列（展示层派生，不改公式链）。</p>
     <div class="segrid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
       {''.join(f'<a class="secard" href="bands/{PRICE_BAND_SLUGS[b]}/"><div class="nm">{esc(b)}</div><div class="ct">{ctx["band_info"][b]["n"]} 款同段 · Top10</div></a>' for b in PRICE_BANDS if b in ctx.get("band_info", {}))}
     </div>
@@ -1123,7 +1140,7 @@ def render_band_page(ctx: dict) -> str:
             f'<td class="ctr"><span class="band">{esc(t["price_band"])}</span></td>'
             f'<td class="num"><b>{f3(t["equivalent"])}</b></td>'
             f'<td class="num"><b>{f3(t["density"])}</b></td>'
-            f'<td class="num">{star_span(t["r"])}<br><small style="color:var(--muted)">R {f2(t["r"])}</small></td>'
+            f'<td class="num">{star_span(t["r"], t.get("stars"), t.get("tier"), t.get("pct"))}<br><small style="color:var(--muted)">R {f2(t["r"])}</small></td>'
             f'<td class="num">{t["pct"]}%</td>'
             f'<td class="ctr">{gate_badge(t["gate"])}</td>'
             f'<td class="ctr">{energy_chip(t["energy"])}</td></tr>')
@@ -1145,7 +1162,7 @@ def render_band_page(ctx: dict) -> str:
         {''.join(rows)}
       </table>
     </div>
-    <p class="lead" style="margin-top:8px">星级/档位词映射锚点（全库分布校准后写死）：R≥1.25 ★★★★★ 超值｜1.10~ ★★★★ 优秀｜0.95~ ★★★ 良好｜0.80~ ★★ 偏低｜&lt;0.80 ★ 低配感。</p>
+    <p class="lead" style="margin-top:8px">星级映射锚点（v3.6，映射源＝同价位百分位，全库 340 款分布校准后写死）：≥90% ★★★★★ 超值｜≥75% ★★★★ 优秀｜≥50% ★★★ 良好｜≥25% ★★ 偏低｜&lt;25% ★ 落后；R 为绝对水平参考列（锚点见 docs/r-index.md）。</p>
   </div>
 </div>"""
     return page_shell(f"{b['band']} 段 Top10 · 配置密度模型", depth, body)
@@ -1286,8 +1303,9 @@ def main() -> int:
             "density": res["density"], "paper_density": res["paper_density"], "r": res["r"],
             "expected": car.get("expected") or {}, "items": items,
             "weights": weights, "clauses": clauses,
-            # 展示层派生字段（不改公式链）：价位段 / 星级 / 档位词（锚点见 score.py r_stars）
-            "price_band": res["price_band"], "stars": res["stars"], "tier": res["tier"],
+            # 展示层派生字段（不改公式链）：价位段 / 信息披露度（v3.6，scoring-rules §3.2）
+            "price_band": res["price_band"],
+            "disclosure": car.get("disclosure") or None,   # 池内冻结行无逐项分 → None（页面标「定版冻结」）
         })
     if n_skip:
         print(f"  ⚠️ {n_skip} 款因缺登记被跳过", file=sys.stderr)
@@ -1306,6 +1324,8 @@ def main() -> int:
         ties = sum(1 for x in grp if x["r"] == t["r"])
         t["pct"] = int(round((below + 0.5 * ties) / n * 100))
         t["band_n"] = n
+        # v3.6 星级映射源改同价位百分位（score.stars_from_pct，锚点见 docs/r-index.md）
+        t["stars"], t["tier"] = stars_from_pct(t["pct"])
     # 价位段 Top10（供首页卡片与分榜页使用）
     band_info = {}
     for band in PRICE_BANDS:
@@ -1348,7 +1368,7 @@ def main() -> int:
             print(f"  ⚠️ 未登记车系：{slug}", file=sys.stderr)
             continue
         bands = sorted({t["band"] for t in trims_s if t["band"]},
-                       key=lambda b: ["10-15万", "15-20万", "20万+"].index(b) if b in ["10-15万", "15-20万", "20万+"] else 9)
+                       key=lambda b: ["10万以下", "10-15万", "15-20万", "20万+"].index(b) if b in ["10万以下", "10-15万", "15-20万", "20万+"] else 9)
         energies = {t["energy"] for t in trims_s}
         energy = "纯电" if energies == {"纯电"} else ("插混" if energies == {"插混"} else ("增程" if energies == {"增程"} else "/".join(sorted(energies))))
         info = {"n": len(trims_s), "best": max(trims_s, key=lambda t: t["density"]), "bands": bands, "energy": energy}

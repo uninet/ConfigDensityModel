@@ -101,11 +101,13 @@ for c in cars:
     per_dim, lack, none_l, cov_n = classify(ev_map, ITEMS_ALL)
     cov_rate = round(cov_n / 30, 4)
     band = c.get("band") or ("池内" if not c.get("band") else c["band"])
+    disc = c.get("disclosure")  # v3.6 信息披露度（scoring-rules §3.2，autofill 落分产出）
     car_rows.append({
         "name": name, "source_line": sl or "池内", "band": band, "gate": c.get("gate", ""),
         "ev_source": ev_source, "cov_n": cov_n, "coverage": cov_rate,
         "dims": {d: per_dim[d] for d in DIM_ORDER},
         "lack_items": lack, "none_items": none_l,
+        "disclosure": disc["label"] if disc else "定版冻结(无逐项)",
     })
 
 # ── 4. 聚合统计 ────────────────────────────────────────────
@@ -169,17 +171,20 @@ prio = sorted([r for r in car_rows if r["tier"] in ("不足", "严重不足", "�
 tier_cnt = collections.Counter(r["tier"] for r in car_rows)
 
 # ── 6. 输出 ────────────────────────────────────────────────
+disc_cnt = collections.Counter(r["disclosure"] for r in car_rows)   # v3.6 信息披露度分布
 result = {
-    "generated": "2026-12-09",
-    "scope": "scoring/inputs/site-batch-inputs.yaml 全量 340 款（2026-12-09 D线并库后口径）",
-    "model_version": "v3.5",
+    "generated": "2026-12-10",
+    "scope": "scoring/inputs/site-batch-inputs.yaml 全量 340 款（2026-12-10 v3.6 条款治理后口径）",
+    "model_version": "v3.6",
     "definitions": {
         "covered": "有证据赋分（证据级 A=官方/多源一致 或 B=单源/口碑），非中性档",
         "neutral_lack": "缺证据→中性档（证据级 △：未披露/待核/默认中性），分数有效但无实证",
         "no_data": "无逐项数据（v3.4 池行沿用冻结七维），计 0 覆盖",
         "rate_all": "有证据项 / 全部计分项（含无逐项数据行，全库口径）",
         "rate_scored": "有证据项 / (有证据项+缺证据项)（在有逐项数据的行内口径）",
+        "disclosure": "信息披露度（v3.6，scoring-rules §3.2）：披露义务 8 项（S2/C1/C2/C3/C6/T1/D3/A2）沉默 0 项=全披露 / 1-3=部分披露 / ≥4=未披露；池内冻结行无逐项分标「定版冻结」",
     },
+    "disclosure_distribution": dict(disc_cnt),
     "ev_source_distribution": dict(ev_source_cnt),
     "weight_check": weight_check,
     "gate_distribution": dict(gate_cnt),
@@ -197,8 +202,8 @@ result = {
             "萤火虫420自在": "K2c ×0.98 族（v3.3 召回个案档；现行条款表 K2c=0.95，重估时对齐）",
             "深蓝S07 600智行AI激光限时（指导）": "K2b ×0.92 族",
             "银河E8 两驱龙腾（先享）": "K1b ×0.95 族（入门 800V 宣传 vs 400V 实况）",
-            "零跑B10 540悦享（悦享）": "⚠️ ×1.1471 无条款支撑——v3.4 分母取区间上限 12.58 + 补偿乘数同型遗留（A05 1.4229 已修复先例），v3.5 重排时应改 p0=10.98 / k=1.0",
-            "长城H10 五座Max限时": "⚠️ ×1.0665 无条款支撑——同型 v3.4 分母补偿遗留，v3.5 重排时修正",
+            # v3.6（2026-12-10）：B10/H10 无条款补偿乘数已撤销、p0 按指导价口径重落（榜单值不变，分母×乘数补偿抵消），
+            # 详见 CHANGELOG v3.6 与 k-rules「无条款号折扣一律不允许」纪律；两行不再出现于非平凡 K 清单。
         },
     },
     "dim_coverage": {"global": dim_global, "by_line": by_line, "by_band": by_band},

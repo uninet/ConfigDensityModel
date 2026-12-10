@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-配置密度模型 · 打分主脚本（v3.5 公式链）
+配置密度模型 · 打分主脚本（v3.6 展示层与条款治理；打分内核公式链与 v3.5 定版一致）
 ========================================
 流水线：逐项打分 → 维度分 → 当量 → ÷ P0 → × K → 修正后密度 → R 指数（÷0.27 基准锚）
 
-── 展示层派生字段（v3.5.1，只派生、不改公式链，--verify 结果零改动）──
+── 展示层派生字段（v3.6，只派生、不改公式链，--verify 校验的 equivalent/density/r 零改动）──
     price_band：价位段（由 P0 派生）：<10 → "10万以下"；[10,15) → "10-15万"；[15,20) → "15-20万"；≥20 → "20万+"。
-    stars / tier：R 指数 → 5 星制 + 中文档位词，锚点全库分布校准后写死（与 docs 现行 R 分档口径一致）：
-        R ≥ 1.25      → ★★★★★ 超值
-        1.10 ≤ R<1.25 → ★★★★  优秀
-        0.95 ≤ R<1.10 → ★★★   良好
-        0.80 ≤ R<0.95 → ★★    偏低
-        R < 0.80      → ★      低配感
+    pct：同价位百分位＝段内（R 更低款数 + 0.5×并列款数）÷ 段内总款数 × 100（批内计算）。
+    stars / tier：**同价位百分位 → 5 星制 + 中文档位词**（v3.6 起映射源由 R 绝对锚改为同价位相对表现，
+        修复「超同价位 53% 拿五星、超 87% 只拿四星」的价格偏置；锚点全库 340 款实际分布校准后写死，见 docs/r-index.md）：
+        pct ≥ 90% → ★★★★★ 超值
+        pct ≥ 75% → ★★★★  优秀
+        pct ≥ 50% → ★★★   良好
+        pct ≥ 25% → ★★    偏低
+        pct <  25% → ★     落后
+    R 指数保留为**绝对水平参考列**（÷0.27 冻结锚），不再参与星级映射。
 
 用法：
     python scoring/engine/score.py --input scoring/inputs/cars.example.yaml
@@ -68,8 +71,19 @@ def items_to_dims(items: dict, weights: dict) -> dict:
     return out
 
 
+def stars_from_pct(pct: float) -> tuple:
+    """同价位百分位 → (星级, 档位词)。v3.6 起星级映射源＝比同价位百分位（段内相对表现），
+    锚点全库 340 款实际分布校准后写死（分布校准记录见 docs/r-index.md），只作展示派生，不参与公式链。"""
+    if pct >= 90: return "★★★★★", "超值"
+    if pct >= 75: return "★★★★", "优秀"
+    if pct >= 50: return "★★★", "良好"
+    if pct >= 25: return "★★", "偏低"
+    return "★", "落后"
+
+
 def r_stars(r: float) -> tuple:
-    """R 指数 → (星级, 档位词)。锚点全库实际分布校准后写死，只作展示派生，不参与公式链。"""
+    """[v3.6 已退役] 旧版 R 锚点 → 星级映射，仅为历史报告复现保留（v3.5.1 及更早口径）。
+    现行星级一律用 stars_from_pct(同价位百分位)；R 保留为绝对水平参考列，不再参与星级。"""
     if r >= 1.25: return "★★★★★", "超值"
     if r >= 1.10: return "★★★★", "优秀"
     if r >= 0.95: return "★★★", "良好"
@@ -94,12 +108,28 @@ def score_car(car: dict, weights: dict) -> dict:
     paper = equivalent / p0
     density = paper * k
     r = density / weights["anchor"]
-    stars, tier = r_stars(r)
     return {"name": car.get("name", "?"), "p0": p0, "k": k,
             "gate": car.get("gate", ""), "dims": dims,
             "equivalent": equivalent, "paper_density": paper,
             "density": density, "r": r, "expected": car.get("expected") or {},
-            "price_band": price_band(p0), "stars": stars, "tier": tier}
+            "price_band": price_band(p0)}
+
+
+def band_percentiles(results: list) -> dict:
+    """批内同价位百分位（展示层派生，与 sitegen ①′ 段同公式）：
+    pct = (段内 R 严格更低款数 + 0.5×并列款数) ÷ 段内总款数 × 100，四舍五入取整。
+    返回 {name: (pct, band_n)}。星级/tier 由 stars_from_pct(pct) 派生（v3.6 映射源）。"""
+    band_members = {}
+    for res in results:
+        band_members.setdefault(res["price_band"], []).append(res)
+    out = {}
+    for res in results:
+        grp = band_members[res["price_band"]]
+        n = len(grp)
+        below = sum(1 for x in grp if x["r"] < res["r"])
+        ties = sum(1 for x in grp if x["r"] == res["r"])
+        out[res["name"]] = (int(round((below + 0.5 * ties) / n * 100)), n)
+    return out
 
 
 def main() -> int:
@@ -120,14 +150,18 @@ def main() -> int:
     print(f"权重表 {weights['version']}（维度合计 100% ✅，R 基准锚 {weights['anchor']}）"
           f"｜输入 {len(cars)} 款\n")
 
-    print(f"{'#':>3}  {'车款':<26}{'P0':>7}  {'当量':>6}  {'密度':>7}  {'R':>6}  {'价位段':<7} {'星级':<6} 门槛")
-    print("-" * 90)
-    results = []
-    for car in cars:
-        res = score_car(car, weights)
-        results.append(res)
+    results = [score_car(car, weights) for car in cars]
+    pct_map = band_percentiles(results)
+    batch_note = "" if len(cars) >= 2 else "（⚠️ 批内仅 1 款，百分位为自指值、星级无意义，展示以全库批内为准）"
+    print(f"{'#':>3}  {'车款':<26}{'P0':>7}  {'当量':>6}  {'密度':>7}  {'R':>6}  {'价位段':<7} {'同价位百分位':>8} {'星级':<6} 门槛")
+    print("-" * 108)
+    for res in results:
+        pct, band_n = pct_map[res["name"]]
+        stars, tier = stars_from_pct(pct)
+        res["pct"], res["band_n"], res["stars"], res["tier"] = pct, band_n, stars, tier
         print(f"{res['name']:<26}{res['p0']:>7.2f}  {res['equivalent']:>6.3f}  "
-              f"{res['density']:>7.3f}  {res['r']:>6.2f}  {res['price_band']:<7} {res['stars']} {res['tier']}  {res['gate']}")
+              f"{res['density']:>7.3f}  {res['r']:>6.2f}  {res['price_band']:<7} "
+              f"{pct:>5}%({band_n:>3})  {stars} {tier}  {res['gate']}{batch_note if len(cars) < 2 else ''}")
 
     n_fail = 0
     if args.verify or any(r["expected"] for r in results):
@@ -161,7 +195,8 @@ def main() -> int:
                 "dims": r["dims"], "equivalent": round(r["equivalent"], 4),
                 "paper_density": round(r["paper_density"], 5),
                 "density": round(r["density"], 5), "r": round(r["r"], 4),
-                "price_band": r["price_band"], "stars": r["stars"], "tier": r["tier"]}
+                "price_band": r["price_band"], "pct": r["pct"], "band_n": r["band_n"],
+                "stars": r["stars"], "tier": r["tier"]}
                for r in results]
         Path(args.json).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"已导出 JSON → {args.json}")

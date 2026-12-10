@@ -10,11 +10,18 @@
 
 落分纪律（与 docs/guides/evidence-grading.md 一致）：
   - 官方/多源一致（A）才给高档位；单源/推定标 △ 只取保守档；
-  - 缺证据不臆造：气囊/整备/电耗等未披露项按中性档落分并标 △；
-    「未披露（3.0△）」与「确认无配置（按锚点低档）」自 v3.5-P0 起区分（scoring-rules §3.1）；
+  - 缺证据不臆造：缺证据项按中性档落分并标 △（叙事统一：scoring-rules §3「缺证据不赋证据档」，非「零分」）；
+    「未披露」与「确认无配置」自 v3.5-P0 起区分（scoring-rules §3.1）；
+  - **未披露分类治理（v3.6 起生效，scoring-rules §3.2）**：14 条未披露类条款分两类——
+    「披露义务类」（官网配置表/工信部必载的客观参数：C1/C2/C3/C6/T1/D3/A2/S2 共 8 项 9 条）
+    未披露一律按该锚阶梯**最低自证档保守推定并标 △**（沉默不得高于任何自证档）：
+      C2 电压未标注/存疑 3.0△→1.5△｜D3 电控未披露 3.0△→1.2△｜A2 NOA 未披露 3.0△→1.8△｜
+      T1 芯片未披露 2.8△→2.2△｜C6 V2L 未核实 3.0△→2.6△｜C3 未标注 2.8△ / S2 待确认 2.8△ / C1 未标注 −0.4△ 维持（均已低于最低自证档）；
+    「时间性缺失类」（依赖时间积累的第三方实测/口碑：C4/D6/D4/F4/P3 共 5 条）保留中性档（新车爬坡期不算产品缺陷）；
+  - 同步产出「信息披露度」标签（disclosure 字段）：披露义务 8 项中沉默项 0=全披露 / 1-3=部分披露 / ≥4=未披露；
   - 电池供应商四档口径（scoring-rules §7）：一线自研不罚不奖，混供 ×0.85 乘法折价（引擎已对齐乘法）；
   - 1000V/900V 按 800V 满分口径（v3.4 条款）；
-  - 无第三方冬测 → C4=3.0△（不算产品缺陷）；
+  - 无第三方冬测 → C4=3.0△（时间性缺失类，不算产品缺陷）；
   - 冰箱/彩电等冗余项不计分（v3.4 冗余压缩条款）。
 
 用法：python scoring/generator/autofill.py --line A     # 第1批：仅A线（20万+档12车系+Lafa5）并合并 v3.4 池内 50 款
@@ -81,9 +88,9 @@ def r_S1(f):
 
 def r_S2(f):
     p = f.get("adas_profile") or {}
-    if not p: return 2.8, "△", "AEB 口径未披露（智驾档案缺位，按未披露条款 3.0△ 口径取 2.8）"
+    if not p: return 2.8, "△", "AEB 口径未披露（智驾档案缺位；披露义务类维持 2.8△——已低于宣传口径档 3.5-4.1，沉默惩罚成立，§3.2）"
     if not p.get("aeb"):
-        if p.get("aeb") is None and "aeb" in p: return 2.8, "△", "AEB 待确认（漂移#2 对齐：补待确认=2.8 档）"
+        if p.get("aeb") is None and "aeb" in p: return 2.8, "△", "AEB 待确认（漂移#2 对齐：补待确认=2.8 档；§3.2 维持）"
         return 1.5, p.get("ev", "A"), "无AEB（确认无，低档）"
     note = str(p.get("note", "")) + str(f.get("adas_note", ""))
     return (4.0 if ("AES" in note or "130" in note or "全速" in note) else 3.6), p.get("ev", "B"), "宣传口径折价（无第三方实测）"
@@ -128,9 +135,10 @@ def r_D2(f):
 def r_D3(f):
     d = str(f.get("damp") or "")
     if not d:
-        # 缺证据区分条款（scoring-rules §3.1）：悬架结构本身也未采集=未披露 3.0△；
+        # 缺证据区分条款（scoring-rules §3.1）：悬架结构本身也未采集=未披露；
         # A 级官方配置表已全量核对（susp 有值）而无电控悬架口径=确认无，低档 1.2。
-        if f.get("susp") is None: return 3.0, "△", "电控悬架未披露（悬架结构亦未采集，非确认无）"
+        # v3.6 披露义务类改判（scoring-rules §3.2）：未披露不再取 3.0△，按最低自证档 1.2 保守推定标 △。
+        if f.get("susp") is None: return 1.2, "△", "电控悬架未披露（披露义务类：按确认无1.2保守推定，v3.6改判，§3.2）"
         return 1.2, "A", "官方配置表无电控悬架口径（确认无）"
     ev = "B" if ("△" in d or "两说" in d or "单源" in d) else "A"
     # v3.5-P1 D3 悬挂电控新阶梯（扭力梁/机械→FSD/CDC→电磁→空悬单腔→双腔→全封闭→磁流变，逐档分明）
@@ -193,8 +201,9 @@ def r_A(f):
     elif acc: a1 = (3.5, "△", "ACC✅并线待核")
     else: a1 = (2.5, "△", "辅助配置未标注")
     # A2 高阶智驾·NOA（漂移#8 对齐：期货 OTA=2.8 档，宪法锚「期货=2.8（K1a 联动）」；
-    # adas 档位整体缺位=未披露 3.0△，档案在而 noa=none=确认无 1.8）
-    if not p: a2 = (3.0, "△", "NOA 口径未披露（智驾档案缺位）")
+    # adas 档位整体缺位=未披露：v3.6 披露义务类改判（§3.2）按确认无 1.8 保守推定标 △（原 3.0△ 沉默倒挂已修），
+    # 档案在而 noa=none=确认无 1.8）
+    if not p: a2 = (1.8, "△", "NOA 口径未披露（披露义务类：按确认无1.8保守推定，v3.6改判，§3.2）")
     elif noa == "future": a2 = (2.8, "B", "NOA 期货 OTA（K1a 联动）")
     elif noa == "city": a2 = (4.6, ev, "城区+高速NOA现货")
     elif noa == "hwy": a2 = (3.4, ev, "高速NOA")
@@ -264,13 +273,13 @@ def r_C2(f):
         # 换电对冲档（v3.1 恢复）
         if "换电" in conf: return 2.2, "B", "400V+换电体系对冲（BaaS）"
         return 1.5, "A", "400V平台"
-    if "800V存疑" in conf: return 3.0, "△", "800V存疑（快充时长矛盾）"
-    return 3.0, "△", "电压平台未标注"
+    if "800V存疑" in conf: return 1.5, "△", "800V存疑（快充时长矛盾，按最低自证档400V保守推定，v3.6披露义务类改判）"
+    return 1.5, "△", "电压平台未标注（披露义务类：按最低自证档400V保守推定，v3.6改判，scoring-rules §3.2）"
 
 
 def r_C3(f):
     i = str(f.get("integration") or "")
-    if not i: return 2.8, "△", "集成度未标注"
+    if not i: return 2.8, "△", "集成度未标注（披露义务类维持 2.8△——已低于最低自证档三合一 3.0，沉默惩罚成立，§3.2）"
     # P0-3 阶梯补洞（审查报告 §3.2）：12-15合1≥11合1>六合一 的洞补齐；
     # 三合一=3.0 A 级基线档（不再与「未标注」同档）；「超集」等未公布几合一的体系名降 3.8△
     # （不得高于六合一自证档，宪法锚「未标注=2.8」不再被捷径架空）；中英文数字键均按长键优先。
@@ -316,7 +325,7 @@ def r_C5(f):
 
 def r_C6(f):
     v = f.get("v2l")
-    if v is None: return 3.0, "△", "V2L功率未标注"
+    if v is None: return 2.6, "△", "V2L功率未标注（披露义务类：按最低自证档3.5kW=2.6保守推定，v3.6改判，§3.2）"
     if v == 0: return 1.0, "A", "无V2L（硬计1.0）"
     sc = 5.0 if v >= 6.6 else 4.6 if v >= 6.0 else 2.6
     return sc, "A", f"V2L {v:g}kW"
@@ -333,7 +342,7 @@ def r_C7(f):
 
 def r_T1(f):
     c = str(f.get("chip") or "")
-    if not c: return 2.8, "△", "座舱芯片未披露"
+    if not c: return 2.2, "△", "座舱芯片未披露（披露义务类：按最低自证档778G=2.2保守推定，v3.6改判，§3.2）"
     # v3.5-P1 T1 座舱芯片档：华为系单列（鸿蒙/麒麟旗舰=4.3△，审查报告 §3.5）
     if any(k in c for k in ("鸿蒙", "HarmonySpace", "麒麟")): return 4.3, "B", c + "（华为系座舱单列档△）"
     if any(k in c for k in ("8295", "MT8676", "龍鹰6P", "8 Gen3", "8797", "Thor-U", "图灵", "S1 Ultra",
@@ -483,6 +492,31 @@ def band_of(p0):
     return "20万+"
 
 
+# ── v3.6 信息披露度（scoring-rules §3.2）──
+# 披露义务 8 项（官网配置表/工信部必载的客观参数）；沉默档位（改判后固定值，ev=△ 且分值匹配）：
+# C1 特判：供应商未标注/续航未披露时 ev 强制 △（adj −0.4 或 base 3.0 默认档）
+DISCLOSURE_ITEMS = ["S2", "C1", "C2", "C3", "C6", "T1", "D3", "A2"]
+SILENT_PROFILE = {"S2": 2.8, "C2": 1.5, "C3": 2.8, "C6": 2.6, "T1": 2.2, "D3": 1.2, "A2": 1.8}  # C1 按 ev=△ 特判
+
+
+def disclosure_of(items: dict, evs: dict) -> dict:
+    """信息披露度：披露义务 8 项中沉默项 0=全披露 / 1-3=部分披露 / ≥4=未披露（三档写死，§3.2）。"""
+    silent = []
+    for k in DISCLOSURE_ITEMS:
+        v, e = items.get(k), evs.get(k)
+        if v is None:
+            continue
+        if k == "C1":
+            if e == "△":
+                silent.append(k)
+        elif e == "△" and v == SILENT_PROFILE.get(k):
+            silent.append(k)
+    n = len(silent)
+    label = "全披露" if n == 0 else ("部分披露" if n <= 3 else "未披露")
+    return {"label": label, "silent": silent, "disclosed": len(DISCLOSURE_ITEMS) - n,
+            "total": len(DISCLOSURE_ITEMS)}
+
+
 def score_items(f):
     """返回 items / ev map；c_only=1 时只落 C 维。"""
     items, evs = {}, {}
@@ -579,6 +613,7 @@ def main() -> int:
                 note=auto_note(full_name, f, items),
                 dims_rule=compute_dims(items, weights) if not f.get("c_only") else None,
                 conf=f.get("conf"), ann=t.get("ann"), trim_note=t.get("note", ""),
+                disclosure=disclosure_of(items, evs),   # v3.6 信息披露度（scoring-rules §3.2）
             )
             car.update(extra)
             line_cars.append(car)
