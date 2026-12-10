@@ -13,6 +13,9 @@
 import yaml, collections, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # scoring/generator/
+from autofill import disclosure_of  # 信息披露度公式（与 sitegen 渲染口径一致，v3.6 §3.2）
+
 REPO = Path(__file__).resolve().parents[3]
 DIM_ORDER = ["S", "D", "A", "C", "T", "P", "F"]
 DIM_NAMES = {"S": "安全", "D": "驾控底盘", "A": "智能驾驶", "C": "三电平台与补能",
@@ -101,7 +104,13 @@ for c in cars:
     per_dim, lack, none_l, cov_n = classify(ev_map, ITEMS_ALL)
     cov_rate = round(cov_n / 30, 4)
     band = c.get("band") or ("池内" if not c.get("band") else c["band"])
-    disc = c.get("disclosure")  # v3.6 信息披露度（scoring-rules §3.2，autofill 落分产出）
+    # v3.6 信息披露度（scoring-rules §3.2，autofill 落分产出）：yaml 预产值优先；
+    # 逐项分行（items+ev）按 autofill.disclosure_of 同一公式实时补算（与 sitegen 渲染口径一致，
+    # 2026-12-10 发布同步审计：定版 47 款逐项分同源入池后不再误标「定版冻结」）；
+    # 仅 dims 直录行（无逐项证据底稿）标「定版冻结(无逐项)」
+    disc = c.get("disclosure")
+    if disc is None and isinstance(c.get("items"), dict) and isinstance(c.get("ev"), dict):
+        disc = disclosure_of(c["items"], c["ev"])
     car_rows.append({
         "name": name, "source_line": sl or "池内", "band": band, "gate": c.get("gate", ""),
         "ev_source": ev_source, "cov_n": cov_n, "coverage": cov_rate,

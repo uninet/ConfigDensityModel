@@ -77,18 +77,18 @@ python scoring/engine/score.py --input my.yaml --weights scoring/config/weights/
 - **对齐结果**：50 款全量复算，当量 / 密度 / R 与底稿 expected 值偏差均在容差内（密度 ≤ 0.001、R ≤ 0.01），**0 失败**；全库 340 款复算同样 0 失败（D 线 2026 新车补充批并库后）；
 - 公式链：`当量 = Σ(维度分×维度权重)÷100` → `密度 = 当量÷P0×K总` → `R = 密度÷0.27`，与 [docs/model-spec.md](../docs/model-spec.md) 完全一致；
 - K 总来自报告口径（如 MG4 K1b×0.95），条款明细见 [config/k-rules.yaml](config/k-rules.yaml)；
-- **覆盖审计**（2026-12-09）：全库 340 款逐款核对权重落位与 30 项证据存在性（有证据 70.1%、缺证据→中性 29.1%、冻结无逐项 0.8%），两处 v3.4 遗留 K>1.0（B10/H10）已标记待 v3.5 重排——详见 [《全库覆盖审计报告》](../docs/coverage-audit-340.md) 与 `verification/coverage-340.yaml`。
+- **覆盖审计**（2026-12-09 初审，2026-12-10 发布同步审计刷新）：全库 340 款逐款核对权重落位与 30 项证据存在性（有证据 70.0%、缺证据→中性 29.1%、冻结无逐项 0.9%），两处 v3.4 遗留 K>1.0（B10/H10）已于 v3.6 撤销清零（p0 指导价口径重落，榜单值不变）——详见 [《全库覆盖审计报告》](../docs/coverage-audit-340.md) 与 `verification/coverage-340.yaml`。
 
 ### 口径速查（计数统一，2026-12-07 按数据实数核对）
 
 | 数字 | 口径 | 出处 |
 |---|---|---|
 | **340 款** | 全量池打分输入记录数（badge「复算 340 款 0 失败」即此口径；2026-12-09 D 线并库后） | `inputs/site-batch-inputs.yaml` cars 计数 |
-| 53 条 | 全量池中带 expected 的对齐记录（50 总榜 + 3 张池内对齐行） | 同上 |
+| 50 条 | 全量池中带 expected 的对齐记录（47 推荐席 rank 行 + 3 门槛外参考行；2026-12-10 发布同步审计回归后口径） | 同上 |
 | **50 款** | v3.5 定版总榜（全部带 expected 对齐校验） | `verification/v3.5-inputs.yaml` |
-| 263 页 + 13 页 | 官网车型详情页数 + 待补占位页数（sitegen 产物口径） | site/ 与 CHANGELOG |
+| 340 页 + 13 页 | 官网车型详情页数 + 待补占位页数（sitegen 产物口径） | site/ 与 CHANGELOG |
 | 4 款 | A00 参考区底账行（reference_area，不进推荐席） | 同上 pool 输入 |
-| **70.1%** | 全库 30 项证据覆盖率（2026-12-09 覆盖审计：有证据 A/B 计分格 7149/10200；最低维 D 54.7%、C 59.0%；需补采 51 款） | `verification/coverage-340.yaml`（报告见 [docs/coverage-audit-340.md](../docs/coverage-audit-340.md)） |
+| **70.0%** | 全库 30 项证据覆盖率（2026-12-10 刷新：有证据 A/B 计分格 7144/10200；最低维 D 54.7%、C 58.8%；需补采 51 款） | `verification/coverage-340.yaml`（报告见 [docs/coverage-audit-340.md](../docs/coverage-audit-340.md)） |
 
 > 注意：`- name:` 文本行数 ≠ cars 记录数（340）——差额为 pending/参考区条目，请以 YAML 解析计数为准。
 

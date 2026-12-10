@@ -42,6 +42,7 @@ import yaml
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))  # 兼容垫片：engine/ 打分引擎
 from score import load_weights, score_car, price_band, r_stars, stars_from_pct, DIM_ORDER, DIM_NAMES  # noqa: E402
+from autofill import disclosure_of  # 信息披露度（v3.6 §3.2）：定版 50 款逐项分入池后按同一公式实时计算
 
 # ─────────────── 价位段分榜（展示层派生：锚点口径见 score.py / docs） ───────────────
 PRICE_BANDS = ["10万以下", "10-15万", "15-20万", "20万+"]
@@ -51,7 +52,7 @@ PRICE_BAND_SLUGS = {"10万以下": "under-100k", "10-15万": "100k-150k",
 SITE_DEFAULT = REPO / "site"
 DOMAIN = "cdm.lessgo.top"
 REPO_URL = "https://github.com/uninet/config-density-model"
-DATA_POINT = "2026-11-10 ~ 11-30"
+DATA_POINT = "2026-11-10 ~ 12-05"  # 与 README 数据口径区 / v3.5 定版池声明一致（发布同步审计 2026-12-10 修正，原值 11-30 系 D 线并库前残留）
 
 # ─────────────────────────── 车系登记表（slug → 名称/品牌） ───────────────────────────
 SERIES = {
@@ -594,8 +595,8 @@ def evidence_html(series_slug: str, depth: int, ev_lines=None) -> str:
     lis = [
         "<li><code>git tag v3.5 / Release 资产</code>　v3.5 定版报告原件（口径沿革存档）</li>",
         "<li><code>scoring/verification/v3.5-inputs.yaml</code>　总榜 50 款复算输入（本页分数同源）</li>",
-        "<li><code>scoring/site-batch-inputs.yaml</code>　官网版本库打分输入（逐项分＋证据级＋P0＋时间戳）</li>",
-        "<li><code>scoring/weights/v3.5.yaml</code>　7 维 30 项逐项权重表（v3.5 定版）</li>",
+        "<li><code>scoring/inputs/site-batch-inputs.yaml</code>　官网版本库打分输入（逐项分＋证据级＋P0＋时间戳）</li>",
+        "<li><code>scoring/config/weights/v3.5.yaml</code>　7 维 30 项逐项权重表（v3.5 定版）</li>",
         "<li><code>docs/model-spec.md</code>　模型规格 / 打分锚点 / 价格口径</li>",
         "<li><code>scoring/config/k-rules.yaml</code>　K 系数条款（可申诉可解除）</li>",
     ]
@@ -624,8 +625,12 @@ def render_trim_page(ctx: dict) -> str:
     series_name, brand = SERIES[series_slug]
     if t["rank"]:
         rank_badge = f'v3.5 总榜第 {t["rank"]} 名'
+    elif t.get("gate") == "❌":
+        # 门槛硬判优先：定版门槛外参考行（银河E8龙腾/海豚420活力/星愿410中配等 rank=None 行）
+        # 与分线 ❌ 行统一按「门槛外参考行」标注，不再误挂「新增版本」徽标；新增标识由 🆕 前缀保留
+        rank_badge = "门槛外参考行（❌ 不计推荐席）"
     elif t.get("is_new_trim"):
-        rank_badge = '官网版本库新增版本（不占 v3.5 推荐席名次，下批扩池重排）'
+        rank_badge = '官网版本库新增版本（不占 v3.5 定版推荐席名次，全量重排待下一版定版）'
     else:
         rank_badge = "门槛外参考行（❌ 不计推荐席）"
     newtag = "🆕 " if t.get("is_new_trim") else ""
@@ -642,7 +647,7 @@ def render_trim_page(ctx: dict) -> str:
                        + "（口径见 scoring-rules §3.2）")
     else:
         disc_label_html = '<span style="color:var(--muted);font-weight:700">—</span>'
-        disc_detail = "v3.5 定版冻结行（无逐项分底稿，披露度随 v3.6 重排补齐）"
+        disc_detail = "无逐项分底稿（dims 直录行），信息披露度待逐项证据底稿补齐"
 
     # K 系数卡
     k = float(t["k"])
@@ -681,7 +686,7 @@ def render_trim_page(ctx: dict) -> str:
             if dev <= tol:
                 ok = "✅"
             elif has_calib:
-                ok = '⚠️ <small>口径修正待v3.5重排（非计算错误，见上方口径警示）</small>'
+                ok = '⚠️ <small>口径修正已并入现行复算口径（非计算错误，见上方口径警示）</small>'
             else:
                 ok = "❌"
             align_rows.append(f"<tr><td>{label}</td><td>{f3(calc) if key != 'r' else f2(calc)}</td>"
@@ -752,7 +757,7 @@ def render_trim_page(ctx: dict) -> str:
   {warn_html}
 
   <div class="card">
-    <h2><span class="no">VERDICT NOTES</span>优缺点备注 · 源自 v3.5 定版口径</h2>
+    <h2><span class="no">VERDICT NOTES</span>优缺点备注 · 定版报告与分线证据口径</h2>
     <blockquote>{esc(t['note'])}</blockquote>
     {f'<blockquote style="border-left-color:#10b981;background:#f0fdf4"><b style="color:#059669">版本专属亮点：</b>{esc(t["trim_note"])}</blockquote>' if t.get("trim_note") else ''}
     {seg_html}
@@ -762,7 +767,7 @@ def render_trim_page(ctx: dict) -> str:
   <details>
     <summary>复算对齐（本页分数与报告值逐项核对）</summary>
     <div class="inner">
-      <p>公式链：<code>当量＝Σ(七维分×权重)</code> → <code>密度＝当量÷P0×K</code> → <code>R＝密度÷0.27</code>；输入底稿 <code>scoring/verification/v3.5-inputs.yaml</code>。</p>
+      <p>公式链：<code>当量＝Σ(七维分×权重)</code> → <code>密度＝当量÷P0×K</code> → <code>R＝密度÷0.27</code>；输入底稿 <code>scoring/inputs/site-batch-inputs.yaml</code>（定版 50 款与 <code>scoring/verification/v3.5-inputs.yaml</code> 同源对齐）。</p>
       <table><tr><th>指标</th><th>复算值</th><th>报告值</th><th>偏差（容差内对齐）</th></tr>{''.join(align_rows)}</table>
     </div>
   </details>
@@ -777,7 +782,7 @@ def render_trim_page(ctx: dict) -> str:
     <div class="segrid2">{''.join(f'<a href="{rel(depth, "trim/" + s + "/")}">{esc(n)}</a>' for s, n in t['siblings'] if s != t['slug']) or '<span class="lead">本车系暂无其他已打分版本</span>'}</div>
   </div>
 </div>"""
-    return page_shell(f"{name} · 配置密度 v3.5", depth, body)
+    return page_shell(f"{name} · 密度选车 v3.6", depth, body)
 
 
 def render_pending_page(ctx: dict) -> str:
@@ -809,7 +814,7 @@ def render_pending_page(ctx: dict) -> str:
     <p class="lead" style="margin-top:10px">登记于 <code>scoring/inputs/site-trims-pending.yaml</code>；补齐后把该条目迁入打分输入 YAML 并重跑 <code>python scoring/generator/sitegen.py</code>。</p>
   </div>
 </div>"""
-    return page_shell(f"{t['name']}（待补）· 配置密度 v3.5", depth, body)
+    return page_shell(f"{t['name']}（待补）· 密度选车 v3.6", depth, body)
 
 
 def render_series_page(ctx: dict) -> str:
@@ -864,14 +869,14 @@ def render_series_page(ctx: dict) -> str:
   <div class="hero" style="margin-top:12px;padding:26px 30px 22px">
     <div class="kicker">SERIES · V3.5</div>
     <h1>{esc(name)}</h1>
-    <div class="sub">{esc(brand)} 车系 · 已入池 {len(s['trims'])} 款在打分版本（v3.5 口径）</div>
+    <div class="sub">{esc(brand)} 车系 · 已入池 {len(s['trims'])} 款在打分版本（v3.6 现行口径）</div>
     <div class="meta"><span>{energy_chip(s['energy'])}</span><span>档位 {esc(band_str)}</span>
       <span>门槛 {gate_txt}</span><span>车系密度王 {esc(best['display'])} {f3(best['density'])}</span></div>
   </div>
 
   <div class="card">
     <h2><span class="no">TRIMS · 全版本</span>该系全部已打分版本 · 分数列表</h2>
-    <p class="lead">点击车款名进入版本详情页（七维分 + 全项参数卡 + 备注与证据）；「参」＝门槛外参考行（❌ 不占推荐席位次）；「＋」＝分线检索新增在售版本（官网版本库，重排随 v3.5）。</p>
+    <p class="lead">点击车款名进入版本详情页（七维分 + 全项参数卡 + 备注与证据）；「参」＝门槛外参考行（❌ 不占推荐席位次）；「＋」＝分线检索新增在售版本（官网版本库，全量重排待下一版定版）。</p>
     <div class="tbl-wrap" style="max-height:none">
       <table class="rank">
         <tr><th>#</th><th class="lft">车款 / 版本 / P0</th><th>S</th><th>D</th><th>A</th><th>C</th><th>T</th><th>P</th><th>F</th>
@@ -893,7 +898,7 @@ def render_series_page(ctx: dict) -> str:
     {'<h3 class="dimh">同品牌其他车系</h3><div class="segrid2">' + sibling_brands + '</div>' if sibling_brands else ''}
   </div>
 </div>"""
-    return page_shell(f"{name} 车系 · 配置密度 v3.5", depth, body)
+    return page_shell(f"{name} 车系 · 密度选车 v3.6", depth, body)
 
 
 def render_series_index(ctx: dict) -> str:
@@ -937,7 +942,7 @@ def render_series_index(ctx: dict) -> str:
     <div class="kicker">SERIES INDEX</div>
     <h1>全部车系目录 · {len(ctx['series_info'])} 车系 / {ctx['n_trims']} 款版本</h1>
     <div class="sub">按品牌分组；点入车系查看「该系全部版本列表与分数」，再点入版本查看 30 项参数卡与七维分详情。</div>
-    <div class="meta"><span>v3.5 现行口径</span><span>覆盖纯电 / 插混 / 增程</span><span>数据时点 {DATA_POINT}</span></div>
+    <div class="meta"><span>现行 v3.6 · 内核 v3.5 定版</span><span>覆盖纯电 / 插混 / 增程</span><span>数据时点 {DATA_POINT}</span></div>
   </div>
   <div class="card">{''.join(secs)}</div>
   {ref_html}
@@ -1056,7 +1061,7 @@ def render_home(ctx: dict) -> str:
 
   <div class="card" style="border-color:#bfdbfe;background:#fbfdff">
     <h2 style="border-left-color:#10b981"><span class="no" style="color:#059669">NEW TRIMS · 官网版本库</span>分线检索新增在售版本 · {len(new_rows)} 款（点车款名进版本详情页）</h2>
-    <p class="lead">全库 266 款在售版本中，v3.5 定版推荐席 50 款之外的全部版本均在此列（分线检索灌入，分数由锚点规则逐项落分，K=1.0；证据级与冲突项标△见各版本页；全量重排随下一版本扩池）。</p>
+    <p class="lead">全库 {len(ctx['trims'])} 款在售版本中，v3.5 定版推荐席 50 款之外的全部版本均在此列（分线检索灌入，分数由锚点规则逐项落分，K=1.0；证据级与冲突项标△见各版本页；全量重排待下一版定版）。</p>
     <div class="tbl-wrap">
       <table class="rank">
         <tr><th class="lft">车款 / 版本 / P0价格</th>
@@ -1283,7 +1288,9 @@ def main() -> int:
             if car.get("trim_slug"):
                 slug = car["trim_slug"]
         rep = report.get(key) or {}
-        items = example_items if "领克20" in car["name"] else (car.get("items") or {})
+        # 定版 50 款已随 v3.6 发布同步回归携带逐项分（items 优先取输入行真实值）；
+        # example 仅作无逐项分输入的历史兜底，避免空参数卡
+        items = car.get("items") or (example_items if "领克20" in car["name"] else {})
         is_new_trim = not rep and car.get("rank") is None  # 分线新增版本（报告 v3.4 榜外）
         trims.append({
             "slug": slug, "series": series_slug, "energy": car.get("energy") or energy,
@@ -1305,7 +1312,11 @@ def main() -> int:
             "weights": weights, "clauses": clauses,
             # 展示层派生字段（不改公式链）：价位段 / 信息披露度（v3.6，scoring-rules §3.2）
             "price_band": res["price_band"],
-            "disclosure": car.get("disclosure") or None,   # 池内冻结行无逐项分 → None（页面标「定版冻结」）
+            # 信息披露度（v3.6 §3.2）：yaml 预产值优先（分线 autofill 落分行）；
+            # 定版逐项分行按 autofill 同一公式实时补算；dims 直录行（无逐项分底稿）保持 None
+            "disclosure": car.get("disclosure")
+                          or (disclosure_of(car["items"], car.get("ev") or {})
+                              if (car.get("items") and car.get("ev")) else None),
         })
     if n_skip:
         print(f"  ⚠️ {n_skip} 款因缺登记被跳过", file=sys.stderr)

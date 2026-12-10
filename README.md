@@ -121,7 +121,7 @@ python scoring/generator/sitegen.py
 - 数据时点 2026-11-10 ~ 12-05（懂车帝 2026-10 零售榜基准 + 行情核查 + 三线补采）；
 - **复算承诺**：榜单上每一个数字都能用上面第 1 步命令从逐项分底稿复现，偏差超容差即算失败；跨版本口径不可直比（五阶梯等口径升级会重排历史分数）；
 - 证据分级：官方实锤 > 车主口碑 > 推定 △；缺证据取中性档不赋证据档（[docs/scoring-rules.md §3](docs/scoring-rules.md)），未披露条款分类治理见 §3.2（披露义务类沉默按最低自证档保守推定，时间性缺失类维持中性——不奖励沉默、不错杀新车爬坡期）；
-- **数据覆盖审计（2026-12-09）**：全库 340 款逐款核对 30 项计分项证据存在性——有证据赋分 **70.1%**，覆盖率最低维度为 D 驾控底盘 54.7%（D4 NVH / D6 口碑两项实测依赖项拖累）与 C 三电 59.0%（C7 整备官方未披露为主）；需补采重点版本 51 款。逐款覆盖矩阵、K 系数核验与补采清单见 [《全库覆盖审计报告》](docs/coverage-audit-340.md)，机器可读矩阵见 [scoring/verification/coverage-340.yaml](scoring/verification/coverage-340.yaml)。
+- **数据覆盖审计（2026-12-09，2026-12-10 发布同步审计刷新）**：全库 340 款逐款核对 30 项计分项证据存在性——有证据赋分 **70.0%**（7144/10200），覆盖率最低维度为 D 驾控底盘 54.7%（D4 NVH / D6 口碑两项实测依赖项拖累）与 C 三电 58.8%（C7 整备官方未披露为主）；需补采重点版本 51 款。逐款覆盖矩阵、K 系数核验与补采清单见 [《全库覆盖审计报告》](docs/coverage-audit-340.md)，机器可读矩阵见 [scoring/verification/coverage-340.yaml](scoring/verification/coverage-340.yaml)；发布纪律见 [docs/RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md)。
 
 ## 仓库导览
 
@@ -136,7 +136,7 @@ scoring/
 ├── config/        k-rules.yaml K 条款 + weights/ v3.0~v3.5 权重表
 ├── inputs/        v3.5-pool-inputs / site-batch-inputs / site-trims-pending / cars.example
 └── verification/  复算底稿（定版总榜 50 款 · v3.4 终榜 · 新旧对比 JSON）
-docs/              方法论宪法 8 篇 + guides/ 4 篇 + assets/（图表）
+docs/              方法论宪法 8 篇 + guides/ 4 篇 + RELEASE-CHECKLIST 发布清单 + assets/（图表）
 data/              evidence/ 50 份底稿 + screenshots/ + reference/ + sales-ranking/ + market/
 reports/           v3.4/ v3.5/ 版本导读（报告 HTML 原件见 Tag / Release）
 archive/           历史口径沿革（v1.x~v3.3 · Tag / Release 溯源索引）

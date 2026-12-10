@@ -9,15 +9,13 @@ definitions:
   rate_scored: 有证据项 / (有证据项+缺证据项)（在有逐项数据的行内口径）
   disclosure: 信息披露度（v3.6，scoring-rules §3.2）：披露义务 8 项（S2/C1/C2/C3/C6/T1/D3/A2）沉默 0 项=全披露 / 1-3=部分披露 / ≥4=未披露；池内冻结行无逐项分标「定版冻结」
 disclosure_distribution:
-  定版冻结(无逐项): 49
-  全披露: 58
-  部分披露: 201
+  部分披露: 215
+  全披露: 90
+  定版冻结(无逐项): 3
   未披露: 32
 ev_source_distribution:
-  v3.5-pool(定版重估): 47
-  frozen(无逐项): 2
-  site-batch: 290
-  partial(c-only): 1
+  site-batch: 337
+  frozen(无逐项): 3
 weight_check:
   v3.0:
     dims_sum: 100.0
@@ -105,43 +103,43 @@ k_check:
     gate: ✅
     rank: 9
     p0: 8.98
-    implied_k: 0.9491
+    implied_k: 0.947
   - name: A06 630舒享
     k: 0.8997
     gate: ⚠️
     rank: 17
     p0: 11.69
-    implied_k: 0.8997
+    implied_k: 0.8987
   - name: 深蓝S05 520智行权益
     k: 0.9486
     gate: ✅
     rank: 18
     p0: 11.39
-    implied_k: 0.9486
+    implied_k: 0.9464
   - name: 萤火虫420自在
     k: 0.9786
     gate: ✅
     rank: 21
     p0: 11.98
-    implied_k: 0.9786
+    implied_k: 0.9763
   - name: A06 630激光耀享
     k: 0.9007
     gate: ✅
     rank: 25
     p0: 13.69
-    implied_k: 0.9007
+    implied_k: 0.9008
   - name: MG07 610激光限时
     k: 0.8995
     gate: ✅
     rank: 29
     p0: 12.39
-    implied_k: 0.8995
+    implied_k: 0.8992
   - name: 深蓝S07 600智行AI激光限时（指导）
     k: 0.9197
     gate: ✅
     rank: 32
     p0: 15.59
-    implied_k: null
+    implied_k: 0.9216
   - name: 银河E8 两驱龙腾（先享）
     k: 0.9527
     gate: ❌
@@ -189,12 +187,12 @@ dim_coverage:
     C:
       name: 三电平台与补能
       n_items_per_car: 7
-      cov: 1405
-      lack: 961
-      none: 14
+      cov: 1400
+      lack: 959
+      none: 21
       tot: 2380
-      rate_all: 0.5903
-      rate_scored: 0.5938
+      rate_all: 0.5882
+      rate_scored: 0.5935
     T:
       name: 智能座舱
       n_items_per_car: 3
@@ -224,29 +222,29 @@ dim_coverage:
       rate_scored: 0.8279
   by_line:
     C线:
-      n_cars: 214
-      avg_cov: 0.74
+      n_cars: 213
+      avg_cov: 0.7427
       dims:
         S:
-          rate_all: 0.8053
+          rate_all: 0.8091
           rate_scored: 0.8091
         D:
-          rate_all: 0.6106
+          rate_all: 0.6135
           rate_scored: 0.6135
         A:
-          rate_all: 0.8598
+          rate_all: 0.8638
           rate_scored: 0.8638
         C:
-          rate_all: 0.6489
-          rate_scored: 0.6489
+          rate_all: 0.6486
+          rate_scored: 0.6486
         T:
-          rate_all: 0.7819
+          rate_all: 0.7856
           rate_scored: 0.7856
         P:
-          rate_all: 0.8201
+          rate_all: 0.8239
           rate_scored: 0.8239
         F:
-          rate_all: 0.8435
+          rate_all: 0.8474
           rate_scored: 0.8474
     D线:
       n_cars: 77
@@ -274,34 +272,34 @@ dim_coverage:
           rate_all: 0.7532
           rate_scored: 0.7532
     池内:
-      n_cars: 49
-      avg_cov: 0.7027
+      n_cars: 50
+      avg_cov: 0.6887
       dims:
         S:
-          rate_all: 0.7891
+          rate_all: 0.7733
           rate_scored: 0.8227
         D:
-          rate_all: 0.5782
+          rate_all: 0.5667
           rate_scored: 0.6028
         A:
-          rate_all: 0.7279
+          rate_all: 0.7133
           rate_scored: 0.7589
         C:
-          rate_all: 0.6035
+          rate_all: 0.5914
           rate_scored: 0.6292
         T:
-          rate_all: 0.7755
+          rate_all: 0.76
           rate_scored: 0.8085
         P:
-          rate_all: 0.801
+          rate_all: 0.785
           rate_scored: 0.8351
         F:
-          rate_all: 0.8265
+          rate_all: 0.81
           rate_scored: 0.8617
   by_band:
     10-15万:
-      n_cars: 149
-      avg_cov: 0.7183
+      n_cars: 148
+      avg_cov: 0.7221
     10万以下:
       n_cars: 16
       avg_cov: 0.5521
@@ -315,8 +313,8 @@ dim_coverage:
       n_cars: 2
       avg_cov: 0.5
     池内:
-      n_cars: 49
-      avg_cov: 0.7027
+      n_cars: 50
+      avg_cov: 0.6887
 item_coverage:
   S1:
     name: 被动结构与气囊
@@ -404,53 +402,53 @@ item_coverage:
     rate_scored: 0.1454
   C1:
     name: 电池续航·供应商
-    cov: 244
+    cov: 243
     lack: 94
-    none: 2
-    rate_all: 0.7176
-    rate_scored: 0.7219
+    none: 3
+    rate_all: 0.7147
+    rate_scored: 0.7211
   C2:
     name: 800V高压平台
-    cov: 310
+    cov: 309
     lack: 28
-    none: 2
-    rate_all: 0.9118
-    rate_scored: 0.9172
+    none: 3
+    rate_all: 0.9088
+    rate_scored: 0.9169
   C3:
     name: 电驱集成度·几合一/SiC
     cov: 152
-    lack: 186
-    none: 2
+    lack: 185
+    none: 3
     rate_all: 0.4471
-    rate_scored: 0.4497
+    rate_scored: 0.451
   C4:
     name: 实测能耗·高速/冬季
-    cov: 198
+    cov: 197
     lack: 140
-    none: 2
-    rate_all: 0.5824
-    rate_scored: 0.5858
+    none: 3
+    rate_all: 0.5794
+    rate_scored: 0.5846
   C5:
     name: 补能速度实测
-    cov: 266
+    cov: 265
     lack: 72
-    none: 2
-    rate_all: 0.7824
-    rate_scored: 0.787
+    none: 3
+    rate_all: 0.7794
+    rate_scored: 0.7864
   C6:
     name: 外放电V2L
-    cov: 195
+    cov: 194
     lack: 143
-    none: 2
-    rate_all: 0.5735
-    rate_scored: 0.5769
+    none: 3
+    rate_all: 0.5706
+    rate_scored: 0.5757
   C7:
     name: 轻量化·整备质量
     cov: 40
-    lack: 298
-    none: 2
+    lack: 297
+    none: 3
     rate_all: 0.1176
-    rate_scored: 0.1183
+    rate_scored: 0.1187
   T1:
     name: 座舱芯片
     cov: 200
@@ -531,9 +529,9 @@ item_coverage:
 tier_distribution:
   基本充分: 199
   充分: 90
-  无逐项: 2
+  无逐项: 3
   不足: 44
-  严重不足: 5
+  严重不足: 4
 priority_supplement:
 - name: 宋Pro DM-i 133进取限时
   tier: 无逐项
@@ -563,15 +561,15 @@ priority_supplement:
   - P
   - S
   - T
-- name: 零跑Lafa5 2026款 515Max（清库）
-  tier: 严重不足
-  coverage: 0.1667
-  source_line: C线
-  ev_source: partial(c-only)
-  lack_top_dims:
-  - C
+- name: Lafa5 515Max（2027款已上市）
+  tier: 无逐项
+  coverage: 0.0
+  source_line: 池内
+  ev_source: frozen(无逐项)
+  lack_top_dims: []
   none_dims:
   - A
+  - C
   - D
   - F
   - P
@@ -886,7 +884,7 @@ priority_supplement:
   tier: 不足
   coverage: 0.5333
   source_line: 池内
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   lack_top_dims:
   - C
   - D
@@ -898,7 +896,7 @@ priority_supplement:
   tier: 不足
   coverage: 0.5333
   source_line: 池内
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   lack_top_dims:
   - C
   - D
@@ -1048,7 +1046,7 @@ priority_supplement:
   tier: 不足
   coverage: 0.5667
   source_line: 池内
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   lack_top_dims:
   - C
   - D
@@ -1061,7 +1059,7 @@ priority_supplement:
   tier: 不足
   coverage: 0.5667
   source_line: 池内
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   lack_top_dims:
   - A
   - C
@@ -1200,7 +1198,7 @@ cars:
   source_line: 池内
   band: 池内
   gate: ⚠️
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 20
   coverage: 0.6667
   dims:
@@ -1251,13 +1249,13 @@ cars:
   - C7
   - P3
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 部分披露
   tier: 基本充分
 - name: 零跑A10 403悦享（悦享）
   source_line: 池内
   band: 池内
   gate: ⚠️
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 19
   coverage: 0.6333
   dims:
@@ -1309,13 +1307,13 @@ cars:
   - C7
   - P3
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 部分披露
   tier: 基本充分
 - name: 秦PLUS DM-i 三代（限时）
   source_line: 池内
   band: 池内
   gate: ⚠️
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 18
   coverage: 0.6
   dims:
@@ -1368,13 +1366,13 @@ cars:
   - P3
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 部分披露
   tier: 基本充分
 - name: 领克20 545Pro
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 25
   coverage: 0.8333
   dims:
@@ -1420,13 +1418,13 @@ cars:
   - C7
   - P3
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 充分
 - name: 海豹06 DM-i 入门
   source_line: 池内
   band: 池内
   gate: ⚠️
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 19
   coverage: 0.6333
   dims:
@@ -1478,13 +1476,13 @@ cars:
   - P3
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 部分披露
   tier: 基本充分
 - name: 海豹06EV 470尊荣
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 22
   coverage: 0.7333
   dims:
@@ -1533,13 +1531,13 @@ cars:
   - P3
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 基本充分
 - name: 海狮05 DM-i 220启航
   source_line: 池内
   band: 池内
   gate: ⚠️
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 21
   coverage: 0.7
   dims:
@@ -1589,13 +1587,13 @@ cars:
   - P3
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 基本充分
 - name: MG4 437智趣
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 20
   coverage: 0.6667
   dims:
@@ -1646,7 +1644,7 @@ cars:
   - P3
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 部分披露
   tier: 基本充分
 - name: 宋Pro DM-i 133进取限时
   source_line: 池内
@@ -1729,7 +1727,7 @@ cars:
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 21
   coverage: 0.7
   dims:
@@ -1779,13 +1777,13 @@ cars:
   - P3
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 基本充分
 - name: 元PLUS三代 540领先
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 22
   coverage: 0.7333
   dims:
@@ -1834,13 +1832,13 @@ cars:
   - T1
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 基本充分
 - name: MONA L03 550Plus
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 20
   coverage: 0.6667
   dims:
@@ -1891,13 +1889,13 @@ cars:
   - C5
   - C7
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 部分披露
   tier: 基本充分
 - name: 深蓝L06 560Max权益
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 24
   coverage: 0.8
   dims:
@@ -1944,13 +1942,13 @@ cars:
   - C7
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 充分
 - name: 银河E5 550激光先享
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 23
   coverage: 0.7667
   dims:
@@ -1998,13 +1996,13 @@ cars:
   - P3
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 基本充分
 - name: 零跑B10 540悦享（悦享）
   source_line: 池内
   band: 池内
   gate: ⚠️
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 21
   coverage: 0.7
   dims:
@@ -2054,13 +2052,13 @@ cars:
   - C7
   - P3
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 部分披露
   tier: 基本充分
 - name: A06 630舒享
   source_line: 池内
   band: 池内
   gate: ⚠️
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 23
   coverage: 0.7667
   dims:
@@ -2108,13 +2106,13 @@ cars:
   - T2
   - P3
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 部分披露
   tier: 基本充分
 - name: 深蓝S05 520智行权益
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 22
   coverage: 0.7333
   dims:
@@ -2163,13 +2161,13 @@ cars:
   - P3
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 基本充分
 - name: AION i60 520宁德激光
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 23
   coverage: 0.7667
   dims:
@@ -2217,13 +2215,13 @@ cars:
   - T1
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 基本充分
 - name: 银河TT 640尊享先享
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 23
   coverage: 0.7667
   dims:
@@ -2271,13 +2269,13 @@ cars:
   - P3
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 基本充分
 - name: 萤火虫420自在
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 27
   coverage: 0.9
   dims:
@@ -2321,13 +2319,13 @@ cars:
   - D6
   - C7
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 充分
 - name: Q06 602智享
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 21
   coverage: 0.7
   dims:
@@ -2377,13 +2375,13 @@ cars:
   - P3
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 部分披露
   tier: 基本充分
 - name: 宋Ultra DM-i 入门△
   source_line: 池内
   band: 池内
   gate: ⚠️
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 22
   coverage: 0.7333
   dims:
@@ -2432,13 +2430,13 @@ cars:
   - T1
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 基本充分
 - name: MONA M03 540Plus
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 20
   coverage: 0.6667
   dims:
@@ -2489,13 +2487,13 @@ cars:
   - C3
   - C7
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 部分披露
   tier: 基本充分
 - name: A06 630激光耀享
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 25
   coverage: 0.8333
   dims:
@@ -2541,13 +2539,13 @@ cars:
   - T2
   - P3
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 部分披露
   tier: 充分
 - name: ID.AURA T6 540Pro
   source_line: 池内
   band: 池内
   gate: ⚠️
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 21
   coverage: 0.7
   dims:
@@ -2597,13 +2595,13 @@ cars:
   - T2
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 基本充分
 - name: 深蓝L07 670智行AI激光限时（指导）
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 25
   coverage: 0.8333
   dims:
@@ -2649,13 +2647,13 @@ cars:
   - C7
   - P3
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 充分
 - name: 零跑C10增程 290智享（激光版）
   source_line: 池内
   band: 池内
   gate: ⚠️
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 22
   coverage: 0.7333
   dims:
@@ -2704,13 +2702,13 @@ cars:
   - C6
   - P3
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 基本充分
 - name: MG07 610激光限时
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 24
   coverage: 0.8
   dims:
@@ -2757,13 +2755,13 @@ cars:
   - P3
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 充分
 - name: 宋Ultra EV 605领先
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 25
   coverage: 0.8333
   dims:
@@ -2809,13 +2807,13 @@ cars:
   - C7
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 充分
 - name: 零跑C10 660智享
   source_line: 池内
   band: 池内
   gate: ⚠️
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 23
   coverage: 0.7667
   dims:
@@ -2863,13 +2861,13 @@ cars:
   - C7
   - P3
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 基本充分
 - name: 深蓝S07 600智行AI激光限时（指导）
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 26
   coverage: 0.8667
   dims:
@@ -2914,13 +2912,13 @@ cars:
   - C7
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 充分
 - name: 海狮06EV 605领航
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 25
   coverage: 0.8333
   dims:
@@ -2966,13 +2964,13 @@ cars:
   - T2
   - P3
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 充分
 - name: 小鹏P7+ 长续航Max
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 27
   coverage: 0.9
   dims:
@@ -3016,13 +3014,13 @@ cars:
   - D6
   - C3
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 充分
 - name: 极氪007 75后驱（权益）
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 16
   coverage: 0.5333
   dims:
@@ -3077,13 +3075,13 @@ cars:
   - P2
   - P3
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 不足
 - name: 钛7EV 675后驱
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 21
   coverage: 0.7
   dims:
@@ -3133,13 +3131,13 @@ cars:
   - C6
   - C7
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 基本充分
 - name: 汉EV 506尊贵
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 21
   coverage: 0.7
   dims:
@@ -3189,13 +3187,13 @@ cars:
   - T2
   - P3
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 基本充分
 - name: 长城H10 五座Max限时
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 26
   coverage: 0.8667
   dims:
@@ -3240,13 +3238,13 @@ cars:
   - C3
   - C6
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 充分
 - name: 小米澎程N70 Pro（Max ）
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 21
   coverage: 0.7
   dims:
@@ -3296,13 +3294,13 @@ cars:
   - T2
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 基本充分
 - name: 小米SU7 标准版
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 16
   coverage: 0.5333
   dims:
@@ -3357,13 +3355,13 @@ cars:
   - P3
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 部分披露
   tier: 不足
 - name: 小米YU7 标准版
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 17
   coverage: 0.5667
   dims:
@@ -3417,13 +3415,13 @@ cars:
   - P2
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 部分披露
   tier: 不足
 - name: 大唐EV 800尊荣
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 22
   coverage: 0.7333
   dims:
@@ -3472,13 +3470,13 @@ cars:
   - C7
   - P3
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 基本充分
 - name: 理想i6 2026款后驱（权益）
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 24
   coverage: 0.8
   dims:
@@ -3525,13 +3523,13 @@ cars:
   - C7
   - P2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 充分
 - name: 理想L6 Ultra单版本
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 23
   coverage: 0.7667
   dims:
@@ -3579,13 +3577,13 @@ cars:
   - T2
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 部分披露
   tier: 基本充分
 - name: Model 3 后驱
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 17
   coverage: 0.5667
   dims:
@@ -3639,13 +3637,13 @@ cars:
   - P3
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 不足
 - name: 小米澎程N90 Max（探索版）
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 26
   coverage: 0.8667
   dims:
@@ -3690,13 +3688,13 @@ cars:
   - C3
   - C6
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 部分披露
   tier: 充分
 - name: Model Y 后驱
   source_line: 池内
   band: 池内
   gate: ✅
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 18
   coverage: 0.6
   dims:
@@ -3749,7 +3747,7 @@ cars:
   - C7
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 基本充分
 - name: 银河E8 两驱龙腾（先享）
   source_line: 池内
@@ -3832,7 +3830,7 @@ cars:
   source_line: 池内
   band: 池内
   gate: ❌
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 24
   coverage: 0.8
   dims:
@@ -3879,13 +3877,13 @@ cars:
   - P3
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 充分
 - name: 星愿410中配 △
   source_line: 池内
   band: 池内
   gate: ❌
-  ev_source: v3.5-pool(定版重估)
+  ev_source: site-batch
   cov_n: 22
   coverage: 0.7333
   dims:
@@ -3934,7 +3932,7 @@ cars:
   - T1
   - F2
   none_items: []
-  disclosure: 定版冻结(无逐项)
+  disclosure: 全披露
   tier: 基本充分
 - name: 零跑Lafa5 2027款 560Pro
   source_line: C线
@@ -4209,13 +4207,13 @@ cars:
   none_items: []
   disclosure: 全披露
   tier: 充分
-- name: 零跑Lafa5 2026款 515Max（清库）
-  source_line: C线
-  band: 10-15万
+- name: Lafa5 515Max（2027款已上市）
+  source_line: 池内
+  band: 池内
   gate: ✅
-  ev_source: partial(c-only)
-  cov_n: 5
-  coverage: 0.1667
+  ev_source: frozen(无逐项)
+  cov_n: 0
+  coverage: 0.0
   dims:
     S:
       cov: 0
@@ -4233,9 +4231,9 @@ cars:
       none: 3
       tot: 3
     C:
-      cov: 5
-      lack: 2
-      none: 0
+      cov: 0
+      lack: 0
+      none: 7
       tot: 7
     T:
       cov: 0
@@ -4252,9 +4250,7 @@ cars:
       lack: 0
       none: 4
       tot: 4
-  lack_items:
-  - C3
-  - C7
+  lack_items: []
   none_items:
   - S1
   - S2
@@ -4268,6 +4264,13 @@ cars:
   - D4
   - D5
   - D6
+  - C1
+  - C2
+  - C3
+  - C4
+  - C5
+  - C6
+  - C7
   - T1
   - T2
   - T3
@@ -4279,8 +4282,8 @@ cars:
   - F2
   - F3
   - F4
-  disclosure: 部分披露
-  tier: 严重不足
+  disclosure: 定版冻结(无逐项)
+  tier: 无逐项
 - name: 极氪007 2026款 后驱Max 103kWh
   source_line: C线
   band: 20万+

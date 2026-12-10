@@ -24,6 +24,12 @@
 | [evidence-grading.md](guides/evidence-grading.md) | 证据分级实操案例（含多源冲突处理） |
 | [profile-templates.md](guides/profile-templates.md) | 画像模板 |
 
+## 发布流程（1 篇）
+
+| 文档 | 用途 |
+|---|---|
+| [RELEASE-CHECKLIST.md](RELEASE-CHECKLIST.md) | **每次 git push 前必须逐项核对**：README ↔ 官网 ↔ 仓库三一致（版本标识 / 计数口径 / 星级锚点与披露度标签 / 数据时点 / 验证三件套 / 提交纪律） |
+
 ## 配套资产
 
 - [assets/](assets/)：README 引用的 SVG 图表（仓库架构 / 五步公式链 / 七维权重 / 门槛×K 流程），随仓库直接维护；
