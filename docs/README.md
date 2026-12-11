@@ -2,7 +2,7 @@
 
 > 本目录是模型的「法律文本」：打分、申诉、权重调整的最终依据。任何 docs 与引擎行为不一致，以 docs 为准并提 Issue 对齐（历史勘误先例见 [CHANGELOG](../CHANGELOG.md)）。
 
-## 核心方法论（8 篇）
+## 核心方法论（8 篇）+ 验证层披露（2 篇）
 
 | 文档 | 内容 | 一句话 |
 |---|---|---|
@@ -14,6 +14,8 @@
 | [r-index.md](r-index.md) | R 指数 | ÷0.27 基准锚的定义与解读 |
 | [price-denominators.md](price-denominators.md) | 价格口径 | P0/P1 分母规则与限时价时效戳 |
 | [limitations.md](limitations.md) | 边界声明 | 模型不适用的场景与已知局限 |
+| [sensitivity.md](sensitivity.md) | **敏感性自检与共线诊断** | 权重 ±15%×1000 次 Top10 稳定率 99.8% + CRITIC 共线实测（A 维智驾才是真共线簇），只披露不改公式 |
+| [validity.md](validity.md) | **外部效度检验** | 密度 × 月度销量 Spearman ρ=+0.183（n=31，不显著）+ 诚实边界声明——密度分不是销量预测器 |
 
 ## 实操指南（guides/ 4 篇）
 

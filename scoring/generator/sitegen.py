@@ -1042,6 +1042,16 @@ def render_home(ctx: dict) -> str:
     </div>
   </div>
 
+  <div class="card" style="border-color:#bbf7d0;background:#f0fdf4">
+    <h2 style="border-left-color:#16a34a"><span class="no" style="color:#16a34a">VERIFICATION · 敏感性与外部效度自检</span>排名不是拍出来的（2026-12-11 验证层披露）</h2>
+    <div class="statgrid">
+      <div class="stat"><div class="t">权重 ±15% × 1000 次</div><div class="v">Top10 稳定率 99.8%</div><div class="d">Top50 99.6% · 星级翻转率仅 2.71% · Top1 保持率 100%</div></div>
+      <div class="stat"><div class="t">CRITIC 共线诊断</div><div class="v">「三重计分」仅在 A 维智驾成立</div><div class="d">A 维内均 ρ=+0.83；C/T 维接近全库基线（+0.11），CRITIC 客观权重给 C/A/T 分 45.3%＞现行 40%</div></div>
+      <div class="stat"><div class="t">外部效度（销量 × 密度）</div><div class="v">Spearman ρ=+0.183</div><div class="d">31 车系 · 不显著；段内 −0.20~+0.30 弱正相关——密度分不是销量预测器，也未观察到背离</div></div>
+    </div>
+    <p class="lead">方法与全部数字（含诚实边界声明）见仓库 <a href="{REPO_URL}/blob/main/docs/sensitivity.md" target="_blank" rel="noopener">docs/sensitivity.md</a>（蒙特卡洛 ±15%×1000 次 + CRITIC 共线诊断，可复算、seed 固定）与 <a href="{REPO_URL}/blob/main/docs/validity.md" target="_blank" rel="noopener">docs/validity.md</a>（懂车帝 2026-10 销量 × 密度 Spearman 分层检验）；脚本落 <a href="{REPO_URL}/tree/main/scoring/verification" target="_blank" rel="noopener">scoring/verification/</a>，只诊断、不改打分公式链。</p>
+  </div>
+
   <div class="card">
     <h2><span class="no">RANKING · 50</span>v3.5 定版总榜 · {len(rows)} 款（点车款名进版本详情页）</h2>
     <p class="lead">七维分（S安全/D驾控/A智驾/C三电/T座舱/P空间/F舒适）→ 当量 → ×K → 修正密度 → R指数。「参」＝门槛外参考行（❌），不占推荐席位次。</p>

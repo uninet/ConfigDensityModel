@@ -12,11 +12,11 @@
 | ③ 生成器 | `generator/` | `sitegen.py` 静态官网生成、`autofill.py` 全量落分引擎；`oneoff/` 收纳一次性定版脚本 |
 | ④ 规则配置 | `config/` | `k-rules.yaml` K 条款机器可读化 + `weights/` 各版本机器可读权重表 |
 | ⑤ 批次输入 | `inputs/` | 全量池输入、官网版本库打分输入、待补版本登记表、单车示例 |
-| ⑥ 复算底稿 | `verification/` | 定版总榜真实输入（含 expected）、历史终榜输入、新旧分数对比数据 |
+| ⑥ 复算底稿与验证层 | `verification/` | 定版总榜真实输入（含 expected）、历史终榜输入、新旧分数对比数据 + 验证层三件套（CRITIC 共线 / MC 权重扰动 / 外部效度） |
 
 ## 文件清单（全量登记）
 
-> 覆盖本目录全部 27 个 tracked 文件（README 本体除外；2026-12-09 覆盖审计新增 2 件）。`v3.5-inputs.yaml` 已改名 `inputs/v3.5-pool-inputs.yaml`，消除与 `verification/v3.5-inputs.yaml` 的同名歧义（前者=v3.5 定版池输入 266 条，后者=定版总榜 50 款复算底稿）。
+> 覆盖本目录全部 33 个 tracked 文件（README 本体除外；2026-12-09 覆盖审计新增 2 件、2026-12-11 验证层新增 6 件）。`v3.5-inputs.yaml` 已改名 `inputs/v3.5-pool-inputs.yaml`，消除与 `verification/v3.5-inputs.yaml` 的同名歧义（前者=v3.5 定版池输入 266 条，后者=定版总榜 50 款复算底稿）。
 
 | 文件 | 说明 |
 |---|---|
@@ -41,6 +41,12 @@
 | `verification/v3.4-top50-inputs.yaml` | v3.4 终榜 50 款真实输入（历史复现） |
 | `verification/v3.5-compare.json` | v3.4 → v3.5 新旧分数对比数据（升降位/分数变化，报告页生成用） |
 | `verification/coverage-340.yaml` | 全库 340 款覆盖审计矩阵（2026-12-09 快照：权重表/K 系数/门槛核验 + 30 项逐项证据存在性 + 逐款 7 维覆盖与补采清单） |
+| `verification/critic-collinearity.py` | CRITIC 共线诊断脚本（P0-1）：337 款 × 30 项相关矩阵 + 客观权重参考，只披露不改编排（产物 critic-collinearity.json） |
+| `verification/monte-carlo-weights.py` | 蒙特卡洛权重扰动脚本（P0-2）：项权重 ±15% ×1000 次全流程重算（seed=20261211），Top10/Top50 稳定率与星级翻转率（产物 mc-weights.json） |
+| `verification/external-validity.py` | 外部效度脚本（P0-3）：车系密度 × 懂车帝 2026-10 销量 Spearman 分层检验（产物 validity.json） |
+| `verification/critic-collinearity.json` | 30×30 项间相关矩阵 + CRITIC 权重参考 + 冗余度排名（机器可读） |
+| `verification/mc-weights.json` | 340 款逐款 MC 产物：base_rank / R 95% 区间 / p_top10 / p_top50 / 翻转概率（基线与 score.py 逐款对齐 0 偏差） |
+| `verification/validity.json` | 31 车系匹配明细 + 总体/分层 Spearman 结果 + 边界声明（机器可读） |
 
 ## 用法（在仓库根目录执行）
 

@@ -1,0 +1,320 @@
+{
+ "sales_source": "data/sales-ranking/dongchedi-top50-2026-10.md（懂车帝 2026-10 零售榜 TOP50 + 理想i6 榜外专项）",
+ "method": "车系聚合密度（逐款密度均值为主 / 最大值稳健口径）× 月度零售销量 Spearman 秩相关 + 价位段分层",
+ "n_series": 31,
+ "matched": [
+  {
+   "sales_label": "吉利星愿",
+   "monthly_sales": 50190,
+   "n_trims": 1,
+   "density_mean": 0.4133,
+   "density_max": 0.4133,
+   "p0_median": 7.58,
+   "band": "10万以下"
+  },
+  {
+   "sales_label": "零跑A10",
+   "monthly_sales": 27247,
+   "n_trims": 5,
+   "density_mean": 0.3786,
+   "density_max": 0.4171,
+   "p0_median": 7.68,
+   "band": "10万以下"
+  },
+  {
+   "sales_label": "五菱宏光MINIEV",
+   "monthly_sales": 24518,
+   "n_trims": 2,
+   "density_mean": 0.5089,
+   "density_max": 0.56,
+   "p0_median": 4.98,
+   "band": "10万以下"
+  },
+  {
+   "sales_label": "方程豹钛7",
+   "monthly_sales": 23663,
+   "n_trims": 3,
+   "density_mean": 0.1761,
+   "density_max": 0.1897,
+   "p0_median": 20.98,
+   "band": "20万+"
+  },
+  {
+   "sales_label": "比亚迪海豚",
+   "monthly_sales": 17160,
+   "n_trims": 6,
+   "density_mean": 0.2828,
+   "density_max": 0.3148,
+   "p0_median": 10.98,
+   "band": "10-15万"
+  },
+  {
+   "sales_label": "比亚迪海狮06",
+   "monthly_sales": 16902,
+   "n_trims": 8,
+   "density_mean": 0.2193,
+   "density_max": 0.2397,
+   "p0_median": 17.59,
+   "band": "15-20万"
+  },
+  {
+   "sales_label": "比亚迪宋Ultra",
+   "monthly_sales": 16844,
+   "n_trims": 9,
+   "density_mean": 0.2446,
+   "density_max": 0.263,
+   "p0_median": 15.19,
+   "band": "15-20万"
+  },
+  {
+   "sales_label": "小鹏MONA L03",
+   "monthly_sales": 16563,
+   "n_trims": 9,
+   "density_mean": 0.256,
+   "density_max": 0.2856,
+   "p0_median": 13.48,
+   "band": "10-15万"
+  },
+  {
+   "sales_label": "MG4",
+   "monthly_sales": 15503,
+   "n_trims": 1,
+   "density_mean": 0.3094,
+   "density_max": 0.3094,
+   "p0_median": 8.98,
+   "band": "10万以下"
+  },
+  {
+   "sales_label": "小米澎程N70",
+   "monthly_sales": 14545,
+   "n_trims": 2,
+   "density_mean": 0.1616,
+   "density_max": 0.1712,
+   "p0_median": 22.49,
+   "band": "20万+"
+  },
+  {
+   "sales_label": "广汽AION i60",
+   "monthly_sales": 14158,
+   "n_trims": 6,
+   "density_mean": 0.2608,
+   "density_max": 0.2873,
+   "p0_median": 13.129999999999999,
+   "band": "10-15万"
+  },
+  {
+   "sales_label": "比亚迪宋Pro新能源",
+   "monthly_sales": 13928,
+   "n_trims": 1,
+   "density_mean": 0.3117,
+   "density_max": 0.3117,
+   "p0_median": 9.98,
+   "band": "10万以下"
+  },
+  {
+   "sales_label": "小米SU7",
+   "monthly_sales": 12954,
+   "n_trims": 5,
+   "density_mean": 0.1061,
+   "density_max": 0.155,
+   "p0_median": 30.39,
+   "band": "20万+"
+  },
+  {
+   "sales_label": "小米澎程N90",
+   "monthly_sales": 12587,
+   "n_trims": 2,
+   "density_mean": 0.1302,
+   "density_max": 0.1373,
+   "p0_median": 28.49,
+   "band": "20万+"
+  },
+  {
+   "sales_label": "MG 07",
+   "monthly_sales": 12393,
+   "n_trims": 7,
+   "density_mean": 0.2785,
+   "density_max": 0.3228,
+   "p0_median": 12.39,
+   "band": "10-15万"
+  },
+  {
+   "sales_label": "大众ID.AURA T6",
+   "monthly_sales": 12032,
+   "n_trims": 4,
+   "density_mean": 0.2359,
+   "density_max": 0.2609,
+   "p0_median": 14.49,
+   "band": "10-15万"
+  },
+  {
+   "sales_label": "比亚迪元PLUS",
+   "monthly_sales": 11954,
+   "n_trims": 4,
+   "density_mean": 0.2742,
+   "density_max": 0.3039,
+   "p0_median": 13.64,
+   "band": "10-15万"
+  },
+  {
+   "sales_label": "比亚迪大唐",
+   "monthly_sales": 11658,
+   "n_trims": 4,
+   "density_mean": 0.1418,
+   "density_max": 0.1634,
+   "p0_median": 27.99,
+   "band": "20万+"
+  },
+  {
+   "sales_label": "深蓝S05",
+   "monthly_sales": 11411,
+   "n_trims": 6,
+   "density_mean": 0.2575,
+   "density_max": 0.2905,
+   "p0_median": 13.49,
+   "band": "10-15万"
+  },
+  {
+   "sales_label": "比亚迪海豹06 DM-i",
+   "monthly_sales": 11338,
+   "n_trims": 1,
+   "density_mean": 0.3199,
+   "density_max": 0.3199,
+   "p0_median": 9.68,
+   "band": "10万以下"
+  },
+  {
+   "sales_label": "长城H10",
+   "monthly_sales": 11006,
+   "n_trims": 4,
+   "density_mean": 0.1669,
+   "density_max": 0.1737,
+   "p0_median": 21.68,
+   "band": "20万+"
+  },
+  {
+   "sales_label": "零跑C10",
+   "monthly_sales": 10802,
+   "n_trims": 9,
+   "density_mean": 0.2539,
+   "density_max": 0.2717,
+   "p0_median": 13.28,
+   "band": "10-15万"
+  },
+  {
+   "sales_label": "吉利银河TT",
+   "monthly_sales": 10483,
+   "n_trims": 5,
+   "density_mean": 0.2445,
+   "density_max": 0.2792,
+   "p0_median": 15.99,
+   "band": "15-20万"
+  },
+  {
+   "sales_label": "长安启源Q06",
+   "monthly_sales": 10105,
+   "n_trims": 6,
+   "density_mean": 0.2294,
+   "density_max": 0.2515,
+   "p0_median": 15.59,
+   "band": "15-20万"
+  },
+  {
+   "sales_label": "小米YU7",
+   "monthly_sales": 10037,
+   "n_trims": 5,
+   "density_mean": 0.1242,
+   "density_max": 0.1542,
+   "p0_median": 27.99,
+   "band": "20万+"
+  },
+  {
+   "sales_label": "理想L6",
+   "monthly_sales": 9727,
+   "n_trims": 1,
+   "density_mean": 0.1508,
+   "density_max": 0.1508,
+   "p0_median": 24.98,
+   "band": "20万+"
+  },
+  {
+   "sales_label": "比亚迪秦PLUS",
+   "monthly_sales": 9546,
+   "n_trims": 3,
+   "density_mean": 0.3575,
+   "density_max": 0.3937,
+   "p0_median": 8.99,
+   "band": "10万以下"
+  },
+  {
+   "sales_label": "零跑B10",
+   "monthly_sales": 9399,
+   "n_trims": 6,
+   "density_mean": 0.2706,
+   "density_max": 0.3166,
+   "p0_median": 11.780000000000001,
+   "band": "10-15万"
+  },
+  {
+   "sales_label": "比亚迪海狮05 DM-i",
+   "monthly_sales": 9281,
+   "n_trims": 1,
+   "density_mean": 0.3362,
+   "density_max": 0.3362,
+   "p0_median": 9.79,
+   "band": "10万以下"
+  },
+  {
+   "sales_label": "零跑A05",
+   "monthly_sales": 9249,
+   "n_trims": 5,
+   "density_mean": 0.3855,
+   "density_max": 0.4415,
+   "p0_median": 7.59,
+   "band": "10万以下"
+  },
+  {
+   "sales_label": "理想i6",
+   "monthly_sales": 1952,
+   "n_trims": 2,
+   "density_mean": 0.1568,
+   "density_max": 0.1632,
+   "p0_median": 25.98,
+   "band": "20万+"
+  }
+ ],
+ "overall": {
+  "rho_mean_aggregation": 0.183,
+  "p_value": 0.3253,
+  "rho_max_aggregation": 0.146,
+  "p_value_max": 0.432
+ },
+ "stratified": {
+  "10万以下": {
+   "n": 9,
+   "rho": 0.267,
+   "p_value": 0.4879
+  },
+  "10-15万": {
+   "n": 9,
+   "rho": 0.3,
+   "p_value": 0.4328
+  },
+  "15-20万": {
+   "n": 4,
+   "rho": -0.2,
+   "p_value": 0.8
+  },
+  "20万+": {
+   "n": 9,
+   "rho": 0.183,
+   "p_value": 0.6368
+  }
+ },
+ "boundaries": [
+  "样本量小（31 车系），置信区间宽，只作方向性参考",
+  "销量受价格/品牌/渠道/产能/生命周期等非配置因素影响；密度只衡量「每万元买到什么」",
+  "单一月份截面（2026-10），MONA L03 / 宋Ultra / 海狮06 为合榜口径（已在匹配层对齐池内可用口径）",
+  "段内分层后样本更小（部分段 n<4 不报告），层内结论脆弱性更高"
+ ]
+}

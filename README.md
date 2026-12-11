@@ -122,6 +122,7 @@ python scoring/generator/sitegen.py
 - **复算承诺**：榜单上每一个数字都能用上面第 1 步命令从逐项分底稿复现，偏差超容差即算失败；跨版本口径不可直比（五阶梯等口径升级会重排历史分数）；
 - 证据分级：官方实锤 > 车主口碑 > 推定 △；缺证据取中性档不赋证据档（[docs/scoring-rules.md §3](docs/scoring-rules.md)），未披露条款分类治理见 §3.2（披露义务类沉默按最低自证档保守推定，时间性缺失类维持中性——不奖励沉默、不错杀新车爬坡期）；
 - **数据覆盖审计（2026-12-09，2026-12-10 发布同步审计刷新）**：全库 340 款逐款核对 30 项计分项证据存在性——有证据赋分 **70.0%**（7144/10200），覆盖率最低维度为 D 驾控底盘 54.7%（D4 NVH / D6 口碑两项实测依赖项拖累）与 C 三电 58.8%（C7 整备官方未披露为主）；需补采重点版本 51 款。逐款覆盖矩阵、K 系数核验与补采清单见 [《全库覆盖审计报告》](docs/coverage-audit-340.md)，机器可读矩阵见 [scoring/verification/coverage-340.yaml](scoring/verification/coverage-340.yaml)；发布纪律见 [docs/RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md)。
+- **验证层自检（2026-12-11，只诊断不改公式链）**：①敏感性——30 项项权重 ±15% ×1000 次蒙特卡洛全流程重算，Top10 席位稳定率 **99.8%** / Top50 99.6% / 星级翻转率 2.71%；②共线——CRITIC 法 30×30 项间相关矩阵公开，「C/A/T 三重计分」质疑实测仅在 A 维智驾成立（维内均 ρ=+0.83）、C/T 维接近全库基线；③外部效度——懂车帝 2026-10 零售销量 × 车系密度 Spearman ρ=+0.183（n=31，段内分层 −0.20~+0.30，不显著）。全部口径、数字与诚实边界见 [docs/sensitivity.md](docs/sensitivity.md) 与 [docs/validity.md](docs/validity.md)，机器可读产物与复算脚本落 [scoring/verification/](scoring/verification/)。
 
 ## 仓库导览
 
@@ -135,8 +136,8 @@ scoring/
 ├── generator/     sitegen.py 官网生成 · autofill.py 全量落分 · oneoff/ 一次性定版
 ├── config/        k-rules.yaml K 条款 + weights/ v3.0~v3.5 权重表
 ├── inputs/        v3.5-pool-inputs / site-batch-inputs / site-trims-pending / cars.example
-└── verification/  复算底稿（定版总榜 50 款 · v3.4 终榜 · 新旧对比 JSON）
-docs/              方法论宪法 8 篇 + guides/ 4 篇 + RELEASE-CHECKLIST 发布清单 + assets/（图表）
+└── verification/  复算底稿（定版总榜 50 款 · v3.4 终榜 · 新旧对比 JSON）+ 验证层（CRITIC 共线 / MC 权重扰动 / 外部效度脚本与产物）
+docs/              方法论宪法 8 篇 + guides/ 4 篇 + RELEASE-CHECKLIST 发布清单 + sensitivity/validity 验证层披露 + assets/（图表）
 data/              evidence/ 50 份底稿 + screenshots/ + reference/ + sales-ranking/ + market/
 reports/           v3.4/ v3.5/ 版本导读（报告 HTML 原件见 Tag / Release）
 archive/           历史口径沿革（v1.x~v3.3 · Tag / Release 溯源索引）
@@ -165,13 +166,16 @@ P0=官方指导价（限时价带时效戳），P1=终端入手价。P1 受地�
 密度是「每万元」口径，且高速 ACC＋并线是推荐席硬门槛——门槛不过，密度再高也只进参考区、不进榜。
 
 **7. 权重是怎么来的？会不会拍脑袋？**
-三源交叉（消费者调研 × 权威评测体系 × 用户画像），调权必须附敏感性自检；权重表合计 100% 由脚本强制验算（[scoring/config/weights/v3.5.yaml](scoring/config/weights/v3.5.yaml)）。
+三源交叉（消费者调研 × 权威评测体系 × 用户画像），调权必须附敏感性自检；权重表合计 100% 由脚本强制验算（[scoring/config/weights/v3.5.yaml](scoring/config/weights/v3.5.yaml)）。**敏感性自检已从承诺落成数字（2026-12-11）**：30 项项权重 ±15% 均匀扰动 ×1000 次全流程重算——Top10 席位稳定率 **99.8%**、Top50 **99.6%**、星级翻转率仅 **2.71%**、Top1 保持率 100%（seed 固定可复算）；同页附 CRITIC 共线诊断（「C/A/T 三重计分」仅在 A 维智驾成立、维内均 ρ=+0.83）——见 [docs/sensitivity.md](docs/sensitivity.md)。
 
 **8. 星级和百分位是拍脑袋的吗？**
 星级映射源＝同价位百分位（≥90% 五星 / ≥75% 四星 / ≥50% 三星 / ≥25% 两星 / <25% 一星），锚点按全库 340 款实际分布校准后写死在代码中（`stars_from_pct()`，分布记录见 [docs/r-index.md](docs/r-index.md)）；百分位由同价位段真实排名计算——均为展示层派生，不改变任何公式链与复算结果。
 
 **9. 可以商用吗？**
 分层许可：`scoring/` 代码 MIT、文档 CC BY-SA 4.0、数据底稿 CC BY-NC-SA 4.0——商用前请看 [LICENSES/](LICENSES/) 细则。
+
+**10. 评分能预测销量吗？**
+不能，也从未如此主张。外部效度检验（懂车帝 2026-10 零售销量 × 车系聚合密度，n=31 车系）：总体 Spearman ρ=+0.183（p=0.33）不显著，按价位段分层后 ρ 在 −0.20~+0.30——**弱正相关方向、无统计显著性**，结论是「未观察到评分与市场现实背离」，而非「评分可预测销量」；全部口径与诚实边界声明见 [docs/validity.md](docs/validity.md)。
 
 ## 贡献
 
