@@ -109,31 +109,31 @@ k_check:
     gate: ⚠️
     rank: 17
     p0: 11.69
-    implied_k: 0.8987
+    implied_k: 0.9
   - name: 深蓝S05 520智行权益
     k: 0.9486
     gate: ✅
     rank: 18
     p0: 11.39
-    implied_k: 0.9464
+    implied_k: 0.9492
   - name: 萤火虫420自在
     k: 0.9786
     gate: ✅
     rank: 21
     p0: 11.98
-    implied_k: 0.9763
+    implied_k: 0.9785
   - name: A06 630激光耀享
     k: 0.9007
     gate: ✅
     rank: 25
     p0: 13.69
-    implied_k: 0.9008
+    implied_k: 0.9018
   - name: MG07 610激光限时
     k: 0.8995
     gate: ✅
     rank: 29
     p0: 12.39
-    implied_k: 0.8992
+    implied_k: 0.8983
   - name: 深蓝S07 600智行AI激光限时（指导）
     k: 0.9197
     gate: ✅
@@ -145,7 +145,7 @@ k_check:
     gate: ❌
     rank: null
     p0: 16.58
-    implied_k: 0.9527
+    implied_k: 0.9557
   clause_family_map:
     MG4 437智趣: K1b ×0.95 族（复合总乘 0.9491，k-rules in_use 登记）
     A06 630舒享: K1a ×0.90 族（城市NOA期货 289 宗投诉）

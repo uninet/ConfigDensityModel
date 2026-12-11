@@ -1,0 +1,305 @@
+{
+ "alpha": 0.3,
+ "blend": "70% subjective (v3.5) + 30% CRITIC",
+ "weights_old": "v3.5",
+ "weights_new": "v3.7",
+ "n_cars": 340,
+ "top10_table": [
+  {
+   "new_rank": 1,
+   "old_rank": 1,
+   "name": "奇瑞QQ3 EV 2026款 310 热爱版",
+   "r_new": 1.81,
+   "r_old": 1.81
+  },
+  {
+   "new_rank": 2,
+   "old_rank": 2,
+   "name": "东风纳米01 2026款 330 智趣版",
+   "r_new": 1.66,
+   "r_old": 1.65
+  },
+  {
+   "new_rank": 3,
+   "old_rank": 3,
+   "name": "零跑A05 405舒享（舒享）",
+   "r_new": 1.63,
+   "r_old": 1.64
+  },
+  {
+   "new_rank": 4,
+   "old_rank": 4,
+   "name": "零跑A10 403悦享（悦享）",
+   "r_new": 1.54,
+   "r_old": 1.54
+  },
+  {
+   "new_rank": 5,
+   "old_rank": 5,
+   "name": "零跑A05 2026款 405悦享",
+   "r_new": 1.53,
+   "r_old": 1.54
+  },
+  {
+   "new_rank": 6,
+   "old_rank": 6,
+   "name": "秦PLUS DM-i 三代（限时）",
+   "r_new": 1.45,
+   "r_old": 1.46
+  },
+  {
+   "new_rank": 7,
+   "old_rank": 7,
+   "name": "零跑A10 2026款 505悦享",
+   "r_new": 1.44,
+   "r_old": 1.45
+  },
+  {
+   "new_rank": 8,
+   "old_rank": 8,
+   "name": "MG4/MG4X 2026款改款 437从容",
+   "r_new": 1.43,
+   "r_old": 1.45
+  },
+  {
+   "new_rank": 9,
+   "old_rank": 9,
+   "name": "零跑A05 2026款 510悦享",
+   "r_new": 1.43,
+   "r_old": 1.44
+  },
+  {
+   "new_rank": 10,
+   "old_rank": 10,
+   "name": "奇瑞QQ3 EV 2026款 420 热爱版",
+   "r_new": 1.4,
+   "r_old": 1.4
+  }
+ ],
+ "top10_retained": 10,
+ "top10_out": [],
+ "top50_flow_count": 1,
+ "top50_flow": [
+  "海狮05 2026款 220KM领航"
+ ],
+ "star_flip_count": 28,
+ "star_flips": [
+  {
+   "name": "A06 630舒享",
+   "old": "★★★★ 优秀",
+   "new": "★★★ 良好",
+   "pct_old": 75,
+   "pct_new": 72
+  },
+  {
+   "name": "Q06 602智享",
+   "old": "★★ 偏低",
+   "new": "★ 落后",
+   "pct_old": 25,
+   "pct_new": 23
+  },
+  {
+   "name": "宋Ultra DM-i 入门△",
+   "old": "★★★ 良好",
+   "new": "★★ 偏低",
+   "pct_old": 52,
+   "pct_new": 48
+  },
+  {
+   "name": "MG07 610激光限时",
+   "old": "★★ 偏低",
+   "new": "★★★ 良好",
+   "pct_old": 49,
+   "pct_new": 50
+  },
+  {
+   "name": "海狮06EV 605领航",
+   "old": "★★★★★ 超值",
+   "new": "★★★★ 优秀",
+   "pct_old": 90,
+   "pct_new": 89
+  },
+  {
+   "name": "大唐EV 800尊荣",
+   "old": "★★★★ 优秀",
+   "new": "★★★★★ 超值",
+   "pct_old": 88,
+   "pct_new": 91
+  },
+  {
+   "name": "深蓝L07 增程240Max（ADS SE）",
+   "old": "★ 落后",
+   "new": "★★ 偏低",
+   "pct_old": 24,
+   "pct_new": 26
+  },
+  {
+   "name": "汉EV 635KM领航版（2026款）",
+   "old": "★★★★★ 超值",
+   "new": "★★★★ 优秀",
+   "pct_old": 91,
+   "pct_new": 89
+  },
+  {
+   "name": "汉EV 605KM领航版（2025款清库）",
+   "old": "★★★★ 优秀",
+   "new": "★★★ 良好",
+   "pct_old": 77,
+   "pct_new": 72
+  },
+  {
+   "name": "零跑A05 2026款 510激光雷达版",
+   "old": "★★ 偏低",
+   "new": "★★★ 良好",
+   "pct_old": 48,
+   "pct_new": 54
+  },
+  {
+   "name": "零跑A10 2026款 505激光雷达版",
+   "old": "★★ 偏低",
+   "new": "★★★ 良好",
+   "pct_old": 46,
+   "pct_new": 50
+  },
+  {
+   "name": "秦PLUS 三代 220KM超越型",
+   "old": "★★★ 良好",
+   "new": "★★ 偏低",
+   "pct_old": 50,
+   "pct_new": 46
+  },
+  {
+   "name": "MONA L03 2026款 525Max",
+   "old": "★★★ 良好",
+   "new": "★★ 偏低",
+   "pct_old": 50,
+   "pct_new": 49
+  },
+  {
+   "name": "银河E5 2027款智充 550智充启航",
+   "old": "★★★ 良好",
+   "new": "★★★★ 优秀",
+   "pct_old": 74,
+   "pct_new": 78
+  },
+  {
+   "name": "启源A06 2026款 630Pro+（清库）",
+   "old": "★★★★ 优秀",
+   "new": "★★★ 良好",
+   "pct_old": 79,
+   "pct_new": 73
+  },
+  {
+   "name": "银河TT 2026款 640后驱尊贵",
+   "old": "★★ 偏低",
+   "new": "★★★ 良好",
+   "pct_old": 49,
+   "pct_new": 53
+  },
+  {
+   "name": "启源Q06 2026款 纯电602越享",
+   "old": "★★ 偏低",
+   "new": "★ 落后",
+   "pct_old": 28,
+   "pct_new": 24
+  },
+  {
+   "name": "MONA M03 2026款 610超长续航Ultra SE",
+   "old": "★ 落后",
+   "new": "★★ 偏低",
+   "pct_old": 24,
+   "pct_new": 27
+  },
+  {
+   "name": "MG07 2026款 纯电845旗舰",
+   "old": "★★★★ 优秀",
+   "new": "★★★★★ 超值",
+   "pct_old": 89,
+   "pct_new": 90
+  },
+  {
+   "name": "海豚 2026款 420自由",
+   "old": "★★★ 良好",
+   "new": "★★★★ 优秀",
+   "pct_old": 74,
+   "pct_new": 77
+  },
+  {
+   "name": "铂智3X 2026款 430 Air",
+   "old": "★ 落后",
+   "new": "★★ 偏低",
+   "pct_old": 23,
+   "pct_new": 28
+  },
+  {
+   "name": "零跑T03 2026款 403 智驾版",
+   "old": "★★★ 良好",
+   "new": "★★ 偏低",
+   "pct_old": 52,
+   "pct_new": 48
+  },
+  {
+   "name": "AION UT Super UT Super 2026款 标准版 420",
+   "old": "★ 落后",
+   "new": "★★ 偏低",
+   "pct_old": 21,
+   "pct_new": 26
+  },
+  {
+   "name": "AION RT 2026款焕新 550 智享",
+   "old": "★★ 偏低",
+   "new": "★ 落后",
+   "pct_old": 28,
+   "pct_new": 21
+  },
+  {
+   "name": "iCAR超级V23 超级V23 2027款 501 四驱巅峰",
+   "old": "★★ 偏低",
+   "new": "★ 落后",
+   "pct_old": 26,
+   "pct_new": 24
+  },
+  {
+   "name": "奔驰纯电GLC L 纯电GLC L 300 L 皓雅版",
+   "old": "★★★ 良好",
+   "new": "★★ 偏低",
+   "pct_old": 52,
+   "pct_new": 49
+  },
+  {
+   "name": "乐道L80 Pro",
+   "old": "★★★ 良好",
+   "new": "★★★★ 优秀",
+   "pct_old": 73,
+   "pct_new": 76
+  },
+  {
+   "name": "乐道L80 Ultra+",
+   "old": "★★ 偏低",
+   "new": "★★★ 良好",
+   "pct_old": 49,
+   "pct_new": 52
+  }
+ ],
+ "band_leaders_old": {
+  "10万以下": "奇瑞QQ3 EV 2026款 310 热爱版",
+  "10-15万": "海豹06 2027款 530KM舒享",
+  "15-20万": "宋Ultra EV 605领先",
+  "20万+": "小鹏P7 2026款 702 Max"
+ },
+ "band_leaders_new": {
+  "10万以下": "奇瑞QQ3 EV 2026款 310 热爱版",
+  "10-15万": "海豹06 2027款 530KM舒享",
+  "15-20万": "宋Ultra EV 605领先",
+  "20万+": "小鹏P7 2026款 702 Max"
+ },
+ "band_leader_changes": {},
+ "r_max_rel_drift": 0.021589,
+ "stars_dist_new": {
+  "★★★★★": 35,
+  "★★★★": 50,
+  "★★★": 86,
+  "★★": 85,
+  "★": 84
+ }
+}

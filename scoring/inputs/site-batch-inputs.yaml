@@ -1,7 +1,6 @@
-model_version: v3.6-site-batch
-source: 定版基座 50 款（含门槛外参考 3 款）与 scoring/verification/v3.5-inputs.yaml 同源（2026-12-10 发布同步审计回归，撤销 v3.4 基座残留 44 款旧值与 515Max 清库尾销占位行）＋
-  分线检索全量版本（A/B/C/D 四线 autofill 落分，D线 2026-12-09 并库 38 车系 77 版本）
-weights: scoring/config/weights/v3.5.yaml
+model_version: v3.7-site-batch
+source: 定版基座 50 款（含门槛外参考 3 款）与 scoring/verification/v3.5-inputs.yaml 同源（2026-12-10 发布同步审计回归，撤销 v3.4 基座残留 44 款旧值与 515Max 清库尾销占位行）＋ 分线检索全量版本（A/B/C/D 四线 autofill 落分，D线 2026-12-09 并库 38 车系 77 版本）
+weights: scoring/config/weights/v3.7.yaml
 anchor: 0.27
 data_point: 2026-11-10 ~ 12-05
 k_note: 定版基座 K 沿用 v3.5 定版（条款见 k-rules.yaml）；分线新增版本 K=1.0
@@ -73,12 +72,11 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 2.82
-    density: 0.441
-    r: 1.64
+    equivalent: 2.81
+    density: 0.44
+    r: 1.63
   rank: 1
-  note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 1 名（推荐席，报告真实值）；2026-12-05 P0 合规修正——原 p0=9.09 系误填价格区间上限（正确成交/指导口径 6.39），原 k=1.4229 无 K
-    条款支撑（条款表全部 ≤0.95、下限 0.80）撤销改 1.0；当量/密度/R 榜单值不变（3.06÷6.39=0.479、R1.77）；v3.4 原值 当量3.06/密度0.479/R1.77；合成卡按车系事实+版本覆盖
+  note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 1 名（推荐席，报告真实值）；2026-12-05 P0 合规修正——原 p0=9.09 系误填价格区间上限（正确成交/指导口径 6.39），原 k=1.4229 无 K 条款支撑（条款表全部 ≤0.95、下限 0.80）撤销改 1.0；当量/密度/R 榜单值不变（3.06÷6.39=0.479、R1.77）；v3.4 原值 当量3.06/密度0.479/R1.77；合成卡按车系事实+版本覆盖
   conf:
   - 405舒享为入门版（无加热通风）；座舱芯片按 C 线分款口径（官方通稿 8295 全系 vs 配置解读分款△）
 - name: 零跑A10 403悦享（悦享）
@@ -148,12 +146,11 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 2.91
-    density: 0.417
+    equivalent: 2.9
+    density: 0.416
     r: 1.54
   rank: 2
-  note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 2 名（推荐席，报告真实值）；2026-12-05 P0 合规修正——原 p0=9.28 系误填价格区间上限（悦享版 6.98），原 k=1.3291 无条款撤销改 1.0；当量/密度/R
-    榜单值不变（3.10÷6.98=0.444、R1.64）；v3.4 原值 当量3.1/密度0.444/R1.64；合成卡按车系事实+版本覆盖
+  note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 2 名（推荐席，报告真实值）；2026-12-05 P0 合规修正——原 p0=9.28 系误填价格区间上限（悦享版 6.98），原 k=1.3291 无条款撤销改 1.0；当量/密度/R 榜单值不变（3.10÷6.98=0.444、R1.64）；v3.4 原值 当量3.1/密度0.444/R1.64；合成卡按车系事实+版本覆盖
 - name: 秦PLUS DM-i 三代（限时）
   p0: 7.99
   k: 1.0
@@ -221,9 +218,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.15
-    density: 0.394
-    r: 1.46
+    equivalent: 3.13
+    density: 0.391
+    r: 1.45
   rank: 3
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 3 名（推荐席，报告真实值）；v3.4 原值 当量2.93/密度0.367/R1.36；合成卡按车系事实+版本覆盖
 - name: 领克20 545Pro
@@ -293,9 +290,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.77
-    density: 0.318
-    r: 1.18
+    equivalent: 3.81
+    density: 0.32
+    r: 1.19
   rank: 5
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 5 名（推荐席，报告真实值）；v3.4 原值 当量3.9/密度0.328/R1.22；按车系既有版本卡重估
 - name: 海豹06 DM-i 入门
@@ -365,9 +362,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.1
-    density: 0.32
-    r: 1.18
+    equivalent: 3.07
+    density: 0.317
+    r: 1.17
   rank: 6
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 6 名（推荐席，报告真实值）；v3.4 原值 当量3.17/密度0.327/R1.21；合成卡按车系事实+版本覆盖
 - name: 海豹06EV 470尊荣
@@ -437,9 +434,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.45
-    density: 0.314
-    r: 1.16
+    equivalent: 3.39
+    density: 0.309
+    r: 1.14
   rank: 7
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 7 名（推荐席，报告真实值）；v3.4 原值 当量3.59/密度0.327/R1.21；合成卡按车系事实+版本覆盖
   conf:
@@ -511,9 +508,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.29
-    density: 0.336
-    r: 1.25
+    equivalent: 3.26
+    density: 0.333
+    r: 1.23
   rank: 8
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 8 名（推荐席，报告真实值）；v3.4 原值 当量3.2/密度0.326/R1.21；合成卡按车系事实+版本覆盖
   conf:
@@ -603,9 +600,9 @@ cars:
     P: 3.6
     F: 2.3
   expected:
-    equivalent: 3.11
-    density: 0.312
-    r: 1.16
+    equivalent: 3.1
+    density: 0.311
+    r: 1.15
   note: v3.4 终榜第 10 名（推荐席，报告真实值）｜v3.5 定版：无逐项分事实底稿（车系未入三线事实库），维度权重未变（仅项层维内腾挪），聚合值与 v3.4 一致；新阶梯细项待补采后重估
   rank: 10
 - name: MG4X 610智享
@@ -675,9 +672,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.33
-    density: 0.304
-    r: 1.12
+    equivalent: 3.27
+    density: 0.298
+    r: 1.1
   rank: 11
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 11 名（推荐席，报告真实值）；v3.4 原值 当量3.39/密度0.309/R1.14；合成卡按车系事实+版本覆盖
 - name: 元PLUS三代 540领先
@@ -747,9 +744,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.64
-    density: 0.304
-    r: 1.13
+    equivalent: 3.62
+    density: 0.302
+    r: 1.12
   rank: 12
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 12 名（推荐席，报告真实值）；v3.4 原值 当量3.7/密度0.309/R1.14；合成卡按车系事实+版本覆盖
   conf:
@@ -821,9 +818,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.54
-    density: 0.286
-    r: 1.06
+    equivalent: 3.5
+    density: 0.282
+    r: 1.05
   rank: 13
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 13 名（推荐席，报告真实值）；v3.4 原值 当量3.77/密度0.305/R1.13；合成卡按车系事实+版本覆盖
 - name: 深蓝L06 560Max权益
@@ -893,9 +890,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.68
-    density: 0.321
-    r: 1.19
+    equivalent: 3.66
+    density: 0.319
+    r: 1.18
   rank: 14
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 14 名（推荐席，报告真实值）；v3.4 原值 当量3.46/密度0.301/R1.11；合成卡按车系事实+版本覆盖
   conf:
@@ -967,9 +964,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.72
-    density: 0.291
-    r: 1.08
+    equivalent: 3.71
+    density: 0.29
+    r: 1.07
   rank: 15
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 15 名（推荐席，报告真实值）；v3.4 原值 当量3.84/密度0.301/R1.11；合成卡按车系事实+版本覆盖
 - name: 零跑B10 540悦享（悦享）
@@ -1039,12 +1036,11 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.16
-    density: 0.288
-    r: 1.07
+    equivalent: 3.14
+    density: 0.286
+    r: 1.06
   rank: 16
-  note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 16 名（推荐席，报告真实值）；v3.4 原值 当量3.29/密度0.3/R1.11；合成卡按车系事实+版本覆盖｜v3.6 口径修复（2026-12-10）：撤销无条款补偿乘数（原
-    ×1.1471），p0 分母 12.58→10.98 万按指导价口径重落，榜单值不变（分母×乘数补偿抵消）
+  note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 16 名（推荐席，报告真实值）；v3.4 原值 当量3.29/密度0.3/R1.11；合成卡按车系事实+版本覆盖｜v3.6 口径修复（2026-12-10）：撤销无条款补偿乘数（原 ×1.1471），p0 分母 12.58→10.98 万按指导价口径重落，榜单值不变（分母×乘数补偿抵消）
   conf:
   - 540悦享=基础L2（无激光）
 - name: A06 630舒享
@@ -1114,9 +1110,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.72
-    density: 0.286
-    r: 1.06
+    equivalent: 3.65
+    density: 0.281
+    r: 1.04
   rank: 17
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 17 名（推荐席，报告真实值）；v3.4 原值 当量3.82/密度0.294/R1.09；合成卡按车系事实+版本覆盖
 - name: 深蓝S05 520智行权益
@@ -1186,9 +1182,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.49
+    equivalent: 3.48
     density: 0.29
-    r: 1.08
+    r: 1.07
   rank: 18
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 18 名（推荐席，报告真实值）；v3.4 原值 当量3.47/密度0.289/R1.07；合成卡按车系事实+版本覆盖
 - name: AION i60 520宁德激光
@@ -1330,9 +1326,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.91
-    density: 0.279
-    r: 1.03
+    equivalent: 3.93
+    density: 0.281
+    r: 1.04
   rank: 20
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 20 名（推荐席，报告真实值）；v3.4 原值 当量3.99/密度0.285/R1.06；合成卡按车系事实+版本覆盖
   conf:
@@ -1404,8 +1400,8 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.35
-    density: 0.273
+    equivalent: 3.33
+    density: 0.272
     r: 1.01
   rank: 21
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 21 名（推荐席，报告真实值）；v3.4 原值 当量3.44/密度0.281/R1.04；合成卡按车系事实+版本覆盖
@@ -1476,8 +1472,8 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.64
-    density: 0.249
+    equivalent: 3.62
+    density: 0.248
     r: 0.92
   rank: 22
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 22 名（推荐席，报告真实值）；v3.4 原值 当量4.09/密度0.28/R1.04；合成卡按车系事实+版本覆盖
@@ -1548,9 +1544,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.42
-    density: 0.263
-    r: 0.97
+    equivalent: 3.38
+    density: 0.26
+    r: 0.96
   rank: 23
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 23 名（推荐席，报告真实值）；v3.4 原值 当量3.62/密度0.279/R1.03；合成卡按车系事实+版本覆盖
   conf:
@@ -1622,7 +1618,7 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 2.99
+    equivalent: 2.98
     density: 0.249
     r: 0.92
   rank: 24
@@ -1694,9 +1690,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.83
-    density: 0.252
-    r: 0.93
+    equivalent: 3.78
+    density: 0.249
+    r: 0.92
   rank: 25
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 25 名（推荐席，报告真实值）；v3.4 原值 当量4.18/密度0.275/R1.02；合成卡按车系事实+版本覆盖
 - name: ID.AURA T6 540Pro
@@ -1766,9 +1762,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.39
-    density: 0.261
-    r: 0.97
+    equivalent: 3.34
+    density: 0.257
+    r: 0.95
   rank: 26
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 26 名（推荐席，报告真实值）；v3.4 原值 当量3.55/密度0.273/R1.01；合成卡按车系事实+版本覆盖
 - name: 深蓝L07 670智行AI激光限时（指导）
@@ -1838,9 +1834,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.86
+    equivalent: 3.87
     density: 0.258
-    r: 0.95
+    r: 0.96
   rank: 27
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 27 名（推荐席，报告真实值）；v3.4 原值 当量4.07/密度0.272/R1.01；合成卡按车系事实+版本覆盖
   conf:
@@ -1912,8 +1908,8 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.42
-    density: 0.272
+    equivalent: 3.43
+    density: 0.273
     r: 1.01
   rank: 28
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 28 名（推荐席，报告真实值）；v3.4 原值 当量3.37/密度0.268/R0.99；按车系既有版本卡重估
@@ -1986,8 +1982,8 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.61
-    density: 0.262
+    equivalent: 3.6
+    density: 0.261
     r: 0.97
   rank: 29
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 29 名（推荐席，报告真实值）；v3.4 原值 当量3.54/密度0.257/R0.95；合成卡按车系事实+版本覆盖
@@ -2058,9 +2054,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.96
-    density: 0.261
-    r: 0.97
+    equivalent: 3.94
+    density: 0.259
+    r: 0.96
   rank: 30
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 30 名（推荐席，报告真实值）；v3.4 原值 当量3.89/密度0.256/R0.95；合成卡按车系事实+版本覆盖
   ann: 硬门槛复核提示：605KM领先型 BSD/并线逐款标注待到店核实——v3.5 按 ✅ 口径保留，若实车无并线辅助应转 ⚠️（继续跟踪）
@@ -2131,9 +2127,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.49
-    density: 0.263
-    r: 0.97
+    equivalent: 3.5
+    density: 0.264
+    r: 0.98
   rank: 31
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 31 名（推荐席，报告真实值）；v3.4 原值 当量3.39/密度0.255/R0.94；合成卡按车系事实+版本覆盖
 - name: 深蓝S07 600智行AI激光限时（指导）
@@ -2275,9 +2271,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.83
-    density: 0.24
-    r: 0.89
+    equivalent: 3.82
+    density: 0.239
+    r: 0.88
   rank: 33
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 33 名（推荐席，报告真实值）；v3.4 原值 当量3.86/密度0.241/R0.89；按车系既有版本卡重估
 - name: 小鹏P7+ 长续航Max
@@ -2420,8 +2416,8 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.56
-    density: 0.175
+    equivalent: 3.59
+    density: 0.176
     r: 0.65
   rank: 35
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 35 名（推荐席，报告真实值）；v3.4 原值 当量4.15/密度0.204/R0.75；合成卡按车系事实+版本覆盖
@@ -2492,8 +2488,8 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.79
-    density: 0.19
+    equivalent: 3.78
+    density: 0.189
     r: 0.7
   rank: 36
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 36 名（推荐席，报告真实值）；v3.4 原值 当量3.92/密度0.196/R0.73；合成卡按车系事实+版本覆盖
@@ -2564,9 +2560,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.41
-    density: 0.189
-    r: 0.7
+    equivalent: 3.34
+    density: 0.186
+    r: 0.69
   rank: 37
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 37 名（推荐席，报告真实值）；v3.4 原值 当量3.35/密度0.186/R0.69；合成卡按车系事实+版本覆盖
   ann: 2025款口径（400V八合一）重估；2026款 705闪充尊贵同指导价已在版本库建卡，双版并行
@@ -2639,12 +2635,11 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.65
-    density: 0.174
+    equivalent: 3.63
+    density: 0.173
     r: 0.64
   rank: 38
-  note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 38 名（推荐席，报告真实值）；v3.4 原值 当量3.84/密度0.183/R0.68；合成卡按车系事实+版本覆盖｜v3.6 口径修复（2026-12-10）：撤销无条款补偿乘数（原
-    ×1.0665），p0 分母 22.38→20.98 万按指导价口径重落，榜单值不变（分母×乘数补偿抵消）
+  note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 38 名（推荐席，报告真实值）；v3.4 原值 当量3.84/密度0.183/R0.68；合成卡按车系事实+版本覆盖｜v3.6 口径修复（2026-12-10）：撤销无条款补偿乘数（原 ×1.0665），p0 分母 22.38→20.98 万按指导价口径重落，榜单值不变（分母×乘数补偿抵消）
 - name: 小米澎程N70 Pro（Max ）
   p0: 20.99
   k: 1.0
@@ -2712,8 +2707,8 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.59
-    density: 0.171
+    equivalent: 3.56
+    density: 0.17
     r: 0.63
   rank: 39
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 39 名（推荐席，报告真实值）；v3.4 原值 当量3.74/密度0.178/R0.66；合成卡按车系事实+版本覆盖
@@ -2786,9 +2781,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.41
+    equivalent: 3.42
     density: 0.155
-    r: 0.57
+    r: 0.58
   rank: 40
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 40 名（推荐席，报告真实值）；v3.4 原值 当量3.82/密度0.174/R0.64；合成卡按车系事实+版本覆盖
   conf:
@@ -2860,8 +2855,8 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.6
-    density: 0.154
+    equivalent: 3.61
+    density: 0.155
     r: 0.57
   rank: 41
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 41 名（推荐席，报告真实值）；v3.4 原值 当量4.05/密度0.173/R0.64；合成卡按车系事实+版本覆盖
@@ -2934,8 +2929,8 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.92
-    density: 0.163
+    equivalent: 3.93
+    density: 0.164
     r: 0.61
   rank: 42
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 42 名（推荐席，报告真实值）；v3.4 原值 当量4.13/密度0.172/R0.64；合成卡按车系事实+版本覆盖
@@ -3006,7 +3001,7 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 4.08
+    equivalent: 4.07
     density: 0.163
     r: 0.6
   rank: 43
@@ -3078,9 +3073,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.77
-    density: 0.151
-    r: 0.56
+    equivalent: 3.72
+    density: 0.149
+    r: 0.55
   rank: 44
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 44 名（推荐席，报告真实值）；v3.4 原值 当量3.83/密度0.153/R0.57；合成卡按车系事实+版本覆盖
 - name: Model 3 后驱
@@ -3150,7 +3145,7 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.19
+    equivalent: 3.18
     density: 0.135
     r: 0.5
   rank: 45
@@ -3222,9 +3217,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.71
-    density: 0.137
-    r: 0.51
+    equivalent: 3.67
+    density: 0.136
+    r: 0.5
   rank: 46
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 46 名（推荐席，报告真实值）；v3.4 原值 当量3.93/密度0.146/R0.54；按车系既有版本卡重估
   conf:
@@ -3297,8 +3292,8 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.16
-    density: 0.12
+    equivalent: 3.13
+    density: 0.119
     r: 0.44
   rank: 47
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 终榜第 47 名（推荐席，报告真实值）；v3.4 原值 当量3.51/密度0.133/R0.49；合成卡按车系事实+版本覆盖
@@ -3315,7 +3310,7 @@ cars:
     P: 3.58
     F: 2.59
   expected:
-    equivalent: 3.15
+    equivalent: 3.14
     density: 0.181
     r: 0.67
   note: v3.4 门槛外参考行 1/3（❌不计推荐席，报告真实值）｜v3.5 定版：无逐项分事实底稿（车系未入三线事实库），维度权重未变（仅项层维内腾挪），聚合值与 v3.4 一致；新阶梯细项待补采后重估
@@ -3388,9 +3383,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 2.81
-    density: 0.282
-    r: 1.04
+    equivalent: 2.82
+    density: 0.283
+    r: 1.05
   rank: null
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 门槛外参考行 2/3（❌不计推荐席，报告真实值）；v3.4 原值 当量2.66/密度0.267/R0.99；合成卡按车系事实+版本覆盖
   pool_ref: true
@@ -3461,9 +3456,9 @@ cars:
     F3: A
     F4: B
   expected:
-    equivalent: 3.13
-    density: 0.413
-    r: 1.53
+    equivalent: 3.11
+    density: 0.41
+    r: 1.52
   rank: null
   note: v3.5 定版重估（新阶梯+新权重）：v3.4 门槛外参考行 3/3（❌不计推荐席，报告真实值）；v3.4 原值 当量2.63/密度0.347/R1.29；合成卡按车系事实+版本覆盖
   pool_ref: true
@@ -3951,9 +3946,9 @@ cars:
     P: 3.04
     F: 3.07
   expected:
-    equivalent: 3.23
-    density: 0.33
-    r: 1.22
+    equivalent: 3.24
+    density: 0.332
+    r: 1.23
   rank: 4
   note: v3.5 定版重估：五维沿用 v3.4 冻结值（无逐项分底稿）+ C 维按 LEAP3.5 七合一/400V 口径重落（2026款清库尾销 P0=11.58）；v3.4 原值 当量3.25/密度0.333/R1.23；权重 v3.5（维内腾挪）
   conf:

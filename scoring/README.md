@@ -34,7 +34,7 @@
 | `inputs/site-batch-inputs.yaml` | 官网版本库打分输入（autofill --line ALL 产物，340 条逐项分 + 证据级 + P0 + 时间戳；D线 2026-12-09 并库后口径，sitegen 默认输入） |
 | `inputs/site-trims-pending.yaml` | 官网待补版本登记表（在售未入池版本 → 自动生成占位页） |
 | `inputs/cars.example.yaml` | 打分输入示例：单车 30 项参数卡 |
-| `config/weights/v3.0~v3.5.yaml` | 各版本机器可读权重表（v3.5 定版主用；历史版仅供复现） |
+| `config/weights/v3.0~v3.7.yaml` | 各版本机器可读权重表（**v3.7 定版主用**：主观 × CRITIC 70/30 逐项混合，头注含构造公式与 α 定案依据；历史版仅供复现） |
 | `config/k-rules.yaml` | K 系数条款机器可读化（在用条款与挂账项分列） |
 | `requirements.txt` | 依赖清单（仅 PyYAML，零重依赖） |
 | `verification/v3.5-inputs.yaml` | v3.5 定版总榜 50 款真实输入（含 expected 值） |
@@ -57,7 +57,8 @@ pip install -r scoring/requirements.txt
 python scoring/engine/score.py --input scoring/inputs/cars.example.yaml
 
 # v3.5 定版复算验证（总榜 50 款，0 失败承诺；注意显式指定 v3.5 权重表）
-python scoring/engine/score.py --input scoring/verification/v3.5-inputs.yaml --weights scoring/config/weights/v3.5.yaml --verify
+python scoring/engine/score.py --input scoring/inputs/site-batch-inputs.yaml --verify   # v3.7 现行全库 340 款（默认权重）
+python scoring/engine/score.py --input scoring/verification/v3.5-inputs.yaml --weights scoring/config/weights/v3.5.yaml --verify   # v3.5 定版 50 款历史复现
 
 # 打分结果导出 JSON（供下游管线使用）
 python scoring/engine/score.py --input scoring/verification/v3.4-top50-inputs.yaml --json out.json

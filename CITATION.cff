@@ -9,8 +9,8 @@ message: >-
 type: dataset
 authors:
   - name: config-density-model maintainers
-version: v3.6
-date-released: "2026-12-10"
+version: v3.7
+date-released: "2026-12-11"
 license: MIT
 repository-code: "https://github.com/uninet/ConfigDensityModel"
 url: "https://cdm.lessgo.top/"

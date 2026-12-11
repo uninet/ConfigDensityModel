@@ -453,7 +453,7 @@ def page_shell(title: str, depth: int, body: str, kicker: str = "CONFIG DENSITY 
   </nav>"""
     footer = f"""
   <footer>
-    配置密度模型 v3.6 · 现行口径（打分内核公式链沿用 v3.5 定版） · 数据时点 {DATA_POINT}｜本站由 <code>scoring/generator/sitegen.py</code> 自动生成（纯静态 HTML，可复算、可申诉）<br>
+    配置密度模型 v3.7 · 现行口径（主客观 70/30 混合权重，公式链沿用 v3.5/v3.6 定版） · 数据时点 {DATA_POINT}｜本站由 <code>scoring/generator/sitegen.py</code> 自动生成（纯静态 HTML，可复算、可申诉）<br>
     模型为个人研究性质的开源评价项目，不构成任何购车建议；密度只衡量「买到什么」，不代表整车质量与综合产品力。<br>
     方法论与全部证据底稿见 <a href="{REPO_URL}" target="_blank" rel="noopener">GitHub 仓库</a>；第三方数据版权归原平台所有。域名 {DOMAIN}（CNAME）。
   </footer>"""
@@ -596,7 +596,7 @@ def evidence_html(series_slug: str, depth: int, ev_lines=None) -> str:
         "<li><code>git tag v3.5 / Release 资产</code>　v3.5 定版报告原件（口径沿革存档）</li>",
         "<li><code>scoring/verification/v3.5-inputs.yaml</code>　总榜 50 款复算输入（本页分数同源）</li>",
         "<li><code>scoring/inputs/site-batch-inputs.yaml</code>　官网版本库打分输入（逐项分＋证据级＋P0＋时间戳）</li>",
-        "<li><code>scoring/config/weights/v3.5.yaml</code>　7 维 30 项逐项权重表（v3.5 定版）</li>",
+        "<li><code>scoring/config/weights/v3.7.yaml</code>　7 维 30 项逐项权重表（v3.7 定版：主观 70% × CRITIC 客观 30% 逐项混合）</li>",
         "<li><code>docs/model-spec.md</code>　模型规格 / 打分锚点 / 价格口径</li>",
         "<li><code>scoring/config/k-rules.yaml</code>　K 系数条款（可申诉可解除）</li>",
     ]
@@ -704,7 +704,7 @@ def render_trim_page(ctx: dict) -> str:
                      f'口径警示 · 冲突项取径与待核标注（均标△，不静默改口径）</h2>'
                      f'{ann_html}<ul style="margin:6px 0 0 20px;font-size:13px;color:#78350f">{items_w}</ul>'
                      f'<p class="lead" style="margin-top:8px">冲突项按证据等级取口径：官方/多源一致（A）＞单源（B）＞推定（△）；'
-                     f'正式重估口径以现行 v3.6 展示层重算为准（打分内核沿用 v3.5 定版公式链）。</p></div>')
+                     f'正式重估口径以现行 v3.7 混合权重重算为准（公式链沿用定版）。</p></div>')
 
     new_line = f'<span>🆕 {esc(t["line"])}新增版本</span>' if (t.get("is_new_trim") and t.get("line")) else ""
 
@@ -734,7 +734,7 @@ def render_trim_page(ctx: dict) -> str:
       <div class="stat"><div class="t">修正后密度</div><div class="v">{f3(t['density'])}</div><div class="d">当量÷P0×K（每万元当量）</div>
         <span class="mini"><i style="width:{dens_w:.1f}%"></i></span></div>
       <div class="stat"><div class="t">R 指数（÷0.27 锚）</div><div class="v {r_class(t['r'])}">{f2(t['r'])}</div><div class="d">绝对水平参考列（全库横比，不参与星级）</div></div>
-      <div class="stat"><div class="t">星级 / 档位词</div><div class="v {r_class(t['r'])}" style="font-size:15px">{t['stars']} {t['tier']}</div><div class="d">同价位百分位 5 星制映射（v3.6，锚点见 docs/r-index.md）</div></div>
+      <div class="stat"><div class="t">星级 / 档位词</div><div class="v {r_class(t['r'])}" style="font-size:15px">{t['stars']} {t['tier']}</div><div class="d">同价位百分位 5 星制映射（v3.6 起沿用，锚点见 docs/r-index.md）</div></div>
       <div class="stat"><div class="t">同价位百分位</div><div class="v">{t['pct']}%</div><div class="d">超过{t['price_band']}段 {t['band_n']} 款中的 {t['pct']}%（按 R，星级映射源）</div></div>
       <div class="stat"><div class="t">信息披露度</div><div class="v">{disc_label_html}</div><div class="d">{disc_detail}</div></div>
     </div>
@@ -782,7 +782,7 @@ def render_trim_page(ctx: dict) -> str:
     <div class="segrid2">{''.join(f'<a href="{rel(depth, "trim/" + s + "/")}">{esc(n)}</a>' for s, n in t['siblings'] if s != t['slug']) or '<span class="lead">本车系暂无其他已打分版本</span>'}</div>
   </div>
 </div>"""
-    return page_shell(f"{name} · 密度选车 v3.6", depth, body)
+    return page_shell(f"{name} · 密度选车 v3.7", depth, body)
 
 
 def render_pending_page(ctx: dict) -> str:
@@ -814,7 +814,7 @@ def render_pending_page(ctx: dict) -> str:
     <p class="lead" style="margin-top:10px">登记于 <code>scoring/inputs/site-trims-pending.yaml</code>；补齐后把该条目迁入打分输入 YAML 并重跑 <code>python scoring/generator/sitegen.py</code>。</p>
   </div>
 </div>"""
-    return page_shell(f"{t['name']}（待补）· 密度选车 v3.6", depth, body)
+    return page_shell(f"{t['name']}（待补）· 密度选车 v3.7", depth, body)
 
 
 def render_series_page(ctx: dict) -> str:
@@ -869,7 +869,7 @@ def render_series_page(ctx: dict) -> str:
   <div class="hero" style="margin-top:12px;padding:26px 30px 22px">
     <div class="kicker">SERIES · V3.5</div>
     <h1>{esc(name)}</h1>
-    <div class="sub">{esc(brand)} 车系 · 已入池 {len(s['trims'])} 款在打分版本（v3.6 现行口径）</div>
+    <div class="sub">{esc(brand)} 车系 · 已入池 {len(s['trims'])} 款在打分版本（v3.7 现行口径）</div>
     <div class="meta"><span>{energy_chip(s['energy'])}</span><span>档位 {esc(band_str)}</span>
       <span>门槛 {gate_txt}</span><span>车系密度王 {esc(best['display'])} {f3(best['density'])}</span></div>
   </div>
@@ -898,7 +898,7 @@ def render_series_page(ctx: dict) -> str:
     {'<h3 class="dimh">同品牌其他车系</h3><div class="segrid2">' + sibling_brands + '</div>' if sibling_brands else ''}
   </div>
 </div>"""
-    return page_shell(f"{name} 车系 · 密度选车 v3.6", depth, body)
+    return page_shell(f"{name} 车系 · 密度选车 v3.7", depth, body)
 
 
 def render_series_index(ctx: dict) -> str:
@@ -942,7 +942,7 @@ def render_series_index(ctx: dict) -> str:
     <div class="kicker">SERIES INDEX</div>
     <h1>全部车系目录 · {len(ctx['series_info'])} 车系 / {ctx['n_trims']} 款版本</h1>
     <div class="sub">按品牌分组；点入车系查看「该系全部版本列表与分数」，再点入版本查看 30 项参数卡与七维分详情。</div>
-    <div class="meta"><span>现行 v3.6 · 内核 v3.5 定版</span><span>覆盖纯电 / 插混 / 增程</span><span>数据时点 {DATA_POINT}</span></div>
+    <div class="meta"><span>现行 v3.7 · 主客观 70/30 混合权重</span><span>覆盖纯电 / 插混 / 增程</span><span>数据时点 {DATA_POINT}</span></div>
   </div>
   <div class="card">{''.join(secs)}</div>
   {ref_html}
@@ -1007,9 +1007,9 @@ def render_home(ctx: dict) -> str:
     <div class="kicker">CONFIG DENSITY MODEL · OFFICIAL SITE</div>
     <h1>密度选车 DensityPick · 一把尺子横评在售车</h1>
     <div class="sub">每万元官方指导价买到多少配置当量？我们把它算成 R 指数——口径完全公开、证据逐项可查、可申诉、任何人 30 秒可复算。
-      现行 v3.6 覆盖<b>懂车帝热销榜 TOP50 全量扩池（纯电＋插混＋增程）＋ 2026 新车补充批</b>，数据时点 {DATA_POINT}。</div>
+      现行 v3.7 覆盖<b>懂车帝热销榜 TOP50 全量扩池（纯电＋插混＋增程）＋ 2026 新车补充批</b>，数据时点 {DATA_POINT}。</div>
     <div class="meta">
-      <span>现行 v3.6</span><span>{len(ctx['trims'])} 款 / {len(ctx['series_info'])} 车系</span>
+      <span>现行 v3.7</span><span>{len(ctx['trims'])} 款 / {len(ctx['series_info'])} 车系</span>
       <span>同价位百分位星级 · 信息披露度 · 四段价位 Top10 分榜</span>
       <span>复算 0 失败</span><span>域名 {DOMAIN}</span>
     </div>
@@ -1038,7 +1038,7 @@ def render_home(ctx: dict) -> str:
       <div class="stat"><div class="t">插混最高密度</div><div class="v">秦PLUS DM-i 0.394</div><div class="d">7.99万限时 · R1.46 · 超同价位 61%</div></div>
       <div class="stat"><div class="t">20万+段王</div><div class="v">钛7EV 755闪充版</div><div class="d">R0.67 · 800V · 超同价位 94% ★★★★★</div></div>
       <div class="stat"><div class="t">四段价位分榜</div><div class="v">每段 Top10</div><div class="d">10万以下 / 10-15万 / 15-20万 / 20万+</div></div>
-      <div class="stat"><div class="t">星级五档（v3.6 同价位百分位）</div><div class="v">≥90% ★★★★★超值</div><div class="d">≥75%优秀 / ≥50%良好 / ≥25%偏低 / &lt;25%落后（R 为绝对参考列）</div></div>
+      <div class="stat"><div class="t">星级五档（同价位百分位）</div><div class="v">≥90% ★★★★★超值</div><div class="d">≥75%优秀 / ≥50%良好 / ≥25%偏低 / &lt;25%落后（R 为绝对参考列）</div></div>
     </div>
   </div>
 
@@ -1091,7 +1091,7 @@ def render_home(ctx: dict) -> str:
 
   <div class="card" style="border-color:#bfdbfe;background:#fbfdff">
     <h2 style="border-left-color:#2563eb"><span class="no">PRICE BANDS</span>价位段分榜 · 每段 Top10</h2>
-    <p class="lead">同价位才公平：按官方指导价分四段（10万以下 / 10-15万 / 15-20万 / 20万+），每段按 R 指数取 Top10；每款展示星级＋档位词＋「超过同价位 XX%」——v3.6 起星级由同价位百分位映射（≥90% ★★★★★超值 / ≥75% ★★★★优秀 / ≥50% ★★★良好 / ≥25% ★★偏低 / <25% ★落后），R 保留为绝对水平参考列（展示层派生，不改公式链）。</p>
+    <p class="lead">同价位才公平：按官方指导价分四段（10万以下 / 10-15万 / 15-20万 / 20万+），每段按 R 指数取 Top10；每款展示星级＋档位词＋「超过同价位 XX%」——星级由同价位百分位映射（v3.6 起沿用）（≥90% ★★★★★超值 / ≥75% ★★★★优秀 / ≥50% ★★★良好 / ≥25% ★★偏低 / <25% ★落后），R 保留为绝对水平参考列（展示层派生，不改公式链）。</p>
     <div class="segrid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
       {''.join(f'<a class="secard" href="bands/{PRICE_BAND_SLUGS[b]}/"><div class="nm">{esc(b)}</div><div class="ct">{ctx["band_info"][b]["n"]} 款同段 · Top10</div></a>' for b in PRICE_BANDS if b in ctx.get("band_info", {}))}
     </div>
@@ -1101,7 +1101,8 @@ def render_home(ctx: dict) -> str:
     <h2><span class="no">PIPELINE</span>数据管线 · 可复算可扩展</h2>
     <p class="lead">本站全部页面由 <code>scoring/generator/sitegen.py</code> 从打分输入 YAML 自动生成；新增版本只需追加输入行，无需手写 HTML。</p>
     <pre># 复算 v3.5 定版总榜 50 款（0 失败承诺）
-python scoring/engine/score.py --input scoring/verification/v3.5-inputs.yaml --weights scoring/config/weights/v3.5.yaml --verify
+python scoring/engine/score.py --input scoring/verification/v3.5-inputs.yaml --weights scoring/config/weights/v3.5.yaml --verify  # v3.5 定版 50 款历史复现
+python scoring/engine/score.py --input scoring/inputs/site-batch-inputs.yaml --verify  # v3.7 现行 340 款全量复算
 
 # 重新生成官网（含批量多版本打分与占位页）
 python scoring/generator/sitegen.py</pre>
@@ -1177,7 +1178,7 @@ def render_band_page(ctx: dict) -> str:
         {''.join(rows)}
       </table>
     </div>
-    <p class="lead" style="margin-top:8px">星级映射锚点（v3.6，映射源＝同价位百分位，全库 340 款分布校准后写死）：≥90% ★★★★★ 超值｜≥75% ★★★★ 优秀｜≥50% ★★★ 良好｜≥25% ★★ 偏低｜&lt;25% ★ 落后；R 为绝对水平参考列（锚点见 docs/r-index.md）。</p>
+    <p class="lead" style="margin-top:8px">星级映射锚点（v3.6 起沿用，映射源＝同价位百分位，全库 340 款分布校准后写死）：≥90% ★★★★★ 超值｜≥75% ★★★★ 优秀｜≥50% ★★★ 良好｜≥25% ★★ 偏低｜&lt;25% ★ 落后；R 为绝对水平参考列（锚点见 docs/r-index.md）。</p>
   </div>
 </div>"""
     return page_shell(f"{b['band']} 段 Top10 · 配置密度模型", depth, body)
@@ -1236,7 +1237,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="配置密度模型 · 静态官网生成器")
     ap.add_argument("--input", default=str(REPO / "scoring/inputs/site-batch-inputs.yaml"),
                     help="打分输入 YAML（默认 autofill 全量产物 site-batch-inputs.yaml；v3.5-pool-inputs.yaml 为定版50款口径）")
-    ap.add_argument("--weights", default=str(REPO / "scoring/config/weights/v3.5.yaml"))
+    ap.add_argument("--weights", default=str(REPO / "scoring/config/weights/v3.7.yaml"))
     ap.add_argument("--report", default="",
                     help="可选：报告 HTML 路径（展示信息补充源；默认空＝纯事实库重建，历史报告见 Tag/Release）")
     ap.add_argument("--pending", default=str(REPO / "scoring/inputs/site-trims-pending.yaml"))
