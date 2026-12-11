@@ -53,13 +53,29 @@ def load_weights(path: Path) -> dict:
         w = yaml.safe_load(f)
     dims = {k: float(v) for k, v in w["dimension_weights"].items()}
     total = sum(dims.values())
-    assert abs(total - 100.0) < 1e-9, f"维度权重合计 {total}% ≠ 100%"
+    # 显式校验（不使用 assert：python -O 优化模式下 assert 会被剥除，校验静默失效）
+    if abs(total - 100.0) >= 1e-9:
+        raise ValueError(f"权重表 {path.name}：维度权重合计 {total}% ≠ 100%")
     return {"version": w.get("model_version", "?"), "dims": dims,
             "anchor": float(w.get("anchor", 0.27)), "items": w.get("item_weights", {})}
 
 
 def items_to_dims(items: dict, weights: dict) -> dict:
-    """项分 → 维度分：维度分 = Σ(项分×项权重) ÷ 维度权重（归一化 0-5）"""
+    """项分 → 维度分：维度分 = Σ(项分×项权重) ÷ 维度权重（归一化 0-5）。
+    严格校验：未知键（拼写错误）与缺项均报错，杜绝配置项静默出局导致的分数失真。"""
+    known = set(weights["items"])
+    given = set(items)
+    unknown = given - known
+    if unknown:
+        raise ValueError(f"未知配置项键 {sorted(unknown)}（合法键见权重表 item_weights，"
+                         f"请检查大小写/全半角/拼写）")
+    missing = known - given
+    if missing:
+        raise ValueError(f"缺少 {len(missing)} 项配置分：{sorted(missing)}")
+    for key, val in items.items():
+        v = float(val)
+        if not (0.0 <= v <= 5.0):
+            raise ValueError(f"配置项 {key} 分值 {v} 超出 0-5 分制")
     dim_w = weights["dims"]
     out = {}
     for d in DIM_ORDER:
@@ -102,33 +118,49 @@ def price_band(p0: float) -> str:
 def score_car(car: dict, weights: dict) -> dict:
     dims = car.get("dims") or items_to_dims(car["items"], weights)
     dims = {d: float(dims[d]) for d in DIM_ORDER}
+    for d, v in dims.items():
+        if not (0.0 <= v <= 5.0):
+            raise ValueError(f"{car.get('name', '?')}：维度 {d}({DIM_NAMES[d]}) 分值 {v} 超出 0-5 分制")
     equivalent = sum(dims[d] * weights["dims"][d] for d in DIM_ORDER) / 100.0
     p0 = float(car["p0"])
+    if p0 <= 0:
+        raise ValueError(f"{car.get('name', '?')}：P0={p0}（万元）必须为正数")
     k = float(car.get("k", 1.0))
+    # K 总合理区间：条款下限 0.80（k-rules.yaml），上限留挂账余量至 1.2；超出视为笔误（如 11 ← 1.1）
+    if not (0.5 <= k <= 1.2):
+        raise ValueError(f"{car.get('name', '?')}：K 总系数 {k} 超出合理区间 [0.5, 1.2]，"
+                         f"请核对是否笔误（条款范围见 k-rules.yaml）")
+    # K3 分子扣减（技术代差条款，docs/model-spec.md：直接从当量扣减后再除价格，不进 K 乘法链）。
+    # 输入字段 k3 为负值扣减（如 -0.15），缺省 0 → 公式链与 v3.5 定版完全一致（verify 零改动）。
+    k3 = float(car.get("k3", 0.0) or 0.0)
+    if abs(k3) > 0.5:
+        raise ValueError(f"{car.get('name', '?')}：K3 分子扣减 {k3} 幅度异常（|k3| 应 ≤ 0.5）")
     paper = equivalent / p0
-    density = paper * k
+    density = (equivalent + k3) / p0 * k
     r = density / weights["anchor"]
-    return {"name": car.get("name", "?"), "p0": p0, "k": k,
+    return {"name": car.get("name", "?"), "p0": p0, "k": k, "k3": k3,
             "gate": car.get("gate", ""), "dims": dims,
             "equivalent": equivalent, "paper_density": paper,
             "density": density, "r": r, "expected": car.get("expected") or {},
             "price_band": price_band(p0)}
 
 
-def band_percentiles(results: list) -> dict:
+def band_percentiles(results: list) -> list:
     """批内同价位百分位（展示层派生，与 sitegen ①′ 段同公式）：
     pct = (段内 R 严格更低款数 + 0.5×并列款数) ÷ 段内总款数 × 100，四舍五入取整。
-    返回 {name: (pct, band_n)}。星级/tier 由 stars_from_pct(pct) 派生（v3.6 映射源）。"""
+    返回与 results 等长、按索引对齐的 [(pct, band_n), ...]。
+    注意：不按车名建字典——批内同名车款（池输入真实存在）会互相覆盖百分位，
+    每款车必须用自身 R 独立计算（v3.6.1 修复）。"""
     band_members = {}
     for res in results:
         band_members.setdefault(res["price_band"], []).append(res)
-    out = {}
+    out = []
     for res in results:
         grp = band_members[res["price_band"]]
         n = len(grp)
         below = sum(1 for x in grp if x["r"] < res["r"])
         ties = sum(1 for x in grp if x["r"] == res["r"])
-        out[res["name"]] = (int(round((below + 0.5 * ties) / n * 100)), n)
+        out.append((int(round((below + 0.5 * ties) / n * 100)), n))
     return out
 
 
@@ -151,12 +183,17 @@ def main() -> int:
           f"｜输入 {len(cars)} 款\n")
 
     results = [score_car(car, weights) for car in cars]
-    pct_map = band_percentiles(results)
+    pct_list = band_percentiles(results)
+    # 批内重名提示（不阻断：池输入允许同名；百分位已按索引独立计算，不受重名影响）
+    dup_names = sorted({r["name"] for r in results
+                        if sum(1 for x in results if x["name"] == r["name"]) > 1})
+    if dup_names:
+        print(f"⚠️ 批内存在 {len(dup_names)} 组重名车款（百分位已按款独立计算）：{dup_names}", file=sys.stderr)
     batch_note = "" if len(cars) >= 2 else "（⚠️ 批内仅 1 款，百分位为自指值、星级无意义，展示以全库批内为准）"
     print(f"{'#':>3}  {'车款':<26}{'P0':>7}  {'当量':>6}  {'密度':>7}  {'R':>6}  {'价位段':<7} {'同价位百分位':>8} {'星级':<6} 门槛")
     print("-" * 108)
-    for res in results:
-        pct, band_n = pct_map[res["name"]]
+    for i, res in enumerate(results):
+        pct, band_n = pct_list[i]
         stars, tier = stars_from_pct(pct)
         res["pct"], res["band_n"], res["stars"], res["tier"] = pct, band_n, stars, tier
         print(f"{res['name']:<26}{res['p0']:>7.2f}  {res['equivalent']:>6.3f}  "
@@ -191,7 +228,7 @@ def main() -> int:
     print(f"\n复算 {len(results)} 款" + (f"，对齐校验失败 {n_fail} 项" if (args.verify or any(r['expected'] for r in results)) else ""))
     if args.json:
         import json
-        out = [{"name": r["name"], "p0": r["p0"], "k": r["k"], "gate": r["gate"],
+        out = [{"name": r["name"], "p0": r["p0"], "k": r["k"], "k3": r["k3"], "gate": r["gate"],
                 "dims": r["dims"], "equivalent": round(r["equivalent"], 4),
                 "paper_density": round(r["paper_density"], 5),
                 "density": round(r["density"], 5), "r": round(r["r"], 4),
