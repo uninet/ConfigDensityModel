@@ -1,8 +1,0 @@
-blank_issues_enabled: false
-contact_links:
-  - name: 🚗 密度选车 DensityPick（在线版）
-    url: https://cdm.lessgo.top/
-    about: 榜单与参数卡在线浏览；数据问题请回仓库按模板提 Issue
-  - name: 🔒 安全漏洞 / 敏感数据问题
-    url: https://github.com/uninet/ConfigDensityModel/blob/main/SECURITY.md
-    about: 请勿公开提 Issue，按 SECURITY.md 指引私下报告
