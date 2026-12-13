@@ -39,32 +39,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))  # 兼�
 import yaml
 
 from score import DIM_ORDER, DIM_NAMES
+from bands import price_band
+from series_registry import SERIES as _SERIES, name_of
 import line_a as FA
 
 REPO = Path(__file__).resolve().parents[2]
-SERIES_NAMES = {  # site series slug → (车系名, 品牌)，与 sitegen.SERIES 同源
-    "a05": "零跑A05", "a10": "零跑A10", "b10": "零跑B10", "c10": "零跑C10", "lafa5": "零跑Lafa5",
-    "qinplus": "秦PLUS", "haibao06": "海豹06", "haishi05": "海狮05", "haishi06": "海狮06EV",
-    "songpro": "宋Pro", "songultra": "宋Ultra", "yuanplus": "元PLUS", "hanev": "汉EV",
-    "datangev": "大唐EV", "haitun": "海豚", "mg4": "MG4/MG4X", "mg07": "MG07", "lingke20": "领克20",
-    "a06": "启源A06", "q06": "启源Q06", "shenlan-l06": "深蓝L06", "shenlan-l07": "深蓝L07",
-    "shenlan-s05": "深蓝S05", "shenlan-s07": "深蓝S07", "galaxy-e5": "银河E5", "galaxy-e8": "银河E8",
-    "galaxy-tt": "银河TT", "xingyuan": "星愿", "aion-i60": "AION i60", "firefly": "萤火虫",
-    "id-aura": "ID.AURA T6", "zeekr-007": "极氪007", "p7plus": "小鹏P7+", "mona-m03": "MONA M03",
-    "mona-l03": "MONA L03", "titan7": "钛7EV", "xiaomi-su7": "小米SU7", "xiaomi-yu7": "小米YU7",
-    "n70": "小米澎程N70", "n90": "小米澎程N90", "lixiang-i6": "理想i6", "lixiang-l6": "理想L6",
-    "model-3": "Model 3", "model-y": "Model Y", "gwm-h10": "长城H10",
-    # D线 · 2026新车补充建库批（2026-12-09）
-    "bozhi3x": "铂智3X", "miniev5": "宏光MINIEV五代", "qq3ev": "奇瑞QQ3 EV", "bentao": "奔腾小马五门版",
-    "bingopro": "缤果Pro", "t03": "零跑T03", "aion-yplus": "AION Y Plus", "aion-ut": "AION UT Super",
-    "aion-rt": "AION RT", "q05": "启源Q05", "xingguang730": "五菱星光730 EV", "alfa-t7": "极狐阿尔法T7",
-    "betas3": "极狐贝塔S3", "nano01": "东风纳米01", "idera5x": "大众ID.ERA 5X", "id4crozz": "大众ID.4 CROZZ",
-    "icar-v23": "iCAR超级V23", "lingke10": "领克10", "lingke10plus": "领克10+", "m8ev": "问界新M8纯电",
-    "ix3": "宝马新世代iX3", "xp7": "小鹏P7", "g7": "小鹏G7", "zeekr-001": "极氪001", "zeekr-7x": "极氪7X",
-    "bozhi7": "铂智7", "q6letron": "奥迪Q6L e-tron", "a6letron": "奥迪A6L e-tron", "z9s": "腾势Z9S",
-    "ls8neo": "智己LS8 NEO", "nx8": "日产NX8", "glcev": "奔驰纯电GLC L", "es6": "蔚来ES6", "es8": "蔚来ES8",
-    "l80": "乐道L80", "v8ev": "享界V8纯电", "taishan": "岚图泰山", "yjx9ev": "东风奕境X9纯电",
-}
+# 车系名由 engine/series_registry.py 唯一派生（本模块不再持有第二份车系登记表）。
+SERIES_NAMES = {slug: name_of(slug) for slug in _SERIES}
+
 LINE_TAG = {"line_a": "A线", "line_b": "B线", "line_c1": "C线", "line_c2": "C线", "line_d": "D线"}
 DATA_POINT = "2026-11-28 ~ 11-30"
 
@@ -486,10 +468,9 @@ def auto_note(name, f, items):
 
 
 def band_of(p0):
+    """价位段判定委托给 engine/bands.py 唯一实现（修复 p0<10 漏判「10万以下」）。"""
     if p0 is None: return "待核"
-    if p0 < 15: return "10-15万"
-    if p0 < 20: return "15-20万"
-    return "20万+"
+    return price_band(p0)
 
 
 # ── v3.6 信息披露度（scoring-rules §3.2）──

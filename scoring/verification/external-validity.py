@@ -31,6 +31,9 @@ import yaml
 from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scoring" / "engine"))
+from bands import price_band
+from derivation import derive
 INPUT = ROOT / "scoring/inputs/site-batch-inputs.yaml"
 WEIGHTS = ROOT / "scoring/config/weights/v3.5.yaml"
 OUT_JSON = ROOT / "scoring/verification/validity.json"
@@ -74,34 +77,27 @@ SALES = [
 
 
 def band(p: float) -> str:
-    if p < 10: return "10万以下"
-    if p < 15: return "10-15万"
-    if p < 20: return "15-20万"
-    return "20万+"
+    """价位段判定委托给 engine/bands.py 唯一实现。"""
+    return price_band(p)
 
 
 def main() -> int:
     data = yaml.safe_load(open(INPUT, encoding="utf-8"))
     w = yaml.safe_load(open(WEIGHTS, encoding="utf-8"))
-    anchor = float(w["anchor"])
-    items_order = list(w["item_weights"].keys())
-    base_w = {k: float(v["weight"]) for k, v in w["item_weights"].items()}
-    DIM_ORDER = ["S", "D", "A", "C", "T", "P", "F"]
-    dim_w = {d: float(w["dimension_weights"][d]) for d in DIM_ORDER}
-
+    # 公式链（items→dims→equiv→density）统一由 derivation.derive 提供；
+    # 验证脚本不再各自重算，避免与 score.py 漂移。
+    # 注意验证输入的 weights 结构与 scoring/config 不同，先归一化成 derive 期待的形态。
+    dims_order = ["S", "D", "A", "C", "T", "P", "F"]
+    norm_w = {
+        "items": {k: v["weight"] for k, v in w["item_weights"].items()},
+        "dims": {d: float(w["dimension_weights"][d]) for d in dims_order},
+        "anchor": float(w["anchor"]),
+    }
     cars = data["cars"]
     rows = []
     for c in cars:
-        if c.get("items"):
-            dims = {}
-            for d in DIM_ORDER:
-                mem = [(k, base_w[k]) for k in items_order if k.startswith(d)]
-                dims[d] = sum(float(c["items"][k]) * wt for k, wt in mem) / sum(wt for _, wt in mem)
-            equiv = sum(dims[d] * dim_w[d] for d in DIM_ORDER) / 100.0
-        else:
-            equiv = sum(float(c["dims"][d]) * dim_w[d] for d in DIM_ORDER) / 100.0
-        density = equiv / float(c["p0"]) * float(c.get("k", 1.0))
-        rows.append({"name": c["name"], "p0": float(c["p0"]), "density": density})
+        res = derive(c, norm_w, strict=False)
+        rows.append({"name": c["name"], "p0": res["p0"], "density": res["density"]})
 
     matched = []
     for label, sales, pat in SALES:

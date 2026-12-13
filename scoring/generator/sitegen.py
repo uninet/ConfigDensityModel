@@ -26,7 +26,7 @@
 新增一个版本页的标准流程：
   1) 在输入 YAML 的 cars: 下追加一款（items 30 项逐项分 或 dims 七维分，格式见 cars.example.yaml），
      可选字段：series: <车系slug> / trim_slug: <版本slug> / evidence: [证据文件路径...]；
-  2) 若为新车系，在下方 SERIES 表登记 slug/名称/品牌；
+  2) 若为新车系，在 scoring/engine/series_registry.py 的 SERIES 表登记 slug/名称/品牌；
   3) 运行 python scoring/generator/sitegen.py，首页/车系页/版本页自动重排；
   4) git commit（站点页全量再生成，diff 可审）。
 """
@@ -41,89 +41,35 @@ import yaml
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))  # 兼容垫片：engine/ 打分引擎
-from score import load_weights, score_car, price_band, r_stars, stars_from_pct, DIM_ORDER, DIM_NAMES  # noqa: E402
+from score import load_weights, score_car, DIM_ORDER, DIM_NAMES  # noqa: E402
+from bands import (PRICE_BANDS, PRICE_BAND_SLUGS, band_percentiles, price_band,
+                   r_stars, stars_from_pct)  # noqa: E402
+from series_registry import SERIES, BRAND_ORDER  # noqa: E402
 from autofill import disclosure_of  # 信息披露度（v3.6 §3.2）：定版 50 款逐项分入池后按同一公式实时计算
 
 # ─────────────── 价位段分榜（展示层派生：锚点口径见 score.py / docs） ───────────────
-PRICE_BANDS = ["10万以下", "10-15万", "15-20万", "20万+"]
-PRICE_BAND_SLUGS = {"10万以下": "under-100k", "10-15万": "100k-150k",
-                    "15-20万": "150k-200k", "20万+": "200k-plus"}
-
 SITE_DEFAULT = REPO / "site"
 DOMAIN = "cdm.lessgo.top"
 REPO_URL = "https://github.com/uninet/config-density-model"
 DATA_POINT = "2026-11-10 ~ 12-05"  # 与 README 数据口径区 / v3.5 定版池声明一致（发布同步审计 2026-12-10 修正，原值 11-30 系 D 线并库前残留）
 
-# ─────────────────────────── 车系登记表（slug → 名称/品牌） ───────────────────────────
-SERIES = {
-    # slug: (车系名, 品牌)
-    "a05":        ("零跑A05",   "零跑"),
-    "a10":        ("零跑A10",   "零跑"),
-    "b10":        ("零跑B10",   "零跑"),
-    "c10":        ("零跑C10",   "零跑"),
-    "lafa5":      ("零跑Lafa5", "零跑"),
-    "qinplus":    ("秦PLUS",    "比亚迪"),
-    "haibao06":   ("海豹06",    "比亚迪"),
-    "haishi05":   ("海狮05",    "比亚迪"),
-    "haishi06":   ("海狮06EV",  "比亚迪"),
-    "songpro":    ("宋Pro",     "比亚迪"),
-    "songultra":  ("宋Ultra",   "比亚迪"),
-    "yuanplus":   ("元PLUS",    "比亚迪"),
-    "hanev":      ("汉EV",      "比亚迪"),
-    "datangev":   ("大唐EV",    "比亚迪"),
-    "haitun":     ("海豚",      "比亚迪"),
-    "mg4":        ("MG4 / MG4X", "MG 名爵"),
-    "mg07":       ("MG07",      "MG 名爵"),
-    "lingke20":   ("领克20",    "领克"),
-    "a06":        ("启源A06",   "长安启源"),
-    "q06":        ("启源Q06",   "长安启源"),
-    "shenlan-l06": ("深蓝L06",  "深蓝"),
-    "shenlan-l07": ("深蓝L07",  "深蓝"),
-    "shenlan-s05": ("深蓝S05",  "深蓝"),
-    "shenlan-s07": ("深蓝S07",  "深蓝"),
-    "galaxy-e5":  ("银河E5",    "吉利银河"),
-    "galaxy-e8":  ("银河E8",    "吉利银河"),
-    "galaxy-tt":  ("银河TT",    "吉利银河"),
-    "xingyuan":   ("星愿",      "吉利"),
-    "aion-i60":   ("AION i60",  "广汽埃安"),
-    "firefly":    ("萤火虫",    "蔚来萤火虫"),
-    "id-aura":    ("ID.AURA T6", "一汽-大众"),
-    "zeekr-007":  ("极氪007",   "极氪"),
-    "p7plus":     ("小鹏P7+",   "小鹏"),
-    "mona-m03":   ("MONA M03",  "小鹏 MONA"),
-    "mona-l03":   ("MONA L03",  "小鹏 MONA"),
-    "titan7":     ("钛7",       "方程豹（比亚迪）"),
-    "xiaomi-su7": ("小米SU7",   "小米"),
-    "xiaomi-yu7": ("小米YU7",   "小米"),
-    "n70":        ("澎程N70",   "小米澎程"),
-    "n90":        ("澎程N90",   "小米澎程"),
-    "lixiang-i6": ("理想i6",    "理想"),
-    "lixiang-l6": ("理想L6",    "理想"),
-    "model-3":    ("Model 3",   "特斯拉"),
-    "model-y":    ("Model Y",   "特斯拉"),
-    "gwm-h10":    ("长城H10",   "长城"),
-    # D线 · 2026新车补充建库批（2026-12-09）
-    "bozhi3x":    ("铂智3X",    "广汽丰田"), "bozhi7": ("铂智7", "广汽丰田"),
-    "miniev5":    ("宏光MINIEV五代", "五菱"), "bingopro": ("缤果Pro", "五菱"), "xingguang730": ("五菱星光730 EV", "五菱"),
-    "qq3ev":      ("奇瑞QQ3 EV", "奇瑞"), "bentao": ("奔腾小马五门版", "一汽奔腾"), "t03": ("零跑T03", "零跑"),
-    "aion-yplus": ("AION Y Plus", "广汽埃安"), "aion-ut": ("AION UT Super", "广汽埃安"), "aion-rt": ("AION RT", "广汽埃安"),
-    "q05":        ("启源Q05",   "长安启源"), "alfa-t7": ("极狐阿尔法T7", "极狐"), "betas3": ("极狐贝塔S3", "极狐"),
-    "nano01":     ("东风纳米01", "东风纳米"), "idera5x": ("大众ID.ERA 5X", "上汽大众"), "id4crozz": ("大众ID.4 CROZZ", "一汽-大众"),
-    "icar-v23":   ("iCAR超级V23", "iCAR"), "lingke10": ("领克10", "领克"), "lingke10plus": ("领克10+", "领克"),
-    "m8ev":       ("问界新M8纯电", "鸿蒙智行·问界"), "ix3": ("宝马新世代iX3", "华晨宝马"), "xp7": ("小鹏P7", "小鹏"), "g7": ("小鹏G7", "小鹏"),
-    "zeekr-001":  ("极氪001",   "极氪"), "zeekr-7x": ("极氪7X", "极氪"),
-    "q6letron":   ("奥迪Q6L e-tron", "一汽奥迪"), "a6letron": ("奥迪A6L e-tron", "一汽奥迪"), "z9s": ("腾势Z9S", "腾势"),
-    "ls8neo":     ("智己LS8 NEO", "智己"), "nx8": ("日产NX8纯电", "东风日产"), "glcev": ("奔驰纯电GLC L", "梅赛德斯-奔驰"),
-    "es6":        ("蔚来ES6",   "蔚来"), "es8": ("蔚来ES8", "蔚来"), "l80": ("乐道L80", "乐道"),
-    "v8ev":       ("享界V8纯电", "鸿蒙智行·享界"), "taishan": ("岚图泰山", "岚图"), "yjx9ev": ("东风奕境X9纯电", "东风奕境"),
-}
-BRAND_ORDER = ["零跑", "比亚迪", "MG 名爵", "领克", "长安启源", "深蓝", "吉利银河", "吉利",
-               "广汽埃安", "蔚来萤火虫", "一汽-大众", "极氪", "小鹏 MONA", "小鹏", "方程豹（比亚迪）",
-               "小米澎程", "小米", "理想", "特斯拉", "长城",
-               # D线新增品牌（2026-12-09）
-               "广汽丰田", "五菱", "奇瑞", "一汽奔腾", "东风纳米", "上汽大众", "iCAR", "鸿蒙智行·问界",
-               "华晨宝马", "一汽奥迪", "腾势", "智己", "东风日产", "梅赛德斯-奔驰", "蔚来", "乐道",
-               "鸿蒙智行·享界", "岚图", "东风奕境"]
+# 车系登记表 / 品牌展示顺序由 engine/series_registry.py 唯一拥有（本站是从 registry 派生的 adapter）。
+SITE_DEFAULT = REPO / "site"
+DOMAIN = "cdm.lessgo.top"
+REPO_URL = "https://github.com/uninet/config-density-model"
+DATA_POINT = "2026-11-10 ~ 12-05"  # 与 README 数据口径区 / v3.5 定版池声明一致（发布同步审计 2026-12-10 修正，原值 11-30 系 D 线并库前残留）
+
+# 车系登记表 / 品牌展示顺序由 engine/series_registry.py 唯一拥有（本站是从 registry 派生的 adapter）。
+SITE_DEFAULT = REPO / "site"
+DOMAIN = "cdm.lessgo.top"
+REPO_URL = "https://github.com/uninet/config-density-model"
+DATA_POINT = "2026-11-10 ~ 12-05"  # 与 README 数据口径区 / v3.5 定版池声明一致（发布同步审计 2026-12-10 修正，原值 11-30 系 D 线并库前残留）
+
+# 车系登记表 / 品牌展示顺序由 engine/series_registry.py 唯一拥有（本站是从 registry 派生的 adapter）。
+SITE_DEFAULT = REPO / "site"
+DOMAIN = "cdm.lessgo.top"
+REPO_URL = "https://github.com/uninet/config-density-model"
+DATA_POINT = "2026-11-10 ~ 12-05"  # 与 README 数据口径区 / v3.5 定版池声明一致（发布同步审计 2026-12-10 修正，原值 11-30 系 D 线并库前残留）
 
 # ─────────────────────── 版本登记表（推荐席按名次键，门槛外按车名键） ───────────────────────
 # slug 命名沿用 /trim/<车系slug>-<版本>/ 约定（如 lafa5-515max）
@@ -1109,7 +1055,7 @@ python scoring/generator/sitegen.py</pre>
     <ul style="margin:6px 0 0 20px;font-size:13.5px">
       <li>批量多版本：同一车系多版本在同一输入 YAML 内并行落分，自动归组到车系页；</li>
       <li>待补占位：<code>scoring/inputs/site-trims-pending.yaml</code> 登记在售未打分版本，自动生成 <code>/trim/&lt;slug&gt;/</code> 占位页；</li>
-      <li>新增车系：在 <code>scoring/generator/sitegen.py</code> 的 SERIES 表登记 slug / 名称 / 品牌即可。</li>
+      <li>新增车系：在 <code>scoring/engine/series_registry.py</code> 的 SERIES 表登记 slug / 名称 / 品牌即可。</li>
     </ul>
   </div>
 </div>"""
@@ -1203,7 +1149,7 @@ site/
 └── trim/<slug>/index.html      车型详情页：七维分 + 当量/密度/R + 星级/档位词 + 同价位百分位 + 30 项参数卡 + 备注分段 + 证据引用 + 复算对齐
 ```
 
-URL 约定：`/series/lafa5/`、`/trim/lafa5-515max/`、`/bands/100k-150k/`（车系 slug 见 `scoring/generator/sitegen.py` 的 SERIES 表）。
+URL 约定：`/series/lafa5/`、`/trim/lafa5-515max/`、`/bands/100k-150k/`（车系 slug 见 `scoring/engine/series_registry.py` 的 SERIES 表）。
 
 ## 重新生成
 
@@ -1216,7 +1162,7 @@ python scoring/generator/sitegen.py --check-only   # 只校验站内链接完整
 
 1. 在打分输入 YAML 的 `cars:` 下追加一款（`items` 30 项逐项分或 `dims` 七维分，格式见 `scoring/inputs/cars.example.yaml`）；
    可选字段：`series:`（车系 slug）、`trim_slug:`（版本 slug）、`evidence:`（车系级证据路径列表）；
-2. 新车系先在 `scoring/generator/sitegen.py` 的 `SERIES` 表登记；
+2. 新车系先在 `scoring/engine/series_registry.py` 的 `SERIES` 表登记；
 3. 运行 `python scoring/generator/sitegen.py`，首页 / 车系页 / 版本页自动重排；
 4. `git commit`（站点页全量再生成，diff 可审）。
 
@@ -1336,18 +1282,13 @@ def main() -> int:
 
     # ①′ 同价位百分位（展示层派生）：本价位段内按 R 排名的超过比例，公式
     #    pct = (段内 R 严格更低款数 + 0.5×并列款数) ÷ 段内总款数 × 100，四舍五入取整
+    # 统一由 engine/bands.py 的 band_percentiles 派生（与 score.py 同公式，消除重复实现）
+    for t, (pct, band_n) in zip(trims, band_percentiles(trims)):
+        t["pct"], t["band_n"] = pct, band_n
+        t["stars"], t["tier"] = stars_from_pct(pct)
     band_members = {}
     for t in trims:
         band_members.setdefault(t["price_band"], []).append(t)
-    for t in trims:
-        grp = band_members[t["price_band"]]
-        n = len(grp)
-        below = sum(1 for x in grp if x["r"] < t["r"])
-        ties = sum(1 for x in grp if x["r"] == t["r"])
-        t["pct"] = int(round((below + 0.5 * ties) / n * 100))
-        t["band_n"] = n
-        # v3.6 星级映射源改同价位百分位（score.stars_from_pct，锚点见 docs/r-index.md）
-        t["stars"], t["tier"] = stars_from_pct(t["pct"])
     # 价位段 Top10（供首页卡片与分榜页使用）
     band_info = {}
     for band in PRICE_BANDS:

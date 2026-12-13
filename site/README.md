@@ -16,7 +16,7 @@ site/
 └── trim/<slug>/index.html      车型详情页：七维分 + 当量/密度/R + 星级/档位词 + 同价位百分位 + 30 项参数卡 + 备注分段 + 证据引用 + 复算对齐
 ```
 
-URL 约定：`/series/lafa5/`、`/trim/lafa5-515max/`、`/bands/100k-150k/`（车系 slug 见 `scoring/generator/sitegen.py` 的 SERIES 表）。
+URL 约定：`/series/lafa5/`、`/trim/lafa5-515max/`、`/bands/100k-150k/`（车系 slug 见 `scoring/engine/series_registry.py` 的 SERIES 表）。
 
 ## 重新生成
 
@@ -29,7 +29,7 @@ python scoring/generator/sitegen.py --check-only   # 只校验站内链接完整
 
 1. 在打分输入 YAML 的 `cars:` 下追加一款（`items` 30 项逐项分或 `dims` 七维分，格式见 `scoring/inputs/cars.example.yaml`）；
    可选字段：`series:`（车系 slug）、`trim_slug:`（版本 slug）、`evidence:`（车系级证据路径列表）；
-2. 新车系先在 `scoring/generator/sitegen.py` 的 `SERIES` 表登记；
+2. 新车系先在 `scoring/engine/series_registry.py` 的 `SERIES` 表登记；
 3. 运行 `python scoring/generator/sitegen.py`，首页 / 车系页 / 版本页自动重排；
 4. `git commit`（站点页全量再生成，diff 可审）。
 

@@ -249,7 +249,7 @@ python scoring/generator/sitegen.py</pre>
     <ul style="margin:6px 0 0 20px;font-size:13.5px">
       <li>批量多版本：同一车系多版本在同一输入 YAML 内并行落分，自动归组到车系页；</li>
       <li>待补占位：<code>scoring/inputs/site-trims-pending.yaml</code> 登记在售未打分版本，自动生成 <code>/trim/&lt;slug&gt;/</code> 占位页；</li>
-      <li>新增车系：在 <code>scoring/generator/sitegen.py</code> 的 SERIES 表登记 slug / 名称 / 品牌即可。</li>
+      <li>新增车系：在 <code>scoring/engine/series_registry.py</code> 的 SERIES 表登记 slug / 名称 / 品牌即可。</li>
     </ul>
   </div>
 </div>

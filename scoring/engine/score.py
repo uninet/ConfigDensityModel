@@ -40,6 +40,10 @@ from pathlib import Path
 
 import yaml
 
+from bands import (PRICE_BANDS, PRICE_BAND_SLUGS, band_percentiles,
+                   price_band, r_stars, stars_from_pct)
+from derivation import derive, items_to_dims
+
 DEFAULT_WEIGHTS = Path(__file__).resolve().parents[1] / "config" / "weights" / "v3.7.yaml"
 DIM_ORDER = ["S", "D", "A", "C", "T", "P", "F"]
 DIM_NAMES = {
@@ -60,108 +64,11 @@ def load_weights(path: Path) -> dict:
             "anchor": float(w.get("anchor", 0.27)), "items": w.get("item_weights", {})}
 
 
-def items_to_dims(items: dict, weights: dict) -> dict:
-    """项分 → 维度分：维度分 = Σ(项分×项权重) ÷ 维度权重（归一化 0-5）。
-    严格校验：未知键（拼写错误）与缺项均报错，杜绝配置项静默出局导致的分数失真。"""
-    known = set(weights["items"])
-    given = set(items)
-    unknown = given - known
-    if unknown:
-        raise ValueError(f"未知配置项键 {sorted(unknown)}（合法键见权重表 item_weights，"
-                         f"请检查大小写/全半角/拼写）")
-    missing = known - given
-    if missing:
-        raise ValueError(f"缺少 {len(missing)} 项配置分：{sorted(missing)}")
-    for key, val in items.items():
-        v = float(val)
-        if not (0.0 <= v <= 5.0):
-            raise ValueError(f"配置项 {key} 分值 {v} 超出 0-5 分制")
-    dim_w = weights["dims"]
-    out = {}
-    for d in DIM_ORDER:
-        members = [(k, float(v["weight"] if isinstance(v, dict) else v))
-                   for k, v in weights["items"].items() if k.startswith(d)]
-        num = sum(float(items[k]) * w for k, w in members)
-        den = sum(w for _, w in members)
-        out[d] = num / den
-    return out
-
-
-def stars_from_pct(pct: float) -> tuple:
-    """同价位百分位 → (星级, 档位词)。v3.6 起星级映射源＝比同价位百分位（段内相对表现），
-    锚点全库 340 款实际分布校准后写死（分布校准记录见 docs/r-index.md），只作展示派生，不参与公式链。"""
-    if pct >= 90: return "★★★★★", "超值"
-    if pct >= 75: return "★★★★", "优秀"
-    if pct >= 50: return "★★★", "良好"
-    if pct >= 25: return "★★", "偏低"
-    return "★", "落后"
-
-
-def r_stars(r: float) -> tuple:
-    """[v3.6 已退役] 旧版 R 锚点 → 星级映射，仅为历史报告复现保留（v3.5.1 及更早口径）。
-    现行星级一律用 stars_from_pct(同价位百分位)；R 保留为绝对水平参考列，不再参与星级。"""
-    if r >= 1.25: return "★★★★★", "超值"
-    if r >= 1.10: return "★★★★", "优秀"
-    if r >= 0.95: return "★★★", "良好"
-    if r >= 0.80: return "★★", "偏低"
-    return "★", "低配感"
-
-
-def price_band(p0: float) -> str:
-    """官方指导价 P0 → 价位段（万元）。展示派生字段，与 sitegen 价位段分榜页口径一致。"""
-    if p0 < 10: return "10万以下"
-    if p0 < 15: return "10-15万"
-    if p0 < 20: return "15-20万"
-    return "20万+"
-
-
+# 公式链统一由 derivation.py 实现；以下名称仅为兼容 re-export。
+# 展示派生（band/star/percentile）统一由 bands.py 拥有；以下名称仅为兼容 re-export。
 def score_car(car: dict, weights: dict) -> dict:
-    dims = car.get("dims") or items_to_dims(car["items"], weights)
-    dims = {d: float(dims[d]) for d in DIM_ORDER}
-    for d, v in dims.items():
-        if not (0.0 <= v <= 5.0):
-            raise ValueError(f"{car.get('name', '?')}：维度 {d}({DIM_NAMES[d]}) 分值 {v} 超出 0-5 分制")
-    equivalent = sum(dims[d] * weights["dims"][d] for d in DIM_ORDER) / 100.0
-    p0 = float(car["p0"])
-    if p0 <= 0:
-        raise ValueError(f"{car.get('name', '?')}：P0={p0}（万元）必须为正数")
-    k = float(car.get("k", 1.0))
-    # K 总合理区间：条款下限 0.80（k-rules.yaml），上限留挂账余量至 1.2；超出视为笔误（如 11 ← 1.1）
-    if not (0.5 <= k <= 1.2):
-        raise ValueError(f"{car.get('name', '?')}：K 总系数 {k} 超出合理区间 [0.5, 1.2]，"
-                         f"请核对是否笔误（条款范围见 k-rules.yaml）")
-    # K3 分子扣减（技术代差条款，docs/model-spec.md：直接从当量扣减后再除价格，不进 K 乘法链）。
-    # 输入字段 k3 为负值扣减（如 -0.15），缺省 0 → 公式链与 v3.5 定版完全一致（verify 零改动）。
-    k3 = float(car.get("k3", 0.0) or 0.0)
-    if abs(k3) > 0.5:
-        raise ValueError(f"{car.get('name', '?')}：K3 分子扣减 {k3} 幅度异常（|k3| 应 ≤ 0.5）")
-    paper = equivalent / p0
-    density = (equivalent + k3) / p0 * k
-    r = density / weights["anchor"]
-    return {"name": car.get("name", "?"), "p0": p0, "k": k, "k3": k3,
-            "gate": car.get("gate", ""), "dims": dims,
-            "equivalent": equivalent, "paper_density": paper,
-            "density": density, "r": r, "expected": car.get("expected") or {},
-            "price_band": price_band(p0)}
-
-
-def band_percentiles(results: list) -> list:
-    """批内同价位百分位（展示层派生，与 sitegen ①′ 段同公式）：
-    pct = (段内 R 严格更低款数 + 0.5×并列款数) ÷ 段内总款数 × 100，四舍五入取整。
-    返回与 results 等长、按索引对齐的 [(pct, band_n), ...]。
-    注意：不按车名建字典——批内同名车款（池输入真实存在）会互相覆盖百分位，
-    每款车必须用自身 R 独立计算（v3.6.1 修复）。"""
-    band_members = {}
-    for res in results:
-        band_members.setdefault(res["price_band"], []).append(res)
-    out = []
-    for res in results:
-        grp = band_members[res["price_band"]]
-        n = len(grp)
-        below = sum(1 for x in grp if x["r"] < res["r"])
-        ties = sum(1 for x in grp if x["r"] == res["r"])
-        out.append((int(round((below + 0.5 * ties) / n * 100)), n))
-    return out
+    """评分入口：委托 derivation.derive（公式链唯一实现）。"""
+    return derive(car, weights)
 
 
 def main() -> int:

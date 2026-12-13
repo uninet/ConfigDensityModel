@@ -22,6 +22,8 @@ import numpy as np
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scoring" / "engine"))
+from bands import price_band, stars_from_pct_level
 INPUT = ROOT / "scoring/inputs/site-batch-inputs.yaml"
 WEIGHTS = ROOT / "scoring/config/weights/v3.5.yaml"
 OUT_JSON = ROOT / "scoring/verification/mc-weights.json"
@@ -82,14 +84,8 @@ def main() -> int:
     base_r_all[idx_dims] = base_r_f[:, 0]
     base_rank = (-base_r_all).argsort().argsort() + 1  # 1-based，按 R 降序（并列按索引序，扰动后并列概率≈0）
 
-    def stars_from_pct(pct):
-        if pct >= 90: return 5
-        if pct >= 75: return 4
-        if pct >= 50: return 3
-        if pct >= 25: return 2
-        return 1
-
-    band_of = np.array(["10万以下" if p < 10 else "10-15万" if p < 15 else "15-20万" if p < 20 else "20万+" for p in p0])
+    # band / star 统一从 engine/bands.py 派生（消除本地重实现）
+    band_of = np.array([price_band(p) for p in p0])
 
     def pct_all(r_all):
         pct = np.zeros(n_all)
@@ -110,7 +106,7 @@ def main() -> int:
         return pct
 
     base_pct = pct_all(base_r_all)
-    base_stars = np.array([stars_from_pct(p) for p in base_pct])
+    base_stars = np.array([stars_from_pct_level(p) for p in base_pct])
     base_top10 = set(np.argsort(-base_r_all)[:10].tolist())
     base_top50 = set(np.argsort(-base_r_all)[:50].tolist())
 
@@ -132,7 +128,7 @@ def main() -> int:
     flip_rate_per_car = np.zeros(n_all)
     for s in range(N_SIM):
         pct_s = pct_all(r_all_sim[s])
-        stars_s = np.array([stars_from_pct(p) for p in pct_s])
+        stars_s = np.array([stars_from_pct_level(p) for p in pct_s])
         diff = stars_s != base_stars
         flips += int(diff.sum())
         flip_rate_per_car += diff
