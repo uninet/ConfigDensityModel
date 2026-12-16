@@ -47,7 +47,8 @@ from score import load_weights, score_car  # noqa: E402
 from bands import band_percentiles, stars_from_pct  # noqa: E402
 from local_baseline_v1 import BASELINE_VERSION, local_baseline  # noqa: E402
 
-GENERATOR_VERSION = '0.2.0'
+GENERATOR_VERSION = '0.3.0'
+VALID_K_STATUSES = ('active', 'not_landed')
 DEFAULT_CONFIG = SCORING / 'release' / 'release.yaml'
 DEFAULT_INPUT = SCORING / 'inputs' / 'site-batch-inputs.yaml'
 DEFAULT_WEIGHTS = SCORING / 'config' / 'weights' / 'v3.7.yaml'
@@ -186,6 +187,7 @@ def score_rows(snapshot_cars: list, weights: dict) -> list:
         res['pct'], res['band_n'], res['stars'], res['tier'] = pct, band_n, stars, tier
         rows.append({
             'name': res['name'], 'p0': res['p0'], 'k': res['k'], 'k3': res['k3'], 'gate': res['gate'],
+            'k_clause': snapshot_cars[i].get('k_clause'),
             'dims': res['dims'], 'equivalent': round(res['equivalent'], 4),
             'paper_density': round(res['paper_density'], 5),
             'density': round(res['density'], 5), 'r': round(res['r'], 4),
@@ -195,6 +197,34 @@ def score_rows(snapshot_cars: list, weights: dict) -> list:
             'vs_same_price': baseline[i]['vs_same_price'],
         })
     return rows
+
+
+def validate_k_rules(k_rules, source='K 规则表') -> None:
+    '校验 K 规则表：每条条款必须有显式 status（active / not_landed）。'
+    clauses = k_rules.get('clauses') if isinstance(k_rules, dict) else None
+    if not isinstance(clauses, dict) or not clauses:
+        raise ReleaseError(f'{source}缺少 clauses 条款表')
+    for cid, spec in clauses.items():
+        if not isinstance(spec, dict):
+            raise ReleaseError(f'{source}条款 {cid} 格式错误：{spec!r}')
+        status = spec.get('status')
+        if status not in VALID_K_STATUSES:
+            raise ReleaseError(f"{source}条款 {cid} 缺少合法 status（{'/'.join(VALID_K_STATUSES)}）：{status!r}")
+
+
+def validate_k_bindings(cars: list, k_rules: dict) -> None:
+    '校验快照逐车 k 绑定：k≠1 的车必须带已落地条款（k_clause 存在且 status=active）。'
+    clauses = k_rules.get('clauses', {})
+    for car in cars:
+        k = float(car.get('k', 1.0) or 1.0)
+        clause = car.get('k_clause')
+        if clause is not None and clause not in clauses:
+            raise ReleaseError(f"{car.get('name', '?')}：k_clause {clause!r} 不在 K 规则表 clauses 中")
+        if abs(k - 1.0) > 1e-12:
+            if not clause:
+                raise ReleaseError(f"{car.get('name', '?')}：k={k} 不是 1.0，但快照缺少 k_clause 条款绑定")
+            if clauses[clause].get('status') != 'active':
+                raise ReleaseError(f"{car.get('name', '?')}：k 条款 {clause} 状态不是 active（{clauses[clause].get('status')!r}），不得生效")
 
 
 def publish(config_path: Path, out_root: Path, input_path: Path, weights_path: Path,
@@ -216,6 +246,7 @@ def publish(config_path: Path, out_root: Path, input_path: Path, weights_path: P
     k_rules = _load_yaml(k_rules_path, 'K 规则表')
     if not isinstance(k_rules, dict) or not k_rules:
         raise ReleaseError(f'K 规则表为空或格式错误：{k_rules_path}')
+    validate_k_rules(k_rules, 'K 规则表')
     try:
         weights = load_weights(Path(weights_path))
     except (ValueError, KeyError, TypeError) as exc:
@@ -223,6 +254,7 @@ def publish(config_path: Path, out_root: Path, input_path: Path, weights_path: P
     commit = resolve_model_commit(allow_dirty)
     cars = snapshot['cars']
     counts = snapshot_counts(cars)
+    validate_k_bindings(cars, k_rules)
 
     # ② 计算并序列化产物（哈希取自即将落盘的确切字节）
     try:
@@ -257,7 +289,7 @@ def publish(config_path: Path, out_root: Path, input_path: Path, weights_path: P
         'price_check_date': cfg['price_check_date'],
         'generated_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
         'generator_version': GENERATOR_VERSION,
-        'k_effective': [{'name': c['name'], 'k': float(c.get('k', 1.0))} for c in cars],
+        'k_effective': [{'name': c['name'], 'k': float(c.get('k', 1.0)), 'k_clause': c.get('k_clause')} for c in cars],
     }
     manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
 
@@ -381,6 +413,13 @@ def verify(release_dir: Path) -> int:
                             if not isinstance(got, (int, float)) or abs(float(got) - exp[key]) > 1e-9:
                                 errors.append(f"results.json 第 {i} 款 {row.get('name')} 的 {key} 与重算不一致：{got} ≠ {exp[key]}")
                                 break
+                    for i, (row, res) in enumerate(zip(rows, raw)):
+                        for key, digits in (('paper_density', 5), ('density', 5), ('r', 4)):
+                            got = row.get(key)
+                            want = round(res[key], digits)
+                            if not isinstance(got, (int, float)) or abs(float(got) - want) > 1e-9:
+                                errors.append(f"results.json 第 {i} 款 {row.get('name')} 的 {key} 与重算不一致：{got} ≠ {want}")
+                                break
                 except Exception as exc:  # noqa: BLE001
                     errors.append(f'局部基准无法重算校验：{exc}')
         except Exception as exc:  # noqa: BLE001
@@ -392,6 +431,15 @@ def verify(release_dir: Path) -> int:
                 errors.append('weights.yaml 的 model_version 与 manifest 不一致')
         except Exception as exc:  # noqa: BLE001
             errors.append(f'weights.yaml 无法解析：{exc}')
+    kpath = release_dir / 'k-rules.yaml'
+    if kpath.is_file():
+        try:
+            kr = yaml.safe_load(kpath.read_text(encoding='utf-8'))
+            validate_k_rules(kr, '发布产物 k-rules.yaml ')
+        except ReleaseError as exc:
+            errors.append(str(exc))
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f'k-rules.yaml 无法解析：{exc}')
     if errors:
         for e in errors:
             print(f'❌ 校验失败：{e}', file=sys.stderr)

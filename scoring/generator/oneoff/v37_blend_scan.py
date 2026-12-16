@@ -74,7 +74,7 @@ def _band_pcts(results):
 
 
 def ranked(results):
-    """推荐席排序（gate ❌ 不进推荐席）：按 R 降序。"""
+    """历史扫描脚本口径（曾按 gate ❌ 不进榜排序）；现行口径已改为门槛只标注、不改分不改排序。"""
     rs = [r for r in results if r["gate"] != "❌"]
     rs.sort(key=lambda x: -x["r"])
     return rs

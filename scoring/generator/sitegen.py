@@ -574,11 +574,11 @@ def render_trim_page(ctx: dict) -> str:
     elif t.get("gate") == "❌":
         # 门槛硬判优先：定版门槛外参考行（银河E8龙腾/海豚420活力/星愿410中配等 rank=None 行）
         # 与分线 ❌ 行统一按「门槛外参考行」标注，不再误挂「新增版本」徽标；新增标识由 🆕 前缀保留
-        rank_badge = "门槛外参考行（❌ 不计推荐席）"
+        rank_badge = "智驾门槛未通过（❌ 只标注 · 仍占全榜名次）"
     elif t.get("is_new_trim"):
         rank_badge = '官网版本库新增版本（不占 v3.5 定版推荐席名次，全量重排待下一版定版）'
     else:
-        rank_badge = "门槛外参考行（❌ 不计推荐席）"
+        rank_badge = "智驾门槛未通过（❌ 只标注 · 仍占全榜名次）"
     newtag = "🆕 " if t.get("is_new_trim") else ""
     dens_w = min(100.0, t["density"] / 0.489 * 100)
 
@@ -684,7 +684,7 @@ def render_trim_page(ctx: dict) -> str:
       <div class="stat"><div class="t">同价位百分位</div><div class="v">{t['pct']}%</div><div class="d">超过{t['price_band']}段 {t['band_n']} 款中的 {t['pct']}%（按 R，星级映射源）</div></div>
       <div class="stat"><div class="t">信息披露度</div><div class="v">{disc_label_html}</div><div class="d">{disc_detail}</div></div>
     </div>
-    <p class="lead">门槛 {gate_badge(t['gate'])}：✅ 达标（高速 ACC＋并线辅助标配）／⚠️ 半达标（一项未证实，核实前不进前排推荐席）／❌ 不达标（不计推荐席，仅参考行）。</p>
+    <p class="lead">门槛 {gate_badge(t['gate'])}：✅ 达标（高速 ACC＋并线辅助标配）／⚠️ 半达标（一项未证实）／❌ 不达标。门槛只标注：不改分、不改排序、不改名次，✅/⚠️/❌ 都按同一套公式链与名次排序。</p>
     {kline}
   </div>
 
@@ -822,7 +822,7 @@ def render_series_page(ctx: dict) -> str:
 
   <div class="card">
     <h2><span class="no">TRIMS · 全版本</span>该系全部已打分版本 · 分数列表</h2>
-    <p class="lead">点击车款名进入版本详情页（七维分 + 全项参数卡 + 备注与证据）；「参」＝门槛外参考行（❌ 不占推荐席位次）；「＋」＝分线检索新增在售版本（官网版本库，全量重排待下一版定版）。</p>
+    <p class="lead">点击车款名进入版本详情页（七维分 + 全项参数卡 + 备注与证据）；门槛 ❌ 只作标注、仍占全榜名次；「＋」＝分线检索新增在售版本（官网版本库，全量重排待下一版定版）。</p>
     <div class="tbl-wrap" style="max-height:none">
       <table class="rank">
         <tr><th>#</th><th class="lft">车款 / 版本 / P0</th><th>S</th><th>D</th><th>A</th><th>C</th><th>T</th><th>P</th><th>F</th>
@@ -970,7 +970,7 @@ def render_home(ctx: dict) -> str:
     <ul style="margin:10px 0 0 20px;font-size:13.5px">
       <li><b>7 维 30 项权重体系</b>：安全 / 驾控底盘 / 智驾 / 三电 / 座舱 / 空间 / 舒适，权重源自消费者调研 × 权威评测体系 × 用户画像三源交叉；</li>
       <li><b>K 系数条款化修正</b>：宣传兑现、质量口碑、技术代差、持有结构四类折扣，每个折扣有条款号、可查询、可申诉、可解除；</li>
-      <li><b>硬门槛前置过滤</b>：高速 ACC＋并线辅助为推荐席准入线，密度再高门槛不过不进榜；</li>
+      <li><b>智驾门槛只标注</b>：高速 ACC＋并线辅助为门槛标注——只展示、不改分、不改排序，❌ 车仍占全榜名次；</li>
       <li><b>证据分级纪律</b>：官方实锤 &gt; 车主口碑 &gt; 推定（标 △），缺证据不赋分。</li>
     </ul>
     <blockquote><b>一句话结论：</b>低价位买密度（每万元含金量），高价位买体验（绝对配置当量）——扩池 50 款口径下继续成立。</blockquote>
@@ -1000,7 +1000,7 @@ def render_home(ctx: dict) -> str:
 
   <div class="card">
     <h2><span class="no">RANKING · 50</span>v3.5 定版总榜 · {len(rows)} 款（点车款名进版本详情页）</h2>
-    <p class="lead">七维分（S安全/D驾控/A智驾/C三电/T座舱/P空间/F舒适）→ 当量 → ×K → 修正密度 → R指数。「参」＝门槛外参考行（❌），不占推荐席位次。</p>
+    <p class="lead">七维分（S安全/D驾控/A智驾/C三电/T座舱/P空间/F舒适）→ 当量 → ×K → 修正密度 → R指数。门槛 ❌ 只作标注、不改分不改排序、仍占全榜名次。</p>
     <div class="legend" style="display:flex;gap:14px;font-size:12px;color:var(--muted);margin:6px 0 10px;flex-wrap:wrap">
       <b>门槛：</b><span class="ok">✅</span>达标　<span class="warn">⚠️</span>半达标　<span class="no">❌</span>不达标
       <span>R分色（绝对水平参考列）：≥1.25高｜1.10~1.25偏高｜0.95~1.10正常｜0.80~0.95偏低｜&lt;0.80垫底；星级按同价位百分位另列</span>

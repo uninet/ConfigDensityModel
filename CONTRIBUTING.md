@@ -23,7 +23,7 @@
 ### ③ 新车入池提案
 - 准入条件：**懂车帝热销榜在售 + 官方配置表可查**（燃油车不在打分模型范围）；
 - 使用 [新车入池模板](.github/ISSUE_TEMPLATE/new-car-proposal.md)：销量口径 / 配置表可查性 / 建议版本；
-- 入池后先过智驾硬门槛（[docs/gate-and-veto.md](docs/gate-and-veto.md)），再走全流程打分。
+- 入池后按全流程打分（智驾门槛按 [docs/gate-and-veto.md](docs/gate-and-veto.md) 只作标注，不改分、不改排序）。
 
 ### ④ 权重与口径调整提案
 - 必须给出 **三源依据**（消费者调研 × 权威评测体系 × 用户画像，参照 [docs/weighting-basis.md](docs/weighting-basis.md)）；

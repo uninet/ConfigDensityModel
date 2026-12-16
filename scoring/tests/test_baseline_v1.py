@@ -135,7 +135,8 @@ class LocalBaselineV1Test(unittest.TestCase):
         return json.loads((rel / "results.json").read_text(encoding="utf-8"))
 
     def _golden_cars(self):
-        return [{"name": r["name"], "p0": r["p0"], "k": r["k"], "dims": r["dims"], "series": r["series"]}
+        return [{"name": r["name"], "p0": r["p0"], "k": r["k"], "dims": r["dims"], "series": r["series"],
+                 **({"k_clause": r["k_clause"]} if r.get("k_clause") else {})}
                 for r in self.golden["rows"]]
 
     def _raw_density(self, dims, p0, k):
