@@ -119,6 +119,8 @@ scoring/
 docs/              方法论宪法 8 篇 + guides/ 4 篇 + RELEASE-CHECKLIST 发布清单 + sensitivity/validity 验证层披露 + assets/（图表）
 scoring/release/    发布流水线 publish.py（版本化结果 JSON + manifest，--verify 重算校验；生产发布自动过官网 353 款 golden 全量对账门禁）+ reconcile.py（独立对账入口，可接 CI；未通过阻断发布）
 scoring/baseline/   局部基准 v1 参考实现（独立版本号 local-baseline-v1）
+web/               官网（DensityPick）收编：src/ 消费发布产物、scripts/ 生成器与 seeds/（只消费 releases/<id>/，站点不含评分实现）
+releases/          发布产物的只读归档（releases/<release_id>/：manifest.json + results.json + snapshot.yaml + weights.yaml + k-rules.yaml）
 data/              evidence/ 50 份底稿 + screenshots/ + reference/ + sales-ranking/ + market/
 reports/           v3.4/ v3.5/ 版本导读（报告 HTML 原件见 Tag / Release）
 archive/           历史口径沿革（v1.x~v3.7 · Tag / Release 溯源索引；v3.7-340/ 为 340 款旧口径只读归档）

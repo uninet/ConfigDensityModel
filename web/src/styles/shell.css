@@ -1,0 +1,272 @@
+/* ── t2 全站外壳交互样式（CF-13 / CF-14 / CF-15）─────────────────────────
+   归属 shell-infra：顶栏动作区、主题按钮、对比台入口角标、移动菜单开关、
+   吸底对比条、toast、共享「加入对比」按钮。
+   只用 design.css 双主题块暴露的 token，不自定义任何颜色值——
+   深/浅两套由 :root 与 html[data-theme="light"] 切换，本文件不重复定义。
+   响应式断点沿用 design.css 的 860px（不引入原型 1000/680 的第三套断点）。
+   本文件在 design.css 之后 import，同断点同特异性时覆盖其 .nav-links 窄屏规则。 */
+
+/* ── 顶栏动作区 ───────────────────────────────────────────────────────── */
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+}
+
+/* 主题按钮：MOON/SUN 两套图标 + 两段文案常驻 DOM，靠 data-theme 显隐，
+   切换时 React 不改图标结构，零 SVG 重绘；首帧即反映引导脚本的主题。 */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 13px;
+  background: transparent;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--dur-fast, 150ms) var(--ease),
+    border-color var(--dur-fast, 150ms) var(--ease),
+    background-color var(--dur-fast, 150ms) var(--ease);
+}
+.theme-toggle:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.theme-toggle svg { flex: none; display: block; }
+
+/* 默认暗态：显示太阳 +「日间」（点它切到日间）。 */
+.theme-toggle .icon-moon,
+.theme-toggle .theme-label-night { display: none; }
+/* 浅色态：显示月亮 +「夜间」（点它切回夜间）。 */
+html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+html[data-theme="light"] .theme-toggle .theme-label-night { display: inline; }
+html[data-theme="light"] .theme-toggle .icon-sun,
+html[data-theme="light"] .theme-toggle .theme-label-day { display: none; }
+
+/* 对比台入口 + 角标 */
+.compare-link {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-sm);
+  text-decoration: none;
+  transition: background-color var(--dur-fast, 150ms) var(--ease);
+}
+.compare-link:hover { background: var(--color-primary-soft); }
+.compare-link:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.badge-count {
+  background: var(--color-primary);
+  color: var(--color-primary-ink);
+  border-radius: var(--radius-pill);
+  min-width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 移动菜单开关：桌面隐藏，窄屏显示 */
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--color-line);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  height: 36px;
+  width: 40px;
+  cursor: pointer;
+}
+.menu-toggle:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* ── 吸底对比条（CF-14）───────────────────────────────────────────────── */
+.compare-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  background: var(--dock-bg);
+  border-top: 1px solid var(--color-primary);
+  transform: translateY(110%);
+  transition: transform 0.25s var(--ease);
+}
+.compare-dock.show { transform: translateY(0); }
+body:has(.compare-dock.show) { padding-bottom: 96px; }
+.compare-dock-in {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 14px var(--content-pad);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.compare-dock-label {
+  font-weight: var(--weight-medium);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  flex: none;
+}
+.compare-dock .slots {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+.compare-dock .slot {
+  border: 1px dashed var(--color-line);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  min-width: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.compare-dock .slot.filled {
+  border-style: solid;
+  border-color: var(--color-line-strong);
+  color: var(--color-text);
+}
+.compare-dock .slot button {
+  background: none;
+  border: 0;
+  color: var(--color-muted);
+  cursor: pointer;
+  font-family: inherit;
+  line-height: 1;
+}
+.compare-dock .slot button:hover { color: var(--color-danger); }
+.compare-dock .slot .slot-name {
+  font-size: var(--text-sm);
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.compare-dock .slot .slot-name:hover { color: var(--color-primary); }
+.compare-dock .slot button:focus-visible,
+.compare-dock .go-compare:focus-visible,
+.compare-dock .dock-clear:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.go-compare {
+  flex: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-primary-ink);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  font-family: inherit;
+  cursor: pointer;
+}
+.go-compare:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+.dock-clear {
+  flex: none;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-family: inherit;
+  cursor: pointer;
+}
+.dock-clear:hover { color: var(--color-danger); }
+
+/* 共享「加入对比」按钮（详情页/排行榜/推荐位复用） */
+.add-compare {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color var(--dur-fast, 150ms) var(--ease);
+}
+.add-compare:hover:not(:disabled) { background: var(--color-primary-soft); }
+.add-compare:disabled { opacity: 0.45; cursor: not-allowed; }
+.add-compare:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* ── toast（CF-15）────────────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 50;
+  background: var(--color-surface);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  padding: 12px 18px;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* ── 窄屏（沿用 design.css 的 860px 断点）───────────────────────────── */
+@media (max-width: 860px) {
+  .site-nav .wrap { position: relative; }
+  .header-actions { margin-left: auto; }
+  .menu-toggle { display: inline-flex; }
+  /* 折叠菜单：覆盖 design.css 窄屏「nav-links 常显第二行」的规则 */
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    margin: 0;
+    padding: 12px var(--content-pad);
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-line);
+    box-shadow: var(--shadow);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { justify-content: flex-start; }
+}
+@media (max-width: 680px) {
+  .theme-toggle span { display: none !important; }
+  .theme-toggle { padding: 0; width: 38px; justify-content: center; }
+  .compare-link { padding: 0 10px; }
+  .compare-dock-in { padding: 10px var(--content-pad); gap: 8px; }
+  .compare-dock .slot { min-width: 0; flex: 1 1 calc(50% - 6px); padding: 6px 8px; font-size: var(--fs-xs); }
+  .compare-dock { max-height: 38vh; overflow-y: auto; }
+  body:has(.compare-dock.show) { padding-bottom: 132px; }
+}

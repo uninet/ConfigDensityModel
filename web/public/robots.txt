@@ -1,0 +1,7 @@
+# DensityPick robots.txt — t4 / H16
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+Sitemap: https://cdm.lessgo.top/sitemap.xml

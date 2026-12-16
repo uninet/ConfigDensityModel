@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""发布流水线（实施票 02/03/04/05/06）：一次运行产出版本化发布产物与发布清单（manifest）。
+"""发布流水线（实施票 02/03/04/05/06/07）：一次运行产出版本化发布产物与发布清单（manifest）。
 
 用法（在仓库根目录执行）：
     python scoring/release/publish.py                 # 按 scoring/release/release.yaml 发布
@@ -60,7 +60,7 @@ if str(_RELEASE_DIR) not in sys.path:
 from reconcile import (DEFAULT_GOLDEN, OFFICIAL_GOLDEN_SHA256, reconcile_results_doc,
                        verify_golden_integrity, golden_digest)  # noqa: E402
 
-GENERATOR_VERSION = '0.5.0'
+GENERATOR_VERSION = '0.6.0'
 VALID_K_STATUSES = ('active', 'not_landed')
 DEFAULT_CONFIG = SCORING / 'release' / 'release.yaml'
 DEFAULT_INPUT = SCORING / 'inputs' / 'production-353.yaml'
@@ -204,8 +204,13 @@ def score_rows(snapshot_cars: list, weights: dict) -> list:
         res['pct'], res['band_n'] = pct, band_n
         rows.append({
             'id': snapshot_cars[i].get('id'),
+            # 站点消费身份字段（票07）：官网按 trim_slug / series_slug 关联目录与详情页，不再自行分配 id
+            'trim_slug': snapshot_cars[i].get('trim_slug'),
+            'series_slug': snapshot_cars[i].get('series_slug'),
             'name': res['name'], 'p0': res['p0'], 'k': res['k'], 'k3': res['k3'], 'gate': res['gate'],
             'k_clause': snapshot_cars[i].get('k_clause'),
+            # 逐车 K 生效值单独给显式字段：k 是引擎生效值，k_effective 是给站点消费的唯一生效口径
+            'k_effective': res['k'],
             # 数值字段保存未舍入原值：golden 对账按 1e-6 比对，舍入只在展示层（页面密度 3 位、R 2 位）
             'dims': res['dims'], 'equivalent': res['equivalent'],
             'paper_density': res['paper_density'],

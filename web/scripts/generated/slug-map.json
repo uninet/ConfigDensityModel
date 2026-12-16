@@ -1,0 +1,5807 @@
+{
+  "series": [
+    {
+      "key": "a05",
+      "englishName": "Leapmotor A05",
+      "slug": "leapmotor-a05",
+      "detailPath": "/series/leapmotor-a05"
+    },
+    {
+      "key": "a10",
+      "englishName": "Leapmotor A10",
+      "slug": "leapmotor-a10",
+      "detailPath": "/series/leapmotor-a10"
+    },
+    {
+      "key": "b10",
+      "englishName": "Leapmotor B10",
+      "slug": "leapmotor-b10",
+      "detailPath": "/series/leapmotor-b10"
+    },
+    {
+      "key": "c10",
+      "englishName": "Leapmotor C10",
+      "slug": "leapmotor-c10",
+      "detailPath": "/series/leapmotor-c10"
+    },
+    {
+      "key": "lafa5",
+      "englishName": "Leapmotor Lafa5",
+      "slug": "leapmotor-lafa5",
+      "detailPath": "/series/leapmotor-lafa5"
+    },
+    {
+      "key": "t03",
+      "englishName": "Leapmotor T03",
+      "slug": "leapmotor-t03",
+      "detailPath": "/series/leapmotor-t03"
+    },
+    {
+      "key": "datangev",
+      "englishName": "BYD Da Tang EV",
+      "slug": "byd-da-tang-ev",
+      "detailPath": "/series/byd-da-tang-ev"
+    },
+    {
+      "key": "haibao06",
+      "englishName": "BYD Seal 06",
+      "slug": "byd-seal-06",
+      "detailPath": "/series/byd-seal-06"
+    },
+    {
+      "key": "haishi05",
+      "englishName": "BYD Sea Lion 05",
+      "slug": "byd-sea-lion-05",
+      "detailPath": "/series/byd-sea-lion-05"
+    },
+    {
+      "key": "haishi06",
+      "englishName": "BYD Sea Lion 06 EV",
+      "slug": "byd-sea-lion-06-ev",
+      "detailPath": "/series/byd-sea-lion-06-ev"
+    },
+    {
+      "key": "haitun",
+      "englishName": "BYD Dolphin",
+      "slug": "byd-dolphin",
+      "detailPath": "/series/byd-dolphin"
+    },
+    {
+      "key": "hanev",
+      "englishName": "BYD Han EV",
+      "slug": "byd-han-ev",
+      "detailPath": "/series/byd-han-ev"
+    },
+    {
+      "key": "qinplus",
+      "englishName": "BYD Qin Plus",
+      "slug": "byd-qin-plus",
+      "detailPath": "/series/byd-qin-plus"
+    },
+    {
+      "key": "songpro",
+      "englishName": "BYD Song Pro",
+      "slug": "byd-song-pro",
+      "detailPath": "/series/byd-song-pro"
+    },
+    {
+      "key": "songultra",
+      "englishName": "BYD Song Ultra",
+      "slug": "byd-song-ultra",
+      "detailPath": "/series/byd-song-ultra"
+    },
+    {
+      "key": "yuanplus",
+      "englishName": "BYD Yuan Plus",
+      "slug": "byd-yuan-plus",
+      "detailPath": "/series/byd-yuan-plus"
+    },
+    {
+      "key": "mg07",
+      "englishName": "MG07",
+      "slug": "mg-mg07",
+      "detailPath": "/series/mg-mg07"
+    },
+    {
+      "key": "mg4",
+      "englishName": "MG4",
+      "slug": "mg-mg4",
+      "detailPath": "/series/mg-mg4"
+    },
+    {
+      "key": "mg4x",
+      "englishName": "MG4X",
+      "slug": "mg-mg4x",
+      "detailPath": "/series/mg-mg4x"
+    },
+    {
+      "key": "lingke10",
+      "englishName": "Lynk & Co 10",
+      "slug": "lynk-co-10",
+      "detailPath": "/series/lynk-co-10"
+    },
+    {
+      "key": "lingke10plus",
+      "englishName": "Lynk & Co 10+",
+      "slug": "lynk-co-10-plus",
+      "detailPath": "/series/lynk-co-10-plus"
+    },
+    {
+      "key": "lingke20",
+      "englishName": "Lynk & Co 20",
+      "slug": "lynk-co-20",
+      "detailPath": "/series/lynk-co-20"
+    },
+    {
+      "key": "a06",
+      "englishName": "Changan Qiyuan A06",
+      "slug": "changan-qiyuan-a06",
+      "detailPath": "/series/changan-qiyuan-a06"
+    },
+    {
+      "key": "q05",
+      "englishName": "Changan Qiyuan Q05",
+      "slug": "changan-qiyuan-q05",
+      "detailPath": "/series/changan-qiyuan-q05"
+    },
+    {
+      "key": "q06",
+      "englishName": "Changan Qiyuan Q06",
+      "slug": "changan-qiyuan-q06",
+      "detailPath": "/series/changan-qiyuan-q06"
+    },
+    {
+      "key": "shenlan-l06",
+      "englishName": "Deepal L06",
+      "slug": "deepal-l06",
+      "detailPath": "/series/deepal-l06"
+    },
+    {
+      "key": "shenlan-l07",
+      "englishName": "Deepal L07",
+      "slug": "deepal-l07",
+      "detailPath": "/series/deepal-l07"
+    },
+    {
+      "key": "shenlan-s05",
+      "englishName": "Deepal S05",
+      "slug": "deepal-s05",
+      "detailPath": "/series/deepal-s05"
+    },
+    {
+      "key": "shenlan-s07",
+      "englishName": "Deepal S07",
+      "slug": "deepal-s07",
+      "detailPath": "/series/deepal-s07"
+    },
+    {
+      "key": "galaxy-e5",
+      "englishName": "Geely Galaxy E5",
+      "slug": "geely-galaxy-e5",
+      "detailPath": "/series/geely-galaxy-e5"
+    },
+    {
+      "key": "galaxy-e8",
+      "englishName": "Geely Galaxy E8",
+      "slug": "geely-galaxy-e8",
+      "detailPath": "/series/geely-galaxy-e8"
+    },
+    {
+      "key": "galaxy-tt",
+      "englishName": "Geely Galaxy TT",
+      "slug": "geely-galaxy-tt",
+      "detailPath": "/series/geely-galaxy-tt"
+    },
+    {
+      "key": "xingyuan",
+      "englishName": "Geely Star Wish",
+      "slug": "geely-star-wish",
+      "detailPath": "/series/geely-star-wish"
+    },
+    {
+      "key": "aion-i60",
+      "englishName": "AION i60",
+      "slug": "aion-i60",
+      "detailPath": "/series/aion-i60"
+    },
+    {
+      "key": "aion-rt",
+      "englishName": "AION RT",
+      "slug": "aion-rt",
+      "detailPath": "/series/aion-rt"
+    },
+    {
+      "key": "aion-ut",
+      "englishName": "AION UT Super",
+      "slug": "aion-ut-super",
+      "detailPath": "/series/aion-ut-super"
+    },
+    {
+      "key": "aion-yplus",
+      "englishName": "AION Y Plus",
+      "slug": "aion-y-plus",
+      "detailPath": "/series/aion-y-plus"
+    },
+    {
+      "key": "firefly",
+      "englishName": "NIO Firefly",
+      "slug": "nio-firefly",
+      "detailPath": "/series/nio-firefly"
+    },
+    {
+      "key": "id-aura",
+      "englishName": "Volkswagen ID.AURA T6",
+      "slug": "volkswagen-id-aura-t6",
+      "detailPath": "/series/volkswagen-id-aura-t6"
+    },
+    {
+      "key": "id4crozz",
+      "englishName": "Volkswagen ID.4 CROZZ",
+      "slug": "volkswagen-id-4-crozz",
+      "detailPath": "/series/volkswagen-id-4-crozz"
+    },
+    {
+      "key": "zeekr-001",
+      "englishName": "Zeekr 001",
+      "slug": "zeekr-001",
+      "detailPath": "/series/zeekr-001"
+    },
+    {
+      "key": "zeekr-007",
+      "englishName": "Zeekr 007",
+      "slug": "zeekr-007",
+      "detailPath": "/series/zeekr-007"
+    },
+    {
+      "key": "zeekr-7x",
+      "englishName": "Zeekr 7X",
+      "slug": "zeekr-7x",
+      "detailPath": "/series/zeekr-7x"
+    },
+    {
+      "key": "mona-l03",
+      "englishName": "XPeng MONA L03",
+      "slug": "xpeng-mona-l03",
+      "detailPath": "/series/xpeng-mona-l03"
+    },
+    {
+      "key": "mona-m03",
+      "englishName": "XPeng MONA M03",
+      "slug": "xpeng-mona-m03",
+      "detailPath": "/series/xpeng-mona-m03"
+    },
+    {
+      "key": "g7",
+      "englishName": "XPeng G7",
+      "slug": "xpeng-g7",
+      "detailPath": "/series/xpeng-g7"
+    },
+    {
+      "key": "p7plus",
+      "englishName": "XPeng P7+",
+      "slug": "xpeng-p7-plus",
+      "detailPath": "/series/xpeng-p7-plus"
+    },
+    {
+      "key": "xp7",
+      "englishName": "XPeng P7",
+      "slug": "xpeng-p7",
+      "detailPath": "/series/xpeng-p7"
+    },
+    {
+      "key": "titan7",
+      "englishName": "Fangchengbao Titan 7",
+      "slug": "fangchengbao-titan-7",
+      "detailPath": "/series/fangchengbao-titan-7"
+    },
+    {
+      "key": "n70",
+      "englishName": "Xiaomi Pengcheng N70",
+      "slug": "xiaomi-pengcheng-n70",
+      "detailPath": "/series/xiaomi-pengcheng-n70"
+    },
+    {
+      "key": "n90",
+      "englishName": "Xiaomi Pengcheng N90",
+      "slug": "xiaomi-pengcheng-n90",
+      "detailPath": "/series/xiaomi-pengcheng-n90"
+    },
+    {
+      "key": "xiaomi-su7",
+      "englishName": "Xiaomi SU7",
+      "slug": "xiaomi-su7",
+      "detailPath": "/series/xiaomi-su7"
+    },
+    {
+      "key": "xiaomi-yu7",
+      "englishName": "Xiaomi YU7",
+      "slug": "xiaomi-yu7",
+      "detailPath": "/series/xiaomi-yu7"
+    },
+    {
+      "key": "lixiang-i6",
+      "englishName": "Li Auto i6",
+      "slug": "li-auto-i6",
+      "detailPath": "/series/li-auto-i6"
+    },
+    {
+      "key": "lixiang-l6",
+      "englishName": "Li Auto L6",
+      "slug": "li-auto-l6",
+      "detailPath": "/series/li-auto-l6"
+    },
+    {
+      "key": "model-3",
+      "englishName": "Tesla Model 3",
+      "slug": "tesla-model-3",
+      "detailPath": "/series/tesla-model-3"
+    },
+    {
+      "key": "model-y",
+      "englishName": "Tesla Model Y",
+      "slug": "tesla-model-y",
+      "detailPath": "/series/tesla-model-y"
+    },
+    {
+      "key": "gwm-h10",
+      "englishName": "GWM H10",
+      "slug": "gwm-h10",
+      "detailPath": "/series/gwm-h10"
+    },
+    {
+      "key": "bozhi3x",
+      "englishName": "GAC Toyota bZ3X",
+      "slug": "gac-toyota-bz3x",
+      "detailPath": "/series/gac-toyota-bz3x"
+    },
+    {
+      "key": "bozhi7",
+      "englishName": "GAC Toyota bZ7",
+      "slug": "gac-toyota-bz7",
+      "detailPath": "/series/gac-toyota-bz7"
+    },
+    {
+      "key": "bingopro",
+      "englishName": "Wuling Bingo Pro",
+      "slug": "wuling-bingo-pro",
+      "detailPath": "/series/wuling-bingo-pro"
+    },
+    {
+      "key": "miniev5",
+      "englishName": "Wuling Hongguang MINIEV Gen 5",
+      "slug": "wuling-hongguang-miniev-gen5",
+      "detailPath": "/series/wuling-hongguang-miniev-gen5"
+    },
+    {
+      "key": "xingguang730",
+      "englishName": "Wuling Xingguang 730 EV",
+      "slug": "wuling-xingguang-730-ev",
+      "detailPath": "/series/wuling-xingguang-730-ev"
+    },
+    {
+      "key": "qq3ev",
+      "englishName": "Chery QQ3 EV",
+      "slug": "chery-qq3-ev",
+      "detailPath": "/series/chery-qq3-ev"
+    },
+    {
+      "key": "bentao",
+      "englishName": "Bestune Xiaoma 5-Door",
+      "slug": "bestune-xiaoma-5-door",
+      "detailPath": "/series/bestune-xiaoma-5-door"
+    },
+    {
+      "key": "nano01",
+      "englishName": "Dongfeng Nammi 01",
+      "slug": "dongfeng-nammi-01",
+      "detailPath": "/series/dongfeng-nammi-01"
+    },
+    {
+      "key": "idera5x",
+      "englishName": "Volkswagen ID.ERA 5X",
+      "slug": "volkswagen-id-era-5x",
+      "detailPath": "/series/volkswagen-id-era-5x"
+    },
+    {
+      "key": "icar-v23",
+      "englishName": "iCAR Super V23",
+      "slug": "icar-super-v23",
+      "detailPath": "/series/icar-super-v23"
+    },
+    {
+      "key": "m8ev",
+      "englishName": "AITO New M8 EV",
+      "slug": "aito-new-m8-ev",
+      "detailPath": "/series/aito-new-m8-ev"
+    },
+    {
+      "key": "ix3",
+      "englishName": "BMW Neue Klasse iX3",
+      "slug": "bmw-neue-klasse-ix3",
+      "detailPath": "/series/bmw-neue-klasse-ix3"
+    },
+    {
+      "key": "a6letron",
+      "englishName": "Audi A6L e-tron",
+      "slug": "audi-a6l-e-tron",
+      "detailPath": "/series/audi-a6l-e-tron"
+    },
+    {
+      "key": "q6letron",
+      "englishName": "Audi Q6L e-tron",
+      "slug": "audi-q6l-e-tron",
+      "detailPath": "/series/audi-q6l-e-tron"
+    },
+    {
+      "key": "z9s",
+      "englishName": "Denza Z9S",
+      "slug": "denza-z9s",
+      "detailPath": "/series/denza-z9s"
+    },
+    {
+      "key": "ls8neo",
+      "englishName": "IM LS8 NEO",
+      "slug": "im-ls8-neo",
+      "detailPath": "/series/im-ls8-neo"
+    },
+    {
+      "key": "nx8",
+      "englishName": "Nissan NX8 EV",
+      "slug": "nissan-nx8-ev",
+      "detailPath": "/series/nissan-nx8-ev"
+    },
+    {
+      "key": "glcev",
+      "englishName": "Mercedes-Benz Electric GLC L",
+      "slug": "mercedes-benz-electric-glc-l",
+      "detailPath": "/series/mercedes-benz-electric-glc-l"
+    },
+    {
+      "key": "es6",
+      "englishName": "NIO ES6",
+      "slug": "nio-es6",
+      "detailPath": "/series/nio-es6"
+    },
+    {
+      "key": "es8",
+      "englishName": "NIO ES8",
+      "slug": "nio-es8",
+      "detailPath": "/series/nio-es8"
+    },
+    {
+      "key": "l80",
+      "englishName": "ONVO L80",
+      "slug": "onvo-l80",
+      "detailPath": "/series/onvo-l80"
+    },
+    {
+      "key": "v8ev",
+      "englishName": "STELATO V8 EV",
+      "slug": "stelato-v8-ev",
+      "detailPath": "/series/stelato-v8-ev"
+    },
+    {
+      "key": "taishan",
+      "englishName": "Voyah Taishan",
+      "slug": "voyah-taishan",
+      "detailPath": "/series/voyah-taishan"
+    },
+    {
+      "key": "yjx9ev",
+      "englishName": "Dongfeng Yijing X9 EV",
+      "slug": "dongfeng-yijing-x9-ev",
+      "detailPath": "/series/dongfeng-yijing-x9-ev"
+    },
+    {
+      "key": "alfa-t7",
+      "englishName": "Arcfox Alpha T7",
+      "slug": "arcfox-alpha-t7",
+      "detailPath": "/series/arcfox-alpha-t7"
+    },
+    {
+      "key": "betas3",
+      "englishName": "Arcfox Beta S3",
+      "slug": "arcfox-beta-s3",
+      "detailPath": "/series/arcfox-beta-s3"
+    }
+  ],
+  "trims": [
+    {
+      "legacySlug": "a05-405shuxiang",
+      "series": "a05",
+      "seriesSlug": "leapmotor-a05",
+      "englishName": "零跑A05 405舒享",
+      "slug": "comfort-405",
+      "detailPath": "/cars/leapmotor-a05/comfort-405"
+    },
+    {
+      "legacySlug": "a10-403yuexiang",
+      "series": "a10",
+      "seriesSlug": "leapmotor-a10",
+      "englishName": "零跑A10 403悦享",
+      "slug": "joy-403",
+      "detailPath": "/cars/leapmotor-a10/joy-403"
+    },
+    {
+      "legacySlug": "qinplus-dmi-3",
+      "series": "qinplus",
+      "seriesSlug": "byd-qin-plus",
+      "englishName": "秦PLUS DM-i 三代",
+      "slug": "gen-3-dm-i",
+      "detailPath": "/cars/byd-qin-plus/gen-3-dm-i"
+    },
+    {
+      "legacySlug": "lingke20-545pro",
+      "series": "lingke20",
+      "seriesSlug": "lynk-co-20",
+      "englishName": "领克20 545Pro",
+      "slug": "545-pro",
+      "detailPath": "/cars/lynk-co-20/545-pro"
+    },
+    {
+      "legacySlug": "haibao06-dmi-entry",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 DM-i 入门",
+      "slug": "seal-06-entry-dm-i",
+      "detailPath": "/cars/byd-seal-06/seal-06-entry-dm-i"
+    },
+    {
+      "legacySlug": "haibao06ev-470zunrong",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06EV 470尊荣",
+      "slug": "seal-06-honor-ev-470",
+      "detailPath": "/cars/byd-seal-06/seal-06-honor-ev-470"
+    },
+    {
+      "legacySlug": "haishi05-220qihang",
+      "series": "haishi05",
+      "seriesSlug": "byd-sea-lion-05",
+      "englishName": "海狮05 DM-i 220启航",
+      "slug": "launch-dm-i-220",
+      "detailPath": "/cars/byd-sea-lion-05/launch-dm-i-220"
+    },
+    {
+      "legacySlug": "mg4-437zhiqu",
+      "series": "mg4",
+      "seriesSlug": "mg-mg4",
+      "englishName": "MG4 437智趣",
+      "slug": "smart-fun-437",
+      "detailPath": "/cars/mg-mg4/smart-fun-437"
+    },
+    {
+      "legacySlug": "songpro-133jinqu",
+      "series": "songpro",
+      "seriesSlug": "byd-song-pro",
+      "englishName": "宋Pro DM-i 133进取",
+      "slug": "progressive-dm-i-133",
+      "detailPath": "/cars/byd-song-pro/progressive-dm-i-133"
+    },
+    {
+      "legacySlug": "mg4x-610zhixiang",
+      "series": "mg4x",
+      "seriesSlug": "mg-mg4x",
+      "englishName": "MG4X 610智享",
+      "slug": "smart-comfort-610",
+      "detailPath": "/cars/mg-mg4x/smart-comfort-610"
+    },
+    {
+      "legacySlug": "yuanplus-540lingxian",
+      "series": "yuanplus",
+      "seriesSlug": "byd-yuan-plus",
+      "englishName": "元PLUS三代 540领先",
+      "slug": "gen-3-leading-540",
+      "detailPath": "/cars/byd-yuan-plus/gen-3-leading-540"
+    },
+    {
+      "legacySlug": "mona-l03-550plus",
+      "series": "mona-l03",
+      "seriesSlug": "xpeng-mona-l03",
+      "englishName": "MONA L03 550Plus",
+      "slug": "550-plus",
+      "detailPath": "/cars/xpeng-mona-l03/550-plus"
+    },
+    {
+      "legacySlug": "shenlan-l06-560max",
+      "series": "shenlan-l06",
+      "seriesSlug": "deepal-l06",
+      "englishName": "深蓝L06 560Max",
+      "slug": "560-max",
+      "detailPath": "/cars/deepal-l06/560-max"
+    },
+    {
+      "legacySlug": "galaxy-e5-550laser",
+      "series": "galaxy-e5",
+      "seriesSlug": "geely-galaxy-e5",
+      "englishName": "银河E5 550激光",
+      "slug": "laser-550",
+      "detailPath": "/cars/geely-galaxy-e5/laser-550"
+    },
+    {
+      "legacySlug": "b10-540yuexiang",
+      "series": "b10",
+      "seriesSlug": "leapmotor-b10",
+      "englishName": "零跑B10 540悦享",
+      "slug": "joy-540",
+      "detailPath": "/cars/leapmotor-b10/joy-540"
+    },
+    {
+      "legacySlug": "a06-630shuxiang",
+      "series": "a06",
+      "seriesSlug": "changan-qiyuan-a06",
+      "englishName": "A06 630舒享",
+      "slug": "comfort-a06-630",
+      "detailPath": "/cars/changan-qiyuan-a06/comfort-a06-630"
+    },
+    {
+      "legacySlug": "shenlan-s05-520zhixing",
+      "series": "shenlan-s05",
+      "seriesSlug": "deepal-s05",
+      "englishName": "深蓝S05 520智行",
+      "slug": "smart-drive-520",
+      "detailPath": "/cars/deepal-s05/smart-drive-520"
+    },
+    {
+      "legacySlug": "aion-i60-520laser",
+      "series": "aion-i60",
+      "seriesSlug": "aion-i60",
+      "englishName": "AION i60 520宁德激光",
+      "slug": "catl-laser-520",
+      "detailPath": "/cars/aion-i60/catl-laser-520"
+    },
+    {
+      "legacySlug": "galaxy-tt-640zunxiang",
+      "series": "galaxy-tt",
+      "seriesSlug": "geely-galaxy-tt",
+      "englishName": "银河TT 640尊享",
+      "slug": "premium-640",
+      "detailPath": "/cars/geely-galaxy-tt/premium-640"
+    },
+    {
+      "legacySlug": "firefly-420zizai",
+      "series": "firefly",
+      "seriesSlug": "nio-firefly",
+      "englishName": "萤火虫420自在",
+      "slug": "carefree-420",
+      "detailPath": "/cars/nio-firefly/carefree-420"
+    },
+    {
+      "legacySlug": "q06-602zhixiang",
+      "series": "q06",
+      "seriesSlug": "changan-qiyuan-q06",
+      "englishName": "Q06 602智享",
+      "slug": "smart-comfort-q06-602",
+      "detailPath": "/cars/changan-qiyuan-q06/smart-comfort-q06-602"
+    },
+    {
+      "legacySlug": "songultra-dmi-entry",
+      "series": "songultra",
+      "seriesSlug": "byd-song-ultra",
+      "englishName": "宋Ultra DM-i 入门",
+      "slug": "song-ultra-entry-dm-i",
+      "detailPath": "/cars/byd-song-ultra/song-ultra-entry-dm-i"
+    },
+    {
+      "legacySlug": "mona-m03-540plus",
+      "series": "mona-m03",
+      "seriesSlug": "xpeng-mona-m03",
+      "englishName": "MONA M03 540Plus",
+      "slug": "540-plus",
+      "detailPath": "/cars/xpeng-mona-m03/540-plus"
+    },
+    {
+      "legacySlug": "a06-630jiguang",
+      "series": "a06",
+      "seriesSlug": "changan-qiyuan-a06",
+      "englishName": "A06 630激光耀享",
+      "slug": "laser-glory-comfort-a06-630",
+      "detailPath": "/cars/changan-qiyuan-a06/laser-glory-comfort-a06-630"
+    },
+    {
+      "legacySlug": "id-aura-t6-540pro",
+      "series": "id-aura",
+      "seriesSlug": "volkswagen-id-aura-t6",
+      "englishName": "ID.AURA T6 540Pro",
+      "slug": "540-pro",
+      "detailPath": "/cars/volkswagen-id-aura-t6/540-pro"
+    },
+    {
+      "legacySlug": "shenlan-l07-670jiguang",
+      "series": "shenlan-l07",
+      "seriesSlug": "deepal-l07",
+      "englishName": "深蓝L07 670智行AI激光",
+      "slug": "smart-drive-laser-670-ai",
+      "detailPath": "/cars/deepal-l07/smart-drive-laser-670-ai"
+    },
+    {
+      "legacySlug": "c10-erev-290zhixiang",
+      "series": "c10",
+      "seriesSlug": "leapmotor-c10",
+      "englishName": "零跑C10增程 290智享",
+      "slug": "erev-smart-comfort-290",
+      "detailPath": "/cars/leapmotor-c10/erev-smart-comfort-290"
+    },
+    {
+      "legacySlug": "mg07-610jiguang",
+      "series": "mg07",
+      "seriesSlug": "mg-mg07",
+      "englishName": "MG07 610激光",
+      "slug": "laser-610",
+      "detailPath": "/cars/mg-mg07/laser-610"
+    },
+    {
+      "legacySlug": "songultra-ev-605lingxian",
+      "series": "songultra",
+      "seriesSlug": "byd-song-ultra",
+      "englishName": "宋Ultra EV 605领先",
+      "slug": "song-ultra-leading-ev-605",
+      "detailPath": "/cars/byd-song-ultra/song-ultra-leading-ev-605"
+    },
+    {
+      "legacySlug": "c10-660zhixiang",
+      "series": "c10",
+      "seriesSlug": "leapmotor-c10",
+      "englishName": "零跑C10 660智享",
+      "slug": "smart-comfort-660",
+      "detailPath": "/cars/leapmotor-c10/smart-comfort-660"
+    },
+    {
+      "legacySlug": "shenlan-s07-600jiguang",
+      "series": "shenlan-s07",
+      "seriesSlug": "deepal-s07",
+      "englishName": "深蓝S07 600智行AI激光",
+      "slug": "smart-drive-laser-600-ai",
+      "detailPath": "/cars/deepal-s07/smart-drive-laser-600-ai"
+    },
+    {
+      "legacySlug": "haishi06ev-605linghang",
+      "series": "haishi06",
+      "seriesSlug": "byd-sea-lion-06-ev",
+      "englishName": "海狮06EV 605领航",
+      "slug": "pilot-605",
+      "detailPath": "/cars/byd-sea-lion-06-ev/pilot-605"
+    },
+    {
+      "legacySlug": "p7plus-longrange-max",
+      "series": "p7plus",
+      "seriesSlug": "xpeng-p7-plus",
+      "englishName": "小鹏P7+ 长续航Max",
+      "slug": "long-range-max",
+      "detailPath": "/cars/xpeng-p7-plus/long-range-max"
+    },
+    {
+      "legacySlug": "zeekr-007-75rwd",
+      "series": "zeekr-007",
+      "seriesSlug": "zeekr-007",
+      "englishName": "极氪007 75后驱",
+      "slug": "rwd-75",
+      "detailPath": "/cars/zeekr-007/rwd-75"
+    },
+    {
+      "legacySlug": "titan7ev-675rwd",
+      "series": "titan7",
+      "seriesSlug": "fangchengbao-titan-7",
+      "englishName": "钛7EV 675后驱",
+      "slug": "rwd-ev-675",
+      "detailPath": "/cars/fangchengbao-titan-7/rwd-ev-675"
+    },
+    {
+      "legacySlug": "hanev-506zungui",
+      "series": "hanev",
+      "seriesSlug": "byd-han-ev",
+      "englishName": "汉EV 506尊贵",
+      "slug": "distinguished-506",
+      "detailPath": "/cars/byd-han-ev/distinguished-506"
+    },
+    {
+      "legacySlug": "gwm-h10-5seat-max",
+      "series": "gwm-h10",
+      "seriesSlug": "gwm-h10",
+      "englishName": "长城H10 五座Max",
+      "slug": "5-seat-max",
+      "detailPath": "/cars/gwm-h10/5-seat-max"
+    },
+    {
+      "legacySlug": "n70-pro",
+      "series": "n70",
+      "seriesSlug": "xiaomi-pengcheng-n70",
+      "englishName": "小米澎程N70 Pro",
+      "slug": "n70-pro",
+      "detailPath": "/cars/xiaomi-pengcheng-n70/n70-pro"
+    },
+    {
+      "legacySlug": "xiaomi-su7-standard",
+      "series": "xiaomi-su7",
+      "seriesSlug": "xiaomi-su7",
+      "englishName": "小米SU7 标准版",
+      "slug": "su7-standard",
+      "detailPath": "/cars/xiaomi-su7/su7-standard"
+    },
+    {
+      "legacySlug": "xiaomi-yu7-standard",
+      "series": "xiaomi-yu7",
+      "seriesSlug": "xiaomi-yu7",
+      "englishName": "小米YU7 标准版",
+      "slug": "yu7-standard",
+      "detailPath": "/cars/xiaomi-yu7/yu7-standard"
+    },
+    {
+      "legacySlug": "datangev-800zunrong",
+      "series": "datangev",
+      "seriesSlug": "byd-da-tang-ev",
+      "englishName": "大唐EV 800尊荣",
+      "slug": "honor-800",
+      "detailPath": "/cars/byd-da-tang-ev/honor-800"
+    },
+    {
+      "legacySlug": "lixiang-i6-2026rwd",
+      "series": "lixiang-i6",
+      "seriesSlug": "li-auto-i6",
+      "englishName": "理想i6 2026款后驱",
+      "slug": "rwd-2026",
+      "detailPath": "/cars/li-auto-i6/rwd-2026"
+    },
+    {
+      "legacySlug": "lixiang-l6-ultra",
+      "series": "lixiang-l6",
+      "seriesSlug": "li-auto-l6",
+      "englishName": "理想L6 Ultra",
+      "slug": "ultra",
+      "detailPath": "/cars/li-auto-l6/ultra"
+    },
+    {
+      "legacySlug": "model-3-rwd",
+      "series": "model-3",
+      "seriesSlug": "tesla-model-3",
+      "englishName": "Model 3 后驱",
+      "slug": "model-3-rwd",
+      "detailPath": "/cars/tesla-model-3/model-3-rwd"
+    },
+    {
+      "legacySlug": "n90-max",
+      "series": "n90",
+      "seriesSlug": "xiaomi-pengcheng-n90",
+      "englishName": "小米澎程N90 Max",
+      "slug": "max",
+      "detailPath": "/cars/xiaomi-pengcheng-n90/max"
+    },
+    {
+      "legacySlug": "model-y-rwd",
+      "series": "model-y",
+      "seriesSlug": "tesla-model-y",
+      "englishName": "Model Y 后驱",
+      "slug": "model-y-rwd",
+      "detailPath": "/cars/tesla-model-y/model-y-rwd"
+    },
+    {
+      "legacySlug": "galaxy-e8-2wd-longteng",
+      "series": "galaxy-e8",
+      "seriesSlug": "geely-galaxy-e8",
+      "englishName": "银河E8 两驱龙腾",
+      "slug": "rwd-dragon-rise",
+      "detailPath": "/cars/geely-galaxy-e8/rwd-dragon-rise"
+    },
+    {
+      "legacySlug": "haitun-420huoli",
+      "series": "haitun",
+      "seriesSlug": "byd-dolphin",
+      "englishName": "海豚420活力",
+      "slug": "vibrant-420",
+      "detailPath": "/cars/byd-dolphin/vibrant-420"
+    },
+    {
+      "legacySlug": "xingyuan-410mid",
+      "series": "xingyuan",
+      "seriesSlug": "geely-star-wish",
+      "englishName": "星愿410中配",
+      "slug": "mid-410",
+      "detailPath": "/cars/geely-star-wish/mid-410"
+    },
+    {
+      "legacySlug": "lafa5-560pro",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "englishName": "零跑Lafa5 2027款 560Pro",
+      "slug": "560-pro-2027",
+      "detailPath": "/cars/leapmotor-lafa5/560-pro-2027"
+    },
+    {
+      "legacySlug": "lafa5-560max",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "englishName": "零跑Lafa5 2027款 560Max",
+      "slug": "560-max-2027",
+      "detailPath": "/cars/leapmotor-lafa5/560-max-2027"
+    },
+    {
+      "legacySlug": "lafa5-640pro",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "englishName": "零跑Lafa5 2027款 640Pro",
+      "slug": "640-pro-2027",
+      "detailPath": "/cars/leapmotor-lafa5/640-pro-2027"
+    },
+    {
+      "legacySlug": "lafa5-640max",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "englishName": "零跑Lafa5 2027款 640Max",
+      "slug": "640-max-2027",
+      "detailPath": "/cars/leapmotor-lafa5/640-max-2027"
+    },
+    {
+      "legacySlug": "lafa5-630ultra",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "englishName": "零跑Lafa5 2027款 630Ultra",
+      "slug": "630-ultra-2027",
+      "detailPath": "/cars/leapmotor-lafa5/630-ultra-2027"
+    },
+    {
+      "legacySlug": "lafa5-515max",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "englishName": "Lafa5 515Max（2027款已上市）",
+      "slug": "released-lafa5-515-max-2027",
+      "detailPath": "/cars/leapmotor-lafa5/released-lafa5-515-max-2027"
+    },
+    {
+      "legacySlug": "zeekr-007-103rwd-max",
+      "series": "zeekr-007",
+      "seriesSlug": "zeekr-007",
+      "englishName": "极氪007 2026款 后驱Max 103kWh",
+      "slug": "rwd-max-103kwh-2026",
+      "detailPath": "/cars/zeekr-007/rwd-max-103kwh-2026"
+    },
+    {
+      "legacySlug": "zeekr-007-75awd-max",
+      "series": "zeekr-007",
+      "seriesSlug": "zeekr-007",
+      "englishName": "极氪007 2026款 四驱Max 75kWh",
+      "slug": "awd-max-75kwh-2026",
+      "detailPath": "/cars/zeekr-007/awd-max-75kwh-2026"
+    },
+    {
+      "legacySlug": "zeekr-007-103awd-ultra",
+      "series": "zeekr-007",
+      "seriesSlug": "zeekr-007",
+      "englishName": "极氪007 2026款 四驱Ultra 103kWh",
+      "slug": "awd-ultra-103kwh-2026",
+      "detailPath": "/cars/zeekr-007/awd-ultra-103kwh-2026"
+    },
+    {
+      "legacySlug": "titan7ev-755rwd",
+      "series": "titan7",
+      "seriesSlug": "fangchengbao-titan-7",
+      "englishName": "钛7EV 2026款 755km后驱闪充版",
+      "slug": "rwd-flash-charge-ev-755km-2026",
+      "detailPath": "/cars/fangchengbao-titan-7/rwd-flash-charge-ev-755km-2026"
+    },
+    {
+      "legacySlug": "titan7ev-675awd",
+      "series": "titan7",
+      "seriesSlug": "fangchengbao-titan-7",
+      "englishName": "钛7EV 2026款 675km四驱闪充版",
+      "slug": "awd-flash-charge-ev-675km-2026",
+      "detailPath": "/cars/fangchengbao-titan-7/awd-flash-charge-ev-675km-2026"
+    },
+    {
+      "legacySlug": "gwm-h10-pro-6seat",
+      "series": "gwm-h10",
+      "seriesSlug": "gwm-h10",
+      "englishName": "长城H10 2026款 Pro 六座",
+      "slug": "6-seat-pro-2026",
+      "detailPath": "/cars/gwm-h10/6-seat-pro-2026"
+    },
+    {
+      "legacySlug": "gwm-h10-max-6seat",
+      "series": "gwm-h10",
+      "seriesSlug": "gwm-h10",
+      "englishName": "长城H10 2026款 Max 六座",
+      "slug": "6-seat-max-2026",
+      "detailPath": "/cars/gwm-h10/6-seat-max-2026"
+    },
+    {
+      "legacySlug": "gwm-h10-ultra-6seat",
+      "series": "gwm-h10",
+      "seriesSlug": "gwm-h10",
+      "englishName": "长城H10 2026款 Ultra 六座",
+      "slug": "6-seat-ultra-2026",
+      "detailPath": "/cars/gwm-h10/6-seat-ultra-2026"
+    },
+    {
+      "legacySlug": "n70-max",
+      "series": "n70",
+      "seriesSlug": "xiaomi-pengcheng-n70",
+      "englishName": "小米澎程N70 2026款 Max 四驱",
+      "slug": "n70-awd-max-2026",
+      "detailPath": "/cars/xiaomi-pengcheng-n70/n70-awd-max-2026"
+    },
+    {
+      "legacySlug": "xiaomi-su7-pro",
+      "series": "xiaomi-su7",
+      "seriesSlug": "xiaomi-su7",
+      "englishName": "小米SU7 2026款 Pro",
+      "slug": "su7-pro-2026",
+      "detailPath": "/cars/xiaomi-su7/su7-pro-2026"
+    },
+    {
+      "legacySlug": "xiaomi-su7-max",
+      "series": "xiaomi-su7",
+      "seriesSlug": "xiaomi-su7",
+      "englishName": "小米SU7 2026款 Max 四驱",
+      "slug": "su7-awd-max-2026",
+      "detailPath": "/cars/xiaomi-su7/su7-awd-max-2026"
+    },
+    {
+      "legacySlug": "xiaomi-su7-ultra",
+      "series": "xiaomi-su7",
+      "seriesSlug": "xiaomi-su7",
+      "englishName": "小米SU7 2026款 Ultra",
+      "slug": "su7-ultra-2026",
+      "detailPath": "/cars/xiaomi-su7/su7-ultra-2026"
+    },
+    {
+      "legacySlug": "xiaomi-su7-ultra-race",
+      "series": "xiaomi-su7",
+      "seriesSlug": "xiaomi-su7",
+      "englishName": "小米SU7 2026款 Ultra 竞速套装",
+      "slug": "su7-race-package-ultra-2026",
+      "detailPath": "/cars/xiaomi-su7/su7-race-package-ultra-2026"
+    },
+    {
+      "legacySlug": "xiaomi-yu7-longrange",
+      "series": "xiaomi-yu7",
+      "seriesSlug": "xiaomi-yu7",
+      "englishName": "小米YU7 2025款 长续航版",
+      "slug": "yu7-long-range-2025",
+      "detailPath": "/cars/xiaomi-yu7/yu7-long-range-2025"
+    },
+    {
+      "legacySlug": "xiaomi-yu7-pro",
+      "series": "xiaomi-yu7",
+      "seriesSlug": "xiaomi-yu7",
+      "englishName": "小米YU7 2025款 Pro 四驱",
+      "slug": "yu7-awd-pro-2025",
+      "detailPath": "/cars/xiaomi-yu7/yu7-awd-pro-2025"
+    },
+    {
+      "legacySlug": "xiaomi-yu7-max",
+      "series": "xiaomi-yu7",
+      "seriesSlug": "xiaomi-yu7",
+      "englishName": "小米YU7 2025款 Max 四驱",
+      "slug": "yu7-awd-max-2025",
+      "detailPath": "/cars/xiaomi-yu7/yu7-awd-max-2025"
+    },
+    {
+      "legacySlug": "xiaomi-yu7-gt",
+      "series": "xiaomi-yu7",
+      "seriesSlug": "xiaomi-yu7",
+      "englishName": "小米YU7 2026款 GT",
+      "slug": "yu7-gt-2026",
+      "detailPath": "/cars/xiaomi-yu7/yu7-gt-2026"
+    },
+    {
+      "legacySlug": "datangev-950-flagship",
+      "series": "datangev",
+      "seriesSlug": "byd-da-tang-ev",
+      "englishName": "大唐EV 2026款 950KM后驱激光旗舰型",
+      "slug": "rwd-laser-flagship-950km-2026",
+      "detailPath": "/cars/byd-da-tang-ev/rwd-laser-flagship-950km-2026"
+    },
+    {
+      "legacySlug": "datangev-850-awd",
+      "series": "datangev",
+      "seriesSlug": "byd-da-tang-ev",
+      "englishName": "大唐EV 2026款 850KM四驱激光旗舰型",
+      "slug": "awd-laser-flagship-850km-2026",
+      "detailPath": "/cars/byd-da-tang-ev/awd-laser-flagship-850km-2026"
+    },
+    {
+      "legacySlug": "datangev-shengshi",
+      "series": "datangev",
+      "seriesSlug": "byd-da-tang-ev",
+      "englishName": "大唐EV 2026款 大唐盛世版",
+      "slug": "datang-prosperity-edition-2026",
+      "detailPath": "/cars/byd-da-tang-ev/datang-prosperity-edition-2026"
+    },
+    {
+      "legacySlug": "lixiang-i6-awd",
+      "series": "lixiang-i6",
+      "seriesSlug": "li-auto-i6",
+      "englishName": "理想i6 2026款 四驱（+2万选装）",
+      "slug": "awd-wan-option-+-2-2026",
+      "detailPath": "/cars/li-auto-i6/awd-wan-option-+-2-2026"
+    },
+    {
+      "legacySlug": "model-3-longrange-rwd",
+      "series": "model-3",
+      "seriesSlug": "tesla-model-3",
+      "englishName": "Model 3 2026款 长续航后驱",
+      "slug": "model-3-long-range-rwd-2026",
+      "detailPath": "/cars/tesla-model-3/model-3-long-range-rwd-2026"
+    },
+    {
+      "legacySlug": "model-3-longrange-awd",
+      "series": "model-3",
+      "seriesSlug": "tesla-model-3",
+      "englishName": "Model 3 2026款 长续航全驱",
+      "slug": "model-3-long-range-awd-2026",
+      "detailPath": "/cars/tesla-model-3/model-3-long-range-awd-2026"
+    },
+    {
+      "legacySlug": "model-3-performance",
+      "series": "model-3",
+      "seriesSlug": "tesla-model-3",
+      "englishName": "Model 3 2026款 高性能全驱",
+      "slug": "model-3-performance-awd-2026",
+      "detailPath": "/cars/tesla-model-3/model-3-performance-awd-2026"
+    },
+    {
+      "legacySlug": "n90-tansuoban",
+      "series": "n90",
+      "seriesSlug": "xiaomi-pengcheng-n90",
+      "englishName": "小米澎程N90 2026款 Max 探索版（5座升顶露营）",
+      "slug": "explorer-pop-top-camping-max-5-2026",
+      "detailPath": "/cars/xiaomi-pengcheng-n90/explorer-pop-top-camping-max-5-2026"
+    },
+    {
+      "legacySlug": "model-y-longrange-rwd-2026",
+      "series": "model-y",
+      "seriesSlug": "tesla-model-y",
+      "englishName": "Model Y 2026款 改款长续航后驱",
+      "slug": "model-y-facelift-long-range-rwd-2026",
+      "detailPath": "/cars/tesla-model-y/model-y-facelift-long-range-rwd-2026"
+    },
+    {
+      "legacySlug": "model-y-longrange-awd",
+      "series": "model-y",
+      "seriesSlug": "tesla-model-y",
+      "englishName": "Model Y 2026款 长续航全驱",
+      "slug": "model-y-long-range-awd-2026",
+      "detailPath": "/cars/tesla-model-y/model-y-long-range-awd-2026"
+    },
+    {
+      "legacySlug": "model-y-l",
+      "series": "model-y",
+      "seriesSlug": "tesla-model-y",
+      "englishName": "Model Y 2026款 Model Y L（6座）",
+      "slug": "model-y-seat-l-6-2026",
+      "detailPath": "/cars/tesla-model-y/model-y-seat-l-6-2026"
+    },
+    {
+      "legacySlug": "model-y-performance",
+      "series": "model-y",
+      "seriesSlug": "tesla-model-y",
+      "englishName": "Model Y 2026款 高性能全驱",
+      "slug": "model-y-performance-awd-2026",
+      "detailPath": "/cars/tesla-model-y/model-y-performance-awd-2026"
+    },
+    {
+      "legacySlug": "shenlan-l07-670zhizhen",
+      "series": "shenlan-l07",
+      "seriesSlug": "deepal-l07",
+      "englishName": "深蓝L07 670智臻AI激光",
+      "slug": "smart-premium-laser-670-ai",
+      "detailPath": "/cars/deepal-l07/smart-premium-laser-670-ai"
+    },
+    {
+      "legacySlug": "shenlan-l07-240zhizhen-erev",
+      "series": "shenlan-l07",
+      "seriesSlug": "deepal-l07",
+      "englishName": "深蓝L07 240智臻AI激光（增程）",
+      "slug": "smart-premium-laser-erev-240-ai",
+      "detailPath": "/cars/deepal-l07/smart-premium-laser-erev-240-ai"
+    },
+    {
+      "legacySlug": "shenlan-l07-240max-erev",
+      "series": "shenlan-l07",
+      "seriesSlug": "deepal-l07",
+      "englishName": "深蓝L07 增程240Max（ADS SE）",
+      "slug": "erev-240-max-ads-se",
+      "detailPath": "/cars/deepal-l07/erev-240-max-ads-se"
+    },
+    {
+      "legacySlug": "shenlan-l07-240ultra-erev",
+      "series": "shenlan-l07",
+      "seriesSlug": "deepal-l07",
+      "englishName": "深蓝L07 增程240Ultra（ADS SE）",
+      "slug": "erev-240-ultra-ads-se",
+      "detailPath": "/cars/deepal-l07/erev-240-ultra-ads-se"
+    },
+    {
+      "legacySlug": "shenlan-l07-550max",
+      "series": "shenlan-l07",
+      "seriesSlug": "deepal-l07",
+      "englishName": "深蓝L07 纯电550Max（ADS SE）",
+      "slug": "ev-550-max-ads-se",
+      "detailPath": "/cars/deepal-l07/ev-550-max-ads-se"
+    },
+    {
+      "legacySlug": "shenlan-l07-550ultra",
+      "series": "shenlan-l07",
+      "seriesSlug": "deepal-l07",
+      "englishName": "深蓝L07 纯电550Ultra（ADS SE）",
+      "slug": "ev-550-ultra-ads-se",
+      "detailPath": "/cars/deepal-l07/ev-550-ultra-ads-se"
+    },
+    {
+      "legacySlug": "shenlan-l07-660max",
+      "series": "shenlan-l07",
+      "seriesSlug": "deepal-l07",
+      "englishName": "深蓝L07 纯电660Max（ADS SE）",
+      "slug": "ev-660-max-ads-se",
+      "detailPath": "/cars/deepal-l07/ev-660-max-ads-se"
+    },
+    {
+      "legacySlug": "shenlan-l07-660ultra",
+      "series": "shenlan-l07",
+      "seriesSlug": "deepal-l07",
+      "englishName": "深蓝L07 纯电660Ultra（ADS SE）",
+      "slug": "ev-660-ultra-ads-se",
+      "detailPath": "/cars/deepal-l07/ev-660-ultra-ads-se"
+    },
+    {
+      "legacySlug": "songultra-ev-605chaoyue",
+      "series": "songultra",
+      "seriesSlug": "byd-song-ultra",
+      "englishName": "宋Ultra EV 605KM超越型",
+      "slug": "song-ultra-surpass-ev-605km",
+      "detailPath": "/cars/byd-song-ultra/song-ultra-surpass-ev-605km"
+    },
+    {
+      "legacySlug": "songultra-ev-710chaoyue",
+      "series": "songultra",
+      "seriesSlug": "byd-song-ultra",
+      "englishName": "宋Ultra EV 710KM超越型",
+      "slug": "song-ultra-surpass-ev-710km",
+      "detailPath": "/cars/byd-song-ultra/song-ultra-surpass-ev-710km"
+    },
+    {
+      "legacySlug": "songultra-ev-710zhuoyue",
+      "series": "songultra",
+      "seriesSlug": "byd-song-ultra",
+      "englishName": "宋Ultra EV 710KM卓越型",
+      "slug": "song-ultra-excellence-ev-710km",
+      "detailPath": "/cars/byd-song-ultra/song-ultra-excellence-ev-710km"
+    },
+    {
+      "legacySlug": "shenlan-s07-600zhizhen",
+      "series": "shenlan-s07",
+      "seriesSlug": "deepal-s07",
+      "englishName": "深蓝S07 600智臻AI激光",
+      "slug": "smart-premium-laser-600-ai",
+      "detailPath": "/cars/deepal-s07/smart-premium-laser-600-ai"
+    },
+    {
+      "legacySlug": "shenlan-s07-725zhixing",
+      "series": "shenlan-s07",
+      "seriesSlug": "deepal-s07",
+      "englishName": "深蓝S07 725智行AI激光",
+      "slug": "smart-drive-laser-725-ai",
+      "detailPath": "/cars/deepal-s07/smart-drive-laser-725-ai"
+    },
+    {
+      "legacySlug": "shenlan-s07-725zhizhen",
+      "series": "shenlan-s07",
+      "seriesSlug": "deepal-s07",
+      "englishName": "深蓝S07 725智臻AI激光",
+      "slug": "smart-premium-laser-725-ai",
+      "detailPath": "/cars/deepal-s07/smart-premium-laser-725-ai"
+    },
+    {
+      "legacySlug": "shenlan-s07-230max-erev",
+      "series": "shenlan-s07",
+      "seriesSlug": "deepal-s07",
+      "englishName": "深蓝S07 增程230Max+（乾崑激光）",
+      "slug": "erev-huawei-ads-laser-230-max+",
+      "detailPath": "/cars/deepal-s07/erev-huawei-ads-laser-230-max+"
+    },
+    {
+      "legacySlug": "shenlan-s07-230ultra-erev",
+      "series": "shenlan-s07",
+      "seriesSlug": "deepal-s07",
+      "englishName": "深蓝S07 增程230Ultra（乾崑激光）",
+      "slug": "erev-huawei-ads-laser-230-ultra",
+      "detailPath": "/cars/deepal-s07/erev-huawei-ads-laser-230-ultra"
+    },
+    {
+      "legacySlug": "shenlan-s07-300ultra-erev",
+      "series": "shenlan-s07",
+      "seriesSlug": "deepal-s07",
+      "englishName": "深蓝S07 增程300Ultra（乾崑激光）",
+      "slug": "erev-huawei-ads-laser-300-ultra",
+      "detailPath": "/cars/deepal-s07/erev-huawei-ads-laser-300-ultra"
+    },
+    {
+      "legacySlug": "shenlan-s07-630ultra",
+      "series": "shenlan-s07",
+      "seriesSlug": "deepal-s07",
+      "englishName": "深蓝S07 630Ultra 华为乾崑激光（纯电）",
+      "slug": "huawei-ads-laser-ev-630-ultra",
+      "detailPath": "/cars/deepal-s07/huawei-ads-laser-ev-630-ultra"
+    },
+    {
+      "legacySlug": "haishi06ev-710yuanhang",
+      "series": "haishi06",
+      "seriesSlug": "byd-sea-lion-06-ev",
+      "englishName": "海狮06EV 710远航版",
+      "slug": "long-range-710",
+      "detailPath": "/cars/byd-sea-lion-06-ev/long-range-710"
+    },
+    {
+      "legacySlug": "haishi06ev-605qijian",
+      "series": "haishi06",
+      "seriesSlug": "byd-sea-lion-06-ev",
+      "englishName": "海狮06EV 605旗舰版",
+      "slug": "flagship-605",
+      "detailPath": "/cars/byd-sea-lion-06-ev/flagship-605"
+    },
+    {
+      "legacySlug": "haishi06ev-710yuanhang-qijian",
+      "series": "haishi06",
+      "seriesSlug": "byd-sea-lion-06-ev",
+      "englishName": "海狮06EV 710远航旗舰版",
+      "slug": "long-range-flagship-710",
+      "detailPath": "/cars/byd-sea-lion-06-ev/long-range-flagship-710"
+    },
+    {
+      "legacySlug": "haishi06ev-605b",
+      "series": "haishi06",
+      "seriesSlug": "byd-sea-lion-06-ev",
+      "englishName": "海狮06EV 605领航版（天神之眼B）",
+      "slug": "pilot-gods-eye-605-b",
+      "detailPath": "/cars/byd-sea-lion-06-ev/pilot-gods-eye-605-b"
+    },
+    {
+      "legacySlug": "haishi06ev-605qijian-b",
+      "series": "haishi06",
+      "seriesSlug": "byd-sea-lion-06-ev",
+      "englishName": "海狮06EV 605旗舰版（天神之眼B）",
+      "slug": "flagship-gods-eye-605-b",
+      "detailPath": "/cars/byd-sea-lion-06-ev/flagship-gods-eye-605-b"
+    },
+    {
+      "legacySlug": "haishi06ev-710b",
+      "series": "haishi06",
+      "seriesSlug": "byd-sea-lion-06-ev",
+      "englishName": "海狮06EV 710远航版（天神之眼B）",
+      "slug": "long-range-gods-eye-710-b",
+      "detailPath": "/cars/byd-sea-lion-06-ev/long-range-gods-eye-710-b"
+    },
+    {
+      "legacySlug": "haishi06ev-710qijian-b",
+      "series": "haishi06",
+      "seriesSlug": "byd-sea-lion-06-ev",
+      "englishName": "海狮06EV 710远航旗舰版（天神之眼B）",
+      "slug": "long-range-flagship-gods-eye-710-b",
+      "detailPath": "/cars/byd-sea-lion-06-ev/long-range-flagship-gods-eye-710-b"
+    },
+    {
+      "legacySlug": "p7plus-erev-1550max-tech",
+      "series": "p7plus",
+      "seriesSlug": "xpeng-p7-plus",
+      "englishName": "小鹏P7+ 2026款 增程1550 Max科技版",
+      "slug": "erev-tech-1550-max-2026",
+      "detailPath": "/cars/xpeng-p7-plus/erev-tech-1550-max-2026"
+    },
+    {
+      "legacySlug": "p7plus-erev-1550max-flagship",
+      "series": "p7plus",
+      "seriesSlug": "xpeng-p7-plus",
+      "englishName": "小鹏P7+ 2026款 增程1550 Max旗舰版",
+      "slug": "erev-flagship-1550-max-2026",
+      "detailPath": "/cars/xpeng-p7-plus/erev-flagship-1550-max-2026"
+    },
+    {
+      "legacySlug": "p7plus-615max-flagship",
+      "series": "p7plus",
+      "seriesSlug": "xpeng-p7-plus",
+      "englishName": "小鹏P7+ 2026款 纯电615 Max旗舰版",
+      "slug": "ev-flagship-615-max-2026",
+      "detailPath": "/cars/xpeng-p7-plus/ev-flagship-615-max-2026"
+    },
+    {
+      "legacySlug": "p7plus-725max-flagship",
+      "series": "p7plus",
+      "seriesSlug": "xpeng-p7-plus",
+      "englishName": "小鹏P7+ 2026款 纯电725 Max旗舰版",
+      "slug": "ev-flagship-725-max-2026",
+      "detailPath": "/cars/xpeng-p7-plus/ev-flagship-725-max-2026"
+    },
+    {
+      "legacySlug": "hanev-705-shanchong-zungui",
+      "series": "hanev",
+      "seriesSlug": "byd-han-ev",
+      "englishName": "汉EV 705KM闪充尊贵型（2026款）",
+      "slug": "flash-charge-distinguished-705km-2026",
+      "detailPath": "/cars/byd-han-ev/flash-charge-distinguished-705km-2026"
+    },
+    {
+      "legacySlug": "hanev-705-shanchong-zunrong",
+      "series": "hanev",
+      "seriesSlug": "byd-han-ev",
+      "englishName": "汉EV 705KM闪充尊荣型（2026款）",
+      "slug": "flash-charge-honor-705km-2026",
+      "detailPath": "/cars/byd-han-ev/flash-charge-honor-705km-2026"
+    },
+    {
+      "legacySlug": "hanev-635-linghang",
+      "series": "hanev",
+      "seriesSlug": "byd-han-ev",
+      "englishName": "汉EV 635KM领航版（2026款）",
+      "slug": "pilot-635km-2026",
+      "detailPath": "/cars/byd-han-ev/pilot-635km-2026"
+    },
+    {
+      "legacySlug": "hanev-2025-635qijian",
+      "series": "hanev",
+      "seriesSlug": "byd-han-ev",
+      "englishName": "汉EV 635KM旗舰版（2025款清库）",
+      "slug": "flagship-clearance-635km-2025",
+      "detailPath": "/cars/byd-han-ev/flagship-clearance-635km-2025"
+    },
+    {
+      "legacySlug": "hanev-2025-605zunrong",
+      "series": "hanev",
+      "seriesSlug": "byd-han-ev",
+      "englishName": "汉EV 605KM尊荣型（2025款清库）",
+      "slug": "honor-clearance-605km-2025",
+      "detailPath": "/cars/byd-han-ev/honor-clearance-605km-2025"
+    },
+    {
+      "legacySlug": "hanev-2025-635jiguang-qijian",
+      "series": "hanev",
+      "seriesSlug": "byd-han-ev",
+      "englishName": "汉EV 635KM激光雷达旗舰型（2025款清库）",
+      "slug": "laser-radar-flagship-clearance-635km-2025",
+      "detailPath": "/cars/byd-han-ev/laser-radar-flagship-clearance-635km-2025"
+    },
+    {
+      "legacySlug": "hanev-2025-705jiguang-qijian",
+      "series": "hanev",
+      "seriesSlug": "byd-han-ev",
+      "englishName": "汉EV 705KM激光雷达旗舰型（2025款清库）",
+      "slug": "laser-radar-flagship-clearance-705km-2025",
+      "detailPath": "/cars/byd-han-ev/laser-radar-flagship-clearance-705km-2025"
+    },
+    {
+      "legacySlug": "hanev-2025-605linghang",
+      "series": "hanev",
+      "seriesSlug": "byd-han-ev",
+      "englishName": "汉EV 605KM领航版（2025款清库）",
+      "slug": "pilot-clearance-605km-2025",
+      "detailPath": "/cars/byd-han-ev/pilot-clearance-605km-2025"
+    },
+    {
+      "legacySlug": "a05-405yuexiang",
+      "series": "a05",
+      "seriesSlug": "leapmotor-a05",
+      "englishName": "零跑A05 2026款 405悦享",
+      "slug": "joy-405-2026",
+      "detailPath": "/cars/leapmotor-a05/joy-405-2026"
+    },
+    {
+      "legacySlug": "a05-510yuexiang",
+      "series": "a05",
+      "seriesSlug": "leapmotor-a05",
+      "englishName": "零跑A05 2026款 510悦享",
+      "slug": "joy-510-2026",
+      "detailPath": "/cars/leapmotor-a05/joy-510-2026"
+    },
+    {
+      "legacySlug": "a05-510jiguang",
+      "series": "a05",
+      "seriesSlug": "leapmotor-a05",
+      "englishName": "零跑A05 2026款 510激光雷达版",
+      "slug": "laser-radar-510-2026",
+      "detailPath": "/cars/leapmotor-a05/laser-radar-510-2026"
+    },
+    {
+      "legacySlug": "a05-510s",
+      "series": "a05",
+      "seriesSlug": "leapmotor-a05",
+      "englishName": "零跑A05 2026款 510S",
+      "slug": "510-s-2026",
+      "detailPath": "/cars/leapmotor-a05/510-s-2026"
+    },
+    {
+      "legacySlug": "a10-403shuxiang",
+      "series": "a10",
+      "seriesSlug": "leapmotor-a10",
+      "englishName": "零跑A10 2026款 403舒享",
+      "slug": "comfort-403-2026",
+      "detailPath": "/cars/leapmotor-a10/comfort-403-2026"
+    },
+    {
+      "legacySlug": "a10-505yuexiang",
+      "series": "a10",
+      "seriesSlug": "leapmotor-a10",
+      "englishName": "零跑A10 2026款 505悦享",
+      "slug": "joy-505-2026",
+      "detailPath": "/cars/leapmotor-a10/joy-505-2026"
+    },
+    {
+      "legacySlug": "a10-505jiguang",
+      "series": "a10",
+      "seriesSlug": "leapmotor-a10",
+      "englishName": "零跑A10 2026款 505激光雷达版",
+      "slug": "laser-radar-505-2026",
+      "detailPath": "/cars/leapmotor-a10/laser-radar-505-2026"
+    },
+    {
+      "legacySlug": "a10-505s",
+      "series": "a10",
+      "seriesSlug": "leapmotor-a10",
+      "englishName": "零跑A10 2026款 505S",
+      "slug": "505-s-2026",
+      "detailPath": "/cars/leapmotor-a10/505-s-2026"
+    },
+    {
+      "legacySlug": "lafa5-515plus",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "englishName": "零跑Lafa5 2026款 515Plus（清库）",
+      "slug": "clearance-515-plus-2026",
+      "detailPath": "/cars/leapmotor-lafa5/clearance-515-plus-2026"
+    },
+    {
+      "legacySlug": "lafa5-515pro",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "englishName": "零跑Lafa5 2026款 515Pro（清库）",
+      "slug": "clearance-515-pro-2026",
+      "detailPath": "/cars/leapmotor-lafa5/clearance-515-pro-2026"
+    },
+    {
+      "legacySlug": "lafa5-605pro",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "englishName": "零跑Lafa5 2026款 605Pro（清库）",
+      "slug": "clearance-605-pro-2026",
+      "detailPath": "/cars/leapmotor-lafa5/clearance-605-pro-2026"
+    },
+    {
+      "legacySlug": "lafa5-605max",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "englishName": "零跑Lafa5 2026款 605Max（清库）",
+      "slug": "clearance-605-max-2026",
+      "detailPath": "/cars/leapmotor-lafa5/clearance-605-max-2026"
+    },
+    {
+      "legacySlug": "lafa5-500ultra",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "englishName": "零跑Lafa5 2026款 500Ultra（清库）",
+      "slug": "clearance-500-ultra-2026",
+      "detailPath": "/cars/leapmotor-lafa5/clearance-500-ultra-2026"
+    },
+    {
+      "legacySlug": "lafa5-600ultra",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "englishName": "零跑Lafa5 2026款 600Ultra（清库）",
+      "slug": "clearance-600-ultra-2026",
+      "detailPath": "/cars/leapmotor-lafa5/clearance-600-ultra-2026"
+    },
+    {
+      "legacySlug": "qinplus-220chaoyue",
+      "series": "qinplus",
+      "seriesSlug": "byd-qin-plus",
+      "englishName": "秦PLUS 三代 220KM超越型",
+      "slug": "gen-3-surpass-220km",
+      "detailPath": "/cars/byd-qin-plus/gen-3-surpass-220km"
+    },
+    {
+      "legacySlug": "qinplus-220zhuoyue",
+      "series": "qinplus",
+      "seriesSlug": "byd-qin-plus",
+      "englishName": "秦PLUS 三代 220KM卓越型",
+      "slug": "gen-3-excellence-220km",
+      "detailPath": "/cars/byd-qin-plus/gen-3-excellence-220km"
+    },
+    {
+      "legacySlug": "lingke20-545max",
+      "series": "lingke20",
+      "seriesSlug": "lynk-co-20",
+      "englishName": "领克20 2026款 545长续航Max",
+      "slug": "long-range-545-max-2026",
+      "detailPath": "/cars/lynk-co-20/long-range-545-max-2026"
+    },
+    {
+      "legacySlug": "lingke20-630max",
+      "series": "lingke20",
+      "seriesSlug": "lynk-co-20",
+      "englishName": "领克20 2026款 630超长续航Max",
+      "slug": "ultra-long-range-630-max-2026",
+      "detailPath": "/cars/lynk-co-20/ultra-long-range-630-max-2026"
+    },
+    {
+      "legacySlug": "lingke20-630ultra",
+      "series": "lingke20",
+      "seriesSlug": "lynk-co-20",
+      "englishName": "领克20 2026款 630超长续航Ultra",
+      "slug": "ultra-long-range-630-ultra-2026",
+      "detailPath": "/cars/lynk-co-20/ultra-long-range-630-ultra-2026"
+    },
+    {
+      "legacySlug": "lingke20-feichi",
+      "series": "lingke20",
+      "seriesSlug": "lynk-co-20",
+      "englishName": "领克20 2026款 飞驰版",
+      "slug": "speed-2026",
+      "detailPath": "/cars/lynk-co-20/speed-2026"
+    },
+    {
+      "legacySlug": "haibao06-2026-128zhixiang",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 2026款 128KM智享型",
+      "slug": "seal-06-smart-comfort-128km-2026",
+      "detailPath": "/cars/byd-seal-06/seal-06-smart-comfort-128km-2026"
+    },
+    {
+      "legacySlug": "haibao06-2026-210zunxiang",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 2026款 210KM尊享型",
+      "slug": "seal-06-premium-210km-2026",
+      "detailPath": "/cars/byd-seal-06/seal-06-premium-210km-2026"
+    },
+    {
+      "legacySlug": "haibao06-2026-210qijian",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 2026款 210KM旗舰型",
+      "slug": "seal-06-flagship-210km-2026",
+      "detailPath": "/cars/byd-seal-06/seal-06-flagship-210km-2026"
+    },
+    {
+      "legacySlug": "haibao06-2027-230shuxiang",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 2027款 230KM舒享",
+      "slug": "seal-06-comfort-230km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-comfort-230km-2027"
+    },
+    {
+      "legacySlug": "haibao06-2027-230zhixiang",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 2027款 230KM智享",
+      "slug": "seal-06-smart-comfort-230km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-smart-comfort-230km-2027"
+    },
+    {
+      "legacySlug": "haibao06-2027-230zunxiang",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 2027款 230KM尊享",
+      "slug": "seal-06-premium-230km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-premium-230km-2027"
+    },
+    {
+      "legacySlug": "haibao06-2027-320zhixiang",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 2027款 320KM智享",
+      "slug": "seal-06-smart-comfort-320km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-smart-comfort-320km-2027"
+    },
+    {
+      "legacySlug": "haibao06-2027-320zunxiang",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 2027款 320KM尊享",
+      "slug": "seal-06-premium-320km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-premium-320km-2027"
+    },
+    {
+      "legacySlug": "haibao06-2027-320qijian",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 2027款 320KM旗舰",
+      "slug": "seal-06-flagship-320km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-flagship-320km-2027"
+    },
+    {
+      "legacySlug": "haibao06-2025-80haohua",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 2025款 80KM豪华（清库）",
+      "slug": "seal-06-luxury-clearance-80km-2025",
+      "detailPath": "/cars/byd-seal-06/seal-06-luxury-clearance-80km-2025"
+    },
+    {
+      "legacySlug": "haibao06-2025-80zungui",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 2025款 80KM尊贵（清库）",
+      "slug": "seal-06-distinguished-clearance-80km-2025",
+      "detailPath": "/cars/byd-seal-06/seal-06-distinguished-clearance-80km-2025"
+    },
+    {
+      "legacySlug": "haibao06-2025-120zunrong",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 2025款 120KM尊荣（清库）",
+      "slug": "seal-06-honor-clearance-120km-2025",
+      "detailPath": "/cars/byd-seal-06/seal-06-honor-clearance-120km-2025"
+    },
+    {
+      "legacySlug": "haibao06-2025-120zunxiang",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 2025款 120KM尊享（清库）",
+      "slug": "seal-06-premium-clearance-120km-2025",
+      "detailPath": "/cars/byd-seal-06/seal-06-premium-clearance-120km-2025"
+    },
+    {
+      "legacySlug": "haibao06-2025-120qijian",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 2025款 120KM旗舰（清库）",
+      "slug": "seal-06-flagship-clearance-120km-2025",
+      "detailPath": "/cars/byd-seal-06/seal-06-flagship-clearance-120km-2025"
+    },
+    {
+      "legacySlug": "haibao06ev-2025-545zunxiang",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 2025款 545KM尊享",
+      "slug": "seal-06-premium-545km-2025",
+      "detailPath": "/cars/byd-seal-06/seal-06-premium-545km-2025"
+    },
+    {
+      "legacySlug": "haibao06ev-2025-545qijian",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 2025款 545KM旗舰",
+      "slug": "seal-06-flagship-545km-2025",
+      "detailPath": "/cars/byd-seal-06/seal-06-flagship-545km-2025"
+    },
+    {
+      "legacySlug": "haibao06ev-2027-530shuxiang",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 2027款 530KM舒享",
+      "slug": "seal-06-comfort-530km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-comfort-530km-2027"
+    },
+    {
+      "legacySlug": "haibao06ev-2027-530zhixiang",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 2027款 530KM智享",
+      "slug": "seal-06-smart-comfort-530km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-smart-comfort-530km-2027"
+    },
+    {
+      "legacySlug": "haibao06ev-2027-530zunxiang",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 2027款 530KM尊享",
+      "slug": "seal-06-premium-530km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-premium-530km-2027"
+    },
+    {
+      "legacySlug": "haibao06ev-2027-630zhixiang",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 2027款 630KM智享",
+      "slug": "seal-06-smart-comfort-630km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-smart-comfort-630km-2027"
+    },
+    {
+      "legacySlug": "haibao06ev-2027-630zunxiang",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 2027款 630KM尊享",
+      "slug": "seal-06-premium-630km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-premium-630km-2027"
+    },
+    {
+      "legacySlug": "haibao06ev-2027-630qijian",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "englishName": "海豹06 2027款 630KM旗舰",
+      "slug": "seal-06-flagship-630km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-flagship-630km-2027"
+    },
+    {
+      "legacySlug": "haishi05-220linghang",
+      "series": "haishi05",
+      "seriesSlug": "byd-sea-lion-05",
+      "englishName": "海狮05 2026款 220KM领航",
+      "slug": "pilot-220km-2026",
+      "detailPath": "/cars/byd-sea-lion-05/pilot-220km-2026"
+    },
+    {
+      "legacySlug": "haishi05-220zhihang",
+      "series": "haishi05",
+      "seriesSlug": "byd-sea-lion-05",
+      "englishName": "海狮05 2026款 220KM智航",
+      "slug": "smart-nav-220km-2026",
+      "detailPath": "/cars/byd-sea-lion-05/smart-nav-220km-2026"
+    },
+    {
+      "legacySlug": "haishi05-305linghang",
+      "series": "haishi05",
+      "seriesSlug": "byd-sea-lion-05",
+      "englishName": "海狮05 2026款 305KM领航",
+      "slug": "pilot-305km-2026",
+      "detailPath": "/cars/byd-sea-lion-05/pilot-305km-2026"
+    },
+    {
+      "legacySlug": "haishi05-305zhihang",
+      "series": "haishi05",
+      "seriesSlug": "byd-sea-lion-05",
+      "englishName": "海狮05 2026款 305KM智航",
+      "slug": "smart-nav-305km-2026",
+      "detailPath": "/cars/byd-sea-lion-05/smart-nav-305km-2026"
+    },
+    {
+      "legacySlug": "mg4-437suixin",
+      "series": "mg4",
+      "seriesSlug": "mg-mg4",
+      "englishName": "MG4 2026款改款 437随心",
+      "slug": "facelift-carefree-437-2026",
+      "detailPath": "/cars/mg-mg4/facelift-carefree-437-2026"
+    },
+    {
+      "legacySlug": "mg4-437congrong",
+      "series": "mg4",
+      "seriesSlug": "mg-mg4",
+      "englishName": "MG4 2026款改款 437从容",
+      "slug": "facelift-composed-437-2026",
+      "detailPath": "/cars/mg-mg4/facelift-composed-437-2026"
+    },
+    {
+      "legacySlug": "mg4-437ziyou",
+      "series": "mg4",
+      "seriesSlug": "mg-mg4",
+      "englishName": "MG4 2026款改款 437自由",
+      "slug": "facelift-freedom-437-2026",
+      "detailPath": "/cars/mg-mg4/facelift-freedom-437-2026"
+    },
+    {
+      "legacySlug": "mg4-530zhounian",
+      "series": "mg4",
+      "seriesSlug": "mg-mg4",
+      "englishName": "MG4 2026款改款 530周年限量版",
+      "slug": "mg4-530-anniversary-limited-edition-2026",
+      "detailPath": "/cars/mg-mg4/mg4-530-anniversary-limited-edition-2026"
+    },
+    {
+      "legacySlug": "mg4-530zhiqu",
+      "series": "mg4",
+      "seriesSlug": "mg-mg4",
+      "englishName": "MG4 2026款改款 530智趣",
+      "slug": "facelift-smart-fun-530-2026",
+      "detailPath": "/cars/mg-mg4/facelift-smart-fun-530-2026"
+    },
+    {
+      "legacySlug": "mg4-anxin",
+      "series": "mg4",
+      "seriesSlug": "mg-mg4",
+      "englishName": "MG4 2026款改款 半固态安芯版",
+      "slug": "facelift-semi-solid-state-safety-cell-2026",
+      "detailPath": "/cars/mg-mg4/facelift-semi-solid-state-safety-cell-2026"
+    },
+    {
+      "legacySlug": "mg4x-510bangu-tziyou",
+      "series": "mg4x",
+      "seriesSlug": "mg-mg4x",
+      "englishName": "MG4X 2026款 510半固态自由",
+      "slug": "semi-solid-state-freedom-510-2026",
+      "detailPath": "/cars/mg-mg4x/semi-solid-state-freedom-510-2026"
+    },
+    {
+      "legacySlug": "mg4x-610ziyou",
+      "series": "mg4x",
+      "seriesSlug": "mg-mg4x",
+      "englishName": "MG4X 2026款 610自由",
+      "slug": "freedom-610-2026",
+      "detailPath": "/cars/mg-mg4x/freedom-610-2026"
+    },
+    {
+      "legacySlug": "mg4x-510bangu-zhixiang",
+      "series": "mg4x",
+      "seriesSlug": "mg-mg4x",
+      "englishName": "MG4X 2026款 510半固态智享",
+      "slug": "semi-solid-state-smart-comfort-510-2026",
+      "detailPath": "/cars/mg-mg4x/semi-solid-state-smart-comfort-510-2026"
+    },
+    {
+      "legacySlug": "yuanplus-540chaoyue",
+      "series": "yuanplus",
+      "seriesSlug": "byd-yuan-plus",
+      "englishName": "元PLUS 2026款三代 540KM超越",
+      "slug": "gen-3-surpass-540km-2026",
+      "detailPath": "/cars/byd-yuan-plus/gen-3-surpass-540km-2026"
+    },
+    {
+      "legacySlug": "yuanplus-630chaoyue",
+      "series": "yuanplus",
+      "seriesSlug": "byd-yuan-plus",
+      "englishName": "元PLUS 2026款三代 630KM超越",
+      "slug": "gen-3-surpass-630km-2026",
+      "detailPath": "/cars/byd-yuan-plus/gen-3-surpass-630km-2026"
+    },
+    {
+      "legacySlug": "yuanplus-630zhuoyue",
+      "series": "yuanplus",
+      "seriesSlug": "byd-yuan-plus",
+      "englishName": "元PLUS 2026款三代 630KM卓越",
+      "slug": "gen-3-excellence-630km-2026",
+      "detailPath": "/cars/byd-yuan-plus/gen-3-excellence-630km-2026"
+    },
+    {
+      "legacySlug": "mona-l03-650plus",
+      "series": "mona-l03",
+      "seriesSlug": "xpeng-mona-l03",
+      "englishName": "MONA L03 2026款 650Plus",
+      "slug": "650-plus-2026",
+      "detailPath": "/cars/xpeng-mona-l03/650-plus-2026"
+    },
+    {
+      "legacySlug": "mona-l03-525max",
+      "series": "mona-l03",
+      "seriesSlug": "xpeng-mona-l03",
+      "englishName": "MONA L03 2026款 525Max",
+      "slug": "525-max-2026",
+      "detailPath": "/cars/xpeng-mona-l03/525-max-2026"
+    },
+    {
+      "legacySlug": "mona-l03-625max",
+      "series": "mona-l03",
+      "seriesSlug": "xpeng-mona-l03",
+      "englishName": "MONA L03 2026款 625Max",
+      "slug": "625-max-2026",
+      "detailPath": "/cars/xpeng-mona-l03/625-max-2026"
+    },
+    {
+      "legacySlug": "mona-l03-525ultra-se",
+      "series": "mona-l03",
+      "seriesSlug": "xpeng-mona-l03",
+      "englishName": "MONA L03 2026款 525Ultra SE",
+      "slug": "525-ultra-se-2026",
+      "detailPath": "/cars/xpeng-mona-l03/525-ultra-se-2026"
+    },
+    {
+      "legacySlug": "mona-l03-625ultra-se",
+      "series": "mona-l03",
+      "seriesSlug": "xpeng-mona-l03",
+      "englishName": "MONA L03 2026款 625Ultra SE",
+      "slug": "625-ultra-se-2026",
+      "detailPath": "/cars/xpeng-mona-l03/625-ultra-se-2026"
+    },
+    {
+      "legacySlug": "mona-l03-1380plus-erev",
+      "series": "mona-l03",
+      "seriesSlug": "xpeng-mona-l03",
+      "englishName": "MONA L03 2026款 1380Plus（增程）",
+      "slug": "erev-1380-plus-2026",
+      "detailPath": "/cars/xpeng-mona-l03/erev-1380-plus-2026"
+    },
+    {
+      "legacySlug": "mona-l03-1330max-erev",
+      "series": "mona-l03",
+      "seriesSlug": "xpeng-mona-l03",
+      "englishName": "MONA L03 2026款 1330Max（增程）",
+      "slug": "erev-1330-max-2026",
+      "detailPath": "/cars/xpeng-mona-l03/erev-1330-max-2026"
+    },
+    {
+      "legacySlug": "mona-l03-1330ultra-se-erev",
+      "series": "mona-l03",
+      "seriesSlug": "xpeng-mona-l03",
+      "englishName": "MONA L03 2026款 1330Ultra SE（增程）",
+      "slug": "erev-1330-ultra-se-2026",
+      "detailPath": "/cars/xpeng-mona-l03/erev-1330-ultra-se-2026"
+    },
+    {
+      "legacySlug": "shenlan-l06-670ultra-laser",
+      "series": "shenlan-l06",
+      "seriesSlug": "deepal-l06",
+      "englishName": "深蓝L06 2027款 670Ultra+激光",
+      "slug": "laser-670-ultra+-2027",
+      "detailPath": "/cars/deepal-l06/laser-670-ultra+-2027"
+    },
+    {
+      "legacySlug": "shenlan-l06-530zhuifeng",
+      "series": "shenlan-l06",
+      "seriesSlug": "deepal-l06",
+      "englishName": "深蓝L06 2027款 530追风版",
+      "slug": "wind-chaser-530-2027",
+      "detailPath": "/cars/deepal-l06/wind-chaser-530-2027"
+    },
+    {
+      "legacySlug": "shenlan-l06-635zhuifeng",
+      "series": "shenlan-l06",
+      "seriesSlug": "deepal-l06",
+      "englishName": "深蓝L06 2027款 635追风版",
+      "slug": "wind-chaser-635-2027",
+      "detailPath": "/cars/deepal-l06/wind-chaser-635-2027"
+    },
+    {
+      "legacySlug": "galaxy-e5-530jingdian",
+      "series": "galaxy-e5",
+      "seriesSlug": "geely-galaxy-e5",
+      "englishName": "银河E5 2027款智充 530全球经典",
+      "slug": "smart-charge-global-classic-530-2027",
+      "detailPath": "/cars/geely-galaxy-e5/smart-charge-global-classic-530-2027"
+    },
+    {
+      "legacySlug": "galaxy-e5-550qichong-qihang",
+      "series": "galaxy-e5",
+      "seriesSlug": "geely-galaxy-e5",
+      "englishName": "银河E5 2027款智充 550智充启航",
+      "slug": "smart-charge-smart-charge-launch-550-2027",
+      "detailPath": "/cars/geely-galaxy-e5/smart-charge-smart-charge-launch-550-2027"
+    },
+    {
+      "legacySlug": "galaxy-e5-550qichong-tansuo",
+      "series": "galaxy-e5",
+      "seriesSlug": "geely-galaxy-e5",
+      "englishName": "银河E5 2027款智充 550智充探索",
+      "slug": "smart-charge-smart-charge-explore-550-2027",
+      "detailPath": "/cars/geely-galaxy-e5/smart-charge-smart-charge-explore-550-2027"
+    },
+    {
+      "legacySlug": "galaxy-e5-635qichong-tansuojia",
+      "series": "galaxy-e5",
+      "seriesSlug": "geely-galaxy-e5",
+      "englishName": "银河E5 2027款智充 635智充探索+",
+      "slug": "smart-charge-smart-charge-explore-635-+-2027",
+      "detailPath": "/cars/geely-galaxy-e5/smart-charge-smart-charge-explore-635-+-2027"
+    },
+    {
+      "legacySlug": "galaxy-e5-635qichong-laser",
+      "series": "galaxy-e5",
+      "seriesSlug": "geely-galaxy-e5",
+      "englishName": "银河E5 2027款智充 635智充激光",
+      "slug": "smart-charge-smart-charge-laser-635-2027",
+      "detailPath": "/cars/geely-galaxy-e5/smart-charge-smart-charge-laser-635-2027"
+    },
+    {
+      "legacySlug": "b10-540shuxiang",
+      "series": "b10",
+      "seriesSlug": "leapmotor-b10",
+      "englishName": "零跑B10 2027款 540舒享",
+      "slug": "comfort-540-2027",
+      "detailPath": "/cars/leapmotor-b10/comfort-540-2027"
+    },
+    {
+      "legacySlug": "b10-540jiguang",
+      "series": "b10",
+      "seriesSlug": "leapmotor-b10",
+      "englishName": "零跑B10 2027款 540激光雷达版",
+      "slug": "laser-radar-540-2027",
+      "detailPath": "/cars/leapmotor-b10/laser-radar-540-2027"
+    },
+    {
+      "legacySlug": "b10-610yuexiang",
+      "series": "b10",
+      "seriesSlug": "leapmotor-b10",
+      "englishName": "零跑B10 2027款 610悦享",
+      "slug": "joy-610-2027",
+      "detailPath": "/cars/leapmotor-b10/joy-610-2027"
+    },
+    {
+      "legacySlug": "b10-610jiguang",
+      "series": "b10",
+      "seriesSlug": "leapmotor-b10",
+      "englishName": "零跑B10 2027款 610激光雷达版",
+      "slug": "laser-radar-610-2027",
+      "detailPath": "/cars/leapmotor-b10/laser-radar-610-2027"
+    },
+    {
+      "legacySlug": "b10-540xingzheng",
+      "series": "b10",
+      "seriesSlug": "leapmotor-b10",
+      "englishName": "零跑B10 2027款 540行政版",
+      "slug": "executive-540-2027",
+      "detailPath": "/cars/leapmotor-b10/executive-540-2027"
+    },
+    {
+      "legacySlug": "a06-630zunxiang",
+      "series": "a06",
+      "seriesSlug": "changan-qiyuan-a06",
+      "englishName": "启源A06 2027款 630尊享",
+      "slug": "premium-630-2027",
+      "detailPath": "/cars/changan-qiyuan-a06/premium-630-2027"
+    },
+    {
+      "legacySlug": "a06-630jiguang-zhixiang",
+      "series": "a06",
+      "seriesSlug": "changan-qiyuan-a06",
+      "englishName": "启源A06 2027款 630激光智享（电商专供）",
+      "slug": "laser-smart-comfort-online-exclusive-630-2027",
+      "detailPath": "/cars/changan-qiyuan-a06/laser-smart-comfort-online-exclusive-630-2027"
+    },
+    {
+      "legacySlug": "a06-800jiguang-yuanhang",
+      "series": "a06",
+      "seriesSlug": "changan-qiyuan-a06",
+      "englishName": "启源A06 2027款 800激光远航",
+      "slug": "laser-long-range-800-2027",
+      "detailPath": "/cars/changan-qiyuan-a06/laser-long-range-800-2027"
+    },
+    {
+      "legacySlug": "a06-800jiguang-qijian",
+      "series": "a06",
+      "seriesSlug": "changan-qiyuan-a06",
+      "englishName": "启源A06 2027款 800激光旗舰",
+      "slug": "laser-flagship-800-2027",
+      "detailPath": "/cars/changan-qiyuan-a06/laser-flagship-800-2027"
+    },
+    {
+      "legacySlug": "a06-2026-510pro-jia",
+      "series": "a06",
+      "seriesSlug": "changan-qiyuan-a06",
+      "englishName": "启源A06 2026款 510Pro+（清库）",
+      "slug": "clearance-510-pro+-2026",
+      "detailPath": "/cars/changan-qiyuan-a06/clearance-510-pro+-2026"
+    },
+    {
+      "legacySlug": "a06-2026-630pro-jia",
+      "series": "a06",
+      "seriesSlug": "changan-qiyuan-a06",
+      "englishName": "启源A06 2026款 630Pro+（清库）",
+      "slug": "clearance-630-pro+-2026",
+      "detailPath": "/cars/changan-qiyuan-a06/clearance-630-pro+-2026"
+    },
+    {
+      "legacySlug": "a06-2026-240jiguang-ultra-jia",
+      "series": "a06",
+      "seriesSlug": "changan-qiyuan-a06",
+      "englishName": "启源A06 2026款 240激光Ultra+（清库）",
+      "slug": "laser-clearance-240-ultra+-2026",
+      "detailPath": "/cars/changan-qiyuan-a06/laser-clearance-240-ultra+-2026"
+    },
+    {
+      "legacySlug": "shenlan-s05-520zhizhen",
+      "series": "shenlan-s05",
+      "seriesSlug": "deepal-s05",
+      "englishName": "深蓝S05 2027款纯电+2026款增程 520智臻",
+      "slug": "ev-erev-smart-premium-+-2026-520-2027",
+      "detailPath": "/cars/deepal-s05/ev-erev-smart-premium-+-2026-520-2027"
+    },
+    {
+      "legacySlug": "shenlan-s05-620zhizhen",
+      "series": "shenlan-s05",
+      "seriesSlug": "deepal-s05",
+      "englishName": "深蓝S05 2027款纯电+2026款增程 620智臻",
+      "slug": "ev-erev-smart-premium-+-2026-620-2027",
+      "detailPath": "/cars/deepal-s05/ev-erev-smart-premium-+-2026-620-2027"
+    },
+    {
+      "legacySlug": "shenlan-s05-520zhizhen-laser",
+      "series": "shenlan-s05",
+      "seriesSlug": "deepal-s05",
+      "englishName": "深蓝S05 2027款纯电+2026款增程 520智臻激光",
+      "slug": "ev-erev-smart-premium-laser-+-2026-520-2027",
+      "detailPath": "/cars/deepal-s05/ev-erev-smart-premium-laser-+-2026-520-2027"
+    },
+    {
+      "legacySlug": "shenlan-s05-620zhizhen-laser",
+      "series": "shenlan-s05",
+      "seriesSlug": "deepal-s05",
+      "englishName": "深蓝S05 2027款纯电+2026款增程 620智臻激光",
+      "slug": "ev-erev-smart-premium-laser-+-2026-620-2027",
+      "detailPath": "/cars/deepal-s05/ev-erev-smart-premium-laser-+-2026-620-2027"
+    },
+    {
+      "legacySlug": "shenlan-s05-215max-erev",
+      "series": "shenlan-s05",
+      "seriesSlug": "deepal-s05",
+      "englishName": "深蓝S05 2026款 增程215Max",
+      "slug": "erev-215-max-2026",
+      "detailPath": "/cars/deepal-s05/erev-215-max-2026"
+    },
+    {
+      "legacySlug": "aion-i60-520nide",
+      "series": "aion-i60",
+      "seriesSlug": "aion-i60",
+      "englishName": "AION i60 2027款 520宁德版",
+      "slug": "catl-520-2027",
+      "detailPath": "/cars/aion-i60/catl-520-2027"
+    },
+    {
+      "legacySlug": "aion-i60-700",
+      "series": "aion-i60",
+      "seriesSlug": "aion-i60",
+      "englishName": "AION i60 2027款 700长续航版",
+      "slug": "long-range-700-2027",
+      "detailPath": "/cars/aion-i60/long-range-700-2027"
+    },
+    {
+      "legacySlug": "aion-i60-700laser",
+      "series": "aion-i60",
+      "seriesSlug": "aion-i60",
+      "englishName": "AION i60 2027款 700激光雷达版",
+      "slug": "laser-radar-700-2027",
+      "detailPath": "/cars/aion-i60/laser-radar-700-2027"
+    },
+    {
+      "legacySlug": "aion-i60-1738-erev",
+      "series": "aion-i60",
+      "seriesSlug": "aion-i60",
+      "englishName": "AION i60 2027款 1738超级增程版",
+      "slug": "super-erev-1738-2027",
+      "detailPath": "/cars/aion-i60/super-erev-1738-2027"
+    },
+    {
+      "legacySlug": "aion-i60-1738-laser",
+      "series": "aion-i60",
+      "seriesSlug": "aion-i60",
+      "englishName": "AION i60 2027款 1738激光雷达版",
+      "slug": "laser-radar-1738-2027",
+      "detailPath": "/cars/aion-i60/laser-radar-1738-2027"
+    },
+    {
+      "legacySlug": "galaxy-tt-640zungui",
+      "series": "galaxy-tt",
+      "seriesSlug": "geely-galaxy-tt",
+      "englishName": "银河TT 2026款 640后驱尊贵",
+      "slug": "rwd-distinguished-640-2026",
+      "detailPath": "/cars/geely-galaxy-tt/rwd-distinguished-640-2026"
+    },
+    {
+      "legacySlug": "galaxy-tt-640qijian",
+      "series": "galaxy-tt",
+      "seriesSlug": "geely-galaxy-tt",
+      "englishName": "银河TT 2026款 640后驱旗舰",
+      "slug": "rwd-flagship-640-2026",
+      "detailPath": "/cars/geely-galaxy-tt/rwd-flagship-640-2026"
+    },
+    {
+      "legacySlug": "galaxy-tt-725qijian",
+      "series": "galaxy-tt",
+      "seriesSlug": "geely-galaxy-tt",
+      "englishName": "银河TT 2026款 725后驱旗舰",
+      "slug": "rwd-flagship-725-2026",
+      "detailPath": "/cars/geely-galaxy-tt/rwd-flagship-725-2026"
+    },
+    {
+      "legacySlug": "galaxy-tt-ultra",
+      "series": "galaxy-tt",
+      "seriesSlug": "geely-galaxy-tt",
+      "englishName": "银河TT 2026款 Ultra 四驱",
+      "slug": "awd-ultra-2026",
+      "detailPath": "/cars/geely-galaxy-tt/awd-ultra-2026"
+    },
+    {
+      "legacySlug": "firefly-420faguang",
+      "series": "firefly",
+      "seriesSlug": "nio-firefly",
+      "englishName": "萤火虫 2026款 420发光",
+      "slug": "glow-420-2026",
+      "detailPath": "/cars/nio-firefly/glow-420-2026"
+    },
+    {
+      "legacySlug": "firefly-420qixidi",
+      "series": "firefly",
+      "seriesSlug": "nio-firefly",
+      "englishName": "萤火虫 2026款 420栖息地",
+      "slug": "habitat-420-2026",
+      "detailPath": "/cars/nio-firefly/habitat-420-2026"
+    },
+    {
+      "legacySlug": "firefly-420pianke",
+      "series": "firefly",
+      "seriesSlug": "nio-firefly",
+      "englishName": "萤火虫 2026款 420片刻流金特别版",
+      "slug": "golden-moment-special-edition-420-2026",
+      "detailPath": "/cars/nio-firefly/golden-moment-special-edition-420-2026"
+    },
+    {
+      "legacySlug": "firefly-560zizai",
+      "series": "firefly",
+      "seriesSlug": "nio-firefly",
+      "englishName": "萤火虫 2026款 560自在",
+      "slug": "carefree-560-2026",
+      "detailPath": "/cars/nio-firefly/carefree-560-2026"
+    },
+    {
+      "legacySlug": "firefly-560faguang",
+      "series": "firefly",
+      "seriesSlug": "nio-firefly",
+      "englishName": "萤火虫 2026款 560发光",
+      "slug": "glow-560-2026",
+      "detailPath": "/cars/nio-firefly/glow-560-2026"
+    },
+    {
+      "legacySlug": "firefly-560qixidi",
+      "series": "firefly",
+      "seriesSlug": "nio-firefly",
+      "englishName": "萤火虫 2026款 560栖息地",
+      "slug": "habitat-560-2026",
+      "detailPath": "/cars/nio-firefly/habitat-560-2026"
+    },
+    {
+      "legacySlug": "firefly-560pianke",
+      "series": "firefly",
+      "seriesSlug": "nio-firefly",
+      "englishName": "萤火虫 2026款 560片刻流金特别版",
+      "slug": "golden-moment-special-edition-560-2026",
+      "detailPath": "/cars/nio-firefly/golden-moment-special-edition-560-2026"
+    },
+    {
+      "legacySlug": "q06-602yuexiang",
+      "series": "q06",
+      "seriesSlug": "changan-qiyuan-q06",
+      "englishName": "启源Q06 2026款 纯电602越享",
+      "slug": "ev-delight-602-2026",
+      "detailPath": "/cars/changan-qiyuan-q06/ev-delight-602-2026"
+    },
+    {
+      "legacySlug": "q06-700zhixiang",
+      "series": "q06",
+      "seriesSlug": "changan-qiyuan-q06",
+      "englishName": "启源Q06 2026款 纯电700智享",
+      "slug": "ev-smart-comfort-700-2026",
+      "detailPath": "/cars/changan-qiyuan-q06/ev-smart-comfort-700-2026"
+    },
+    {
+      "legacySlug": "q06-670shuangdianji",
+      "series": "q06",
+      "seriesSlug": "changan-qiyuan-q06",
+      "englishName": "启源Q06 2026款 纯电670双电机智享",
+      "slug": "ev-dual-motor-smart-comfort-670-2026",
+      "detailPath": "/cars/changan-qiyuan-q06/ev-dual-motor-smart-comfort-670-2026"
+    },
+    {
+      "legacySlug": "q06-700zhizun",
+      "series": "q06",
+      "seriesSlug": "changan-qiyuan-q06",
+      "englishName": "启源Q06 2026款 纯电700智尊",
+      "slug": "ev-smart-premium-700-2026",
+      "detailPath": "/cars/changan-qiyuan-q06/ev-smart-premium-700-2026"
+    },
+    {
+      "legacySlug": "q06-1600-erev-shuangdianji",
+      "series": "q06",
+      "seriesSlug": "changan-qiyuan-q06",
+      "englishName": "启源Q06 2026款 增程1600双电机智享",
+      "slug": "erev-dual-motor-smart-comfort-1600-2026",
+      "detailPath": "/cars/changan-qiyuan-q06/erev-dual-motor-smart-comfort-1600-2026"
+    },
+    {
+      "legacySlug": "songultra-dmi-205chaoyue",
+      "series": "songultra",
+      "seriesSlug": "byd-song-ultra",
+      "englishName": "宋Ultra 205KM超越",
+      "slug": "song-ultra-surpass-205km",
+      "detailPath": "/cars/byd-song-ultra/song-ultra-surpass-205km"
+    },
+    {
+      "legacySlug": "songultra-dmi-310lingxian",
+      "series": "songultra",
+      "seriesSlug": "byd-song-ultra",
+      "englishName": "宋Ultra 2026款DM-i 310KM领先",
+      "slug": "song-ultra-leading-dm-i-310km-2026",
+      "detailPath": "/cars/byd-song-ultra/song-ultra-leading-dm-i-310km-2026"
+    },
+    {
+      "legacySlug": "songultra-dmi-310chaoyue",
+      "series": "songultra",
+      "seriesSlug": "byd-song-ultra",
+      "englishName": "宋Ultra 2026款DM-i 310KM超越",
+      "slug": "song-ultra-surpass-dm-i-310km-2026",
+      "detailPath": "/cars/byd-song-ultra/song-ultra-surpass-dm-i-310km-2026"
+    },
+    {
+      "legacySlug": "songultra-dmi-310zhuoyue",
+      "series": "songultra",
+      "seriesSlug": "byd-song-ultra",
+      "englishName": "宋Ultra 2026款DM-i 310KM卓越",
+      "slug": "song-ultra-excellence-dm-i-310km-2026",
+      "detailPath": "/cars/byd-song-ultra/song-ultra-excellence-dm-i-310km-2026"
+    },
+    {
+      "legacySlug": "mona-m03-640plus",
+      "series": "mona-m03",
+      "seriesSlug": "xpeng-mona-m03",
+      "englishName": "MONA M03 2026款 640超长续航Plus",
+      "slug": "ultra-long-range-640-plus-2026",
+      "detailPath": "/cars/xpeng-mona-m03/ultra-long-range-640-plus-2026"
+    },
+    {
+      "legacySlug": "mona-m03-510max",
+      "series": "mona-m03",
+      "seriesSlug": "xpeng-mona-m03",
+      "englishName": "MONA M03 2026款 510长续航Max",
+      "slug": "long-range-510-max-2026",
+      "detailPath": "/cars/xpeng-mona-m03/long-range-510-max-2026"
+    },
+    {
+      "legacySlug": "mona-m03-610max",
+      "series": "mona-m03",
+      "seriesSlug": "xpeng-mona-m03",
+      "englishName": "MONA M03 2026款 610超长续航Max",
+      "slug": "ultra-long-range-610-max-2026",
+      "detailPath": "/cars/xpeng-mona-m03/ultra-long-range-610-max-2026"
+    },
+    {
+      "legacySlug": "mona-m03-510ultra-se",
+      "series": "mona-m03",
+      "seriesSlug": "xpeng-mona-m03",
+      "englishName": "MONA M03 2026款 510长续航Ultra SE",
+      "slug": "long-range-510-ultra-se-2026",
+      "detailPath": "/cars/xpeng-mona-m03/long-range-510-ultra-se-2026"
+    },
+    {
+      "legacySlug": "mona-m03-610ultra-se",
+      "series": "mona-m03",
+      "seriesSlug": "xpeng-mona-m03",
+      "englishName": "MONA M03 2026款 610超长续航Ultra SE",
+      "slug": "ultra-long-range-610-ultra-se-2026",
+      "detailPath": "/cars/xpeng-mona-m03/ultra-long-range-610-ultra-se-2026"
+    },
+    {
+      "legacySlug": "id-aura-660pro",
+      "series": "id-aura",
+      "seriesSlug": "volkswagen-id-aura-t6",
+      "englishName": "ID.AURA T6 2026款 660Pro",
+      "slug": "660-pro-2026",
+      "detailPath": "/cars/volkswagen-id-aura-t6/660-pro-2026"
+    },
+    {
+      "legacySlug": "id-aura-660max-laser",
+      "series": "id-aura",
+      "seriesSlug": "volkswagen-id-aura-t6",
+      "englishName": "ID.AURA T6 2026款 660Max激光雷达版",
+      "slug": "laser-radar-660-max-2026",
+      "detailPath": "/cars/volkswagen-id-aura-t6/laser-radar-660-max-2026"
+    },
+    {
+      "legacySlug": "id-aura-660ultra-laser",
+      "series": "id-aura",
+      "seriesSlug": "volkswagen-id-aura-t6",
+      "englishName": "ID.AURA T6 2026款 660Ultra激光雷达版",
+      "slug": "laser-radar-660-ultra-2026",
+      "detailPath": "/cars/volkswagen-id-aura-t6/laser-radar-660-ultra-2026"
+    },
+    {
+      "legacySlug": "c10-erev-290laser",
+      "series": "c10",
+      "seriesSlug": "leapmotor-c10",
+      "englishName": "零跑C10 2027款+2026款清库 增程290激光雷达（2027款）",
+      "slug": "clearance-erev-laser-radar-2027-+-2026-290-2027",
+      "detailPath": "/cars/leapmotor-c10/clearance-erev-laser-radar-2027-+-2026-290-2027"
+    },
+    {
+      "legacySlug": "c10-660laser",
+      "series": "c10",
+      "seriesSlug": "leapmotor-c10",
+      "englishName": "零跑C10 2027款+2026款清库 纯电660激光雷达（2027款）",
+      "slug": "clearance-ev-laser-radar-2027-+-2026-660-2027",
+      "detailPath": "/cars/leapmotor-c10/clearance-ev-laser-radar-2027-+-2026-660-2027"
+    },
+    {
+      "legacySlug": "c10-2026-530shuxiang",
+      "series": "c10",
+      "seriesSlug": "leapmotor-c10",
+      "englishName": "零跑C10 2026款 530舒享（清库）",
+      "slug": "comfort-clearance-530-2026",
+      "detailPath": "/cars/leapmotor-c10/comfort-clearance-530-2026"
+    },
+    {
+      "legacySlug": "c10-2026-210yuexiang",
+      "series": "c10",
+      "seriesSlug": "leapmotor-c10",
+      "englishName": "零跑C10 2026款 增程210悦享（清库）",
+      "slug": "erev-joy-clearance-210-2026",
+      "detailPath": "/cars/leapmotor-c10/erev-joy-clearance-210-2026"
+    },
+    {
+      "legacySlug": "c10-2026-210laser",
+      "series": "c10",
+      "seriesSlug": "leapmotor-c10",
+      "englishName": "零跑C10 2026款 增程210激光（清库）",
+      "slug": "erev-laser-clearance-210-2026",
+      "detailPath": "/cars/leapmotor-c10/erev-laser-clearance-210-2026"
+    },
+    {
+      "legacySlug": "c10-2026-605yuexiang",
+      "series": "c10",
+      "seriesSlug": "leapmotor-c10",
+      "englishName": "零跑C10 2026款 纯电605悦享（清库）",
+      "slug": "ev-joy-clearance-605-2026",
+      "detailPath": "/cars/leapmotor-c10/ev-joy-clearance-605-2026"
+    },
+    {
+      "legacySlug": "c10-2026-605laser",
+      "series": "c10",
+      "seriesSlug": "leapmotor-c10",
+      "englishName": "零跑C10 2026款 纯电605激光（清库）",
+      "slug": "ev-laser-clearance-605-2026",
+      "detailPath": "/cars/leapmotor-c10/ev-laser-clearance-605-2026"
+    },
+    {
+      "legacySlug": "mg07-hidong-245shuxiang",
+      "series": "mg07",
+      "seriesSlug": "mg-mg07",
+      "englishName": "MG07 2026款 混动245舒享",
+      "slug": "hybrid-comfort-245-2026",
+      "detailPath": "/cars/mg-mg07/hybrid-comfort-245-2026"
+    },
+    {
+      "legacySlug": "mg07-hidong-245laser",
+      "series": "mg07",
+      "seriesSlug": "mg-mg07",
+      "englishName": "MG07 2026款 混动245激光雷达版",
+      "slug": "hybrid-laser-radar-245-2026",
+      "detailPath": "/cars/mg-mg07/hybrid-laser-radar-245-2026"
+    },
+    {
+      "legacySlug": "mg07-650shuxiang",
+      "series": "mg07",
+      "seriesSlug": "mg-mg07",
+      "englishName": "MG07 2026款 纯电650舒享",
+      "slug": "ev-comfort-650-2026",
+      "detailPath": "/cars/mg-mg07/ev-comfort-650-2026"
+    },
+    {
+      "legacySlug": "mg07-610qijian",
+      "series": "mg07",
+      "seriesSlug": "mg-mg07",
+      "englishName": "MG07 2026款 纯电610旗舰",
+      "slug": "ev-flagship-610-2026",
+      "detailPath": "/cars/mg-mg07/ev-flagship-610-2026"
+    },
+    {
+      "legacySlug": "mg07-845laser",
+      "series": "mg07",
+      "seriesSlug": "mg-mg07",
+      "englishName": "MG07 2026款 纯电845激光雷达版",
+      "slug": "ev-laser-radar-845-2026",
+      "detailPath": "/cars/mg-mg07/ev-laser-radar-845-2026"
+    },
+    {
+      "legacySlug": "mg07-845qijian",
+      "series": "mg07",
+      "seriesSlug": "mg-mg07",
+      "englishName": "MG07 2026款 纯电845旗舰",
+      "slug": "ev-flagship-845-2026",
+      "detailPath": "/cars/mg-mg07/ev-flagship-845-2026"
+    },
+    {
+      "legacySlug": "haitun-2026-420ziyou",
+      "series": "haitun",
+      "seriesSlug": "byd-dolphin",
+      "englishName": "海豚 2026款 420自由",
+      "slug": "freedom-420-2026",
+      "detailPath": "/cars/byd-dolphin/freedom-420-2026"
+    },
+    {
+      "legacySlug": "haitun-2026-520qishi",
+      "series": "haitun",
+      "seriesSlug": "byd-dolphin",
+      "englishName": "海豚 2026款 520骑士",
+      "slug": "knight-520-2026",
+      "detailPath": "/cars/byd-dolphin/knight-520-2026"
+    },
+    {
+      "legacySlug": "haitun-2025-420ziyou",
+      "series": "haitun",
+      "seriesSlug": "byd-dolphin",
+      "englishName": "海豚 2025款 420自由（清库）",
+      "slug": "freedom-clearance-420-2025",
+      "detailPath": "/cars/byd-dolphin/freedom-clearance-420-2025"
+    },
+    {
+      "legacySlug": "haitun-2025-410shishang",
+      "series": "haitun",
+      "seriesSlug": "byd-dolphin",
+      "englishName": "海豚 2025款 410时尚（清库）",
+      "slug": "fashion-clearance-410-2025",
+      "detailPath": "/cars/byd-dolphin/fashion-clearance-410-2025"
+    },
+    {
+      "legacySlug": "haitun-2025-520qishi",
+      "series": "haitun",
+      "seriesSlug": "byd-dolphin",
+      "englishName": "海豚 2025款 520骑士（清库）",
+      "slug": "knight-clearance-520-2025",
+      "detailPath": "/cars/byd-dolphin/knight-clearance-520-2025"
+    },
+    {
+      "legacySlug": "bozhi3x-430air",
+      "series": "bozhi3x",
+      "seriesSlug": "gac-toyota-bz3x",
+      "englishName": "铂智3X 2026款 430 Air",
+      "slug": "430-air-2026",
+      "detailPath": "/cars/gac-toyota-bz3x/430-air-2026"
+    },
+    {
+      "legacySlug": "bozhi3x-520pro-laser",
+      "series": "bozhi3x",
+      "seriesSlug": "gac-toyota-bz3x",
+      "englishName": "铂智3X 2026款 520 Pro 激光雷达版",
+      "slug": "laser-radar-520-pro-2026",
+      "detailPath": "/cars/gac-toyota-bz3x/laser-radar-520-pro-2026"
+    },
+    {
+      "legacySlug": "bozhi3x-610max",
+      "series": "bozhi3x",
+      "seriesSlug": "gac-toyota-bz3x",
+      "englishName": "铂智3X 2026款 610 Max",
+      "slug": "610-max-2026",
+      "detailPath": "/cars/gac-toyota-bz3x/610-max-2026"
+    },
+    {
+      "legacySlug": "miniev5-205zhenxiang",
+      "series": "miniev5",
+      "seriesSlug": "wuling-hongguang-miniev-gen5",
+      "englishName": "宏光MINIEV五代 205km 臻享款",
+      "slug": "premium-205km",
+      "detailPath": "/cars/wuling-hongguang-miniev-gen5/premium-205km"
+    },
+    {
+      "legacySlug": "miniev5-301zhenxiang",
+      "series": "miniev5",
+      "seriesSlug": "wuling-hongguang-miniev-gen5",
+      "englishName": "宏光MINIEV五代 第五代 301km 臻享款",
+      "slug": "gen-5-premium-301km",
+      "detailPath": "/cars/wuling-hongguang-miniev-gen5/gen-5-premium-301km"
+    },
+    {
+      "legacySlug": "qq3ev-310reai",
+      "series": "qq3ev",
+      "seriesSlug": "chery-qq3-ev",
+      "englishName": "奇瑞QQ3 EV 2026款 310 热爱版",
+      "slug": "passion-310-2026",
+      "detailPath": "/cars/chery-qq3-ev/passion-310-2026"
+    },
+    {
+      "legacySlug": "qq3ev-420reai",
+      "series": "qq3ev",
+      "seriesSlug": "chery-qq3-ev",
+      "englishName": "奇瑞QQ3 EV 2026款 420 热爱版",
+      "slug": "passion-420-2026",
+      "detailPath": "/cars/chery-qq3-ev/passion-420-2026"
+    },
+    {
+      "legacySlug": "qq3ev-420modeng",
+      "series": "qq3ev",
+      "seriesSlug": "chery-qq3-ev",
+      "englishName": "奇瑞QQ3 EV 2026款 420 摩登版",
+      "slug": "modern-420-2026",
+      "detailPath": "/cars/chery-qq3-ev/modern-420-2026"
+    },
+    {
+      "legacySlug": "bentao-222yuexiang",
+      "series": "bentao",
+      "seriesSlug": "bestune-xiaoma-5-door",
+      "englishName": "奔腾小马五门版 五门版 222km 悦享",
+      "slug": "5-door-joy-222km",
+      "detailPath": "/cars/bestune-xiaoma-5-door/5-door-joy-222km"
+    },
+    {
+      "legacySlug": "bentao-328yuexiang",
+      "series": "bentao",
+      "seriesSlug": "bestune-xiaoma-5-door",
+      "englishName": "奔腾小马五门版 五门版 328km 悦享",
+      "slug": "5-door-joy-328km",
+      "detailPath": "/cars/bestune-xiaoma-5-door/5-door-joy-328km"
+    },
+    {
+      "legacySlug": "bingopro-330zunxiang",
+      "series": "bingopro",
+      "seriesSlug": "wuling-bingo-pro",
+      "englishName": "缤果Pro 330 尊享",
+      "slug": "premium-330",
+      "detailPath": "/cars/wuling-bingo-pro/premium-330"
+    },
+    {
+      "legacySlug": "bingopro-403qijian",
+      "series": "bingopro",
+      "seriesSlug": "wuling-bingo-pro",
+      "englishName": "缤果Pro 403 旗舰",
+      "slug": "flagship-403",
+      "detailPath": "/cars/wuling-bingo-pro/flagship-403"
+    },
+    {
+      "legacySlug": "t03-200qingxiang",
+      "series": "t03",
+      "seriesSlug": "leapmotor-t03",
+      "englishName": "零跑T03 200 轻享",
+      "slug": "light-comfort-200",
+      "detailPath": "/cars/leapmotor-t03/light-comfort-200"
+    },
+    {
+      "legacySlug": "t03-403zhijia",
+      "series": "t03",
+      "seriesSlug": "leapmotor-t03",
+      "englishName": "零跑T03 2026款 403 智驾版",
+      "slug": "smart-drive-403-2026",
+      "detailPath": "/cars/leapmotor-t03/smart-drive-403-2026"
+    },
+    {
+      "legacySlug": "aion-yplus-510zhixiang",
+      "series": "aion-yplus",
+      "seriesSlug": "aion-y-plus",
+      "englishName": "AION Y Plus 2026款 510 智享版",
+      "slug": "smart-comfort-510-2026",
+      "detailPath": "/cars/aion-y-plus/smart-comfort-510-2026"
+    },
+    {
+      "legacySlug": "aion-ut-420biaozhun",
+      "series": "aion-ut",
+      "seriesSlug": "aion-ut-super",
+      "englishName": "AION UT Super UT Super 2026款 标准版 420",
+      "slug": "standard-ut-super-420-2026",
+      "detailPath": "/cars/aion-ut-super/standard-ut-super-420-2026"
+    },
+    {
+      "legacySlug": "aion-ut-420sport",
+      "series": "aion-ut",
+      "seriesSlug": "aion-ut-super",
+      "englishName": "AION UT Super UT Super 2026款 sport版 420",
+      "slug": "ut-super-sport-420-2026",
+      "detailPath": "/cars/aion-ut-super/ut-super-sport-420-2026"
+    },
+    {
+      "legacySlug": "aion-rt-550zhixiang",
+      "series": "aion-rt",
+      "seriesSlug": "aion-rt",
+      "englishName": "AION RT 2026款焕新 550 智享",
+      "slug": "refresh-smart-comfort-550-2026",
+      "detailPath": "/cars/aion-rt/refresh-smart-comfort-550-2026"
+    },
+    {
+      "legacySlug": "aion-rt-710zhizun-laser",
+      "series": "aion-rt",
+      "seriesSlug": "aion-rt",
+      "englishName": "AION RT 2026款焕新 710 智尊（激光雷达）",
+      "slug": "refresh-smart-premium-laser-radar-710-2026",
+      "detailPath": "/cars/aion-rt/refresh-smart-premium-laser-radar-710-2026"
+    },
+    {
+      "legacySlug": "q05-2027-entry",
+      "series": "q05",
+      "seriesSlug": "changan-qiyuan-q05",
+      "englishName": "启源Q05 2027款 506 入门",
+      "slug": "entry-506-2027",
+      "detailPath": "/cars/changan-qiyuan-q05/entry-506-2027"
+    },
+    {
+      "legacySlug": "q05-2027-top",
+      "series": "q05",
+      "seriesSlug": "changan-qiyuan-q05",
+      "englishName": "启源Q05 2027款 506 顶配",
+      "slug": "top-506-2027",
+      "detailPath": "/cars/changan-qiyuan-q05/top-506-2027"
+    },
+    {
+      "legacySlug": "xingguang730-500zunxiang",
+      "series": "xingguang730",
+      "seriesSlug": "wuling-xingguang-730-ev",
+      "englishName": "五菱星光730 EV EV 2026款 500km 尊享型",
+      "slug": "premium-ev-500km-2026",
+      "detailPath": "/cars/wuling-xingguang-730-ev/premium-ev-500km-2026"
+    },
+    {
+      "legacySlug": "xingguang730-500haohua",
+      "series": "xingguang730",
+      "seriesSlug": "wuling-xingguang-730-ev",
+      "englishName": "五菱星光730 EV EV 2026款 500km 豪华型（2025款）",
+      "slug": "luxury-ev-500km-2025-2026",
+      "detailPath": "/cars/wuling-xingguang-730-ev/luxury-ev-500km-2025-2026"
+    },
+    {
+      "legacySlug": "alfa-t7-650plus",
+      "series": "alfa-t7",
+      "seriesSlug": "arcfox-alpha-t7",
+      "englishName": "极狐阿尔法T7 650 PLUS",
+      "slug": "650-plus",
+      "detailPath": "/cars/arcfox-alpha-t7/650-plus"
+    },
+    {
+      "legacySlug": "alfa-t7-715max",
+      "series": "alfa-t7",
+      "seriesSlug": "arcfox-alpha-t7",
+      "englishName": "极狐阿尔法T7 715 MAX",
+      "slug": "715-max",
+      "detailPath": "/cars/arcfox-alpha-t7/715-max"
+    },
+    {
+      "legacySlug": "alfa-t7-715ultra-qiankun",
+      "series": "alfa-t7",
+      "seriesSlug": "arcfox-alpha-t7",
+      "englishName": "极狐阿尔法T7 715 ULTRA 乾崑版",
+      "slug": "huawei-ads-715-ultra",
+      "detailPath": "/cars/arcfox-alpha-t7/huawei-ads-715-ultra"
+    },
+    {
+      "legacySlug": "betas3-535ultra-laser",
+      "series": "betas3",
+      "seriesSlug": "arcfox-beta-s3",
+      "englishName": "极狐贝塔S3 αS3 535 ULTRA 激光换电版",
+      "slug": "laser-battery-swap-s3-535-ultra",
+      "detailPath": "/cars/arcfox-beta-s3/laser-battery-swap-s3-535-ultra"
+    },
+    {
+      "legacySlug": "betas3-560max",
+      "series": "betas3",
+      "seriesSlug": "arcfox-beta-s3",
+      "englishName": "极狐贝塔S3 αS3 560 MAX 充电版",
+      "slug": "charging-s3-560-max",
+      "detailPath": "/cars/arcfox-beta-s3/charging-s3-560-max"
+    },
+    {
+      "legacySlug": "nano01-330zhiqu",
+      "series": "nano01",
+      "seriesSlug": "dongfeng-nammi-01",
+      "englishName": "东风纳米01 2026款 330 智趣版",
+      "slug": "smart-fun-330-2026",
+      "detailPath": "/cars/dongfeng-nammi-01/smart-fun-330-2026"
+    },
+    {
+      "legacySlug": "nano01-430ultra",
+      "series": "nano01",
+      "seriesSlug": "dongfeng-nammi-01",
+      "englishName": "东风纳米01 2026款 430 Ultra",
+      "slug": "430-ultra-2026",
+      "detailPath": "/cars/dongfeng-nammi-01/430-ultra-2026"
+    },
+    {
+      "legacySlug": "idera5x-pro-415",
+      "series": "idera5x",
+      "seriesSlug": "volkswagen-id-era-5x",
+      "englishName": "大众ID.ERA 5X Pro 415",
+      "slug": "pro-415",
+      "detailPath": "/cars/volkswagen-id-era-5x/pro-415"
+    },
+    {
+      "legacySlug": "idera5x-ultra-520",
+      "series": "idera5x",
+      "seriesSlug": "volkswagen-id-era-5x",
+      "englishName": "大众ID.ERA 5X Ultra 520 行云智驾",
+      "slug": "cloud-smart-drive-ultra-520",
+      "detailPath": "/cars/volkswagen-id-era-5x/cloud-smart-drive-ultra-520"
+    },
+    {
+      "legacySlug": "id4crozz-448chunxiang",
+      "series": "id4crozz",
+      "seriesSlug": "volkswagen-id-4-crozz",
+      "englishName": "大众ID.4 CROZZ 2026款 纯享版 448",
+      "slug": "pure-comfort-448-2026",
+      "detailPath": "/cars/volkswagen-id-4-crozz/pure-comfort-448-2026"
+    },
+    {
+      "legacySlug": "id4crozz-601pro",
+      "series": "id4crozz",
+      "seriesSlug": "volkswagen-id-4-crozz",
+      "englishName": "大众ID.4 CROZZ 2026款 暗黑骑士PRO 601",
+      "slug": "dark-knight-pro-601-2026",
+      "detailPath": "/cars/volkswagen-id-4-crozz/dark-knight-pro-601-2026"
+    },
+    {
+      "legacySlug": "icar-v23-401jinjie",
+      "series": "icar-v23",
+      "seriesSlug": "icar-super-v23",
+      "englishName": "iCAR超级V23 超级V23 2027款 401 两驱进阶",
+      "slug": "super-rwd-advanced-v23-401-2027",
+      "detailPath": "/cars/icar-super-v23/super-rwd-advanced-v23-401-2027"
+    },
+    {
+      "legacySlug": "icar-v23-550yundong",
+      "series": "icar-v23",
+      "seriesSlug": "icar-super-v23",
+      "englishName": "iCAR超级V23 超级V23 2027款 550 两驱超级运动",
+      "slug": "super-rwd-super-sport-v23-550-2027",
+      "detailPath": "/cars/icar-super-v23/super-rwd-super-sport-v23-550-2027"
+    },
+    {
+      "legacySlug": "icar-v23-501dianfeng",
+      "series": "icar-v23",
+      "seriesSlug": "icar-super-v23",
+      "englishName": "iCAR超级V23 超级V23 2027款 501 四驱巅峰",
+      "slug": "super-awd-peak-v23-501-2027",
+      "detailPath": "/cars/icar-super-v23/super-awd-peak-v23-501-2027"
+    },
+    {
+      "legacySlug": "lingke10-701max",
+      "series": "lingke10",
+      "seriesSlug": "lynk-co-10",
+      "englishName": "领克10 701 Max",
+      "slug": "701-max",
+      "detailPath": "/cars/lynk-co-10/701-max"
+    },
+    {
+      "legacySlug": "lingke10-816ultra",
+      "series": "lingke10",
+      "seriesSlug": "lynk-co-10",
+      "englishName": "领克10 816 Ultra",
+      "slug": "816-ultra",
+      "detailPath": "/cars/lynk-co-10/816-ultra"
+    },
+    {
+      "legacySlug": "lingke10plus-sport",
+      "series": "lingke10plus",
+      "seriesSlug": "lynk-co-10-plus",
+      "englishName": "领克10+ 10+ 四驱运动版",
+      "slug": "awd-sport-10-+",
+      "detailPath": "/cars/lynk-co-10-plus/awd-sport-10-+"
+    },
+    {
+      "legacySlug": "lingke10plus-jingsu",
+      "series": "lingke10plus",
+      "seriesSlug": "lynk-co-10-plus",
+      "englishName": "领克10+ 10+ 竞速版",
+      "slug": "race-10-+",
+      "detailPath": "/cars/lynk-co-10-plus/race-10-+"
+    },
+    {
+      "legacySlug": "m8ev-max5",
+      "series": "m8ev",
+      "seriesSlug": "aito-new-m8-ev",
+      "englishName": "问界新M8纯电 新M8纯电 Max+ 五座（100kWh）",
+      "slug": "new-ev-5-seat-m8-max+-100kwh",
+      "detailPath": "/cars/aito-new-m8-ev/new-ev-5-seat-m8-max+-100kwh"
+    },
+    {
+      "legacySlug": "m8ev-ultra6",
+      "series": "m8ev",
+      "seriesSlug": "aito-new-m8-ev",
+      "englishName": "问界新M8纯电 新M8纯电 Ultra 六座（120kWh）",
+      "slug": "new-ev-6-seat-m8-ultra-120kwh",
+      "detailPath": "/cars/aito-new-m8-ev/new-ev-6-seat-m8-ultra-120kwh"
+    },
+    {
+      "legacySlug": "ix3-30l",
+      "series": "ix3",
+      "seriesSlug": "bmw-neue-klasse-ix3",
+      "englishName": "宝马新世代iX3 新世代 30L",
+      "slug": "neue-klasse-30-l",
+      "detailPath": "/cars/bmw-neue-klasse-ix3/neue-klasse-30-l"
+    },
+    {
+      "legacySlug": "ix3-50l",
+      "series": "ix3",
+      "seriesSlug": "bmw-neue-klasse-ix3",
+      "englishName": "宝马新世代iX3 新世代 50L xDrive",
+      "slug": "neue-klasse-50-l-xdrive",
+      "detailPath": "/cars/bmw-neue-klasse-ix3/neue-klasse-50-l-xdrive"
+    },
+    {
+      "legacySlug": "xp7-702max",
+      "series": "xp7",
+      "seriesSlug": "xpeng-p7",
+      "englishName": "小鹏P7 2026款 702 Max",
+      "slug": "702-max-2026",
+      "detailPath": "/cars/xpeng-p7/702-max-2026"
+    },
+    {
+      "legacySlug": "xp7-750ultra",
+      "series": "xp7",
+      "seriesSlug": "xpeng-p7",
+      "englishName": "小鹏P7 2026款 750 四驱鹏翼 Ultra",
+      "slug": "awd-falcon-wing-750-ultra-2026",
+      "detailPath": "/cars/xpeng-p7/awd-falcon-wing-750-ultra-2026"
+    },
+    {
+      "legacySlug": "g7-602max",
+      "series": "g7",
+      "seriesSlug": "xpeng-g7",
+      "englishName": "小鹏G7 2026款 纯电 602 Max",
+      "slug": "ev-602-max-2026",
+      "detailPath": "/cars/xpeng-g7/ev-602-max-2026"
+    },
+    {
+      "legacySlug": "g7-702max",
+      "series": "g7",
+      "seriesSlug": "xpeng-g7",
+      "englishName": "小鹏G7 2026款 纯电 702 Max",
+      "slug": "ev-702-max-2026",
+      "detailPath": "/cars/xpeng-g7/ev-702-max-2026"
+    },
+    {
+      "legacySlug": "zeekr001-710rwd",
+      "series": "zeekr-001",
+      "seriesSlug": "zeekr-001",
+      "englishName": "极氪001 焕新版 后驱 710（95kWh金砖）",
+      "slug": "refresh-rwd-gold-brick-710-95kwh",
+      "detailPath": "/cars/zeekr-001/refresh-rwd-gold-brick-710-95kwh"
+    },
+    {
+      "legacySlug": "zeekr001-810awd",
+      "series": "zeekr-001",
+      "seriesSlug": "zeekr-001",
+      "englishName": "极氪001 焕新版 四驱 810（103kWh麒麟）",
+      "slug": "refresh-awd-kirin-810-103kwh",
+      "detailPath": "/cars/zeekr-001/refresh-awd-kirin-810-103kwh"
+    },
+    {
+      "legacySlug": "zeekr7x-max-85",
+      "series": "zeekr-7x",
+      "seriesSlug": "zeekr-7x",
+      "englishName": "极氪7X 2027款 后驱 Max（85kWh）",
+      "slug": "rwd-max-85kwh-2027",
+      "detailPath": "/cars/zeekr-7x/rwd-max-85kwh-2027"
+    },
+    {
+      "legacySlug": "zeekr7x-ultra-103",
+      "series": "zeekr-7x",
+      "seriesSlug": "zeekr-7x",
+      "englishName": "极氪7X 2027款 四驱 Ultra（103kWh麒麟）",
+      "slug": "awd-kirin-ultra-103kwh-2027",
+      "detailPath": "/cars/zeekr-7x/awd-kirin-ultra-103kwh-2027"
+    },
+    {
+      "legacySlug": "bozhi7-600pro",
+      "series": "bozhi7",
+      "seriesSlug": "gac-toyota-bz7",
+      "englishName": "铂智7 600 Pro",
+      "slug": "600-pro",
+      "detailPath": "/cars/gac-toyota-bz7/600-pro"
+    },
+    {
+      "legacySlug": "bozhi7-710ultra-laser",
+      "series": "bozhi7",
+      "seriesSlug": "gac-toyota-bz7",
+      "englishName": "铂智7 710 Ultra 激光雷达",
+      "slug": "laser-radar-710-ultra",
+      "detailPath": "/cars/gac-toyota-bz7/laser-radar-710-ultra"
+    },
+    {
+      "legacySlug": "q6letron-longrange",
+      "series": "q6letron",
+      "seriesSlug": "audi-q6l-e-tron",
+      "englishName": "奥迪Q6L e-tron 长续航版（95kWh）",
+      "slug": "q6l-etron-long-range-95kwh",
+      "detailPath": "/cars/audi-q6l-e-tron/q6l-etron-long-range-95kwh"
+    },
+    {
+      "legacySlug": "q6letron-quattro",
+      "series": "q6letron",
+      "seriesSlug": "audi-q6l-e-tron",
+      "englishName": "奥迪Q6L e-tron quattro 乾崑智驾版（107kWh）",
+      "slug": "q6l-etron-huawei-ads-smart-drive-quattro-107kwh",
+      "detailPath": "/cars/audi-q6l-e-tron/q6l-etron-huawei-ads-smart-drive-quattro-107kwh"
+    },
+    {
+      "legacySlug": "a6letron-longrange",
+      "series": "a6letron",
+      "seriesSlug": "audi-a6l-e-tron",
+      "englishName": "奥迪A6L e-tron 长续航版（95kWh）",
+      "slug": "a6l-etron-long-range-95kwh",
+      "detailPath": "/cars/audi-a6l-e-tron/a6l-etron-long-range-95kwh"
+    },
+    {
+      "legacySlug": "a6letron-quattro",
+      "series": "a6letron",
+      "seriesSlug": "audi-a6l-e-tron",
+      "englishName": "奥迪A6L e-tron quattro 乾崑版（107kWh）",
+      "slug": "a6l-etron-huawei-ads-quattro-107kwh",
+      "detailPath": "/cars/audi-a6l-e-tron/a6l-etron-huawei-ads-quattro-107kwh"
+    },
+    {
+      "legacySlug": "z9s-zunrong",
+      "series": "z9s",
+      "seriesSlug": "denza-z9s",
+      "englishName": "腾势Z9S 纯电版 闪充尊荣型",
+      "slug": "ev-flash-charge-honor",
+      "detailPath": "/cars/denza-z9s/ev-flash-charge-honor"
+    },
+    {
+      "legacySlug": "z9s-yisanfang",
+      "series": "z9s",
+      "seriesSlug": "denza-z9s",
+      "englishName": "腾势Z9S 纯电版 易三方性能型",
+      "slug": "ev-e3-performance",
+      "detailPath": "/cars/denza-z9s/ev-e3-performance"
+    },
+    {
+      "legacySlug": "ls8neo-93",
+      "series": "ls8neo",
+      "seriesSlug": "im-ls8-neo",
+      "englishName": "智己LS8 NEO LS8 NEO 纯电 93kWh 版",
+      "slug": "ev-ls8-neo-93kwh",
+      "detailPath": "/cars/im-ls8-neo/ev-ls8-neo-93kwh"
+    },
+    {
+      "legacySlug": "ls8neo-103",
+      "series": "ls8neo",
+      "seriesSlug": "im-ls8-neo",
+      "englishName": "智己LS8 NEO LS8 NEO 纯电 103kWh 版",
+      "slug": "ev-ls8-neo-103kwh",
+      "detailPath": "/cars/im-ls8-neo/ev-ls8-neo-103kwh"
+    },
+    {
+      "legacySlug": "nx8-650max",
+      "series": "nx8",
+      "seriesSlug": "nissan-nx8-ev",
+      "englishName": "日产NX8 纯电 650 Max",
+      "slug": "ev-nx8-650-max",
+      "detailPath": "/cars/nissan-nx8-ev/ev-nx8-650-max"
+    },
+    {
+      "legacySlug": "glcev-300haoya",
+      "series": "glcev",
+      "seriesSlug": "mercedes-benz-electric-glc-l",
+      "englishName": "奔驰纯电GLC L 纯电GLC L 300 L 皓雅版",
+      "slug": "ev-elegant-glc-l-300-l",
+      "detailPath": "/cars/mercedes-benz-electric-glc-l/ev-elegant-glc-l-300-l"
+    },
+    {
+      "legacySlug": "glcev-400xingbo",
+      "series": "glcev",
+      "seriesSlug": "mercedes-benz-electric-glc-l",
+      "englishName": "奔驰纯电GLC L 纯电GLC L 400 L 星铂版",
+      "slug": "ev-star-platinum-glc-l-400-l",
+      "detailPath": "/cars/mercedes-benz-electric-glc-l/ev-star-platinum-glc-l-400-l"
+    },
+    {
+      "legacySlug": "es6-2026-100",
+      "series": "es6",
+      "seriesSlug": "nio-es6",
+      "englishName": "蔚来ES6 2026款 100kWh 版",
+      "slug": "100kwh-2026",
+      "detailPath": "/cars/nio-es6/100kwh-2026"
+    },
+    {
+      "legacySlug": "es6-2026-ziranqijing",
+      "series": "es6",
+      "seriesSlug": "nio-es6",
+      "englishName": "蔚来ES6 2026款 自然奇境版 630",
+      "slug": "natural-wonder-630-2026",
+      "detailPath": "/cars/nio-es6/natural-wonder-630-2026"
+    },
+    {
+      "legacySlug": "es8-2026-xz5",
+      "series": "es8",
+      "seriesSlug": "nio-es8",
+      "englishName": "蔚来ES8 第三代2026款 行政豪华 5座",
+      "slug": "gen-3-executive-luxury-seat-5-2026",
+      "detailPath": "/cars/nio-es8/gen-3-executive-luxury-seat-5-2026"
+    },
+    {
+      "legacySlug": "es8-2026-qianming",
+      "series": "es8",
+      "seriesSlug": "nio-es8",
+      "englishName": "蔚来ES8 第三代2026款 签名版",
+      "slug": "gen-3-signature-2026",
+      "detailPath": "/cars/nio-es8/gen-3-signature-2026"
+    },
+    {
+      "legacySlug": "l80-pro",
+      "series": "l80",
+      "seriesSlug": "onvo-l80",
+      "englishName": "乐道L80 Pro",
+      "slug": "pro",
+      "detailPath": "/cars/onvo-l80/pro"
+    },
+    {
+      "legacySlug": "l80-ultraplus",
+      "series": "l80",
+      "seriesSlug": "onvo-l80",
+      "englishName": "乐道L80 Ultra+",
+      "slug": "ultra+",
+      "detailPath": "/cars/onvo-l80/ultra+"
+    },
+    {
+      "legacySlug": "v8ev-max",
+      "series": "v8ev",
+      "seriesSlug": "stelato-v8-ev",
+      "englishName": "享界V8纯电 纯电版 纯电 Max",
+      "slug": "ev-max",
+      "detailPath": "/cars/stelato-v8-ev/ev-max"
+    },
+    {
+      "legacySlug": "v8ev-ultraplus",
+      "series": "v8ev",
+      "seriesSlug": "stelato-v8-ev",
+      "englishName": "享界V8纯电 纯电版 纯电 Ultra+",
+      "slug": "ev-ultra+",
+      "detailPath": "/cars/stelato-v8-ev/ev-ultra+"
+    },
+    {
+      "legacySlug": "taishan-2027-flagship",
+      "series": "taishan",
+      "seriesSlug": "voyah-taishan",
+      "englishName": "岚图泰山 2027款纯电 旗舰版（单一配置）",
+      "slug": "ev-flagship-single-config-2027",
+      "detailPath": "/cars/voyah-taishan/ev-flagship-single-config-2027"
+    },
+    {
+      "legacySlug": "yjx9ev-maxplus",
+      "series": "yjx9ev",
+      "seriesSlug": "dongfeng-yijing-x9-ev",
+      "englishName": "东风奕境X9纯电 二代纯电版 后驱 Max+",
+      "slug": "gen-2-ev-rwd-max+",
+      "detailPath": "/cars/dongfeng-yijing-x9-ev/gen-2-ev-rwd-max+"
+    },
+    {
+      "legacySlug": "yjx9ev-ultraplus",
+      "series": "yjx9ev",
+      "seriesSlug": "dongfeng-yijing-x9-ev",
+      "englishName": "东风奕境X9纯电 二代纯电版 四驱 Ultra+",
+      "slug": "gen-2-ev-awd-ultra+",
+      "detailPath": "/cars/dongfeng-yijing-x9-ev/gen-2-ev-awd-ultra+"
+    },
+    {
+      "legacySlug": "xingyuan-310xiangwang",
+      "series": "xingyuan",
+      "seriesSlug": "geely-star-wish",
+      "englishName": "星愿 310向往",
+      "slug": "yearning-310",
+      "detailPath": "/cars/geely-star-wish/yearning-310"
+    },
+    {
+      "legacySlug": "xingyuan-310chengfeng",
+      "series": "xingyuan",
+      "seriesSlug": "geely-star-wish",
+      "englishName": "星愿 310乘风",
+      "slug": "wind-rider-310",
+      "detailPath": "/cars/geely-star-wish/wind-rider-310"
+    },
+    {
+      "legacySlug": "xingyuan-410xiangwang",
+      "series": "xingyuan",
+      "seriesSlug": "geely-star-wish",
+      "englishName": "星愿 410向往",
+      "slug": "yearning-410",
+      "detailPath": "/cars/geely-star-wish/yearning-410"
+    },
+    {
+      "legacySlug": "xingyuan-480tansuo",
+      "series": "xingyuan",
+      "seriesSlug": "geely-star-wish",
+      "englishName": "星愿 480探索",
+      "slug": "explore-480",
+      "detailPath": "/cars/geely-star-wish/explore-480"
+    },
+    {
+      "legacySlug": "xingyuan-480tansuojia",
+      "series": "xingyuan",
+      "seriesSlug": "geely-star-wish",
+      "englishName": "星愿 480探索+",
+      "slug": "explore-480-+",
+      "detailPath": "/cars/geely-star-wish/explore-480-+"
+    },
+    {
+      "legacySlug": "shenlan-l06-670max",
+      "series": "shenlan-l06",
+      "seriesSlug": "deepal-l06",
+      "englishName": "深蓝L06 670Max",
+      "slug": "670-max",
+      "detailPath": "/cars/deepal-l06/670-max"
+    },
+    {
+      "legacySlug": "shenlan-l06-560ultra-laser",
+      "series": "shenlan-l06",
+      "seriesSlug": "deepal-l06",
+      "englishName": "深蓝L06 560Ultra激光",
+      "slug": "laser-560-ultra",
+      "detailPath": "/cars/deepal-l06/laser-560-ultra"
+    },
+    {
+      "legacySlug": "shenlan-l06-670ultra-laser2",
+      "series": "shenlan-l06",
+      "seriesSlug": "deepal-l06",
+      "englishName": "深蓝L06 670Ultra激光",
+      "slug": "laser-670-ultra",
+      "detailPath": "/cars/deepal-l06/laser-670-ultra"
+    },
+    {
+      "legacySlug": "shenlan-l06-560ultrajia-laser",
+      "series": "shenlan-l06",
+      "seriesSlug": "deepal-l06",
+      "englishName": "深蓝L06 560Ultra+激光",
+      "slug": "laser-560-ultra+",
+      "detailPath": "/cars/deepal-l06/laser-560-ultra+"
+    },
+    {
+      "legacySlug": "yuanplus-2025-zhijia-clearance",
+      "series": "yuanplus",
+      "seriesSlug": "byd-yuan-plus",
+      "englishName": "元PLUS 2025款智驾版清库5款",
+      "slug": "smart-drive-clearance-5-2025",
+      "detailPath": "/cars/byd-yuan-plus/smart-drive-clearance-5-2025"
+    },
+    {
+      "legacySlug": "mg4-2026-clearance-batch",
+      "series": "mg4",
+      "seriesSlug": "mg-mg4",
+      "englishName": "MG4 2026款清库批次",
+      "slug": "clearance-batch-2026",
+      "detailPath": "/cars/mg-mg4/clearance-batch-2026"
+    },
+    {
+      "legacySlug": "shenlan-s05-520changxiang",
+      "series": "shenlan-s05",
+      "seriesSlug": "deepal-s05",
+      "englishName": "深蓝S05 2026款 纯电520畅享",
+      "slug": "ev-free-enjoy-520-2026",
+      "detailPath": "/cars/deepal-s05/ev-free-enjoy-520-2026"
+    },
+    {
+      "legacySlug": "galaxy-e5-2026-clearance",
+      "series": "galaxy-e5",
+      "seriesSlug": "geely-galaxy-e5",
+      "englishName": "银河E5 2026款（多代同堂）",
+      "slug": "multi-gen-2026",
+      "detailPath": "/cars/geely-galaxy-e5/multi-gen-2026"
+    }
+  ],
+  "cars": [
+    {
+      "id": "c272",
+      "series": "bentao",
+      "seriesSlug": "bestune-xiaoma-5-door",
+      "trimSlug": "5-door-joy-222km",
+      "detailPath": "/cars/bestune-xiaoma-5-door/5-door-joy-222km"
+    },
+    {
+      "id": "c267",
+      "series": "miniev5",
+      "seriesSlug": "wuling-hongguang-miniev-gen5",
+      "trimSlug": "premium-205km",
+      "detailPath": "/cars/wuling-hongguang-miniev-gen5/premium-205km"
+    },
+    {
+      "id": "c276",
+      "series": "t03",
+      "seriesSlug": "leapmotor-t03",
+      "trimSlug": "light-comfort-200",
+      "detailPath": "/cars/leapmotor-t03/light-comfort-200"
+    },
+    {
+      "id": "c269",
+      "series": "qq3ev",
+      "seriesSlug": "chery-qq3-ev",
+      "trimSlug": "passion-310-2026",
+      "detailPath": "/cars/chery-qq3-ev/passion-310-2026"
+    },
+    {
+      "id": "c273",
+      "series": "bentao",
+      "seriesSlug": "bestune-xiaoma-5-door",
+      "trimSlug": "5-door-joy-328km",
+      "detailPath": "/cars/bestune-xiaoma-5-door/5-door-joy-328km"
+    },
+    {
+      "id": "c268",
+      "series": "miniev5",
+      "seriesSlug": "wuling-hongguang-miniev-gen5",
+      "trimSlug": "gen-5-premium-301km",
+      "detailPath": "/cars/wuling-hongguang-miniev-gen5/gen-5-premium-301km"
+    },
+    {
+      "id": "c292",
+      "series": "nano01",
+      "seriesSlug": "dongfeng-nammi-01",
+      "trimSlug": "smart-fun-330-2026",
+      "detailPath": "/cars/dongfeng-nammi-01/smart-fun-330-2026"
+    },
+    {
+      "id": "c274",
+      "series": "bingopro",
+      "seriesSlug": "wuling-bingo-pro",
+      "trimSlug": "premium-330",
+      "detailPath": "/cars/wuling-bingo-pro/premium-330"
+    },
+    {
+      "id": "c01",
+      "series": "a05",
+      "seriesSlug": "leapmotor-a05",
+      "trimSlug": "comfort-405",
+      "detailPath": "/cars/leapmotor-a05/comfort-405"
+    },
+    {
+      "id": "c02",
+      "series": "a10",
+      "seriesSlug": "leapmotor-a10",
+      "trimSlug": "joy-403",
+      "detailPath": "/cars/leapmotor-a10/joy-403"
+    },
+    {
+      "id": "c122",
+      "series": "a05",
+      "seriesSlug": "leapmotor-a05",
+      "trimSlug": "joy-405-2026",
+      "detailPath": "/cars/leapmotor-a05/joy-405-2026"
+    },
+    {
+      "id": "c50",
+      "series": "xingyuan",
+      "seriesSlug": "geely-star-wish",
+      "trimSlug": "mid-410",
+      "detailPath": "/cars/geely-star-wish/mid-410"
+    },
+    {
+      "id": "xingyuan-310xiangwang",
+      "series": "xingyuan",
+      "seriesSlug": "geely-star-wish",
+      "trimSlug": "yearning-310",
+      "detailPath": "/cars/geely-star-wish/yearning-310"
+    },
+    {
+      "id": "c126",
+      "series": "a10",
+      "seriesSlug": "leapmotor-a10",
+      "trimSlug": "comfort-403-2026",
+      "detailPath": "/cars/leapmotor-a10/comfort-403-2026"
+    },
+    {
+      "id": "c03",
+      "series": "qinplus",
+      "seriesSlug": "byd-qin-plus",
+      "trimSlug": "gen-3-dm-i",
+      "detailPath": "/cars/byd-qin-plus/gen-3-dm-i"
+    },
+    {
+      "id": "c127",
+      "series": "a10",
+      "seriesSlug": "leapmotor-a10",
+      "trimSlug": "joy-505-2026",
+      "detailPath": "/cars/leapmotor-a10/joy-505-2026"
+    },
+    {
+      "id": "c168",
+      "series": "mg4",
+      "seriesSlug": "mg-mg4",
+      "trimSlug": "facelift-carefree-437-2026",
+      "detailPath": "/cars/mg-mg4/facelift-carefree-437-2026"
+    },
+    {
+      "id": "c169",
+      "series": "mg4",
+      "seriesSlug": "mg-mg4",
+      "trimSlug": "facelift-composed-437-2026",
+      "detailPath": "/cars/mg-mg4/facelift-composed-437-2026"
+    },
+    {
+      "id": "c123",
+      "series": "a05",
+      "seriesSlug": "leapmotor-a05",
+      "trimSlug": "joy-510-2026",
+      "detailPath": "/cars/leapmotor-a05/joy-510-2026"
+    },
+    {
+      "id": "c270",
+      "series": "qq3ev",
+      "seriesSlug": "chery-qq3-ev",
+      "trimSlug": "passion-420-2026",
+      "detailPath": "/cars/chery-qq3-ev/passion-420-2026"
+    },
+    {
+      "id": "c271",
+      "series": "qq3ev",
+      "seriesSlug": "chery-qq3-ev",
+      "trimSlug": "modern-420-2026",
+      "detailPath": "/cars/chery-qq3-ev/modern-420-2026"
+    },
+    {
+      "id": "mg4-2026-clearance-batch",
+      "series": "mg4",
+      "seriesSlug": "mg-mg4",
+      "trimSlug": "clearance-batch-2026",
+      "detailPath": "/cars/mg-mg4/clearance-batch-2026"
+    },
+    {
+      "id": "xingyuan-310chengfeng",
+      "series": "xingyuan",
+      "seriesSlug": "geely-star-wish",
+      "trimSlug": "wind-rider-310",
+      "detailPath": "/cars/geely-star-wish/wind-rider-310"
+    },
+    {
+      "id": "xingyuan-410xiangwang",
+      "series": "xingyuan",
+      "seriesSlug": "geely-star-wish",
+      "trimSlug": "yearning-410",
+      "detailPath": "/cars/geely-star-wish/yearning-410"
+    },
+    {
+      "id": "c170",
+      "series": "mg4",
+      "seriesSlug": "mg-mg4",
+      "trimSlug": "facelift-freedom-437-2026",
+      "detailPath": "/cars/mg-mg4/facelift-freedom-437-2026"
+    },
+    {
+      "id": "c275",
+      "series": "bingopro",
+      "seriesSlug": "wuling-bingo-pro",
+      "trimSlug": "flagship-403",
+      "detailPath": "/cars/wuling-bingo-pro/flagship-403"
+    },
+    {
+      "id": "c124",
+      "series": "a05",
+      "seriesSlug": "leapmotor-a05",
+      "trimSlug": "laser-radar-510-2026",
+      "detailPath": "/cars/leapmotor-a05/laser-radar-510-2026"
+    },
+    {
+      "id": "c171",
+      "series": "mg4",
+      "seriesSlug": "mg-mg4",
+      "trimSlug": "mg4-530-anniversary-limited-edition-2026",
+      "detailPath": "/cars/mg-mg4/mg4-530-anniversary-limited-edition-2026"
+    },
+    {
+      "id": "c128",
+      "series": "a10",
+      "seriesSlug": "leapmotor-a10",
+      "trimSlug": "laser-radar-505-2026",
+      "detailPath": "/cars/leapmotor-a10/laser-radar-505-2026"
+    },
+    {
+      "id": "c277",
+      "series": "t03",
+      "seriesSlug": "leapmotor-t03",
+      "trimSlug": "smart-drive-403-2026",
+      "detailPath": "/cars/leapmotor-t03/smart-drive-403-2026"
+    },
+    {
+      "id": "c136",
+      "series": "qinplus",
+      "seriesSlug": "byd-qin-plus",
+      "trimSlug": "gen-3-surpass-220km",
+      "detailPath": "/cars/byd-qin-plus/gen-3-surpass-220km"
+    },
+    {
+      "id": "c291",
+      "series": "betas3",
+      "seriesSlug": "arcfox-beta-s3",
+      "trimSlug": "charging-s3-560-max",
+      "detailPath": "/cars/arcfox-beta-s3/charging-s3-560-max"
+    },
+    {
+      "id": "c129",
+      "series": "a10",
+      "seriesSlug": "leapmotor-a10",
+      "trimSlug": "505-s-2026",
+      "detailPath": "/cars/leapmotor-a10/505-s-2026"
+    },
+    {
+      "id": "c08",
+      "series": "haishi05",
+      "seriesSlug": "byd-sea-lion-05",
+      "trimSlug": "launch-dm-i-220",
+      "detailPath": "/cars/byd-sea-lion-05/launch-dm-i-220"
+    },
+    {
+      "id": "c04",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "trimSlug": "released-lafa5-515-max-2027",
+      "detailPath": "/cars/leapmotor-lafa5/released-lafa5-515-max-2027"
+    },
+    {
+      "id": "c293",
+      "series": "nano01",
+      "seriesSlug": "dongfeng-nammi-01",
+      "trimSlug": "430-ultra-2026",
+      "detailPath": "/cars/dongfeng-nammi-01/430-ultra-2026"
+    },
+    {
+      "id": "c125",
+      "series": "a05",
+      "seriesSlug": "leapmotor-a05",
+      "trimSlug": "510-s-2026",
+      "detailPath": "/cars/leapmotor-a05/510-s-2026"
+    },
+    {
+      "id": "c172",
+      "series": "mg4",
+      "seriesSlug": "mg-mg4",
+      "trimSlug": "facelift-smart-fun-530-2026",
+      "detailPath": "/cars/mg-mg4/facelift-smart-fun-530-2026"
+    },
+    {
+      "id": "c158",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-comfort-530km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-comfort-530km-2027"
+    },
+    {
+      "id": "c283",
+      "series": "q05",
+      "seriesSlug": "changan-qiyuan-q05",
+      "trimSlug": "entry-506-2027",
+      "detailPath": "/cars/changan-qiyuan-q05/entry-506-2027"
+    },
+    {
+      "id": "c174",
+      "series": "mg4x",
+      "seriesSlug": "mg-mg4x",
+      "trimSlug": "semi-solid-state-freedom-510-2026",
+      "detailPath": "/cars/mg-mg4x/semi-solid-state-freedom-510-2026"
+    },
+    {
+      "id": "c279",
+      "series": "aion-ut",
+      "seriesSlug": "aion-ut-super",
+      "trimSlug": "standard-ut-super-420-2026",
+      "detailPath": "/cars/aion-ut-super/standard-ut-super-420-2026"
+    },
+    {
+      "id": "c050",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "trimSlug": "560-pro-2027",
+      "detailPath": "/cars/leapmotor-lafa5/560-pro-2027"
+    },
+    {
+      "id": "c137",
+      "series": "qinplus",
+      "seriesSlug": "byd-qin-plus",
+      "trimSlug": "gen-3-excellence-220km",
+      "detailPath": "/cars/byd-qin-plus/gen-3-excellence-220km"
+    },
+    {
+      "id": "c281",
+      "series": "aion-rt",
+      "seriesSlug": "aion-rt",
+      "trimSlug": "refresh-smart-comfort-550-2026",
+      "detailPath": "/cars/aion-rt/refresh-smart-comfort-550-2026"
+    },
+    {
+      "id": "c253",
+      "series": "mg07",
+      "seriesSlug": "mg-mg07",
+      "trimSlug": "hybrid-comfort-245-2026",
+      "detailPath": "/cars/mg-mg07/hybrid-comfort-245-2026"
+    },
+    {
+      "id": "c05",
+      "series": "lingke20",
+      "seriesSlug": "lynk-co-20",
+      "trimSlug": "545-pro",
+      "detailPath": "/cars/lynk-co-20/545-pro"
+    },
+    {
+      "id": "c14",
+      "series": "shenlan-l06",
+      "seriesSlug": "deepal-l06",
+      "trimSlug": "560-max",
+      "detailPath": "/cars/deepal-l06/560-max"
+    },
+    {
+      "id": "c06",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-entry-dm-i",
+      "detailPath": "/cars/byd-seal-06/seal-06-entry-dm-i"
+    },
+    {
+      "id": "c196",
+      "series": "b10",
+      "seriesSlug": "leapmotor-b10",
+      "trimSlug": "comfort-540-2027",
+      "detailPath": "/cars/leapmotor-b10/comfort-540-2027"
+    },
+    {
+      "id": "c261",
+      "series": "haitun",
+      "seriesSlug": "byd-dolphin",
+      "trimSlug": "freedom-clearance-420-2025",
+      "detailPath": "/cars/byd-dolphin/freedom-clearance-420-2025"
+    },
+    {
+      "id": "c145",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-comfort-230km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-comfort-230km-2027"
+    },
+    {
+      "id": "c10",
+      "series": "songpro",
+      "seriesSlug": "byd-song-pro",
+      "trimSlug": "progressive-dm-i-133",
+      "detailPath": "/cars/byd-song-pro/progressive-dm-i-133"
+    },
+    {
+      "id": "c280",
+      "series": "aion-ut",
+      "seriesSlug": "aion-ut-super",
+      "trimSlug": "ut-super-sport-420-2026",
+      "detailPath": "/cars/aion-ut-super/ut-super-sport-420-2026"
+    },
+    {
+      "id": "c09",
+      "series": "mg4",
+      "seriesSlug": "mg-mg4",
+      "trimSlug": "smart-fun-437",
+      "detailPath": "/cars/mg-mg4/smart-fun-437"
+    },
+    {
+      "id": "c07",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-honor-ev-470",
+      "detailPath": "/cars/byd-seal-06/seal-06-honor-ev-470"
+    },
+    {
+      "id": "c052",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "trimSlug": "640-pro-2027",
+      "detailPath": "/cars/leapmotor-lafa5/640-pro-2027"
+    },
+    {
+      "id": "c130",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "trimSlug": "clearance-515-plus-2026",
+      "detailPath": "/cars/leapmotor-lafa5/clearance-515-plus-2026"
+    },
+    {
+      "id": "c205",
+      "series": "a06",
+      "seriesSlug": "changan-qiyuan-a06",
+      "trimSlug": "clearance-510-pro+-2026",
+      "detailPath": "/cars/changan-qiyuan-a06/clearance-510-pro+-2026"
+    },
+    {
+      "id": "c255",
+      "series": "mg07",
+      "seriesSlug": "mg-mg07",
+      "trimSlug": "ev-comfort-650-2026",
+      "detailPath": "/cars/mg-mg07/ev-comfort-650-2026"
+    },
+    {
+      "id": "c151",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-luxury-clearance-80km-2025",
+      "detailPath": "/cars/byd-seal-06/seal-06-luxury-clearance-80km-2025"
+    },
+    {
+      "id": "c173",
+      "series": "mg4",
+      "seriesSlug": "mg-mg4",
+      "trimSlug": "facelift-semi-solid-state-safety-cell-2026",
+      "detailPath": "/cars/mg-mg4/facelift-semi-solid-state-safety-cell-2026"
+    },
+    {
+      "id": "c051",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "trimSlug": "560-max-2027",
+      "detailPath": "/cars/leapmotor-lafa5/560-max-2027"
+    },
+    {
+      "id": "c175",
+      "series": "mg4x",
+      "seriesSlug": "mg-mg4x",
+      "trimSlug": "freedom-610-2026",
+      "detailPath": "/cars/mg-mg4x/freedom-610-2026"
+    },
+    {
+      "id": "c164",
+      "series": "haishi05",
+      "seriesSlug": "byd-sea-lion-05",
+      "trimSlug": "pilot-220km-2026",
+      "detailPath": "/cars/byd-sea-lion-05/pilot-220km-2026"
+    },
+    {
+      "id": "c12",
+      "series": "yuanplus",
+      "seriesSlug": "byd-yuan-plus",
+      "trimSlug": "gen-3-leading-540",
+      "detailPath": "/cars/byd-yuan-plus/gen-3-leading-540"
+    },
+    {
+      "id": "xingyuan-480tansuo",
+      "series": "xingyuan",
+      "seriesSlug": "geely-star-wish",
+      "trimSlug": "explore-480",
+      "detailPath": "/cars/geely-star-wish/explore-480"
+    },
+    {
+      "id": "galaxy-e5-2026-clearance",
+      "series": "galaxy-e5",
+      "seriesSlug": "geely-galaxy-e5",
+      "trimSlug": "multi-gen-2026",
+      "detailPath": "/cars/geely-galaxy-e5/multi-gen-2026"
+    },
+    {
+      "id": "c11",
+      "series": "mg4x",
+      "seriesSlug": "mg-mg4x",
+      "trimSlug": "smart-comfort-610",
+      "detailPath": "/cars/mg-mg4x/smart-comfort-610"
+    },
+    {
+      "id": "c254",
+      "series": "mg07",
+      "seriesSlug": "mg-mg07",
+      "trimSlug": "hybrid-laser-radar-245-2026",
+      "detailPath": "/cars/mg-mg07/hybrid-laser-radar-245-2026"
+    },
+    {
+      "id": "c159",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-smart-comfort-530km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-smart-comfort-530km-2027"
+    },
+    {
+      "id": "c146",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-smart-comfort-230km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-smart-comfort-230km-2027"
+    },
+    {
+      "id": "c142",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-smart-comfort-128km-2026",
+      "detailPath": "/cars/byd-seal-06/seal-06-smart-comfort-128km-2026"
+    },
+    {
+      "id": "c176",
+      "series": "mg4x",
+      "seriesSlug": "mg-mg4x",
+      "trimSlug": "semi-solid-state-smart-comfort-510-2026",
+      "detailPath": "/cars/mg-mg4x/semi-solid-state-smart-comfort-510-2026"
+    },
+    {
+      "id": "c053",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "trimSlug": "640-max-2027",
+      "detailPath": "/cars/leapmotor-lafa5/640-max-2027"
+    },
+    {
+      "id": "c193",
+      "series": "galaxy-e5",
+      "seriesSlug": "geely-galaxy-e5",
+      "trimSlug": "smart-charge-smart-charge-explore-550-2027",
+      "detailPath": "/cars/geely-galaxy-e5/smart-charge-smart-charge-explore-550-2027"
+    },
+    {
+      "id": "c191",
+      "series": "galaxy-e5",
+      "seriesSlug": "geely-galaxy-e5",
+      "trimSlug": "smart-charge-global-classic-530-2027",
+      "detailPath": "/cars/geely-galaxy-e5/smart-charge-global-classic-530-2027"
+    },
+    {
+      "id": "shenlan-l06-560ultra-laser",
+      "series": "shenlan-l06",
+      "seriesSlug": "deepal-l06",
+      "trimSlug": "laser-560-ultra",
+      "detailPath": "/cars/deepal-l06/laser-560-ultra"
+    },
+    {
+      "id": "c262",
+      "series": "haitun",
+      "seriesSlug": "byd-dolphin",
+      "trimSlug": "fashion-clearance-410-2025",
+      "detailPath": "/cars/byd-dolphin/fashion-clearance-410-2025"
+    },
+    {
+      "id": "c15",
+      "series": "galaxy-e5",
+      "seriesSlug": "geely-galaxy-e5",
+      "trimSlug": "laser-550",
+      "detailPath": "/cars/geely-galaxy-e5/laser-550"
+    },
+    {
+      "id": "c18",
+      "series": "shenlan-s05",
+      "seriesSlug": "deepal-s05",
+      "trimSlug": "smart-drive-520",
+      "detailPath": "/cars/deepal-s05/smart-drive-520"
+    },
+    {
+      "id": "c156",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-premium-545km-2025",
+      "detailPath": "/cars/byd-seal-06/seal-06-premium-545km-2025"
+    },
+    {
+      "id": "c19",
+      "series": "aion-i60",
+      "seriesSlug": "aion-i60",
+      "trimSlug": "catl-laser-520",
+      "detailPath": "/cars/aion-i60/catl-laser-520"
+    },
+    {
+      "id": "c131",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "trimSlug": "clearance-515-pro-2026",
+      "detailPath": "/cars/leapmotor-lafa5/clearance-515-pro-2026"
+    },
+    {
+      "id": "c152",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-distinguished-clearance-80km-2025",
+      "detailPath": "/cars/byd-seal-06/seal-06-distinguished-clearance-80km-2025"
+    },
+    {
+      "id": "c16",
+      "series": "b10",
+      "seriesSlug": "leapmotor-b10",
+      "trimSlug": "joy-540",
+      "detailPath": "/cars/leapmotor-b10/joy-540"
+    },
+    {
+      "id": "c192",
+      "series": "galaxy-e5",
+      "seriesSlug": "geely-galaxy-e5",
+      "trimSlug": "smart-charge-smart-charge-launch-550-2027",
+      "detailPath": "/cars/geely-galaxy-e5/smart-charge-smart-charge-launch-550-2027"
+    },
+    {
+      "id": "c284",
+      "series": "q05",
+      "seriesSlug": "changan-qiyuan-q05",
+      "trimSlug": "top-506-2027",
+      "detailPath": "/cars/changan-qiyuan-q05/top-506-2027"
+    },
+    {
+      "id": "c259",
+      "series": "haitun",
+      "seriesSlug": "byd-dolphin",
+      "trimSlug": "freedom-420-2026",
+      "detailPath": "/cars/byd-dolphin/freedom-420-2026"
+    },
+    {
+      "id": "c165",
+      "series": "haishi05",
+      "seriesSlug": "byd-sea-lion-05",
+      "trimSlug": "smart-nav-220km-2026",
+      "detailPath": "/cars/byd-sea-lion-05/smart-nav-220km-2026"
+    },
+    {
+      "id": "c201",
+      "series": "a06",
+      "seriesSlug": "changan-qiyuan-a06",
+      "trimSlug": "premium-630-2027",
+      "detailPath": "/cars/changan-qiyuan-a06/premium-630-2027"
+    },
+    {
+      "id": "c138",
+      "series": "lingke20",
+      "seriesSlug": "lynk-co-20",
+      "trimSlug": "long-range-545-max-2026",
+      "detailPath": "/cars/lynk-co-20/long-range-545-max-2026"
+    },
+    {
+      "id": "c177",
+      "series": "yuanplus",
+      "seriesSlug": "byd-yuan-plus",
+      "trimSlug": "gen-3-surpass-540km-2026",
+      "detailPath": "/cars/byd-yuan-plus/gen-3-surpass-540km-2026"
+    },
+    {
+      "id": "c206",
+      "series": "a06",
+      "seriesSlug": "changan-qiyuan-a06",
+      "trimSlug": "clearance-630-pro+-2026",
+      "detailPath": "/cars/changan-qiyuan-a06/clearance-630-pro+-2026"
+    },
+    {
+      "id": "c49",
+      "series": "haitun",
+      "seriesSlug": "byd-dolphin",
+      "trimSlug": "vibrant-420",
+      "detailPath": "/cars/byd-dolphin/vibrant-420"
+    },
+    {
+      "id": "c13",
+      "series": "mona-l03",
+      "seriesSlug": "xpeng-mona-l03",
+      "trimSlug": "550-plus",
+      "detailPath": "/cars/xpeng-mona-l03/550-plus"
+    },
+    {
+      "id": "yuanplus-2025-zhijia-clearance",
+      "series": "yuanplus",
+      "seriesSlug": "byd-yuan-plus",
+      "trimSlug": "smart-drive-clearance-5-2025",
+      "detailPath": "/cars/byd-yuan-plus/smart-drive-clearance-5-2025"
+    },
+    {
+      "id": "c17",
+      "series": "a06",
+      "seriesSlug": "changan-qiyuan-a06",
+      "trimSlug": "comfort-a06-630",
+      "detailPath": "/cars/changan-qiyuan-a06/comfort-a06-630"
+    },
+    {
+      "id": "c20",
+      "series": "galaxy-tt",
+      "seriesSlug": "geely-galaxy-tt",
+      "trimSlug": "premium-640",
+      "detailPath": "/cars/geely-galaxy-tt/premium-640"
+    },
+    {
+      "id": "c213",
+      "series": "aion-i60",
+      "seriesSlug": "aion-i60",
+      "trimSlug": "catl-520-2027",
+      "detailPath": "/cars/aion-i60/catl-520-2027"
+    },
+    {
+      "id": "c166",
+      "series": "haishi05",
+      "seriesSlug": "byd-sea-lion-05",
+      "trimSlug": "pilot-305km-2026",
+      "detailPath": "/cars/byd-sea-lion-05/pilot-305km-2026"
+    },
+    {
+      "id": "c148",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-smart-comfort-320km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-smart-comfort-320km-2027"
+    },
+    {
+      "id": "c185",
+      "series": "mona-l03",
+      "seriesSlug": "xpeng-mona-l03",
+      "trimSlug": "erev-1380-plus-2026",
+      "detailPath": "/cars/xpeng-mona-l03/erev-1380-plus-2026"
+    },
+    {
+      "id": "c198",
+      "series": "b10",
+      "seriesSlug": "leapmotor-b10",
+      "trimSlug": "joy-610-2027",
+      "detailPath": "/cars/leapmotor-b10/joy-610-2027"
+    },
+    {
+      "id": "xingyuan-480tansuojia",
+      "series": "xingyuan",
+      "seriesSlug": "geely-star-wish",
+      "trimSlug": "explore-480-+",
+      "detailPath": "/cars/geely-star-wish/explore-480-+"
+    },
+    {
+      "id": "c286",
+      "series": "xingguang730",
+      "seriesSlug": "wuling-xingguang-730-ev",
+      "trimSlug": "luxury-ev-500km-2025-2026",
+      "detailPath": "/cars/wuling-xingguang-730-ev/luxury-ev-500km-2025-2026"
+    },
+    {
+      "id": "c054",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "trimSlug": "630-ultra-2027",
+      "detailPath": "/cars/leapmotor-lafa5/630-ultra-2027"
+    },
+    {
+      "id": "c160",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-premium-530km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-premium-530km-2027"
+    },
+    {
+      "id": "c143",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-premium-210km-2026",
+      "detailPath": "/cars/byd-seal-06/seal-06-premium-210km-2026"
+    },
+    {
+      "id": "c28",
+      "series": "c10",
+      "seriesSlug": "leapmotor-c10",
+      "trimSlug": "erev-smart-comfort-290",
+      "detailPath": "/cars/leapmotor-c10/erev-smart-comfort-290"
+    },
+    {
+      "id": "c21",
+      "series": "firefly",
+      "seriesSlug": "nio-firefly",
+      "trimSlug": "carefree-420",
+      "detailPath": "/cars/nio-firefly/carefree-420"
+    },
+    {
+      "id": "c298",
+      "series": "icar-v23",
+      "seriesSlug": "icar-super-v23",
+      "trimSlug": "super-rwd-advanced-v23-401-2027",
+      "detailPath": "/cars/icar-super-v23/super-rwd-advanced-v23-401-2027"
+    },
+    {
+      "id": "c132",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "trimSlug": "clearance-605-pro-2026",
+      "detailPath": "/cars/leapmotor-lafa5/clearance-605-pro-2026"
+    },
+    {
+      "id": "c147",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-premium-230km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-premium-230km-2027"
+    },
+    {
+      "id": "c194",
+      "series": "galaxy-e5",
+      "seriesSlug": "geely-galaxy-e5",
+      "trimSlug": "smart-charge-smart-charge-explore-635-+-2027",
+      "detailPath": "/cars/geely-galaxy-e5/smart-charge-smart-charge-explore-635-+-2027"
+    },
+    {
+      "id": "shenlan-l06-670max",
+      "series": "shenlan-l06",
+      "seriesSlug": "deepal-l06",
+      "trimSlug": "670-max",
+      "detailPath": "/cars/deepal-l06/670-max"
+    },
+    {
+      "id": "shenlan-l06-560ultrajia-laser",
+      "series": "shenlan-l06",
+      "seriesSlug": "deepal-l06",
+      "trimSlug": "laser-560-ultra+",
+      "detailPath": "/cars/deepal-l06/laser-560-ultra+"
+    },
+    {
+      "id": "shenlan-l06-670ultra-laser2",
+      "series": "shenlan-l06",
+      "seriesSlug": "deepal-l06",
+      "trimSlug": "laser-670-ultra",
+      "detailPath": "/cars/deepal-l06/laser-670-ultra"
+    },
+    {
+      "id": "c282",
+      "series": "aion-rt",
+      "seriesSlug": "aion-rt",
+      "trimSlug": "refresh-smart-premium-laser-radar-710-2026",
+      "detailPath": "/cars/aion-rt/refresh-smart-premium-laser-radar-710-2026"
+    },
+    {
+      "id": "c161",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-smart-comfort-630km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-smart-comfort-630km-2027"
+    },
+    {
+      "id": "c222",
+      "series": "firefly",
+      "seriesSlug": "nio-firefly",
+      "trimSlug": "glow-420-2026",
+      "detailPath": "/cars/nio-firefly/glow-420-2026"
+    },
+    {
+      "id": "c197",
+      "series": "b10",
+      "seriesSlug": "leapmotor-b10",
+      "trimSlug": "laser-radar-540-2027",
+      "detailPath": "/cars/leapmotor-b10/laser-radar-540-2027"
+    },
+    {
+      "id": "c208",
+      "series": "shenlan-s05",
+      "seriesSlug": "deepal-s05",
+      "trimSlug": "ev-erev-smart-premium-+-2026-520-2027",
+      "detailPath": "/cars/deepal-s05/ev-erev-smart-premium-+-2026-520-2027"
+    },
+    {
+      "id": "c167",
+      "series": "haishi05",
+      "seriesSlug": "byd-sea-lion-05",
+      "trimSlug": "smart-nav-305km-2026",
+      "detailPath": "/cars/byd-sea-lion-05/smart-nav-305km-2026"
+    },
+    {
+      "id": "c157",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-flagship-545km-2025",
+      "detailPath": "/cars/byd-seal-06/seal-06-flagship-545km-2025"
+    },
+    {
+      "id": "c139",
+      "series": "lingke20",
+      "seriesSlug": "lynk-co-20",
+      "trimSlug": "ultra-long-range-630-max-2026",
+      "detailPath": "/cars/lynk-co-20/ultra-long-range-630-max-2026"
+    },
+    {
+      "id": "c153",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-honor-clearance-120km-2025",
+      "detailPath": "/cars/byd-seal-06/seal-06-honor-clearance-120km-2025"
+    },
+    {
+      "id": "c218",
+      "series": "galaxy-tt",
+      "seriesSlug": "geely-galaxy-tt",
+      "trimSlug": "rwd-distinguished-640-2026",
+      "detailPath": "/cars/geely-galaxy-tt/rwd-distinguished-640-2026"
+    },
+    {
+      "id": "c31",
+      "series": "c10",
+      "seriesSlug": "leapmotor-c10",
+      "trimSlug": "smart-comfort-660",
+      "detailPath": "/cars/leapmotor-c10/smart-comfort-660"
+    },
+    {
+      "id": "c249",
+      "series": "c10",
+      "seriesSlug": "leapmotor-c10",
+      "trimSlug": "erev-joy-clearance-210-2026",
+      "detailPath": "/cars/leapmotor-c10/erev-joy-clearance-210-2026"
+    },
+    {
+      "id": "c202",
+      "series": "a06",
+      "seriesSlug": "changan-qiyuan-a06",
+      "trimSlug": "laser-smart-comfort-online-exclusive-630-2027",
+      "detailPath": "/cars/changan-qiyuan-a06/laser-smart-comfort-online-exclusive-630-2027"
+    },
+    {
+      "id": "c256",
+      "series": "mg07",
+      "seriesSlug": "mg-mg07",
+      "trimSlug": "ev-flagship-610-2026",
+      "detailPath": "/cars/mg-mg07/ev-flagship-610-2026"
+    },
+    {
+      "id": "c29",
+      "series": "mg07",
+      "seriesSlug": "mg-mg07",
+      "trimSlug": "laser-610",
+      "detailPath": "/cars/mg-mg07/laser-610"
+    },
+    {
+      "id": "c181",
+      "series": "mona-l03",
+      "seriesSlug": "xpeng-mona-l03",
+      "trimSlug": "525-max-2026",
+      "detailPath": "/cars/xpeng-mona-l03/525-max-2026"
+    },
+    {
+      "id": "c290",
+      "series": "betas3",
+      "seriesSlug": "arcfox-beta-s3",
+      "trimSlug": "laser-battery-swap-s3-535-ultra",
+      "detailPath": "/cars/arcfox-beta-s3/laser-battery-swap-s3-535-ultra"
+    },
+    {
+      "id": "c23",
+      "series": "songultra",
+      "seriesSlug": "byd-song-ultra",
+      "trimSlug": "song-ultra-entry-dm-i",
+      "detailPath": "/cars/byd-song-ultra/song-ultra-entry-dm-i"
+    },
+    {
+      "id": "c186",
+      "series": "mona-l03",
+      "seriesSlug": "xpeng-mona-l03",
+      "trimSlug": "erev-1330-max-2026",
+      "detailPath": "/cars/xpeng-mona-l03/erev-1330-max-2026"
+    },
+    {
+      "id": "c30",
+      "series": "songultra",
+      "seriesSlug": "byd-song-ultra",
+      "trimSlug": "song-ultra-leading-ev-605",
+      "detailPath": "/cars/byd-song-ultra/song-ultra-leading-ev-605"
+    },
+    {
+      "id": "c195",
+      "series": "galaxy-e5",
+      "seriesSlug": "geely-galaxy-e5",
+      "trimSlug": "smart-charge-smart-charge-laser-635-2027",
+      "detailPath": "/cars/geely-galaxy-e5/smart-charge-smart-charge-laser-635-2027"
+    },
+    {
+      "id": "c260",
+      "series": "haitun",
+      "seriesSlug": "byd-dolphin",
+      "trimSlug": "knight-520-2026",
+      "detailPath": "/cars/byd-dolphin/knight-520-2026"
+    },
+    {
+      "id": "c263",
+      "series": "haitun",
+      "seriesSlug": "byd-dolphin",
+      "trimSlug": "knight-clearance-520-2025",
+      "detailPath": "/cars/byd-dolphin/knight-clearance-520-2025"
+    },
+    {
+      "id": "c248",
+      "series": "c10",
+      "seriesSlug": "leapmotor-c10",
+      "trimSlug": "comfort-clearance-530-2026",
+      "detailPath": "/cars/leapmotor-c10/comfort-clearance-530-2026"
+    },
+    {
+      "id": "c203",
+      "series": "a06",
+      "seriesSlug": "changan-qiyuan-a06",
+      "trimSlug": "laser-long-range-800-2027",
+      "detailPath": "/cars/changan-qiyuan-a06/laser-long-range-800-2027"
+    },
+    {
+      "id": "c178",
+      "series": "yuanplus",
+      "seriesSlug": "byd-yuan-plus",
+      "trimSlug": "gen-3-surpass-630km-2026",
+      "detailPath": "/cars/byd-yuan-plus/gen-3-surpass-630km-2026"
+    },
+    {
+      "id": "c212",
+      "series": "shenlan-s05",
+      "seriesSlug": "deepal-s05",
+      "trimSlug": "erev-215-max-2026",
+      "detailPath": "/cars/deepal-s05/erev-215-max-2026"
+    },
+    {
+      "id": "c180",
+      "series": "mona-l03",
+      "seriesSlug": "xpeng-mona-l03",
+      "trimSlug": "650-plus-2026",
+      "detailPath": "/cars/xpeng-mona-l03/650-plus-2026"
+    },
+    {
+      "id": "c27",
+      "series": "shenlan-l07",
+      "seriesSlug": "deepal-l07",
+      "trimSlug": "smart-drive-laser-670-ai",
+      "detailPath": "/cars/deepal-l07/smart-drive-laser-670-ai"
+    },
+    {
+      "id": "c26",
+      "series": "id-aura",
+      "seriesSlug": "volkswagen-id-aura-t6",
+      "trimSlug": "540-pro",
+      "detailPath": "/cars/volkswagen-id-aura-t6/540-pro"
+    },
+    {
+      "id": "c199",
+      "series": "b10",
+      "seriesSlug": "leapmotor-b10",
+      "trimSlug": "laser-radar-610-2027",
+      "detailPath": "/cars/leapmotor-b10/laser-radar-610-2027"
+    },
+    {
+      "id": "c285",
+      "series": "xingguang730",
+      "seriesSlug": "wuling-xingguang-730-ev",
+      "trimSlug": "premium-ev-500km-2026",
+      "detailPath": "/cars/wuling-xingguang-730-ev/premium-ev-500km-2026"
+    },
+    {
+      "id": "c149",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-premium-320km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-premium-320km-2027"
+    },
+    {
+      "id": "c257",
+      "series": "mg07",
+      "seriesSlug": "mg-mg07",
+      "trimSlug": "ev-laser-radar-845-2026",
+      "detailPath": "/cars/mg-mg07/ev-laser-radar-845-2026"
+    },
+    {
+      "id": "c140",
+      "series": "lingke20",
+      "seriesSlug": "lynk-co-20",
+      "trimSlug": "ultra-long-range-630-ultra-2026",
+      "detailPath": "/cars/lynk-co-20/ultra-long-range-630-ultra-2026"
+    },
+    {
+      "id": "c133",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "trimSlug": "clearance-605-max-2026",
+      "detailPath": "/cars/leapmotor-lafa5/clearance-605-max-2026"
+    },
+    {
+      "id": "c235",
+      "series": "songultra",
+      "seriesSlug": "byd-song-ultra",
+      "trimSlug": "song-ultra-leading-dm-i-310km-2026",
+      "detailPath": "/cars/byd-song-ultra/song-ultra-leading-dm-i-310km-2026"
+    },
+    {
+      "id": "c223",
+      "series": "firefly",
+      "seriesSlug": "nio-firefly",
+      "trimSlug": "habitat-420-2026",
+      "detailPath": "/cars/nio-firefly/habitat-420-2026"
+    },
+    {
+      "id": "c188",
+      "series": "shenlan-l06",
+      "seriesSlug": "deepal-l06",
+      "trimSlug": "laser-670-ultra+-2027",
+      "detailPath": "/cars/deepal-l06/laser-670-ultra+-2027"
+    },
+    {
+      "id": "c144",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-flagship-210km-2026",
+      "detailPath": "/cars/byd-seal-06/seal-06-flagship-210km-2026"
+    },
+    {
+      "id": "c207",
+      "series": "a06",
+      "seriesSlug": "changan-qiyuan-a06",
+      "trimSlug": "laser-clearance-240-ultra+-2026",
+      "detailPath": "/cars/changan-qiyuan-a06/laser-clearance-240-ultra+-2026"
+    },
+    {
+      "id": "c250",
+      "series": "c10",
+      "seriesSlug": "leapmotor-c10",
+      "trimSlug": "erev-laser-clearance-210-2026",
+      "detailPath": "/cars/leapmotor-c10/erev-laser-clearance-210-2026"
+    },
+    {
+      "id": "c234",
+      "series": "songultra",
+      "seriesSlug": "byd-song-ultra",
+      "trimSlug": "song-ultra-surpass-205km",
+      "detailPath": "/cars/byd-song-ultra/song-ultra-surpass-205km"
+    },
+    {
+      "id": "c214",
+      "series": "aion-i60",
+      "seriesSlug": "aion-i60",
+      "trimSlug": "long-range-700-2027",
+      "detailPath": "/cars/aion-i60/long-range-700-2027"
+    },
+    {
+      "id": "c162",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-premium-630km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-premium-630km-2027"
+    },
+    {
+      "id": "c134",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "trimSlug": "clearance-500-ultra-2026",
+      "detailPath": "/cars/leapmotor-lafa5/clearance-500-ultra-2026"
+    },
+    {
+      "id": "c25",
+      "series": "a06",
+      "seriesSlug": "changan-qiyuan-a06",
+      "trimSlug": "laser-glory-comfort-a06-630",
+      "detailPath": "/cars/changan-qiyuan-a06/laser-glory-comfort-a06-630"
+    },
+    {
+      "id": "c24",
+      "series": "mona-m03",
+      "seriesSlug": "xpeng-mona-m03",
+      "trimSlug": "540-plus",
+      "detailPath": "/cars/xpeng-mona-m03/540-plus"
+    },
+    {
+      "id": "c264",
+      "series": "bozhi3x",
+      "seriesSlug": "gac-toyota-bz3x",
+      "trimSlug": "430-air-2026",
+      "detailPath": "/cars/gac-toyota-bz3x/430-air-2026"
+    },
+    {
+      "id": "c216",
+      "series": "aion-i60",
+      "seriesSlug": "aion-i60",
+      "trimSlug": "super-erev-1738-2027",
+      "detailPath": "/cars/aion-i60/super-erev-1738-2027"
+    },
+    {
+      "id": "c087",
+      "series": "shenlan-l07",
+      "seriesSlug": "deepal-l07",
+      "trimSlug": "erev-240-max-ads-se",
+      "detailPath": "/cars/deepal-l07/erev-240-max-ads-se"
+    },
+    {
+      "id": "c224",
+      "series": "firefly",
+      "seriesSlug": "nio-firefly",
+      "trimSlug": "golden-moment-special-edition-420-2026",
+      "detailPath": "/cars/nio-firefly/golden-moment-special-edition-420-2026"
+    },
+    {
+      "id": "c209",
+      "series": "shenlan-s05",
+      "seriesSlug": "deepal-s05",
+      "trimSlug": "ev-erev-smart-premium-+-2026-620-2027",
+      "detailPath": "/cars/deepal-s05/ev-erev-smart-premium-+-2026-620-2027"
+    },
+    {
+      "id": "c229",
+      "series": "q06",
+      "seriesSlug": "changan-qiyuan-q06",
+      "trimSlug": "ev-delight-602-2026",
+      "detailPath": "/cars/changan-qiyuan-q06/ev-delight-602-2026"
+    },
+    {
+      "id": "c22",
+      "series": "q06",
+      "seriesSlug": "changan-qiyuan-q06",
+      "trimSlug": "smart-comfort-q06-602",
+      "detailPath": "/cars/changan-qiyuan-q06/smart-comfort-q06-602"
+    },
+    {
+      "id": "c246",
+      "series": "c10",
+      "seriesSlug": "leapmotor-c10",
+      "trimSlug": "clearance-erev-laser-radar-2027-+-2026-290-2027",
+      "detailPath": "/cars/leapmotor-c10/clearance-erev-laser-radar-2027-+-2026-290-2027"
+    },
+    {
+      "id": "c219",
+      "series": "galaxy-tt",
+      "seriesSlug": "geely-galaxy-tt",
+      "trimSlug": "rwd-flagship-640-2026",
+      "detailPath": "/cars/geely-galaxy-tt/rwd-flagship-640-2026"
+    },
+    {
+      "id": "c225",
+      "series": "firefly",
+      "seriesSlug": "nio-firefly",
+      "trimSlug": "carefree-560-2026",
+      "detailPath": "/cars/nio-firefly/carefree-560-2026"
+    },
+    {
+      "id": "c089",
+      "series": "shenlan-l07",
+      "seriesSlug": "deepal-l07",
+      "trimSlug": "ev-550-max-ads-se",
+      "detailPath": "/cars/deepal-l07/ev-550-max-ads-se"
+    },
+    {
+      "id": "c179",
+      "series": "yuanplus",
+      "seriesSlug": "byd-yuan-plus",
+      "trimSlug": "gen-3-excellence-630km-2026",
+      "detailPath": "/cars/byd-yuan-plus/gen-3-excellence-630km-2026"
+    },
+    {
+      "id": "c093",
+      "series": "songultra",
+      "seriesSlug": "byd-song-ultra",
+      "trimSlug": "song-ultra-surpass-ev-605km",
+      "detailPath": "/cars/byd-song-ultra/song-ultra-surpass-ev-605km"
+    },
+    {
+      "id": "c210",
+      "series": "shenlan-s05",
+      "seriesSlug": "deepal-s05",
+      "trimSlug": "ev-erev-smart-premium-laser-+-2026-520-2027",
+      "detailPath": "/cars/deepal-s05/ev-erev-smart-premium-laser-+-2026-520-2027"
+    },
+    {
+      "id": "c251",
+      "series": "c10",
+      "seriesSlug": "leapmotor-c10",
+      "trimSlug": "ev-joy-clearance-605-2026",
+      "detailPath": "/cars/leapmotor-c10/ev-joy-clearance-605-2026"
+    },
+    {
+      "id": "c215",
+      "series": "aion-i60",
+      "seriesSlug": "aion-i60",
+      "trimSlug": "laser-radar-700-2027",
+      "detailPath": "/cars/aion-i60/laser-radar-700-2027"
+    },
+    {
+      "id": "c247",
+      "series": "c10",
+      "seriesSlug": "leapmotor-c10",
+      "trimSlug": "clearance-ev-laser-radar-2027-+-2026-660-2027",
+      "detailPath": "/cars/leapmotor-c10/clearance-ev-laser-radar-2027-+-2026-660-2027"
+    },
+    {
+      "id": "c182",
+      "series": "mona-l03",
+      "seriesSlug": "xpeng-mona-l03",
+      "trimSlug": "625-max-2026",
+      "detailPath": "/cars/xpeng-mona-l03/625-max-2026"
+    },
+    {
+      "id": "c154",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-premium-clearance-120km-2025",
+      "detailPath": "/cars/byd-seal-06/seal-06-premium-clearance-120km-2025"
+    },
+    {
+      "id": "c288",
+      "series": "alfa-t7",
+      "seriesSlug": "arcfox-alpha-t7",
+      "trimSlug": "715-max",
+      "detailPath": "/cars/arcfox-alpha-t7/715-max"
+    },
+    {
+      "id": "c189",
+      "series": "shenlan-l06",
+      "seriesSlug": "deepal-l06",
+      "trimSlug": "wind-chaser-530-2027",
+      "detailPath": "/cars/deepal-l06/wind-chaser-530-2027"
+    },
+    {
+      "id": "c204",
+      "series": "a06",
+      "seriesSlug": "changan-qiyuan-a06",
+      "trimSlug": "laser-flagship-800-2027",
+      "detailPath": "/cars/changan-qiyuan-a06/laser-flagship-800-2027"
+    },
+    {
+      "id": "c150",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-flagship-320km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-flagship-320km-2027"
+    },
+    {
+      "id": "c265",
+      "series": "bozhi3x",
+      "seriesSlug": "gac-toyota-bz3x",
+      "trimSlug": "laser-radar-520-pro-2026",
+      "detailPath": "/cars/gac-toyota-bz3x/laser-radar-520-pro-2026"
+    },
+    {
+      "id": "c183",
+      "series": "mona-l03",
+      "seriesSlug": "xpeng-mona-l03",
+      "trimSlug": "525-ultra-se-2026",
+      "detailPath": "/cars/xpeng-mona-l03/525-ultra-se-2026"
+    },
+    {
+      "id": "c239",
+      "series": "mona-m03",
+      "seriesSlug": "xpeng-mona-m03",
+      "trimSlug": "long-range-510-max-2026",
+      "detailPath": "/cars/xpeng-mona-m03/long-range-510-max-2026"
+    },
+    {
+      "id": "c135",
+      "series": "lafa5",
+      "seriesSlug": "leapmotor-lafa5",
+      "trimSlug": "clearance-600-ultra-2026",
+      "detailPath": "/cars/leapmotor-lafa5/clearance-600-ultra-2026"
+    },
+    {
+      "id": "c258",
+      "series": "mg07",
+      "seriesSlug": "mg-mg07",
+      "trimSlug": "ev-flagship-845-2026",
+      "detailPath": "/cars/mg-mg07/ev-flagship-845-2026"
+    },
+    {
+      "id": "c226",
+      "series": "firefly",
+      "seriesSlug": "nio-firefly",
+      "trimSlug": "glow-560-2026",
+      "detailPath": "/cars/nio-firefly/glow-560-2026"
+    },
+    {
+      "id": "c243",
+      "series": "id-aura",
+      "seriesSlug": "volkswagen-id-aura-t6",
+      "trimSlug": "660-pro-2026",
+      "detailPath": "/cars/volkswagen-id-aura-t6/660-pro-2026"
+    },
+    {
+      "id": "c217",
+      "series": "aion-i60",
+      "seriesSlug": "aion-i60",
+      "trimSlug": "laser-radar-1738-2027",
+      "detailPath": "/cars/aion-i60/laser-radar-1738-2027"
+    },
+    {
+      "id": "c33",
+      "series": "haishi06",
+      "seriesSlug": "byd-sea-lion-06-ev",
+      "trimSlug": "pilot-605",
+      "detailPath": "/cars/byd-sea-lion-06-ev/pilot-605"
+    },
+    {
+      "id": "c141",
+      "series": "lingke20",
+      "seriesSlug": "lynk-co-20",
+      "trimSlug": "speed-2026",
+      "detailPath": "/cars/lynk-co-20/speed-2026"
+    },
+    {
+      "id": "c187",
+      "series": "mona-l03",
+      "seriesSlug": "xpeng-mona-l03",
+      "trimSlug": "erev-1330-ultra-se-2026",
+      "detailPath": "/cars/xpeng-mona-l03/erev-1330-ultra-se-2026"
+    },
+    {
+      "id": "c163",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-flagship-630km-2027",
+      "detailPath": "/cars/byd-seal-06/seal-06-flagship-630km-2027"
+    },
+    {
+      "id": "c236",
+      "series": "songultra",
+      "seriesSlug": "byd-song-ultra",
+      "trimSlug": "song-ultra-surpass-dm-i-310km-2026",
+      "detailPath": "/cars/byd-song-ultra/song-ultra-surpass-dm-i-310km-2026"
+    },
+    {
+      "id": "c252",
+      "series": "c10",
+      "seriesSlug": "leapmotor-c10",
+      "trimSlug": "ev-laser-clearance-605-2026",
+      "detailPath": "/cars/leapmotor-c10/ev-laser-clearance-605-2026"
+    },
+    {
+      "id": "c086",
+      "series": "shenlan-l07",
+      "seriesSlug": "deepal-l07",
+      "trimSlug": "smart-premium-laser-erev-240-ai",
+      "detailPath": "/cars/deepal-l07/smart-premium-laser-erev-240-ai"
+    },
+    {
+      "id": "c220",
+      "series": "galaxy-tt",
+      "seriesSlug": "geely-galaxy-tt",
+      "trimSlug": "rwd-flagship-725-2026",
+      "detailPath": "/cars/geely-galaxy-tt/rwd-flagship-725-2026"
+    },
+    {
+      "id": "c085",
+      "series": "shenlan-l07",
+      "seriesSlug": "deepal-l07",
+      "trimSlug": "smart-premium-laser-670-ai",
+      "detailPath": "/cars/deepal-l07/smart-premium-laser-670-ai"
+    },
+    {
+      "id": "c096",
+      "series": "shenlan-s07",
+      "seriesSlug": "deepal-s07",
+      "trimSlug": "smart-premium-laser-600-ai",
+      "detailPath": "/cars/deepal-s07/smart-premium-laser-600-ai"
+    },
+    {
+      "id": "c097",
+      "series": "shenlan-s07",
+      "seriesSlug": "deepal-s07",
+      "trimSlug": "smart-drive-laser-725-ai",
+      "detailPath": "/cars/deepal-s07/smart-drive-laser-725-ai"
+    },
+    {
+      "id": "c094",
+      "series": "songultra",
+      "seriesSlug": "byd-song-ultra",
+      "trimSlug": "song-ultra-surpass-ev-710km",
+      "detailPath": "/cars/byd-song-ultra/song-ultra-surpass-ev-710km"
+    },
+    {
+      "id": "c294",
+      "series": "idera5x",
+      "seriesSlug": "volkswagen-id-era-5x",
+      "trimSlug": "pro-415",
+      "detailPath": "/cars/volkswagen-id-era-5x/pro-415"
+    },
+    {
+      "id": "c088",
+      "series": "shenlan-l07",
+      "seriesSlug": "deepal-l07",
+      "trimSlug": "erev-240-ultra-ads-se",
+      "detailPath": "/cars/deepal-l07/erev-240-ultra-ads-se"
+    },
+    {
+      "id": "c091",
+      "series": "shenlan-l07",
+      "seriesSlug": "deepal-l07",
+      "trimSlug": "ev-660-max-ads-se",
+      "detailPath": "/cars/deepal-l07/ev-660-max-ads-se"
+    },
+    {
+      "id": "c211",
+      "series": "shenlan-s05",
+      "seriesSlug": "deepal-s05",
+      "trimSlug": "ev-erev-smart-premium-laser-+-2026-620-2027",
+      "detailPath": "/cars/deepal-s05/ev-erev-smart-premium-laser-+-2026-620-2027"
+    },
+    {
+      "id": "c090",
+      "series": "shenlan-l07",
+      "seriesSlug": "deepal-l07",
+      "trimSlug": "ev-550-ultra-ads-se",
+      "detailPath": "/cars/deepal-l07/ev-550-ultra-ads-se"
+    },
+    {
+      "id": "c244",
+      "series": "id-aura",
+      "seriesSlug": "volkswagen-id-aura-t6",
+      "trimSlug": "laser-radar-660-max-2026",
+      "detailPath": "/cars/volkswagen-id-aura-t6/laser-radar-660-max-2026"
+    },
+    {
+      "id": "c287",
+      "series": "alfa-t7",
+      "seriesSlug": "arcfox-alpha-t7",
+      "trimSlug": "650-plus",
+      "detailPath": "/cars/arcfox-alpha-t7/650-plus"
+    },
+    {
+      "id": "c099",
+      "series": "shenlan-s07",
+      "seriesSlug": "deepal-s07",
+      "trimSlug": "erev-huawei-ads-laser-230-max+",
+      "detailPath": "/cars/deepal-s07/erev-huawei-ads-laser-230-max+"
+    },
+    {
+      "id": "c190",
+      "series": "shenlan-l06",
+      "seriesSlug": "deepal-l06",
+      "trimSlug": "wind-chaser-635-2027",
+      "detailPath": "/cars/deepal-l06/wind-chaser-635-2027"
+    },
+    {
+      "id": "c299",
+      "series": "icar-v23",
+      "seriesSlug": "icar-super-v23",
+      "trimSlug": "super-rwd-super-sport-v23-550-2027",
+      "detailPath": "/cars/icar-super-v23/super-rwd-super-sport-v23-550-2027"
+    },
+    {
+      "id": "c32",
+      "series": "shenlan-s07",
+      "seriesSlug": "deepal-s07",
+      "trimSlug": "smart-drive-laser-600-ai",
+      "detailPath": "/cars/deepal-s07/smart-drive-laser-600-ai"
+    },
+    {
+      "id": "c238",
+      "series": "mona-m03",
+      "seriesSlug": "xpeng-mona-m03",
+      "trimSlug": "ultra-long-range-640-plus-2026",
+      "detailPath": "/cars/xpeng-mona-m03/ultra-long-range-640-plus-2026"
+    },
+    {
+      "id": "c230",
+      "series": "q06",
+      "seriesSlug": "changan-qiyuan-q06",
+      "trimSlug": "ev-smart-comfort-700-2026",
+      "detailPath": "/cars/changan-qiyuan-q06/ev-smart-comfort-700-2026"
+    },
+    {
+      "id": "c155",
+      "series": "haibao06",
+      "seriesSlug": "byd-seal-06",
+      "trimSlug": "seal-06-flagship-clearance-120km-2025",
+      "detailPath": "/cars/byd-seal-06/seal-06-flagship-clearance-120km-2025"
+    },
+    {
+      "id": "c184",
+      "series": "mona-l03",
+      "seriesSlug": "xpeng-mona-l03",
+      "trimSlug": "625-ultra-se-2026",
+      "detailPath": "/cars/xpeng-mona-l03/625-ultra-se-2026"
+    },
+    {
+      "id": "c227",
+      "series": "firefly",
+      "seriesSlug": "nio-firefly",
+      "trimSlug": "habitat-560-2026",
+      "detailPath": "/cars/nio-firefly/habitat-560-2026"
+    },
+    {
+      "id": "c240",
+      "series": "mona-m03",
+      "seriesSlug": "xpeng-mona-m03",
+      "trimSlug": "ultra-long-range-610-max-2026",
+      "detailPath": "/cars/xpeng-mona-m03/ultra-long-range-610-max-2026"
+    },
+    {
+      "id": "c104",
+      "series": "haishi06",
+      "seriesSlug": "byd-sea-lion-06-ev",
+      "trimSlug": "flagship-605",
+      "detailPath": "/cars/byd-sea-lion-06-ev/flagship-605"
+    },
+    {
+      "id": "c095",
+      "series": "songultra",
+      "seriesSlug": "byd-song-ultra",
+      "trimSlug": "song-ultra-excellence-ev-710km",
+      "detailPath": "/cars/byd-song-ultra/song-ultra-excellence-ev-710km"
+    },
+    {
+      "id": "c106",
+      "series": "haishi06",
+      "seriesSlug": "byd-sea-lion-06-ev",
+      "trimSlug": "pilot-gods-eye-605-b",
+      "detailPath": "/cars/byd-sea-lion-06-ev/pilot-gods-eye-605-b"
+    },
+    {
+      "id": "c237",
+      "series": "songultra",
+      "seriesSlug": "byd-song-ultra",
+      "trimSlug": "song-ultra-excellence-dm-i-310km-2026",
+      "detailPath": "/cars/byd-song-ultra/song-ultra-excellence-dm-i-310km-2026"
+    },
+    {
+      "id": "c098",
+      "series": "shenlan-s07",
+      "seriesSlug": "deepal-s07",
+      "trimSlug": "smart-premium-laser-725-ai",
+      "detailPath": "/cars/deepal-s07/smart-premium-laser-725-ai"
+    },
+    {
+      "id": "c233",
+      "series": "q06",
+      "seriesSlug": "changan-qiyuan-q06",
+      "trimSlug": "erev-dual-motor-smart-comfort-1600-2026",
+      "detailPath": "/cars/changan-qiyuan-q06/erev-dual-motor-smart-comfort-1600-2026"
+    },
+    {
+      "id": "c228",
+      "series": "firefly",
+      "seriesSlug": "nio-firefly",
+      "trimSlug": "golden-moment-special-edition-560-2026",
+      "detailPath": "/cars/nio-firefly/golden-moment-special-edition-560-2026"
+    },
+    {
+      "id": "c103",
+      "series": "haishi06",
+      "seriesSlug": "byd-sea-lion-06-ev",
+      "trimSlug": "long-range-710",
+      "detailPath": "/cars/byd-sea-lion-06-ev/long-range-710"
+    },
+    {
+      "id": "c241",
+      "series": "mona-m03",
+      "seriesSlug": "xpeng-mona-m03",
+      "trimSlug": "long-range-510-ultra-se-2026",
+      "detailPath": "/cars/xpeng-mona-m03/long-range-510-ultra-se-2026"
+    },
+    {
+      "id": "c092",
+      "series": "shenlan-l07",
+      "seriesSlug": "deepal-l07",
+      "trimSlug": "ev-660-ultra-ads-se",
+      "detailPath": "/cars/deepal-l07/ev-660-ultra-ads-se"
+    },
+    {
+      "id": "c100",
+      "series": "shenlan-s07",
+      "seriesSlug": "deepal-s07",
+      "trimSlug": "erev-huawei-ads-laser-230-ultra",
+      "detailPath": "/cars/deepal-s07/erev-huawei-ads-laser-230-ultra"
+    },
+    {
+      "id": "c200",
+      "series": "b10",
+      "seriesSlug": "leapmotor-b10",
+      "trimSlug": "executive-540-2027",
+      "detailPath": "/cars/leapmotor-b10/executive-540-2027"
+    },
+    {
+      "id": "c102",
+      "series": "shenlan-s07",
+      "seriesSlug": "deepal-s07",
+      "trimSlug": "huawei-ads-laser-ev-630-ultra",
+      "detailPath": "/cars/deepal-s07/huawei-ads-laser-ev-630-ultra"
+    },
+    {
+      "id": "c107",
+      "series": "haishi06",
+      "seriesSlug": "byd-sea-lion-06-ev",
+      "trimSlug": "flagship-gods-eye-605-b",
+      "detailPath": "/cars/byd-sea-lion-06-ev/flagship-gods-eye-605-b"
+    },
+    {
+      "id": "c232",
+      "series": "q06",
+      "seriesSlug": "changan-qiyuan-q06",
+      "trimSlug": "ev-smart-premium-700-2026",
+      "detailPath": "/cars/changan-qiyuan-q06/ev-smart-premium-700-2026"
+    },
+    {
+      "id": "c289",
+      "series": "alfa-t7",
+      "seriesSlug": "arcfox-alpha-t7",
+      "trimSlug": "huawei-ads-715-ultra",
+      "detailPath": "/cars/arcfox-alpha-t7/huawei-ads-715-ultra"
+    },
+    {
+      "id": "c108",
+      "series": "haishi06",
+      "seriesSlug": "byd-sea-lion-06-ev",
+      "trimSlug": "long-range-gods-eye-710-b",
+      "detailPath": "/cars/byd-sea-lion-06-ev/long-range-gods-eye-710-b"
+    },
+    {
+      "id": "c231",
+      "series": "q06",
+      "seriesSlug": "changan-qiyuan-q06",
+      "trimSlug": "ev-dual-motor-smart-comfort-670-2026",
+      "detailPath": "/cars/changan-qiyuan-q06/ev-dual-motor-smart-comfort-670-2026"
+    },
+    {
+      "id": "c112",
+      "series": "p7plus",
+      "seriesSlug": "xpeng-p7-plus",
+      "trimSlug": "ev-flagship-615-max-2026",
+      "detailPath": "/cars/xpeng-p7-plus/ev-flagship-615-max-2026"
+    },
+    {
+      "id": "c34",
+      "series": "p7plus",
+      "seriesSlug": "xpeng-p7-plus",
+      "trimSlug": "long-range-max",
+      "detailPath": "/cars/xpeng-p7-plus/long-range-max"
+    },
+    {
+      "id": "c110",
+      "series": "p7plus",
+      "seriesSlug": "xpeng-p7-plus",
+      "trimSlug": "erev-tech-1550-max-2026",
+      "detailPath": "/cars/xpeng-p7-plus/erev-tech-1550-max-2026"
+    },
+    {
+      "id": "c105",
+      "series": "haishi06",
+      "seriesSlug": "byd-sea-lion-06-ev",
+      "trimSlug": "long-range-flagship-710",
+      "detailPath": "/cars/byd-sea-lion-06-ev/long-range-flagship-710"
+    },
+    {
+      "id": "c301",
+      "series": "lingke10",
+      "seriesSlug": "lynk-co-10",
+      "trimSlug": "701-max",
+      "detailPath": "/cars/lynk-co-10/701-max"
+    },
+    {
+      "id": "c278",
+      "series": "aion-yplus",
+      "seriesSlug": "aion-y-plus",
+      "trimSlug": "smart-comfort-510-2026",
+      "detailPath": "/cars/aion-y-plus/smart-comfort-510-2026"
+    },
+    {
+      "id": "c245",
+      "series": "id-aura",
+      "seriesSlug": "volkswagen-id-aura-t6",
+      "trimSlug": "laser-radar-660-ultra-2026",
+      "detailPath": "/cars/volkswagen-id-aura-t6/laser-radar-660-ultra-2026"
+    },
+    {
+      "id": "c101",
+      "series": "shenlan-s07",
+      "seriesSlug": "deepal-s07",
+      "trimSlug": "erev-huawei-ads-laser-300-ultra",
+      "detailPath": "/cars/deepal-s07/erev-huawei-ads-laser-300-ultra"
+    },
+    {
+      "id": "c242",
+      "series": "mona-m03",
+      "seriesSlug": "xpeng-mona-m03",
+      "trimSlug": "ultra-long-range-610-ultra-se-2026",
+      "detailPath": "/cars/xpeng-mona-m03/ultra-long-range-610-ultra-se-2026"
+    },
+    {
+      "id": "c114",
+      "series": "hanev",
+      "seriesSlug": "byd-han-ev",
+      "trimSlug": "flash-charge-distinguished-705km-2026",
+      "detailPath": "/cars/byd-han-ev/flash-charge-distinguished-705km-2026"
+    },
+    {
+      "id": "c300",
+      "series": "icar-v23",
+      "seriesSlug": "icar-super-v23",
+      "trimSlug": "super-awd-peak-v23-501-2027",
+      "detailPath": "/cars/icar-super-v23/super-awd-peak-v23-501-2027"
+    },
+    {
+      "id": "c221",
+      "series": "galaxy-tt",
+      "seriesSlug": "geely-galaxy-tt",
+      "trimSlug": "awd-ultra-2026",
+      "detailPath": "/cars/geely-galaxy-tt/awd-ultra-2026"
+    },
+    {
+      "id": "c109",
+      "series": "haishi06",
+      "seriesSlug": "byd-sea-lion-06-ev",
+      "trimSlug": "long-range-flagship-gods-eye-710-b",
+      "detailPath": "/cars/byd-sea-lion-06-ev/long-range-flagship-gods-eye-710-b"
+    },
+    {
+      "id": "c295",
+      "series": "idera5x",
+      "seriesSlug": "volkswagen-id-era-5x",
+      "trimSlug": "cloud-smart-drive-ultra-520",
+      "detailPath": "/cars/volkswagen-id-era-5x/cloud-smart-drive-ultra-520"
+    },
+    {
+      "id": "c115",
+      "series": "hanev",
+      "seriesSlug": "byd-han-ev",
+      "trimSlug": "flash-charge-honor-705km-2026",
+      "detailPath": "/cars/byd-han-ev/flash-charge-honor-705km-2026"
+    },
+    {
+      "id": "c113",
+      "series": "p7plus",
+      "seriesSlug": "xpeng-p7-plus",
+      "trimSlug": "ev-flagship-725-max-2026",
+      "detailPath": "/cars/xpeng-p7-plus/ev-flagship-725-max-2026"
+    },
+    {
+      "id": "c111",
+      "series": "p7plus",
+      "seriesSlug": "xpeng-p7-plus",
+      "trimSlug": "erev-flagship-1550-max-2026",
+      "detailPath": "/cars/xpeng-p7-plus/erev-flagship-1550-max-2026"
+    },
+    {
+      "id": "c266",
+      "series": "bozhi3x",
+      "seriesSlug": "gac-toyota-bz3x",
+      "trimSlug": "610-max-2026",
+      "detailPath": "/cars/gac-toyota-bz3x/610-max-2026"
+    },
+    {
+      "id": "c296",
+      "series": "id4crozz",
+      "seriesSlug": "volkswagen-id-4-crozz",
+      "trimSlug": "pure-comfort-448-2026",
+      "detailPath": "/cars/volkswagen-id-4-crozz/pure-comfort-448-2026"
+    },
+    {
+      "id": "shenlan-s05-520changxiang",
+      "series": "shenlan-s05",
+      "seriesSlug": "deepal-s05",
+      "trimSlug": "ev-free-enjoy-520-2026",
+      "detailPath": "/cars/deepal-s05/ev-free-enjoy-520-2026"
+    },
+    {
+      "id": "c309",
+      "series": "xp7",
+      "seriesSlug": "xpeng-p7",
+      "trimSlug": "702-max-2026",
+      "detailPath": "/cars/xpeng-p7/702-max-2026"
+    },
+    {
+      "id": "c317",
+      "series": "bozhi7",
+      "seriesSlug": "gac-toyota-bz7",
+      "trimSlug": "600-pro",
+      "detailPath": "/cars/gac-toyota-bz7/600-pro"
+    },
+    {
+      "id": "c36",
+      "series": "titan7",
+      "seriesSlug": "fangchengbao-titan-7",
+      "trimSlug": "rwd-ev-675",
+      "detailPath": "/cars/fangchengbao-titan-7/rwd-ev-675"
+    },
+    {
+      "id": "c302",
+      "series": "lingke10",
+      "seriesSlug": "lynk-co-10",
+      "trimSlug": "816-ultra",
+      "detailPath": "/cars/lynk-co-10/816-ultra"
+    },
+    {
+      "id": "c37",
+      "series": "hanev",
+      "seriesSlug": "byd-han-ev",
+      "trimSlug": "distinguished-506",
+      "detailPath": "/cars/byd-han-ev/distinguished-506"
+    },
+    {
+      "id": "c117",
+      "series": "hanev",
+      "seriesSlug": "byd-han-ev",
+      "trimSlug": "flagship-clearance-635km-2025",
+      "detailPath": "/cars/byd-han-ev/flagship-clearance-635km-2025"
+    },
+    {
+      "id": "c48",
+      "series": "galaxy-e8",
+      "seriesSlug": "geely-galaxy-e8",
+      "trimSlug": "rwd-dragon-rise",
+      "detailPath": "/cars/geely-galaxy-e8/rwd-dragon-rise"
+    },
+    {
+      "id": "c059",
+      "series": "titan7",
+      "seriesSlug": "fangchengbao-titan-7",
+      "trimSlug": "rwd-flash-charge-ev-755km-2026",
+      "detailPath": "/cars/fangchengbao-titan-7/rwd-flash-charge-ev-755km-2026"
+    },
+    {
+      "id": "c35",
+      "series": "zeekr-007",
+      "seriesSlug": "zeekr-007",
+      "trimSlug": "rwd-75",
+      "detailPath": "/cars/zeekr-007/rwd-75"
+    },
+    {
+      "id": "c118",
+      "series": "hanev",
+      "seriesSlug": "byd-han-ev",
+      "trimSlug": "honor-clearance-605km-2025",
+      "detailPath": "/cars/byd-han-ev/honor-clearance-605km-2025"
+    },
+    {
+      "id": "c38",
+      "series": "gwm-h10",
+      "seriesSlug": "gwm-h10",
+      "trimSlug": "5-seat-max",
+      "detailPath": "/cars/gwm-h10/5-seat-max"
+    },
+    {
+      "id": "c119",
+      "series": "hanev",
+      "seriesSlug": "byd-han-ev",
+      "trimSlug": "laser-radar-flagship-clearance-635km-2025",
+      "detailPath": "/cars/byd-han-ev/laser-radar-flagship-clearance-635km-2025"
+    },
+    {
+      "id": "c061",
+      "series": "gwm-h10",
+      "seriesSlug": "gwm-h10",
+      "trimSlug": "6-seat-pro-2026",
+      "detailPath": "/cars/gwm-h10/6-seat-pro-2026"
+    },
+    {
+      "id": "c39",
+      "series": "n70",
+      "seriesSlug": "xiaomi-pengcheng-n70",
+      "trimSlug": "n70-pro",
+      "detailPath": "/cars/xiaomi-pengcheng-n70/n70-pro"
+    },
+    {
+      "id": "c311",
+      "series": "g7",
+      "seriesSlug": "xpeng-g7",
+      "trimSlug": "ev-602-max-2026",
+      "detailPath": "/cars/xpeng-g7/ev-602-max-2026"
+    },
+    {
+      "id": "c42",
+      "series": "datangev",
+      "seriesSlug": "byd-da-tang-ev",
+      "trimSlug": "honor-800",
+      "detailPath": "/cars/byd-da-tang-ev/honor-800"
+    },
+    {
+      "id": "c116",
+      "series": "hanev",
+      "seriesSlug": "byd-han-ev",
+      "trimSlug": "pilot-635km-2026",
+      "detailPath": "/cars/byd-han-ev/pilot-635km-2026"
+    },
+    {
+      "id": "c062",
+      "series": "gwm-h10",
+      "seriesSlug": "gwm-h10",
+      "trimSlug": "6-seat-max-2026",
+      "detailPath": "/cars/gwm-h10/6-seat-max-2026"
+    },
+    {
+      "id": "c327",
+      "series": "nx8",
+      "seriesSlug": "nissan-nx8-ev",
+      "trimSlug": "ev-nx8-650-max",
+      "detailPath": "/cars/nissan-nx8-ev/ev-nx8-650-max"
+    },
+    {
+      "id": "c43",
+      "series": "lixiang-i6",
+      "seriesSlug": "li-auto-i6",
+      "trimSlug": "rwd-2026",
+      "detailPath": "/cars/li-auto-i6/rwd-2026"
+    },
+    {
+      "id": "c056",
+      "series": "zeekr-007",
+      "seriesSlug": "zeekr-007",
+      "trimSlug": "rwd-max-103kwh-2026",
+      "detailPath": "/cars/zeekr-007/rwd-max-103kwh-2026"
+    },
+    {
+      "id": "c303",
+      "series": "lingke10plus",
+      "seriesSlug": "lynk-co-10-plus",
+      "trimSlug": "awd-sport-10-+",
+      "detailPath": "/cars/lynk-co-10-plus/awd-sport-10-+"
+    },
+    {
+      "id": "c312",
+      "series": "g7",
+      "seriesSlug": "xpeng-g7",
+      "trimSlug": "ev-702-max-2026",
+      "detailPath": "/cars/xpeng-g7/ev-702-max-2026"
+    },
+    {
+      "id": "c063",
+      "series": "gwm-h10",
+      "seriesSlug": "gwm-h10",
+      "trimSlug": "6-seat-ultra-2026",
+      "detailPath": "/cars/gwm-h10/6-seat-ultra-2026"
+    },
+    {
+      "id": "c060",
+      "series": "titan7",
+      "seriesSlug": "fangchengbao-titan-7",
+      "trimSlug": "awd-flash-charge-ev-675km-2026",
+      "detailPath": "/cars/fangchengbao-titan-7/awd-flash-charge-ev-675km-2026"
+    },
+    {
+      "id": "c120",
+      "series": "hanev",
+      "seriesSlug": "byd-han-ev",
+      "trimSlug": "laser-radar-flagship-clearance-705km-2025",
+      "detailPath": "/cars/byd-han-ev/laser-radar-flagship-clearance-705km-2025"
+    },
+    {
+      "id": "c318",
+      "series": "bozhi7",
+      "seriesSlug": "gac-toyota-bz7",
+      "trimSlug": "laser-radar-710-ultra",
+      "detailPath": "/cars/gac-toyota-bz7/laser-radar-710-ultra"
+    },
+    {
+      "id": "c40",
+      "series": "xiaomi-su7",
+      "seriesSlug": "xiaomi-su7",
+      "trimSlug": "su7-standard",
+      "detailPath": "/cars/xiaomi-su7/su7-standard"
+    },
+    {
+      "id": "c334",
+      "series": "l80",
+      "seriesSlug": "onvo-l80",
+      "trimSlug": "pro",
+      "detailPath": "/cars/onvo-l80/pro"
+    },
+    {
+      "id": "c41",
+      "series": "xiaomi-yu7",
+      "seriesSlug": "xiaomi-yu7",
+      "trimSlug": "yu7-standard",
+      "detailPath": "/cars/xiaomi-yu7/yu7-standard"
+    },
+    {
+      "id": "c057",
+      "series": "zeekr-007",
+      "seriesSlug": "zeekr-007",
+      "trimSlug": "awd-max-75kwh-2026",
+      "detailPath": "/cars/zeekr-007/awd-max-75kwh-2026"
+    },
+    {
+      "id": "c121",
+      "series": "hanev",
+      "seriesSlug": "byd-han-ev",
+      "trimSlug": "pilot-clearance-605km-2025",
+      "detailPath": "/cars/byd-han-ev/pilot-clearance-605km-2025"
+    },
+    {
+      "id": "c064",
+      "series": "n70",
+      "seriesSlug": "xiaomi-pengcheng-n70",
+      "trimSlug": "n70-awd-max-2026",
+      "detailPath": "/cars/xiaomi-pengcheng-n70/n70-awd-max-2026"
+    },
+    {
+      "id": "c304",
+      "series": "lingke10plus",
+      "seriesSlug": "lynk-co-10-plus",
+      "trimSlug": "race-10-+",
+      "detailPath": "/cars/lynk-co-10-plus/race-10-+"
+    },
+    {
+      "id": "c076",
+      "series": "lixiang-i6",
+      "seriesSlug": "li-auto-i6",
+      "trimSlug": "awd-wan-option-+-2-2026",
+      "detailPath": "/cars/li-auto-i6/awd-wan-option-+-2-2026"
+    },
+    {
+      "id": "c315",
+      "series": "zeekr-7x",
+      "seriesSlug": "zeekr-7x",
+      "trimSlug": "rwd-max-85kwh-2027",
+      "detailPath": "/cars/zeekr-7x/rwd-max-85kwh-2027"
+    },
+    {
+      "id": "c44",
+      "series": "lixiang-l6",
+      "seriesSlug": "li-auto-l6",
+      "trimSlug": "ultra",
+      "detailPath": "/cars/li-auto-l6/ultra"
+    },
+    {
+      "id": "c058",
+      "series": "zeekr-007",
+      "seriesSlug": "zeekr-007",
+      "trimSlug": "awd-ultra-103kwh-2026",
+      "detailPath": "/cars/zeekr-007/awd-ultra-103kwh-2026"
+    },
+    {
+      "id": "c297",
+      "series": "id4crozz",
+      "seriesSlug": "volkswagen-id-4-crozz",
+      "trimSlug": "dark-knight-pro-601-2026",
+      "detailPath": "/cars/volkswagen-id-4-crozz/dark-knight-pro-601-2026"
+    },
+    {
+      "id": "c073",
+      "series": "datangev",
+      "seriesSlug": "byd-da-tang-ev",
+      "trimSlug": "rwd-laser-flagship-950km-2026",
+      "detailPath": "/cars/byd-da-tang-ev/rwd-laser-flagship-950km-2026"
+    },
+    {
+      "id": "c313",
+      "series": "zeekr-001",
+      "seriesSlug": "zeekr-001",
+      "trimSlug": "refresh-rwd-gold-brick-710-95kwh",
+      "detailPath": "/cars/zeekr-001/refresh-rwd-gold-brick-710-95kwh"
+    },
+    {
+      "id": "c323",
+      "series": "z9s",
+      "seriesSlug": "denza-z9s",
+      "trimSlug": "ev-flash-charge-honor",
+      "detailPath": "/cars/denza-z9s/ev-flash-charge-honor"
+    },
+    {
+      "id": "c069",
+      "series": "xiaomi-yu7",
+      "seriesSlug": "xiaomi-yu7",
+      "trimSlug": "yu7-long-range-2025",
+      "detailPath": "/cars/xiaomi-yu7/yu7-long-range-2025"
+    },
+    {
+      "id": "c065",
+      "series": "xiaomi-su7",
+      "seriesSlug": "xiaomi-su7",
+      "trimSlug": "su7-pro-2026",
+      "detailPath": "/cars/xiaomi-su7/su7-pro-2026"
+    },
+    {
+      "id": "c46",
+      "series": "n90",
+      "seriesSlug": "xiaomi-pengcheng-n90",
+      "trimSlug": "max",
+      "detailPath": "/cars/xiaomi-pengcheng-n90/max"
+    },
+    {
+      "id": "c074",
+      "series": "datangev",
+      "seriesSlug": "byd-da-tang-ev",
+      "trimSlug": "awd-laser-flagship-850km-2026",
+      "detailPath": "/cars/byd-da-tang-ev/awd-laser-flagship-850km-2026"
+    },
+    {
+      "id": "c45",
+      "series": "model-3",
+      "seriesSlug": "tesla-model-3",
+      "trimSlug": "model-3-rwd",
+      "detailPath": "/cars/tesla-model-3/model-3-rwd"
+    },
+    {
+      "id": "c335",
+      "series": "l80",
+      "seriesSlug": "onvo-l80",
+      "trimSlug": "ultra+",
+      "detailPath": "/cars/onvo-l80/ultra+"
+    },
+    {
+      "id": "c325",
+      "series": "ls8neo",
+      "seriesSlug": "im-ls8-neo",
+      "trimSlug": "ev-ls8-neo-93kwh",
+      "detailPath": "/cars/im-ls8-neo/ev-ls8-neo-93kwh"
+    },
+    {
+      "id": "c328",
+      "series": "glcev",
+      "seriesSlug": "mercedes-benz-electric-glc-l",
+      "trimSlug": "ev-elegant-glc-l-300-l",
+      "detailPath": "/cars/mercedes-benz-electric-glc-l/ev-elegant-glc-l-300-l"
+    },
+    {
+      "id": "c070",
+      "series": "xiaomi-yu7",
+      "seriesSlug": "xiaomi-yu7",
+      "trimSlug": "yu7-awd-pro-2025",
+      "detailPath": "/cars/xiaomi-yu7/yu7-awd-pro-2025"
+    },
+    {
+      "id": "c339",
+      "series": "yjx9ev",
+      "seriesSlug": "dongfeng-yijing-x9-ev",
+      "trimSlug": "gen-2-ev-rwd-max+",
+      "detailPath": "/cars/dongfeng-yijing-x9-ev/gen-2-ev-rwd-max+"
+    },
+    {
+      "id": "c316",
+      "series": "zeekr-7x",
+      "seriesSlug": "zeekr-7x",
+      "trimSlug": "awd-kirin-ultra-103kwh-2027",
+      "detailPath": "/cars/zeekr-7x/awd-kirin-ultra-103kwh-2027"
+    },
+    {
+      "id": "c310",
+      "series": "xp7",
+      "seriesSlug": "xpeng-p7",
+      "trimSlug": "awd-falcon-wing-750-ultra-2026",
+      "detailPath": "/cars/xpeng-p7/awd-falcon-wing-750-ultra-2026"
+    },
+    {
+      "id": "c307",
+      "series": "ix3",
+      "seriesSlug": "bmw-neue-klasse-ix3",
+      "trimSlug": "neue-klasse-30-l",
+      "detailPath": "/cars/bmw-neue-klasse-ix3/neue-klasse-30-l"
+    },
+    {
+      "id": "c075",
+      "series": "datangev",
+      "seriesSlug": "byd-da-tang-ev",
+      "trimSlug": "datang-prosperity-edition-2026",
+      "detailPath": "/cars/byd-da-tang-ev/datang-prosperity-edition-2026"
+    },
+    {
+      "id": "c326",
+      "series": "ls8neo",
+      "seriesSlug": "im-ls8-neo",
+      "trimSlug": "ev-ls8-neo-103kwh",
+      "detailPath": "/cars/im-ls8-neo/ev-ls8-neo-103kwh"
+    },
+    {
+      "id": "c080",
+      "series": "n90",
+      "seriesSlug": "xiaomi-pengcheng-n90",
+      "trimSlug": "explorer-pop-top-camping-max-5-2026",
+      "detailPath": "/cars/xiaomi-pengcheng-n90/explorer-pop-top-camping-max-5-2026"
+    },
+    {
+      "id": "c077",
+      "series": "model-3",
+      "seriesSlug": "tesla-model-3",
+      "trimSlug": "model-3-long-range-rwd-2026",
+      "detailPath": "/cars/tesla-model-3/model-3-long-range-rwd-2026"
+    },
+    {
+      "id": "c319",
+      "series": "q6letron",
+      "seriesSlug": "audi-q6l-e-tron",
+      "trimSlug": "q6l-etron-long-range-95kwh",
+      "detailPath": "/cars/audi-q6l-e-tron/q6l-etron-long-range-95kwh"
+    },
+    {
+      "id": "c066",
+      "series": "xiaomi-su7",
+      "seriesSlug": "xiaomi-su7",
+      "trimSlug": "su7-awd-max-2026",
+      "detailPath": "/cars/xiaomi-su7/su7-awd-max-2026"
+    },
+    {
+      "id": "c314",
+      "series": "zeekr-001",
+      "seriesSlug": "zeekr-001",
+      "trimSlug": "refresh-awd-kirin-810-103kwh",
+      "detailPath": "/cars/zeekr-001/refresh-awd-kirin-810-103kwh"
+    },
+    {
+      "id": "c47",
+      "series": "model-y",
+      "seriesSlug": "tesla-model-y",
+      "trimSlug": "model-y-rwd",
+      "detailPath": "/cars/tesla-model-y/model-y-rwd"
+    },
+    {
+      "id": "c321",
+      "series": "a6letron",
+      "seriesSlug": "audi-a6l-e-tron",
+      "trimSlug": "a6l-etron-long-range-95kwh",
+      "detailPath": "/cars/audi-a6l-e-tron/a6l-etron-long-range-95kwh"
+    },
+    {
+      "id": "c324",
+      "series": "z9s",
+      "seriesSlug": "denza-z9s",
+      "trimSlug": "ev-e3-performance",
+      "detailPath": "/cars/denza-z9s/ev-e3-performance"
+    },
+    {
+      "id": "c340",
+      "series": "yjx9ev",
+      "seriesSlug": "dongfeng-yijing-x9-ev",
+      "trimSlug": "gen-2-ev-awd-ultra+",
+      "detailPath": "/cars/dongfeng-yijing-x9-ev/gen-2-ev-awd-ultra+"
+    },
+    {
+      "id": "c071",
+      "series": "xiaomi-yu7",
+      "seriesSlug": "xiaomi-yu7",
+      "trimSlug": "yu7-awd-max-2025",
+      "detailPath": "/cars/xiaomi-yu7/yu7-awd-max-2025"
+    },
+    {
+      "id": "c078",
+      "series": "model-3",
+      "seriesSlug": "tesla-model-3",
+      "trimSlug": "model-3-long-range-awd-2026",
+      "detailPath": "/cars/tesla-model-3/model-3-long-range-awd-2026"
+    },
+    {
+      "id": "c081",
+      "series": "model-y",
+      "seriesSlug": "tesla-model-y",
+      "trimSlug": "model-y-facelift-long-range-rwd-2026",
+      "detailPath": "/cars/tesla-model-y/model-y-facelift-long-range-rwd-2026"
+    },
+    {
+      "id": "c336",
+      "series": "v8ev",
+      "seriesSlug": "stelato-v8-ev",
+      "trimSlug": "ev-max",
+      "detailPath": "/cars/stelato-v8-ev/ev-max"
+    },
+    {
+      "id": "c308",
+      "series": "ix3",
+      "seriesSlug": "bmw-neue-klasse-ix3",
+      "trimSlug": "neue-klasse-50-l-xdrive",
+      "detailPath": "/cars/bmw-neue-klasse-ix3/neue-klasse-50-l-xdrive"
+    },
+    {
+      "id": "c329",
+      "series": "glcev",
+      "seriesSlug": "mercedes-benz-electric-glc-l",
+      "trimSlug": "ev-star-platinum-glc-l-400-l",
+      "detailPath": "/cars/mercedes-benz-electric-glc-l/ev-star-platinum-glc-l-400-l"
+    },
+    {
+      "id": "c082",
+      "series": "model-y",
+      "seriesSlug": "tesla-model-y",
+      "trimSlug": "model-y-long-range-awd-2026",
+      "detailPath": "/cars/tesla-model-y/model-y-long-range-awd-2026"
+    },
+    {
+      "id": "c332",
+      "series": "es8",
+      "seriesSlug": "nio-es8",
+      "trimSlug": "gen-3-executive-luxury-seat-5-2026",
+      "detailPath": "/cars/nio-es8/gen-3-executive-luxury-seat-5-2026"
+    },
+    {
+      "id": "c079",
+      "series": "model-3",
+      "seriesSlug": "tesla-model-3",
+      "trimSlug": "model-3-performance-awd-2026",
+      "detailPath": "/cars/tesla-model-3/model-3-performance-awd-2026"
+    },
+    {
+      "id": "c305",
+      "series": "m8ev",
+      "seriesSlug": "aito-new-m8-ev",
+      "trimSlug": "new-ev-5-seat-m8-max+-100kwh",
+      "detailPath": "/cars/aito-new-m8-ev/new-ev-5-seat-m8-max+-100kwh"
+    },
+    {
+      "id": "c083",
+      "series": "model-y",
+      "seriesSlug": "tesla-model-y",
+      "trimSlug": "model-y-seat-l-6-2026",
+      "detailPath": "/cars/tesla-model-y/model-y-seat-l-6-2026"
+    },
+    {
+      "id": "c330",
+      "series": "es6",
+      "seriesSlug": "nio-es6",
+      "trimSlug": "100kwh-2026",
+      "detailPath": "/cars/nio-es6/100kwh-2026"
+    },
+    {
+      "id": "c072",
+      "series": "xiaomi-yu7",
+      "seriesSlug": "xiaomi-yu7",
+      "trimSlug": "yu7-gt-2026",
+      "detailPath": "/cars/xiaomi-yu7/yu7-gt-2026"
+    },
+    {
+      "id": "c333",
+      "series": "es8",
+      "seriesSlug": "nio-es8",
+      "trimSlug": "gen-3-signature-2026",
+      "detailPath": "/cars/nio-es8/gen-3-signature-2026"
+    },
+    {
+      "id": "c331",
+      "series": "es6",
+      "seriesSlug": "nio-es6",
+      "trimSlug": "natural-wonder-630-2026",
+      "detailPath": "/cars/nio-es6/natural-wonder-630-2026"
+    },
+    {
+      "id": "c337",
+      "series": "v8ev",
+      "seriesSlug": "stelato-v8-ev",
+      "trimSlug": "ev-ultra+",
+      "detailPath": "/cars/stelato-v8-ev/ev-ultra+"
+    },
+    {
+      "id": "c338",
+      "series": "taishan",
+      "seriesSlug": "voyah-taishan",
+      "trimSlug": "ev-flagship-single-config-2027",
+      "detailPath": "/cars/voyah-taishan/ev-flagship-single-config-2027"
+    },
+    {
+      "id": "c320",
+      "series": "q6letron",
+      "seriesSlug": "audi-q6l-e-tron",
+      "trimSlug": "q6l-etron-huawei-ads-smart-drive-quattro-107kwh",
+      "detailPath": "/cars/audi-q6l-e-tron/q6l-etron-huawei-ads-smart-drive-quattro-107kwh"
+    },
+    {
+      "id": "c084",
+      "series": "model-y",
+      "seriesSlug": "tesla-model-y",
+      "trimSlug": "model-y-performance-awd-2026",
+      "detailPath": "/cars/tesla-model-y/model-y-performance-awd-2026"
+    },
+    {
+      "id": "c322",
+      "series": "a6letron",
+      "seriesSlug": "audi-a6l-e-tron",
+      "trimSlug": "a6l-etron-huawei-ads-quattro-107kwh",
+      "detailPath": "/cars/audi-a6l-e-tron/a6l-etron-huawei-ads-quattro-107kwh"
+    },
+    {
+      "id": "c306",
+      "series": "m8ev",
+      "seriesSlug": "aito-new-m8-ev",
+      "trimSlug": "new-ev-6-seat-m8-ultra-120kwh",
+      "detailPath": "/cars/aito-new-m8-ev/new-ev-6-seat-m8-ultra-120kwh"
+    },
+    {
+      "id": "c067",
+      "series": "xiaomi-su7",
+      "seriesSlug": "xiaomi-su7",
+      "trimSlug": "su7-ultra-2026",
+      "detailPath": "/cars/xiaomi-su7/su7-ultra-2026"
+    },
+    {
+      "id": "c068",
+      "series": "xiaomi-su7",
+      "seriesSlug": "xiaomi-su7",
+      "trimSlug": "su7-race-package-ultra-2026",
+      "detailPath": "/cars/xiaomi-su7/su7-race-package-ultra-2026"
+    }
+  ]
+}

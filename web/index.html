@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <!-- A7s 站点统计：真人访客与 AI 引流。站点 cdm.lessgo.top。 -->
+    <script>window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};</script>
+    <script defer data-site="s_j1j91d69" data-api="https://a7s.ai/api/event" data-scroll-depth data-outbound-links data-file-downloads data-form-submissions data-hash-routing src="https://a7s.ai/js/a7s.js"></script>
+    <meta charset="UTF-8" />
+    <!-- CF-01 双主题首绘前无闪：与原型首页三方案/index.html L11 完全同构。
+         必须在 body 解析/首绘前同步执行——只认 localStorage["cdm:theme"]==="light"
+         时给 <html> 打 data-theme="light"；未设置/其他值即默认深底香槟金。
+         t2 外壳切换器写同一个 key、同一属性，这里只负责冷启动引导。 -->
+    <script>try{if(localStorage.getItem("cdm:theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="密度选车 DensityPick：用密度这把尺子选车。把「每万元买到多少配置当量」折算成单一可比数值，用 R 指数对照市场基准锚，直读比市场平均多买或少买多少。"
+    />
+    <!-- t4 / H04-H05-H08：全站不再设置 robots 屏蔽；canonical 与 og:url 为首页默认值，
+         进入应用后由 app-shell.tsx 按当前路由改写为对应的英文 slug 规范 URL（每页唯一）。 -->
+    <link rel="canonical" href="https://cdm.lessgo.top/" />
+    <meta name="robots" content="index,follow" />
+    <!-- T7 / O2：社交分享与外壳识别 meta -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cdm.lessgo.top/" />
+    <meta property="og:site_name" content="密度选车 DensityPick" />
+    <meta property="og:title" content="密度选车 DensityPick · 用密度这把尺子选车" />
+    <meta
+      property="og:description"
+      content="把「每万元买到多少配置当量」折算成一个可比数字：276 款车、7 个维度、覆盖 6.48 万–62.99 万价位，市场锚点 0.27。R 指数 = 配置密度 ÷ 0.27，一眼看出哪台车比市场均值多买或少买多少配置，口径公开、可复算、可证伪。立即查你的车。"
+    />
+    <!-- S10 / H-03：分享图改用 1200×630 PNG（X/Meta/LinkedIn 均不支持 SVG 作为 og:image）。
+         素材来源 runs/2026-12-02/seo-audit/assets/og-home.png（ui-designer t16 产出），
+         已复制为 app/public/og-home.png，构建后落在站点 /og-home.png。 -->
+    <meta property="og:image" content="https://cdm.lessgo.top/og-home.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="密度选车 DensityPick · 配置密度对比图" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://cdm.lessgo.top/og-home.png" />
+    <meta name="twitter:image:alt" content="密度选车 DensityPick · 配置密度对比图" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="page-type" content="data-dashboard" />
+    <meta name="site-kind" content="software" />
+    <title>密度选车 DensityPick · 用密度这把尺子选车</title>
+    <!-- T1-B：死区点击守卫。
+         预渲染全文在 HTML 解析时就已可见，但入口 chunk 还没下载执行，
+         此时站内 <a> 上没有任何 React 处理器，点击会退化成整页重载（用户感受＝点一下等几秒）。
+         这段内联脚本随解析立即生效：捕获阶段拦下站内链接点击、preventDefault、
+         把目标路径入队；main.tsx 水合后置 __t1RouterLive 并派发 t1:router-live，
+         由 router 用 navigate 接管成客户端跳转。
+         必须内联（不能放入口 chunk），且必须放在 <head>：
+         它若留在 <body> 末尾，h1 已解析并绘出、守卫却还没执行，死区前段的点击照样整页重载
+         （实测：painted 时 __t1NavQueue 仍是 undefined）。 -->
+    <script>
+      (function () {
+        var w = window
+        var queue = []
+        w.__t1NavQueue = queue
+
+        // T31-B：非链接控件的回放队列。
+        // 死区里 <button>/<input>/<select> 上没有 React 处理器，点击会被浏览器
+        // 直接丢弃（实测：排行榜「下一页」、排序「密度」、「已验证」勾选框点下去
+        // URL 与内容都不变，且无报错）。这里把节点入队，等它挂上处理器后重新
+        // 派发一次 —— hydrateRoot 就地接管，节点不会被替换，引用依然有效。
+        var ctlQueue = []
+        w.__t1CtlQueue = ctlQueue
+
+        // 可安全回放的控件类型：点击本身不携带「值」的语义。
+        // input[type=text]/textarea 等不回放（回放会丢掉用户已输入的字符），
+        // 只在报告里列为已知缺口。
+        var SAFE_CTL = "button,[role=button],[role=tab],[role=switch],[role=checkbox]"
+
+        // 逐个元素判断是否已经有 React 处理器。
+        //
+        // 为什么不能用「全局开关」放行：水合是分片的。实测 /rankings 在
+        // 1396ms 时页头 11 个链接已挂上处理器，但正文 52 个链接要等到 1952ms
+        // —— 全局放行会在 1396–1952ms 之间把正文链接的点击重新交还给浏览器，
+        // 又退化成整页重载。按元素判断才能覆盖「部分就绪」这段。
+        function hasReactHandler(el) {
+          if (!el) return false
+          for (var k in el) {
+            if (k.indexOf("__reactProps$") === 0 || k.indexOf("__reactFiber$") === 0) return true
+          }
+          return false
+        }
+
+        function notify() {
+          w.dispatchEvent(new Event("t1:queued"))
+        }
+
+        function onClick(event) {
+          if (event.defaultPrevented) return
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+          var node = event.target
+          if (!node || typeof node.closest !== "function") return
+
+          var anchor = node.closest("a[href]")
+          if (anchor) {
+            if (anchor.hasAttribute("download")) return
+            if (anchor.target && anchor.target !== "_self") return
+            var raw = anchor.getAttribute("href")
+            if (!raw || raw.charAt(0) === "#") return
+            var url
+            try {
+              url = new URL(raw, w.location.origin)
+            } catch (e) {
+              return
+            }
+            if (url.origin !== w.location.origin) return
+            // 只换 hash 的同路径锚点滚动仍交给浏览器
+            if (url.pathname === w.location.pathname && url.hash) return
+            // 这个链接已经能被 React Router 处理 —— 不拦，让它原生走客户端跳转
+            if (hasReactHandler(anchor)) return
+            event.preventDefault()
+            // 存元素而不是路径：回放时可以直接对同一个节点 click()，
+            // 让 React Router 走它自己的 onClick（保留它的 replace/state 语义）。
+            // 同时存一份路径，节点万一被替换时还能兜底 navigate。
+            queue.push({ el: anchor, path: url.pathname + url.search })
+            notify()
+            return
+          }
+
+          // T31-B：非链接控件
+          var ctl = node.closest(SAFE_CTL)
+          if (!ctl) return
+          if (ctl.disabled || ctl.getAttribute("aria-disabled") === "true") return
+          if (hasReactHandler(ctl)) return
+          event.preventDefault()
+          ctlQueue.push(ctl)
+          notify()
+        }
+
+        document.addEventListener("click", onClick, true)
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,233 @@
+/* 设计系统「墨线 Ink Rule」——冷静专业的数据刊物气质。
+   一页一个论点：大留白、细发丝线分层、字号对比拉开、等宽数字。
+   本文件是唯一取值源：index.css 的 shadcn/@theme 桥接与 components.css 均消费此处变量。
+   主色：靛蓝 #2E3BAF（对纸底 8.37:1，白字 8.90:1）；点缀：锈铜 #9C3B1B（一屏一两处）。
+   全部对比度实测见 app/DESIGN.md §2。 */
+:root {
+  /* ── 色彩：按角色定义（换主题只改这里） ─────────────────────────────────── */
+  --color-bg: #F7F8FA;              /* 纸底：极浅的冷灰，比纯白柔和，不与卡片抢层级 */
+  --color-bg-deep: #EFF1F5;         /* 更深一档：页脚、侧栏、代码块 */
+  --color-surface: #FFFFFF;         /* 卡片、表格、弹层 */
+  --color-surface-2: #F1F3F7;       /* 次一级表面：表头、分组、选中行底 */
+  --color-line: #E2E6ED;            /* 发丝线：卡片边、表格行、分区 */
+  --color-line-strong: #B5BDC9;     /* 输入框、勾选框的边 */
+  --color-line-ink: #101418;        /* 墨线：主标题下的粗分隔、刊物式强调 */
+
+  --color-text: #101418;            /* 一级文本：对纸底 17.41:1 */
+  --color-text-rgb: 16 20 24;       /* 供 rgba()/color-mix 派生 */
+  --color-muted: #5B6472;           /* 二级文本：对纸底 5.63:1，AA 达标 */
+  --color-text-tertiary: #626B79;   /* 三级文本：对纸底 5.07:1 */
+  --color-text-disabled: rgb(16 20 24 / 0.28); /* 仅禁用态，不承载信息 */
+
+  --color-primary: #2E3BAF;         /* 主色：靛蓝，关键操作、链接、选中 */
+  --color-primary-hover: #4553C9;   /* 悬停：提亮一档（白字 6.30:1） */
+  --color-primary-active: #232E8C;  /* 按下：压深一档（白字 11.41:1） */
+  --color-primary-soft: #ECEEFB;    /* 主色浅染：选中行、信息提示底（主色字 7.70:1） */
+  --color-primary-ink: #FFFFFF;     /* 主色上的文字 */
+
+  --color-accent: #9C3B1B;          /* 点缀：锈铜，只用于「新」「重点」「第二条数据线」 */
+  --color-accent-soft: #FBEDE7;
+  --color-success: #146C43;         /* 对白 6.45:1 */
+  --color-success-soft: #E4F3EA;
+  --color-warning: #8A5A00;         /* 对白 5.93:1 */
+  --color-warning-soft: #FBF0D4;
+  --color-warning-fill: #C98A12;    /* 只用于点、进度条，不放字 */
+  --color-danger: #B03028;          /* 对白 6.36:1 */
+  --color-danger-soft: #FBE9E7;
+  --color-danger-ink: #FFFFFF;
+  --color-inverse: #14181D;         /* 反色底：轻提示、代码块 */
+  --color-inverse-ink: #F4F6F9;
+  --color-link: #2E3BAF;
+  --color-link-hover: #4553C9;
+  --color-link-active: #232E8C;
+  --color-overlay: rgb(16 20 24 / 0.42);
+  --color-focus: rgb(46 59 175 / 0.34);
+
+  /* 品牌梯度：主色 10 阶（1 最浅 → 6 种子 → 10 最深），用于图表、层级与深色派生 */
+  --color-brand-1: #E8EAFB;
+  --color-brand-2: #C9CEF5;
+  --color-brand-3: #A6ADEC;
+  --color-brand-4: #7E88E2;
+  --color-brand-5: #5562D0;
+  --color-brand-6: #2e3baf;  /* seed = --color-primary */
+  --color-brand-7: #232E8C;
+  --color-brand-8: #1A2269;
+  --color-brand-9: #121747;
+  --color-brand-10: #0A0D28;
+
+  /* ── 图表分类色板 12 色（同族低饱和，配合靛蓝主色） ─────────────────────── */
+  --chart-1: #2E3BAF;  --chart-2: #0B6B63;  --chart-3: #146C43;  --chart-4: #8A5A00;
+  --chart-5: #5B2A9E;  --chart-6: #B03028;  --chart-7: #9C3B1B;  --chart-8: #C98A12;
+  --chart-9: #4B5AE0;  --chart-10: #A3306B; --chart-11: #2A6E8F; --chart-12: #566070;
+
+  /* ── 字体族：Geist Variable 统一承担标题、正文与数字 ─────────────────────
+     编辑式靠字号、字重、字距和留白拉开层级，不靠换字体；数字一律等宽。 */
+  --font-family-sans: 'Geist Variable', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-family-sans);
+  --font-display: var(--font-sans);
+  --font-code: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --font-mono: var(--font-code);
+  --numeric: tabular-nums;
+
+  /* ── 字阶：1.25 比例拉开对比（11/12/14/15/17/20/26/34/46/60） ─────────────
+     正文 15px/1.72，标题行高 1.06–1.2，大标题字距收紧。 */
+  --font-size: 15px;
+  --line-height: 26px;
+  --text-2xs: 11px;         /* 极小标签：只用于 overline、单位 */
+  --text-xs: 12px;
+  --text-sm: 0.875rem;      /* 14px，Tailwind 语义基准 */
+  --text-md: 15px;          /* 正文 */
+  --text-lg: 17px;          /* 小标题、卡片标题 */
+  --text-xl: 20px;
+  --text-2xl: 26px;
+  --text-3xl: 34px;
+  --text-4xl: 46px;
+  --text-5xl: 60px;
+
+  /* 响应式字阶：clamp 三段取值落在上述字阶集合内 */
+  --fs-display: clamp(2rem, 5.2vw, 3.75rem);      /* 32→60 */
+  --fs-h1: clamp(1.75rem, 3.6vw, 2.875rem);       /* 28→46 */
+  --fs-h2: clamp(1.375rem, 2.2vw, 1.75rem);       /* 22→28 */
+  --fs-h3: 1.25rem;                                /* 20px */
+  --fs-lede: clamp(1.0625rem, 1.4vw, 1.3125rem);  /* 17→21，导语 */
+  --fs-body: 0.9375rem;                            /* 15px 固定 */
+  --fs-body-sm: 0.875rem;                          /* 14px 固定 */
+  --fs-caption: 0.8125rem;                         /* 13px 固定 */
+
+  /* ── 字重 ─────────────────────────────────────────────────────────────── */
+  --font-weight-strong: 600;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ── 行高 ─────────────────────────────────────────────────────────────── */
+  --leading-tight: 1.06;      /* 大标题 */
+  --leading-snug: 1.3;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.72;    /* 长文正文 */
+
+  /* ── 栅格与断点 ───────────────────────────────────────────────────────── */
+  --grid-columns: 12;
+  --grid-gutter: 24px;
+  --grid-gutter-sm: 16px;
+  --grid-gutter-lg: 32px;
+  --screen-xs: 576px;
+  --screen-sm: 768px;
+  --screen-md: 992px;
+  --screen-lg: 1200px;
+  --screen-xl: 1600px;
+  --content-max: 1280px;      /* 版面最大宽度 */
+  --content-pad: clamp(1.25rem, 4vw, 3.5rem); /* 左右页边距：20→56px */
+
+  /* ── 间距：8px 网格（4 仅控件内部） ───────────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 80px;
+  --space-10: 96px;
+  --space-11: 128px;
+
+  /* 三档分区净距：刊物式留白比工具式更大 */
+  --space-section-tight: clamp(1.5rem, 3vw, 2.25rem);   /* 24→36：同族子块 */
+  --space-section-sm: clamp(2rem, 3.6vw, 3rem);         /* 32→48：次级块 */
+  --space-section: clamp(3rem, 6vw, 5.5rem);            /* 48→88：相邻主块 */
+
+  --measure: 65ch;              /* 正文最大行宽 */
+  --measure-wide: 78ch;         /* 表格说明、图注 */
+  --card-padding: 24px;
+  --table-head-height: 44px;
+  --table-row-height: 52px;
+  --table-row-height-middle: 44px;
+  --table-row-height-small: 36px;
+
+  /* 控件高度：编辑式略高，命中区更好按 */
+  --control-sm: 30px;
+  --control-md: 36px;
+  --control-lg: 44px;
+
+  /* ── 圆角：印刷式小圆角（2/3/4/6），大卡片也保持克制 ───────────────────── */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-full: 999px;
+
+  /* ── 阴影：几乎不用。靠发丝线与留白分层，只在浮层给一层极淡投影 ─────────── */
+  --shadow-sm: 0 1px 1px rgb(16 20 24 / 0.04);
+  --shadow-md: 0 2px 6px -2px rgb(16 20 24 / 0.10), 0 8px 20px -8px rgb(16 20 24 / 0.12);
+  --shadow-lg: 0 4px 12px -4px rgb(16 20 24 / 0.14), 0 18px 40px -12px rgb(16 20 24 / 0.18);
+  --focus-ring-width: 2px;
+  --ring: 0 0 0 var(--focus-ring-width) var(--color-primary);
+
+  --dur-fast: 100ms;
+  --dur: 200ms;
+  --dur-slow: 300ms;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out-circ: cubic-bezier(0.08, 0.82, 0.17, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── 深色主题（[data-theme="dark"] 与 .dark 共用同一组派生值） ─────────────
+   三档表面由深到浅分层，主色提亮降饱和，发丝线换成白色低透明度。 */
+[data-theme="dark"], .dark {
+  --color-bg: #0F1115;
+  --color-bg-deep: #0A0C10;
+  --color-surface: #171A20;
+  --color-surface-2: #1E2229;
+  --color-line: #2A2F38;
+  --color-line-strong: #3C434E;
+  --color-line-ink: #E8EBF0;
+
+  --color-text: #EDF0F4;            /* 对底 14.2:1 */
+  --color-text-rgb: 237 240 244;
+  --color-muted: #9AA3B2;           /* 对底 7.32:1 */
+  --color-text-tertiary: #8A93A2;
+  --color-text-disabled: rgb(237 240 244 / 0.28);
+
+  --color-primary: #8C9BFF;         /* 对底 7.31:1 */
+  --color-primary-hover: #A3AFFF;
+  --color-primary-active: #7484F5;
+  --color-primary-soft: #1C2140;
+  --color-primary-ink: #0F1115;
+
+  --color-accent: #E59B7A;
+  --color-accent-soft: #38221A;
+  --color-success: #6BD39B;
+  --color-success-soft: #12291D;
+  --color-warning: #E3B451;
+  --color-warning-soft: #2E2410;
+  --color-warning-fill: #D7A73E;
+  --color-danger: #F08A82;
+  --color-danger-soft: #331715;
+  --color-danger-ink: #14100F;
+  --color-inverse: #E8EBF0;
+  --color-inverse-ink: #101418;
+  --color-link: #8C9BFF;
+  --color-link-hover: #A3AFFF;
+  --color-link-active: #7484F5;
+  --color-overlay: rgb(0 0 0 / 0.55);
+  --color-focus: rgb(140 155 255 / 0.45);
+  --ring: 0 0 0 var(--focus-ring-width) var(--color-primary);
+
+  --shadow-sm: 0 1px 1px rgb(0 0 0 / 0.5);
+  --shadow-md: 0 2px 8px -2px rgb(0 0 0 / 0.55), 0 10px 24px -10px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 6px 18px -6px rgb(0 0 0 / 0.6), 0 24px 48px -16px rgb(0 0 0 / 0.7);
+
+  --chart-1: #8C9BFF;  --chart-2: #4FD1C5;  --chart-3: #6BD39B;  --chart-4: #E3B451;
+  --chart-5: #B79BFF;  --chart-6: #F08A82;  --chart-7: #E59B7A;  --chart-8: #F0C46A;
+  --chart-9: #A3AFFF;  --chart-10: #E58BB8; --chart-11: #7FC4DD; --chart-12: #A6B0BE;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+    --dur-slow: 0ms;
+  }
+}
