@@ -3,7 +3,7 @@
   "model_version": "v3.7",
   "baseline_version": "local-baseline-v1",
   "data_snapshot_version": "production-353-2026-12-05",
-  "model_commit": "94fec3c8f582e35f64eecf165f50bf8fcd1bcfcf",
+  "model_commit": "f6a2047bd0043525a90561c52b9948f44f97c242",
   "weights_sha256": "4c08a29d3f69fa1f3f4a5107406ca012ce6d61e5887b6797e441819039305a4b",
   "k_rules_sha256": "49c9ffb79dd67e59b4f89e5dac24c2fbe2a4e30a87b4e4bd841e0b7a217f2a7f",
   "dataset_snapshot_sha256": "2525e60f46b1a06bbf629c9e024dc4e9fd3f170206dbd963b10f4f3d49e06308",
@@ -12,7 +12,7 @@
   "series_count": 84,
   "item_detail_car_count": 337,
   "price_check_date": "2026-12-05",
-  "generated_at": "2026-12-16T19:33:34+00:00",
+  "generated_at": "2026-12-16T23:00:18+00:00",
   "generator_version": "0.6.0",
   "golden_sha256": "a183c80600810aa99ec6a35adc8a7e38c42597b19047a3cee1784ff77dcd5f99",
   "k_effective": [
