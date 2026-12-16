@@ -13,10 +13,11 @@
 | ④ 规则配置 | `config/` | `k-rules.yaml` K 条款机器可读化 + `weights/` 各版本机器可读权重表 |
 | ⑤ 批次输入 | `inputs/` | 全量池输入、官网版本库打分输入、待补版本登记表、单车示例 |
 | ⑥ 复算底稿与验证层 | `verification/` | 定版总榜真实输入（含 expected）、历史终榜输入、新旧分数对比数据 + 验证层三件套（CRITIC 共线 / MC 权重扰动 / 外部效度） |
+| ⑦ 发布流水线 | `release/` | `publish.py` 一次运行产出版本化结果 JSON + 发布清单（manifest）到 `releases/<release_id>/`（只读归档）；`release.yaml` 发布绑定配置 |
 
 ## 文件清单（全量登记）
 
-> 覆盖本目录全部 33 个 tracked 文件（README 本体除外；2026-12-09 覆盖审计新增 2 件、2026-12-11 验证层新增 6 件）。`v3.5-inputs.yaml` 已改名 `inputs/v3.5-pool-inputs.yaml`，消除与 `verification/v3.5-inputs.yaml` 的同名歧义（前者=v3.5 定版池输入 266 条，后者=定版总榜 50 款复算底稿）。
+> 覆盖本目录全部 tracked 文件（README 本体除外；2026-12-09 覆盖审计新增 2 件、2026-12-11 验证层新增 6 件、2026-12-16 发布流水线新增 3 件）。`v3.5-inputs.yaml` 已改名 `inputs/v3.5-pool-inputs.yaml`，消除与 `verification/v3.5-inputs.yaml` 的同名歧义（前者=v3.5 定版池输入 266 条，后者=定版总榜 50 款复算底稿）。
 
 | 文件 | 说明 |
 |---|---|
@@ -32,6 +33,8 @@
 | `facts/pool_map.py` | 事实库 · 池内 50 款映射表（v3.4 池行 → 车系事实库键 + 版本级覆盖） |
 | `inputs/v3.5-pool-inputs.yaml` | v3.5 定版池打分输入（266 条，含门槛外参考行；原 `v3.5-inputs.yaml` 改名消歧） |
 | `inputs/site-batch-inputs.yaml` | 官网版本库打分输入（autofill --line ALL 产物，340 条逐项分 + 证据级 + P0 + 时间戳；D线 2026-12-09 并库后口径，sitegen 默认输入） |
+| `release/publish.py` | 发布流水线：一次运行产出版本化发布产物（results.json / snapshot.yaml / weights.yaml / k-rules.yaml）与 manifest.json 到 `releases/<release_id>/`；强制绑定版本/commit/哈希/计数/逐车 k 生效值表；`--verify` 重算校验；只读归档、拒绝覆盖 |
+| `release/release.yaml` | 发布绑定配置：release_id / baseline_version / data_snapshot_version / price_check_date（缺任一则发布失败） |
 | `inputs/site-trims-pending.yaml` | 官网待补版本登记表（在售未入池版本 → 自动生成占位页） |
 | `inputs/cars.example.yaml` | 打分输入示例：单车 30 项参数卡 |
 | `config/weights/v3.0~v3.7.yaml` | 各版本机器可读权重表（**v3.7 定版主用**：主观 × CRITIC 70/30 逐项混合，头注含构造公式与 α 定案依据；历史版仅供复现） |
@@ -47,6 +50,7 @@
 | `verification/critic-collinearity.json` | 30×30 项间相关矩阵 + CRITIC 权重参考 + 冗余度排名（机器可读） |
 | `verification/mc-weights.json` | 340 款逐款 MC 产物：base_rank / R 95% 区间 / p_top10 / p_top50 / 翻转概率（基线与 score.py 逐款对齐 0 偏差） |
 | `verification/validity.json` | 31 车系匹配明细 + 总体/分层 Spearman 结果 + 边界声明（机器可读） |
+| `tests/test_release_publish.py` | 发布流水线验收测试（唯一接缝：运行 CLI → 读发布产物） |
 
 ## 用法（在仓库根目录执行）
 
@@ -69,6 +73,14 @@ python scoring/generator/sitegen.py
 # 历史口径复现（如 v3.1）
 python scoring/engine/score.py --input my.yaml --weights scoring/config/weights/v3.1.yaml
 ```
+
+### 发布流水线（release/publish.py）
+
+- **一次运行**：`python scoring/release/publish.py`（缺省读 `release/release.yaml`，输入/权重/K 规则取缺省路径，发布到 `releases/<release_id>/`）；`--out` 指定发布根目录，`--input` / `--weights` / `--k-rules` 覆盖源文件，`--config` 覆盖发布配置；
+- **产物（全部只读）**：`manifest.json`（release_id、model_version、baseline_version、data_snapshot_version、model_commit、weights_sha256、k_rules_sha256、dataset_snapshot_sha256、results_sha256、car_count、series_count、item_detail_car_count、price_check_date、generated_at、generator_version、k_effective）、`results.json`、`snapshot.yaml`、`weights.yaml`、`k-rules.yaml`；
+- **强制绑定**：任一必需绑定缺失/非法、哈希不一致、代码路径有未提交改动（开发期可加 `--allow-dirty`）→ 退出码非零且不留可用产物；同名 `release_id` 已存在 → 拒绝覆盖；旧发布目录只读归档，新版本不改历史归档；
+- **校验**：`python scoring/release/publish.py --verify releases/<release_id>` 重算哈希与计数（含 k_effective 与快照逐车比对），失败退出码非零；
+- **测试**：`.venv/bin/python -m unittest discover -s scoring/tests -v`（`tests/test_release_publish.py` 走 CLI → 发布产物接缝）。
 
 ### 官网生成（generator/sitegen.py）
 

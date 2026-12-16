@@ -1,0 +1,400 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""发布流水线（实施票 02）：一次运行产出版本化发布产物与发布清单（manifest）。
+
+用法（在仓库根目录执行）：
+    python scoring/release/publish.py                 # 按 scoring/release/release.yaml 发布
+    python scoring/release/publish.py --out releases  # 指定发布根目录（缺省 releases/）
+    python scoring/release/publish.py --verify releases/<release_id>   # 重算哈希并校验已有发布
+
+发布产物（releases/<release_id>/，全部只读）：
+    manifest.json   发布清单（强制绑定版本、commit、哈希、计数、逐车 k 生效值表）
+    results.json    版本化评分结果（340 款，字段与 score.py --json 一致）
+    snapshot.yaml   数据快照原始字节拷贝
+    weights.yaml    权重表原始字节拷贝
+    k-rules.yaml    K 规则表原始字节拷贝
+
+设计约束：
+    - 任一必需绑定缺失 / 值非法 / 哈希不一致 → 退出码非零，不留下可用产物；
+    - 先写同目录暂存区，全部写完后原子改名；同名 release_id 已存在则拒绝覆盖；
+    - 旧发布目录只读归档，发布新版本不触碰历史归档；
+    - --verify 只重算并比对，不写任何文件。
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+import yaml
+
+REPO = Path(__file__).resolve().parents[2]
+SCORING = REPO / 'scoring'
+ENGINE = SCORING / 'engine'
+if str(ENGINE) not in sys.path:
+    sys.path.insert(0, str(ENGINE))
+from score import load_weights, score_car  # noqa: E402
+from bands import band_percentiles, stars_from_pct  # noqa: E402
+
+GENERATOR_VERSION = '0.1.0'
+DEFAULT_CONFIG = SCORING / 'release' / 'release.yaml'
+DEFAULT_INPUT = SCORING / 'inputs' / 'site-batch-inputs.yaml'
+DEFAULT_WEIGHTS = SCORING / 'config' / 'weights' / 'v3.7.yaml'
+DEFAULT_K_RULES = SCORING / 'config' / 'k-rules.yaml'
+DEFAULT_OUT = REPO / 'releases'
+
+REQUIRED_CONFIG = ('release_id', 'baseline_version', 'data_snapshot_version', 'price_check_date')
+REQUIRED_MANIFEST = (
+    'release_id', 'model_version', 'baseline_version', 'data_snapshot_version',
+    'model_commit', 'weights_sha256', 'k_rules_sha256', 'dataset_snapshot_sha256',
+    'results_sha256', 'car_count', 'series_count', 'item_detail_car_count', 'price_check_date',
+    'generated_at', 'generator_version', 'k_effective',
+)
+ARTIFACT_HASH_FIELDS = {
+    'results.json': 'results_sha256',
+    'snapshot.yaml': 'dataset_snapshot_sha256',
+    'weights.yaml': 'weights_sha256',
+    'k-rules.yaml': 'k_rules_sha256',
+}
+RELEASE_ID_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]*$')
+DATE_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
+
+
+class ReleaseError(Exception):
+    '发布绑定缺失或不满足发布条件。'
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha256_file(path: Path) -> str:
+    return sha256_bytes(Path(path).read_bytes())
+
+
+def _require_text(cfg: dict, key: str) -> str:
+    val = cfg.get(key)
+    if val is None or (isinstance(val, str) and not val.strip()):
+        raise ReleaseError(f'缺少必需绑定：{key}')
+    if not isinstance(val, str):
+        raise ReleaseError(f'绑定 {key} 必须是字符串，实际 {type(val).__name__}')
+    return val.strip()
+
+
+def load_release_config(path: Path) -> dict:
+    if not Path(path).is_file():
+        raise ReleaseError(f'发布配置不存在：{path}')
+    try:
+        cfg = yaml.safe_load(Path(path).read_text(encoding='utf-8'))
+    except yaml.YAMLError as exc:
+        raise ReleaseError(f'发布配置无法解析：{path}：{exc}') from exc
+    if not isinstance(cfg, dict):
+        raise ReleaseError(f'发布配置格式错误（应为映射）：{path}')
+    out = {k: _require_text(cfg, k) for k in REQUIRED_CONFIG}
+    if not RELEASE_ID_RE.match(out['release_id']):
+        raise ReleaseError(f"release_id 非法（只允许字母数字与 ._-）：{out['release_id']!r}")
+    if not DATE_RE.match(out['price_check_date']):
+        raise ReleaseError(f"price_check_date 必须是 YYYY-MM-DD：{out['price_check_date']!r}")
+    try:
+        date.fromisoformat(out['price_check_date'])
+    except ValueError as exc:
+        raise ReleaseError(f"price_check_date 不是合法日期：{out['price_check_date']!r}") from exc
+    return out
+
+
+def _load_yaml(path: Path, label: str):
+    if not Path(path).is_file():
+        raise ReleaseError(f'{label}文件不存在：{path}')
+    try:
+        return yaml.safe_load(Path(path).read_text(encoding='utf-8'))
+    except yaml.YAMLError as exc:
+        raise ReleaseError(f'{label}无法解析：{path}：{exc}') from exc
+
+
+def resolve_series_slugs(cars: list) -> list:
+    '按快照 series 字段 / 登记表 TRIMS 解析每款车的车系 slug；解析不到即失败。'
+    gen_dir = str(SCORING / 'generator')
+    if gen_dir not in sys.path:
+        sys.path.insert(0, gen_dir)
+    import sitegen  # 版本元数据登记表（rank / norm_name → (trim_slug, series_slug, energy)）
+    slugs = []
+    for car in cars:
+        slug = car.get('series')
+        if not slug:
+            key = car.get('rank') if car.get('rank') is not None else sitegen.norm_name(car['name'])
+            meta = sitegen.TRIMS.get(key)
+            if meta is None:
+                raise ReleaseError(f"无法解析车系（series 字段与 TRIMS 登记均缺失）：{car.get('name')}")
+            slug = meta[1]
+        slugs.append(slug)
+    return slugs
+
+
+def snapshot_counts(cars: list) -> dict:
+    slugs = resolve_series_slugs(cars)
+    return {
+        'car_count': len(cars),
+        'series_count': len(set(slugs)),
+        'item_detail_car_count': sum(1 for c in cars if c.get('items')),
+    }
+
+
+def _git(*args):
+    try:
+        proc = subprocess.run(['git', *args], cwd=str(REPO), capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise ReleaseError(f'无法调用 git 读取代码版本：{exc}') from exc
+    if proc.returncode != 0:
+        raise ReleaseError(f"git {' '.join(args)} 失败：{proc.stderr.strip()}")
+    return proc.stdout
+
+
+def resolve_model_commit(allow_dirty: bool) -> str:
+    commit = _git('rev-parse', 'HEAD').strip()
+    if not re.fullmatch(r'[0-9a-f]{40}', commit):
+        raise ReleaseError(f'无法确定 model_commit：{commit!r}')
+    if not allow_dirty:
+        # 代码路径（引擎 / 生成器 / 配置 / 发布脚本）有未提交改动或未跟踪文件 → 代码版本不可绑定
+        dirty = _git('status', '--porcelain', '--untracked-files=all', '--',
+                     'scoring/engine', 'scoring/generator', 'scoring/config', 'scoring/release').strip()
+        if dirty:
+            raise ReleaseError('代码路径有未提交改动或未跟踪文件，代码版本不可作为发布绑定（开发期请加 --allow-dirty）：\n' + dirty)
+    return commit
+
+
+def score_rows(snapshot_cars: list, weights: dict) -> list:
+    results = [score_car(car, weights) for car in snapshot_cars]
+    pct_list = band_percentiles(results)
+    rows = []
+    for i, res in enumerate(results):
+        pct, band_n = pct_list[i]
+        stars, tier = stars_from_pct(pct)
+        res['pct'], res['band_n'], res['stars'], res['tier'] = pct, band_n, stars, tier
+        rows.append({
+            'name': res['name'], 'p0': res['p0'], 'k': res['k'], 'k3': res['k3'], 'gate': res['gate'],
+            'dims': res['dims'], 'equivalent': round(res['equivalent'], 4),
+            'paper_density': round(res['paper_density'], 5),
+            'density': round(res['density'], 5), 'r': round(res['r'], 4),
+            'price_band': res['price_band'], 'pct': res['pct'], 'band_n': res['band_n'],
+            'stars': res['stars'], 'tier': res['tier'],
+        })
+    return rows
+
+
+def publish(config_path: Path, out_root: Path, input_path: Path, weights_path: Path,
+            k_rules_path: Path, allow_dirty: bool) -> Path:
+    # ① 绑定与源文件：全部通过后才落盘
+    cfg = load_release_config(config_path)
+    release_id = cfg['release_id']
+    for path, label in ((input_path, '数据快照'), (weights_path, '权重表'), (k_rules_path, 'K 规则表')):
+        if not Path(path).is_file():
+            raise ReleaseError(f'{label}文件不存在：{path}')
+    snapshot = _load_yaml(input_path, '数据快照')
+    if not isinstance(snapshot, dict) or not isinstance(snapshot.get('cars'), list) or not snapshot['cars']:
+        raise ReleaseError(f'数据快照缺少非空 cars 列表：{input_path}')
+    weights_raw = _load_yaml(weights_path, '权重表')
+    if not isinstance(weights_raw, dict) or not weights_raw.get('model_version'):
+        raise ReleaseError(f'权重表缺少 model_version：{weights_path}')
+    k_rules = _load_yaml(k_rules_path, 'K 规则表')
+    if not isinstance(k_rules, dict) or not k_rules:
+        raise ReleaseError(f'K 规则表为空或格式错误：{k_rules_path}')
+    try:
+        weights = load_weights(Path(weights_path))
+    except (ValueError, KeyError, TypeError) as exc:
+        raise ReleaseError(f'权重表不合法：{weights_path}：{exc}') from exc
+    commit = resolve_model_commit(allow_dirty)
+    cars = snapshot['cars']
+    counts = snapshot_counts(cars)
+
+    # ② 计算并序列化产物（哈希取自即将落盘的确切字节）
+    try:
+        rows = score_rows(cars, weights)
+    except (ValueError, KeyError, TypeError) as exc:
+        raise ReleaseError(f'评分输入不合法（快照/权重）：{exc}') from exc
+    results_doc = {
+        'release_id': release_id,
+        'model_version': weights['version'],
+        'baseline_version': cfg['baseline_version'],
+        'data_snapshot_version': cfg['data_snapshot_version'],
+        'generator_version': GENERATOR_VERSION,
+        'results': rows,
+    }
+    results_bytes = (json.dumps(results_doc, ensure_ascii=False, indent=1) + '\n').encode('utf-8')
+    snapshot_bytes = Path(input_path).read_bytes()
+    weights_bytes = Path(weights_path).read_bytes()
+    k_rules_bytes = Path(k_rules_path).read_bytes()
+    manifest = {
+        'release_id': release_id,
+        'model_version': weights['version'],
+        'baseline_version': cfg['baseline_version'],
+        'data_snapshot_version': cfg['data_snapshot_version'],
+        'model_commit': commit,
+        'weights_sha256': sha256_bytes(weights_bytes),
+        'k_rules_sha256': sha256_bytes(k_rules_bytes),
+        'dataset_snapshot_sha256': sha256_bytes(snapshot_bytes),
+        'results_sha256': sha256_bytes(results_bytes),
+        'car_count': counts['car_count'],
+        'series_count': counts['series_count'],
+        'item_detail_car_count': counts['item_detail_car_count'],
+        'price_check_date': cfg['price_check_date'],
+        'generated_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+        'generator_version': GENERATOR_VERSION,
+        'k_effective': [{'name': c['name'], 'k': float(c.get('k', 1.0))} for c in cars],
+    }
+    manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+
+    # ③ 落盘：暂存区 → 只读 → 原子改名；已存在同名发布则拒绝覆盖
+    out_root = Path(out_root)
+    target = out_root / release_id
+    if target.exists():
+        raise ReleaseError(f'发布已存在，拒绝覆盖历史归档：{target}')
+    out_root.mkdir(parents=True, exist_ok=True)
+    staging = out_root / f'.staging-{release_id}-{os.getpid()}'
+    if staging.exists():
+        shutil.rmtree(staging)
+    try:
+        staging.mkdir()
+        payload = {
+            'results.json': results_bytes,
+            'snapshot.yaml': snapshot_bytes,
+            'weights.yaml': weights_bytes,
+            'k-rules.yaml': k_rules_bytes,
+            'manifest.json': manifest_bytes,
+        }
+        for name, data in payload.items():
+            p = staging / name
+            p.write_bytes(data)
+            p.chmod(0o444)
+        if target.exists():
+            raise ReleaseError(f'发布已存在，拒绝覆盖历史归档：{target}')
+        staging.chmod(0o555)
+        staging.rename(target)
+    except BaseException:
+        # 失败清理：不留任何可用产物或暂存目录
+        try:
+            if staging.exists():
+                for p in staging.iterdir():
+                    p.chmod(0o644)
+                staging.chmod(0o755)
+                shutil.rmtree(staging)
+        except OSError:
+            pass
+        raise
+    return target
+
+
+def verify(release_dir: Path) -> int:
+    '重算哈希与计数并校验发布清单；返回退出码（0 通过 / 1 失败）。只读，不写文件。'
+    release_dir = Path(release_dir)
+    errors = []
+    mpath = release_dir / 'manifest.json'
+    if not mpath.is_file():
+        print(f'❌ 校验失败：发布目录缺少 manifest.json：{release_dir}', file=sys.stderr)
+        return 1
+    try:
+        m = json.loads(mpath.read_text(encoding='utf-8'))
+    except (OSError, ValueError) as exc:
+        print(f'❌ 校验失败：manifest.json 无法解析：{exc}', file=sys.stderr)
+        return 1
+    if not isinstance(m, dict):
+        print('❌ 校验失败：manifest.json 格式错误', file=sys.stderr)
+        return 1
+    for f in REQUIRED_MANIFEST:
+        v = m.get(f)
+        if v is None or v == '' or v == [] or v == {}:
+            errors.append(f'manifest 缺必需字段或为空：{f}')
+    if m.get('release_id') and m['release_id'] != release_dir.name:
+        errors.append(f"release_id 与目录名不一致：{m['release_id']} ≠ {release_dir.name}")
+    for fname, key in ARTIFACT_HASH_FIELDS.items():
+        p = release_dir / fname
+        if not p.is_file():
+            errors.append(f'发布产物缺失：{fname}')
+            continue
+        actual = sha256_file(p)
+        if m.get(key) and m[key] != actual:
+            errors.append(f'{fname} 哈希不一致：manifest {key}={m[key]}，实际 {actual}')
+    # 快照计数与逐车 k 生效值表重算比对
+    snap = release_dir / 'snapshot.yaml'
+    if snap.is_file():
+        try:
+            cars = yaml.safe_load(snap.read_text(encoding='utf-8'))['cars']
+            counts = snapshot_counts(cars)
+            for k, v in counts.items():
+                if m.get(k) != v:
+                    errors.append(f'{k} 与快照不一致：manifest {m.get(k)}，快照 {v}')
+            k_eff = m.get('k_effective')
+            if not isinstance(k_eff, list) or len(k_eff) != len(cars):
+                errors.append(f'k_effective 条数与快照不一致：manifest {len(k_eff) if isinstance(k_eff, list) else k_eff}，快照 {len(cars)}')
+            else:
+                for row, car in zip(k_eff, cars):
+                    if row.get('name') != car['name'] or abs(float(row.get('k')) - float(car.get('k', 1.0))) > 1e-12:
+                        errors.append(f"k_effective 与快照不一致：{row.get('name')}")
+                        break
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f'快照无法重算计数：{exc}')
+    # 结果与版本绑定一致性
+    rpath = release_dir / 'results.json'
+    if rpath.is_file():
+        try:
+            doc = json.loads(rpath.read_text(encoding='utf-8'))
+            if doc.get('release_id') != m.get('release_id'):
+                errors.append('results.json 的 release_id 与 manifest 不一致')
+            if doc.get('model_version') != m.get('model_version'):
+                errors.append('results.json 的 model_version 与 manifest 不一致')
+            for key in ('baseline_version', 'data_snapshot_version'):
+                if doc.get(key) != m.get(key):
+                    errors.append(f'results.json 的 {key} 与 manifest 不一致')
+            rows = doc.get('results')
+            if not isinstance(rows, list) or len(rows) != m.get('car_count'):
+                errors.append('results.json 车型数与 manifest car_count 不一致')
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f'results.json 无法解析：{exc}')
+    wpath = release_dir / 'weights.yaml'
+    if wpath.is_file():
+        try:
+            w = yaml.safe_load(wpath.read_text(encoding='utf-8'))
+            if w.get('model_version') != m.get('model_version'):
+                errors.append('weights.yaml 的 model_version 与 manifest 不一致')
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f'weights.yaml 无法解析：{exc}')
+    if errors:
+        for e in errors:
+            print(f'❌ 校验失败：{e}', file=sys.stderr)
+        return 1
+    print(f"✅ 校验通过：{m['release_id']}（{m['car_count']} 款 / {m['series_count']} 车系 / 逐项明细 {m['item_detail_car_count']} 款，model_commit {m['model_commit'][:12]}）")
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description='DensityPick 发布流水线：版本化结果 JSON + 发布清单（manifest）')
+    ap.add_argument('--config', default=str(DEFAULT_CONFIG), help='发布配置 YAML（release.yaml）')
+    ap.add_argument('--out', default=str(DEFAULT_OUT), help='发布根目录（缺省 releases/）')
+    ap.add_argument('--input', default=str(DEFAULT_INPUT), help='数据快照 YAML')
+    ap.add_argument('--weights', default=str(DEFAULT_WEIGHTS), help='权重表 YAML')
+    ap.add_argument('--k-rules', default=str(DEFAULT_K_RULES), help='K 规则表 YAML')
+    ap.add_argument('--allow-dirty', action='store_true', help='允许工作树有未提交改动（仅开发期）')
+    ap.add_argument('--verify', default=None, metavar='RELEASE_DIR', help='校验已有发布目录（重算哈希，不写入）')
+    args = ap.parse_args(argv)
+    if args.verify:
+        return verify(Path(args.verify))
+    try:
+        target = publish(Path(args.config), Path(args.out), Path(args.input),
+                         Path(args.weights), Path(args.k_rules), args.allow_dirty)
+    except ReleaseError as exc:
+        print(f'❌ 发布失败：{exc}', file=sys.stderr)
+        return 1
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(f'❌ 发布失败：{exc}', file=sys.stderr)
+        return 1
+    m = json.loads((target / 'manifest.json').read_text(encoding='utf-8'))
+    print(f"✅ 已发布 {target}（{m['car_count']} 款 / {m['series_count']} 车系 / 逐项明细 {m['item_detail_car_count']} 款）")
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
