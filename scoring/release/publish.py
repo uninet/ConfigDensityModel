@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""发布流水线（实施票 02）：一次运行产出版本化发布产物与发布清单（manifest）。
+"""发布流水线（实施票 02/03）：一次运行产出版本化发布产物与发布清单（manifest）。
 
 用法（在仓库根目录执行）：
     python scoring/release/publish.py                 # 按 scoring/release/release.yaml 发布
@@ -9,7 +9,7 @@
 
 发布产物（releases/<release_id>/，全部只读）：
     manifest.json   发布清单（强制绑定版本、commit、哈希、计数、逐车 k 生效值表）
-    results.json    版本化评分结果（340 款，字段与 score.py --json 一致）
+    results.json    版本化评分结果（340 款，字段与 score.py --json 一致，另含局部基准 v1 的 local_typical_density / vs_same_price）
     snapshot.yaml   数据快照原始字节拷贝
     weights.yaml    权重表原始字节拷贝
     k-rules.yaml    K 规则表原始字节拷贝
@@ -18,7 +18,9 @@
     - 任一必需绑定缺失 / 值非法 / 哈希不一致 → 退出码非零，不留下可用产物；
     - 先写同目录暂存区，全部写完后原子改名；同名 release_id 已存在则拒绝覆盖；
     - 旧发布目录只读归档，发布新版本不触碰历史归档；
-    - --verify 只重算并比对，不写任何文件。
+    - --verify 只重算并比对，不写任何文件；
+    - 局部基准 v1 是独立参考模块（scoring/baseline/local_baseline_v1.py，独立版本号），CDM 核心不吸收它；
+      manifest / results 的 baseline_version 取自基准模块，与 release.yaml 配置不一致即发布失败。
 """
 import argparse
 import hashlib
@@ -36,12 +38,16 @@ import yaml
 REPO = Path(__file__).resolve().parents[2]
 SCORING = REPO / 'scoring'
 ENGINE = SCORING / 'engine'
+BASELINE = SCORING / 'baseline'
 if str(ENGINE) not in sys.path:
     sys.path.insert(0, str(ENGINE))
+if str(BASELINE) not in sys.path:
+    sys.path.insert(0, str(BASELINE))
 from score import load_weights, score_car  # noqa: E402
 from bands import band_percentiles, stars_from_pct  # noqa: E402
+from local_baseline_v1 import BASELINE_VERSION, local_baseline  # noqa: E402
 
-GENERATOR_VERSION = '0.1.0'
+GENERATOR_VERSION = '0.2.0'
 DEFAULT_CONFIG = SCORING / 'release' / 'release.yaml'
 DEFAULT_INPUT = SCORING / 'inputs' / 'site-batch-inputs.yaml'
 DEFAULT_WEIGHTS = SCORING / 'config' / 'weights' / 'v3.7.yaml'
@@ -161,7 +167,8 @@ def resolve_model_commit(allow_dirty: bool) -> str:
     if not allow_dirty:
         # 代码路径（引擎 / 生成器 / 配置 / 发布脚本）有未提交改动或未跟踪文件 → 代码版本不可绑定
         dirty = _git('status', '--porcelain', '--untracked-files=all', '--',
-                     'scoring/engine', 'scoring/generator', 'scoring/config', 'scoring/release').strip()
+                     'scoring/engine', 'scoring/baseline', 'scoring/generator', 'scoring/config',
+                     'scoring/release').strip()
         if dirty:
             raise ReleaseError('代码路径有未提交改动或未跟踪文件，代码版本不可作为发布绑定（开发期请加 --allow-dirty）：\n' + dirty)
     return commit
@@ -170,6 +177,8 @@ def resolve_model_commit(allow_dirty: bool) -> str:
 def score_rows(snapshot_cars: list, weights: dict) -> list:
     results = [score_car(car, weights) for car in snapshot_cars]
     pct_list = band_percentiles(results)
+    # 局部基准 v1 是独立参考模块：只吃「P0 + 未舍入的修正后密度」，CDM 核心不吸收它
+    baseline = local_baseline([(res['p0'], res['density']) for res in results])
     rows = []
     for i, res in enumerate(results):
         pct, band_n = pct_list[i]
@@ -182,6 +191,8 @@ def score_rows(snapshot_cars: list, weights: dict) -> list:
             'density': round(res['density'], 5), 'r': round(res['r'], 4),
             'price_band': res['price_band'], 'pct': res['pct'], 'band_n': res['band_n'],
             'stars': res['stars'], 'tier': res['tier'],
+            'local_typical_density': baseline[i]['local_typical_density'],
+            'vs_same_price': baseline[i]['vs_same_price'],
         })
     return rows
 
@@ -191,6 +202,8 @@ def publish(config_path: Path, out_root: Path, input_path: Path, weights_path: P
     # ① 绑定与源文件：全部通过后才落盘
     cfg = load_release_config(config_path)
     release_id = cfg['release_id']
+    if cfg['baseline_version'] != BASELINE_VERSION:
+        raise ReleaseError(f"baseline_version 与局部基准模块版本不一致：配置 {cfg['baseline_version']!r}，基准模块 {BASELINE_VERSION!r}")
     for path, label in ((input_path, '数据快照'), (weights_path, '权重表'), (k_rules_path, 'K 规则表')):
         if not Path(path).is_file():
             raise ReleaseError(f'{label}文件不存在：{path}')
@@ -219,7 +232,7 @@ def publish(config_path: Path, out_root: Path, input_path: Path, weights_path: P
     results_doc = {
         'release_id': release_id,
         'model_version': weights['version'],
-        'baseline_version': cfg['baseline_version'],
+        'baseline_version': BASELINE_VERSION,
         'data_snapshot_version': cfg['data_snapshot_version'],
         'generator_version': GENERATOR_VERSION,
         'results': rows,
@@ -231,7 +244,7 @@ def publish(config_path: Path, out_root: Path, input_path: Path, weights_path: P
     manifest = {
         'release_id': release_id,
         'model_version': weights['version'],
-        'baseline_version': cfg['baseline_version'],
+        'baseline_version': BASELINE_VERSION,
         'data_snapshot_version': cfg['data_snapshot_version'],
         'model_commit': commit,
         'weights_sha256': sha256_bytes(weights_bytes),
@@ -339,6 +352,7 @@ def verify(release_dir: Path) -> int:
             errors.append(f'快照无法重算计数：{exc}')
     # 结果与版本绑定一致性
     rpath = release_dir / 'results.json'
+    wpath = release_dir / 'weights.yaml'
     if rpath.is_file():
         try:
             doc = json.loads(rpath.read_text(encoding='utf-8'))
@@ -352,9 +366,25 @@ def verify(release_dir: Path) -> int:
             rows = doc.get('results')
             if not isinstance(rows, list) or len(rows) != m.get('car_count'):
                 errors.append('results.json 车型数与 manifest car_count 不一致')
+            elif m.get('baseline_version') != BASELINE_VERSION:
+                errors.append(f"manifest baseline_version 与局部基准模块不一致：{m.get('baseline_version')} ≠ {BASELINE_VERSION}")
+            elif snap.is_file() and wpath.is_file():
+                # 重算局部基准 v1 并与发布产物逐车比对（只读，不写文件）
+                try:
+                    cars = yaml.safe_load(snap.read_text(encoding='utf-8'))['cars']
+                    rel_weights = load_weights(wpath)
+                    raw = [score_car(car, rel_weights) for car in cars]
+                    expected = local_baseline([(res['p0'], res['density']) for res in raw])
+                    for i, (row, exp) in enumerate(zip(rows, expected)):
+                        for key in ('local_typical_density', 'vs_same_price'):
+                            got = row.get(key)
+                            if not isinstance(got, (int, float)) or abs(float(got) - exp[key]) > 1e-9:
+                                errors.append(f"results.json 第 {i} 款 {row.get('name')} 的 {key} 与重算不一致：{got} ≠ {exp[key]}")
+                                break
+                except Exception as exc:  # noqa: BLE001
+                    errors.append(f'局部基准无法重算校验：{exc}')
         except Exception as exc:  # noqa: BLE001
             errors.append(f'results.json 无法解析：{exc}')
-    wpath = release_dir / 'weights.yaml'
     if wpath.is_file():
         try:
             w = yaml.safe_load(wpath.read_text(encoding='utf-8'))

@@ -14,6 +14,7 @@
 | ⑤ 批次输入 | `inputs/` | 全量池输入、官网版本库打分输入、待补版本登记表、单车示例 |
 | ⑥ 复算底稿与验证层 | `verification/` | 定版总榜真实输入（含 expected）、历史终榜输入、新旧分数对比数据 + 验证层三件套（CRITIC 共线 / MC 权重扰动 / 外部效度） |
 | ⑦ 发布流水线 | `release/` | `publish.py` 一次运行产出版本化结果 JSON + 发布清单（manifest）到 `releases/<release_id>/`（只读归档）；`release.yaml` 发布绑定配置 |
+| ⑧ 局部基准 | `baseline/` | `local_baseline_v1.py` 局部基准 v1 参考实现（独立版本号 `local-baseline-v1`，CDM 核心不吸收）；只吃「P0 + 修正后密度」两列，由发布流水线调用并写入发布产物 |
 
 ## 文件清单（全量登记）
 
@@ -51,6 +52,9 @@
 | `verification/mc-weights.json` | 340 款逐款 MC 产物：base_rank / R 95% 区间 / p_top10 / p_top50 / 翻转概率（基线与 score.py 逐款对齐 0 偏差） |
 | `verification/validity.json` | 31 车系匹配明细 + 总体/分层 Spearman 结果 + 边界声明（机器可读） |
 | `tests/test_release_publish.py` | 发布流水线验收测试（唯一接缝：运行 CLI → 读发布产物） |
+| `baseline/local_baseline_v1.py` | 局部基准 v1 参考实现（独立版本号 `local-baseline-v1`）：log-log 空间 tricube 核加权线性回归、近邻 15、带宽 t=min(max(n, ln1.15), ln1.6)、自身参与无 LOO、无最小样本门槛、无固定价位段回退；空邻域/共线退化回退；不 import CDM 核心 |
+| `tests/test_baseline_v1.py` | 局部基准 v1 验收测试（唯一接缝：运行发布流水线 CLI → 读发布产物；含官网 353 款 golden 夹具回归） |
+| `tests/fixtures/online-golden-353.json` | 官网现行输出夹具（2026-12-16 抓取线上 `peer-BekbPs3h.js` 对 353 款逐车求得的局部典型密度与比同价位；仅结构化数值，不含底稿原文与截图） |
 
 ## 用法（在仓库根目录执行）
 
@@ -80,6 +84,7 @@ python scoring/engine/score.py --input my.yaml --weights scoring/config/weights/
 - **产物（全部只读）**：`manifest.json`（release_id、model_version、baseline_version、data_snapshot_version、model_commit、weights_sha256、k_rules_sha256、dataset_snapshot_sha256、results_sha256、car_count、series_count、item_detail_car_count、price_check_date、generated_at、generator_version、k_effective）、`results.json`、`snapshot.yaml`、`weights.yaml`、`k-rules.yaml`；
 - **强制绑定**：任一必需绑定缺失/非法、哈希不一致、代码路径有未提交改动（开发期可加 `--allow-dirty`）→ 退出码非零且不留可用产物；同名 `release_id` 已存在 → 拒绝覆盖；旧发布目录只读归档，新版本不改历史归档；
 - **校验**：`python scoring/release/publish.py --verify releases/<release_id>` 重算哈希与计数（含 k_effective 与快照逐车比对），失败退出码非零；
+ - **局部基准 v1（独立版本号）**：发布流水线调用 `scoring/baseline/local_baseline_v1.py`（`BASELINE_VERSION = local-baseline-v1`），`results.json` 每行新增 `local_typical_density`（局部典型密度）与 `vs_same_price`（比同价位 = 修正后密度 ÷ 局部典型密度 − 1）；manifest / results 的 `baseline_version` 来自基准模块并与 `release.yaml` 的 `baseline_version` 一致（不一致发布失败）；`--verify` 会重算局部基准并与产物逐车比对；CDM 核心（`engine/`）不含局部基准实现；
 - **测试**：`.venv/bin/python -m unittest discover -s scoring/tests -v`（`tests/test_release_publish.py` 走 CLI → 发布产物接缝）。
 
 ### 官网生成（generator/sitegen.py）

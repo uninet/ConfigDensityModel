@@ -1,7 +1,7 @@
 # 发布配置（实施票 02）：版本化发布绑定。任一字段缺失 → 发布失败。
 # release_id 同时是发布目录名 releases/<release_id>/；已存在则拒绝覆盖。
 release_id: dp-v3.7-freeze-r1
-# 模型版本取权重表 model_version（v3.7）；基准版本在局部基准参考模块（实施票 03）落地后由该模块提供。
+# 模型版本取权重表 model_version（v3.7）；基准版本取自局部基准参考模块（scoring/baseline/local_baseline_v1.py），此处与之不一致则发布失败。
 baseline_version: local-baseline-v1
 # 数据快照版本：当前生产输入 scoring/inputs/site-batch-inputs.yaml（340 款 / 83 车系，data_point 2026-11-10 ~ 12-05）。
 data_snapshot_version: site-batch-2026-12-05
