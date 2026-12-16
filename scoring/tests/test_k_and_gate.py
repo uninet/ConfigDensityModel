@@ -99,9 +99,9 @@ class KAndGateTest(unittest.TestCase):
             self.assertAlmostEqual(got["k"], want["k"], delta=1e-12, msg=want["name"])
             self.assertEqual(got["k_clause"], want["clause"], want["name"])
             self.assertEqual(got["gate"], want["gate_label"], want["name"])
-            # 页面显示精度更严者（density 5 位、r 4 位）与官网一致
-            self.assertAlmostEqual(got["density"], round(want["density"], 5), delta=1e-9, msg=want["name"])
-            self.assertAlmostEqual(got["r"], round(want["r"], 4), delta=1e-9, msg=want["name"])
+            # 发布产物保存未舍入原值：与官网 golden 值在 1e-6 内一致（票 06 起不再按展示位数取舍）
+            self.assertAlmostEqual(got["density"], want["density"], delta=1e-6, msg=want["name"])
+            self.assertAlmostEqual(got["r"], want["r"], delta=1e-6, msg=want["name"])
         # manifest 逐车 k 生效值表含 8 台条款绑定
         m = self._manifest(rel)
         eff = {e["name"]: e for e in m["k_effective"]}
@@ -179,7 +179,7 @@ class KAndGateTest(unittest.TestCase):
             self.assertEqual(a["k"], b["k"], f"{a['name']} 的 k 生效值受 factor 影响")
         rows = self._by_name(mod)
         for want in self.fixture["k_cars"]:
-            self.assertAlmostEqual(rows[want["snapshot_name"]]["density"], round(want["density"], 5), delta=1e-9)
+            self.assertAlmostEqual(rows[want["snapshot_name"]]["density"], want["density"], delta=1e-6)
 
     # ── ④ 智驾门槛只标注：计数一致、不改分、不改排序、❌ 仍占名次 ──
     def test_gate_is_annotation_only_with_online_counts(self):

@@ -51,6 +51,10 @@ grep -n "release-v" README.md && grep -n "^version" CITATION.cff \
 
 ```bash
 # ① 三套复算（全部必须 0 失败）
+
+# 发布前硬门禁（实施票 06）：唯一真源发布并自动与官网 353 款 golden 全量对账；未通过退出码非零，不得推送
+python scoring/release/publish.py --out /tmp/dp-release --allow-dirty   # 产物写临时目录，确认通过后再正式发布；非生产快照必须 --allow-dirty
+python scoring/release/reconcile.py --release /tmp/dp-release/<release_id>   # 单独对账入口：逐车比对密度/局部典型密度/比同价位/R/名次/价位档/R 档/门槛标注
 python scoring/engine/score.py --input scoring/inputs/site-batch-inputs.yaml \
        --weights scoring/config/weights/v3.5.yaml --verify          # 全库 340 款
 python scoring/engine/score.py --input scoring/verification/v3.5-inputs.yaml \

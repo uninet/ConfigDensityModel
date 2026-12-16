@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""发布流水线（实施票 02/03/04/05）：一次运行产出版本化发布产物与发布清单（manifest）。
+"""发布流水线（实施票 02/03/04/05/06）：一次运行产出版本化发布产物与发布清单（manifest）。
 
 用法（在仓库根目录执行）：
     python scoring/release/publish.py                 # 按 scoring/release/release.yaml 发布
@@ -11,6 +11,7 @@
     manifest.json   发布清单（强制绑定版本、commit、哈希、计数、逐车 k 生效值表）
     results.json    版本化评分结果（生产口径 353 款 / 84 车系 / 五档价位；含全榜名次 rank、R 档 r_band_id/r_band、
                     price_band_id，以及局部基准 v1 的 local_typical_density / vs_same_price；主排序 vs_same_price）
+                    数值字段保存未舍入原值（展示层按页面显示精度取舍：密度 3 位、R 2 位等），供 golden 对账按 1e-6 比对
     snapshot.yaml   数据快照原始字节拷贝
     weights.yaml    权重表原始字节拷贝
     k-rules.yaml    K 规则表原始字节拷贝
@@ -20,6 +21,11 @@
     - 先写同目录暂存区，全部写完后原子改名；同名 release_id 已存在则拒绝覆盖；
     - 旧发布目录只读归档，发布新版本不触碰历史归档；
     - --verify 只重算并比对，不写任何文件；
+    - 发布前强制 golden 全量对账门禁（reconcile.py）：官网 353 款全量 golden 逐车比对，任一字段不一致即
+      阻断发布、退出码非零、不留下可用产物；数值容差取 1e-6 与页面显示精度更严者，名次逐车比对；
+      生产发布按配置 data_snapshot_version 判定（== production-353-2026-12-05），不依赖快照自报字段；
+      生产快照必须显式带 snapshot_id 且与配置一致；非生产快照只能在开发期 --allow-dirty 下发布，不绕过门禁；
+      golden 夹具摘要固定绑定为官方摘要（manifest 记 golden_sha256），任何 --golden 覆盖也必须与该摘要一致；
     - 局部基准 v1 是独立参考模块（scoring/baseline/local_baseline_v1.py，独立版本号），CDM 核心不吸收它；
       manifest / results 的 baseline_version 取自基准模块，与 release.yaml 配置不一致即发布失败。
 """
@@ -48,7 +54,13 @@ from score import load_weights, score_car  # noqa: E402
 from bands import band_percentiles, price_band_id, r_band  # noqa: E402
 from local_baseline_v1 import BASELINE_VERSION, local_baseline  # noqa: E402
 
-GENERATOR_VERSION = '0.4.0'
+_RELEASE_DIR = Path(__file__).resolve().parent
+if str(_RELEASE_DIR) not in sys.path:
+    sys.path.insert(0, str(_RELEASE_DIR))
+from reconcile import (DEFAULT_GOLDEN, OFFICIAL_GOLDEN_SHA256, reconcile_results_doc,
+                       verify_golden_integrity, golden_digest)  # noqa: E402
+
+GENERATOR_VERSION = '0.5.0'
 VALID_K_STATUSES = ('active', 'not_landed')
 DEFAULT_CONFIG = SCORING / 'release' / 'release.yaml'
 DEFAULT_INPUT = SCORING / 'inputs' / 'production-353.yaml'
@@ -57,6 +69,7 @@ DEFAULT_K_RULES = SCORING / 'config' / 'k-rules.yaml'
 DEFAULT_OUT = REPO / 'releases'
 PRIMARY_SORT = 'vs_same_price'
 DISPLAY_ONLY_FIELDS = ('pct', 'band_n')
+PRODUCTION_SNAPSHOT_ID = 'production-353-2026-12-05'
 
 REQUIRED_CONFIG = ('release_id', 'baseline_version', 'data_snapshot_version', 'price_check_date')
 REQUIRED_MANIFEST = (
@@ -172,7 +185,7 @@ def resolve_model_commit(allow_dirty: bool) -> str:
         # 代码路径（引擎 / 生成器 / 配置 / 发布脚本）有未提交改动或未跟踪文件 → 代码版本不可绑定
         dirty = _git('status', '--porcelain', '--untracked-files=all', '--',
                      'scoring/engine', 'scoring/baseline', 'scoring/generator', 'scoring/config',
-                     'scoring/release').strip()
+                     'scoring/release', 'scoring/tests/fixtures').strip()
         if dirty:
             raise ReleaseError('代码路径有未提交改动或未跟踪文件，代码版本不可作为发布绑定（开发期请加 --allow-dirty）：\n' + dirty)
     return commit
@@ -193,9 +206,10 @@ def score_rows(snapshot_cars: list, weights: dict) -> list:
             'id': snapshot_cars[i].get('id'),
             'name': res['name'], 'p0': res['p0'], 'k': res['k'], 'k3': res['k3'], 'gate': res['gate'],
             'k_clause': snapshot_cars[i].get('k_clause'),
-            'dims': res['dims'], 'equivalent': round(res['equivalent'], 4),
-            'paper_density': round(res['paper_density'], 5),
-            'density': round(res['density'], 5), 'r': round(res['r'], 4),
+            # 数值字段保存未舍入原值：golden 对账按 1e-6 比对，舍入只在展示层（页面密度 3 位、R 2 位）
+            'dims': res['dims'], 'equivalent': res['equivalent'],
+            'paper_density': res['paper_density'],
+            'density': res['density'], 'r': res['r'],
             'price_band': res['price_band'], 'price_band_id': price_band_id(res['p0']),
             'r_band_id': rb['id'], 'r_band': rb['label'],
             'rank': ranks[i], 'pct': res['pct'], 'band_n': res['band_n'],
@@ -247,7 +261,7 @@ def validate_k_bindings(cars: list, k_rules: dict) -> None:
 
 
 def publish(config_path: Path, out_root: Path, input_path: Path, weights_path: Path,
-            k_rules_path: Path, allow_dirty: bool) -> Path:
+            k_rules_path: Path, allow_dirty: bool, golden_path=None) -> Path:
     # ① 绑定与源文件：全部通过后才落盘
     cfg = load_release_config(config_path)
     release_id = cfg['release_id']
@@ -263,9 +277,17 @@ def publish(config_path: Path, out_root: Path, input_path: Path, weights_path: P
     snapshot = _load_yaml(input_path, '数据快照')
     if not isinstance(snapshot, dict) or not isinstance(snapshot.get('cars'), list) or not snapshot['cars']:
         raise ReleaseError(f'数据快照缺少非空 cars 列表：{input_path}')
+    # 生产发布按配置中的 data_snapshot_version 判定（发布配置是受信任绑定），不依赖快照自己声明的 snapshot_id。
+    is_production = cfg['data_snapshot_version'] == PRODUCTION_SNAPSHOT_ID
     snap_id = snapshot.get('snapshot_id')
-    if snap_id is not None and snap_id != cfg['data_snapshot_version']:
+    if is_production:
+        if snap_id != cfg['data_snapshot_version']:
+            raise ReleaseError(f"生产快照必须带 snapshot_id 且与 data_snapshot_version 一致：快照 {snap_id!r}，配置 {cfg['data_snapshot_version']!r}")
+    elif snap_id is not None and snap_id != cfg['data_snapshot_version']:
         raise ReleaseError(f"数据快照 snapshot_id 与 data_snapshot_version 不一致：快照 {snap_id!r}，配置 {cfg['data_snapshot_version']!r}")
+    if not is_production and not allow_dirty:
+        raise ReleaseError(f'非生产快照（data_snapshot_version={cfg["data_snapshot_version"]!r}，生产快照为 {PRODUCTION_SNAPSHOT_ID!r}）'
+                           '只能在开发期 --allow-dirty 下发布，不得绕过 golden 全量对账门禁')
     weights_raw = _load_yaml(weights_path, '权重表')
     if not isinstance(weights_raw, dict) or not weights_raw.get('model_version'):
         raise ReleaseError(f'权重表缺少 model_version：{weights_path}')
@@ -299,6 +321,22 @@ def publish(config_path: Path, out_root: Path, input_path: Path, weights_path: P
         'price_band_version': 'online-price-buckets-5',
         'results': rows,
     }
+    # ③ golden 全量对账门禁（实施票 06）：生产发布（按 data_snapshot_version 判定）强制对账；
+    # 显式传入 --golden 时任何快照都强制对账。夹具摘要必须等于官方绑定摘要，不能用伪造夹具绕过。
+    # 在落盘之前执行：对账不通过 → raise → 不进入 staging，不留下任何可用产物。
+    gate_required = is_production or golden_path is not None
+    gate_golden = Path(golden_path) if golden_path is not None else DEFAULT_GOLDEN
+    golden_sha256 = None
+    if gate_required or is_production:
+        golden, golden_sha256, gerrs = verify_golden_integrity(gate_golden)
+        if gerrs:
+            raise ReleaseError('golden 夹具绑定校验失败，阻断发布：\n' + '\n'.join(gerrs[:20]))
+    if gate_required:
+        gate_errors = reconcile_results_doc(results_doc, golden)
+        if gate_errors:
+            shown = '\n'.join(gate_errors[:20])
+            more = f'\n…（其余 {len(gate_errors) - 20} 处见 reconcile.py 复跑）' if len(gate_errors) > 20 else ''
+            raise ReleaseError(f'golden 全量对账未通过（{len(gate_errors)} 处），阻断发布：\n{shown}{more}')
     results_bytes = (json.dumps(results_doc, ensure_ascii=False, indent=1) + '\n').encode('utf-8')
     snapshot_bytes = Path(input_path).read_bytes()
     weights_bytes = Path(weights_path).read_bytes()
@@ -319,12 +357,13 @@ def publish(config_path: Path, out_root: Path, input_path: Path, weights_path: P
         'price_check_date': cfg['price_check_date'],
         'generated_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
         'generator_version': GENERATOR_VERSION,
+        'golden_sha256': golden_sha256 if gate_required else None,
         'k_effective': [{'id': c.get('id'), 'name': c['name'], 'k': float(c.get('k', 1.0)),
                          'k_clause': c.get('k_clause')} for c in cars],
     }
     manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
 
-    # ③ 落盘：暂存区 → 只读 → 原子改名；已存在同名发布则拒绝覆盖
+    # ④ 落盘：暂存区 → 只读 → 原子改名；已存在同名发布则拒绝覆盖
     out_root = Path(out_root)
     target = out_root / release_id
     if target.exists():
@@ -386,6 +425,10 @@ def verify(release_dir: Path) -> int:
             errors.append(f'manifest 缺必需字段或为空：{f}')
     if m.get('release_id') and m['release_id'] != release_dir.name:
         errors.append(f"release_id 与目录名不一致：{m['release_id']} ≠ {release_dir.name}")
+    if m.get('data_snapshot_version') == PRODUCTION_SNAPSHOT_ID and m.get('golden_sha256') != OFFICIAL_GOLDEN_SHA256:
+        errors.append('生产发布的 manifest.golden_sha256 缺失或与官方 golden 绑定摘要不一致')
+    if m.get('golden_sha256') is not None and m.get('golden_sha256') != OFFICIAL_GOLDEN_SHA256:
+        errors.append('manifest.golden_sha256 与官方 golden 绑定摘要不一致')
     for fname, key in ARTIFACT_HASH_FIELDS.items():
         p = release_dir / fname
         if not p.is_file():
@@ -498,6 +541,7 @@ def main(argv=None) -> int:
     ap.add_argument('--input', default=str(DEFAULT_INPUT), help='数据快照 YAML')
     ap.add_argument('--weights', default=str(DEFAULT_WEIGHTS), help='权重表 YAML')
     ap.add_argument('--k-rules', default=str(DEFAULT_K_RULES), help='K 规则表 YAML')
+    ap.add_argument('--golden', default=None, help='官网 golden 夹具 JSON（生产发布强制对账，缺省 scoring/tests/fixtures/online-production-353.json；显式指定时任何快照都强制对账；夹具摘要须与官方绑定一致，不能伪造）')
     ap.add_argument('--allow-dirty', action='store_true', help='允许工作树有未提交改动（仅开发期）')
     ap.add_argument('--verify', default=None, metavar='RELEASE_DIR', help='校验已有发布目录（重算哈希，不写入）')
     args = ap.parse_args(argv)
@@ -505,7 +549,8 @@ def main(argv=None) -> int:
         return verify(Path(args.verify))
     try:
         target = publish(Path(args.config), Path(args.out), Path(args.input),
-                         Path(args.weights), Path(args.k_rules), args.allow_dirty)
+                         Path(args.weights), Path(args.k_rules), args.allow_dirty,
+                         Path(args.golden) if args.golden else None)
     except ReleaseError as exc:
         print(f'❌ 发布失败：{exc}', file=sys.stderr)
         return 1

@@ -213,8 +213,9 @@ class ProductionCaliberTest(unittest.TestCase):
             self.assertEqual(row["r_band_id"], want["r_band_id"], f"{row['name']} r_band_id")
             self.assertEqual(row["r_band"], want["r_band"], f"{row['name']} r_band")
             self.assertEqual(row["gate"], want["gate"], f"{row['name']} gate")
-            for key, digits in (("equivalent", 4), ("paper_density", 5), ("density", 5), ("r", 4)):
-                self.assertAlmostEqual(row[key], round(want[key], digits), delta=1e-9, msg=f"{row['name']} {key}")
+            # 发布产物保存未舍入原值：与官网 golden 数值按 1e-6 对账（票 06）
+            for key in ("equivalent", "paper_density", "density", "r"):
+                self.assertAlmostEqual(row[key], want[key], delta=1e-6, msg=f"{row['name']} {key}")
             self.assertAlmostEqual(row["local_typical_density"], want["local_typical_density"], delta=1e-6, msg=f"{row['name']} local")
             self.assertAlmostEqual(row["vs_same_price"], want["vs_same_price"], delta=1e-6, msg=f"{row['name']} vs")
         # 全榜名次按未舍入 R 降序、R 相等按 id 字典序；是 1..N 的排列

@@ -117,7 +117,7 @@ scoring/
 ├── inputs/        production-353.yaml（现行生产快照） / v3.5-pool-inputs / site-trims-pending / cars.example
 └── verification/  复算底稿（定版总榜 50 款 · v3.4 终榜 · v3.7 新旧对照 v37-compare.json）+ 验证层（CRITIC 共线 / MC 权重扰动 / 外部效度脚本与产物）
 docs/              方法论宪法 8 篇 + guides/ 4 篇 + RELEASE-CHECKLIST 发布清单 + sensitivity/validity 验证层披露 + assets/（图表）
-scoring/release/    发布流水线 publish.py（版本化结果 JSON + manifest，--verify 重算校验）
+scoring/release/    发布流水线 publish.py（版本化结果 JSON + manifest，--verify 重算校验；生产发布自动过官网 353 款 golden 全量对账门禁）+ reconcile.py（独立对账入口，可接 CI；未通过阻断发布）
 scoring/baseline/   局部基准 v1 参考实现（独立版本号 local-baseline-v1）
 data/              evidence/ 50 份底稿 + screenshots/ + reference/ + sales-ranking/ + market/
 reports/           v3.4/ v3.5/ 版本导读（报告 HTML 原件见 Tag / Release）
