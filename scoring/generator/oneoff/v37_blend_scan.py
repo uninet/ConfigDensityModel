@@ -12,9 +12,10 @@ import yaml
 
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "scoring/engine"))
-from score import load_weights, score_car, price_band, stars_from_pct  # noqa: E402
+from score import load_weights, score_car, price_band  # noqa: E402
+from bands import stars_from_pct  # noqa: E402
 
-INPUT = REPO / "scoring/inputs/site-batch-inputs.yaml"
+INPUT = REPO / "archive/v3.7-340/site-batch-inputs.yaml"
 W35 = REPO / "scoring/config/weights/v3.5.yaml"
 CRITIC = REPO / "scoring/verification/critic-collinearity.json"
 

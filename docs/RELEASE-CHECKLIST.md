@@ -26,12 +26,14 @@ grep -n "release-v" README.md && grep -n "^version" CITATION.cff \
 - [ ] **文件数**：sitegen 输出「生成 **N** 个文件（首页 1 + 车系目录 1 + 车系页 M + 版本页 N + 占位 P + CNAME/README）」与 commit 说明一致；
 - [ ] **链接自检**：sitegen 输出「链接自检通过：**N** 个页面」；
 - [ ] **复算 badge**：README「复算 **N** 款 0 失败」与 E 步实测一致；
-- [ ] **数据时点**：`sitegen.py` 常量 `DATA_POINT` = README「数据口径」区 = `site-batch-inputs.yaml` 头部 `data_point`；
+- [ ] **数据时点**：`sitegen.py` 常量 `DATA_POINT` = README「数据口径」区 = `scoring/inputs/production-353.yaml` 头部 `data_point`；
 - [ ] **仓库导览篇数**：README「仓库导览」树中 docs/guides/data/evidence 篇数与实际目录一致（新增文件必须同步该树）。
 
 ## C. 展示层口径（锚点与标签）
 
-- [ ] **星级映射表**：README「同价位百分位 → 星级映射表」= `score.py stars_from_pct()` 写死锚点 = `docs/r-index.md` 分布记录，三者一致；
+- 现行口径（票05 起）：五档价位（PRICE_BUCKETS）+ R 档（R_BANDS，`r_band_id`/`r_band`）；五星 `stars/tier` 与四段价位为已退役历史口径，不再写入发布产物。
+
+- [ ] **R 档映射表**：README「R 档映射表」= `bands.py R_BANDS` 写死阈值 = `docs/r-index.md` 分布记录，三者一致；同价位百分位仅作纯展示（pct/band_n），不参与排序；
 - [ ] **R 参考列措辞**：R 分色图例保留「绝对水平参考列……星级按同价位百分位另列」口径；
 - [ ] **信息披露度标签**：抽查 3 类版本页各 1 款——定版逐项行（如 零跑A05 405舒享）、分线 autofill 行（任一 D 线款）、dims 直录行（宋Pro DM-i 133进取限时 等 3 款，应显示「无逐项分底稿待补齐」）；
 - [ ] **版本徽标**：定版 rank 行「v3.5 总榜第 N 名」；门槛 ❌ 行只作标注、仍占全榜名次，不再标为「门槛外参考行（❌ 不计推荐席）」（新增标识由 🆕 前缀承担）；分线新增 ✅/⚠️ 行「官网版本库新增版本」；
@@ -39,7 +41,7 @@ grep -n "release-v" README.md && grep -n "^version" CITATION.cff \
 
 ## D. 数据与产物同步
 
-- [ ] `scoring/inputs/site-batch-inputs.yaml` 头部：`model_version` / `weights` 指向 / `data_point` / `source` 说明与现行口径一致；
+- [ ] `scoring/inputs/production-353.yaml` 头部：`model_version` / `weights` 指向 / `data_point` / `source` 说明与现行口径一致；
 - [ ] 改动过 inputs / facts / autofill 锚点 → **必须重跑** `audit-coverage-340.py` 并检查 `docs/coverage-audit-340.md` 与 `scoring/verification/coverage-340.yaml` 快照是否需要同步（TL;DR 数字、§3 矩阵、披露度分布、附 A 证据源标签）；
 - [ ] README「数据覆盖审计」段数字 = 审计报告最新快照；
 - [ ] `CHANGELOG.md` 新增对应条目（每版含「口径变化 / 榜单影响 / 数据时点」三要素）；

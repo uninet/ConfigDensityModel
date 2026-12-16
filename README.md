@@ -3,7 +3,7 @@
 > **每万元买到多少配置当量？** 我们用一把「配置密度」尺子横评全部在售新能源车型——口径完全公开、证据逐项可查、可申诉、**任何人 30 秒可复算**。
 
 [![Release](https://img.shields.io/badge/release-v3.7-blue)](CHANGELOG.md)
-[![复算](https://img.shields.io/badge/%E5%A4%8D%E7%AE%97-340%E6%AC%BE%200%E5%A4%B1%E8%B4%A5-success)](scoring/verification/v3.5-inputs.yaml)
+[![复算](https://img.shields.io/badge/%E5%A4%8D%E7%AE%97-353%E6%AC%BE%200%E5%A4%B1%E8%B4%A5-success)](scoring/inputs/production-353.yaml)
 [![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%20%2B%20CC%20BY--NC-green)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 <!-- TODO(CI badge)：待 .github/workflows/verify.yml 落库后在此处启用——
@@ -13,7 +13,7 @@
 <summary><b>English Abstract</b></summary>
 <br>
 
-The **Config Density Model (CDM)** answers one question with a single ruler: *how much configuration equivalence does a car deliver per ¥10,000 of MSRP?* It scores 30 items across 7 dimensions, applies clause-based K-factors, gates results behind hard ADAS-entry thresholds, and normalizes everything into an **R Index**. Scores are presented for humans — **weights blending subjective priors with CRITIC objective information-content weights (70/30, v3.7), 5-star ratings derived from same-price-band percentiles, information-disclosure badges, and Top-10 leaderboards per price band** — while remaining fully reproducible: `score.py --verify` recomputes the official Top-50 from item-level evidence with zero mismatches. All weights, anchors, K-clauses and evidence-grading rules are open under MIT / CC BY-SA / CC BY-NC-SA.
+The **Config Density Model (CDM)** answers one question with a single ruler: *how much configuration equivalence does a car deliver per ¥10,000 of MSRP?* It scores 30 items across 7 dimensions, applies clause-based K-factors, labels the ADAS gate (annotation only — it never changes scores or ordering), and normalizes everything into an **R Index**. Scores are presented for humans — **weights blending subjective priors with CRITIC objective information-content weights (70/30, v3.7), R bands (超值区 / 优秀 / 正常 / 偏低 / 低配感), same-price comparison (vs same-price), information-disclosure badges, and five price bands** — while remaining fully reproducible: `score.py --verify` recomputes the official Top-50 from item-level evidence with zero mismatches. All weights, anchors, K-clauses and evidence-grading rules are open under MIT / CC BY-SA / CC BY-NC-SA.
 
 </details>
 
@@ -21,23 +21,12 @@ The **Config Density Model (CDM)** answers one question with a single ruler: *ho
 
 **配置密度 = 每一万元官方指导价「买到多少配置当量」**。30 项逐项打分 → 七维加权 → 除以 P0 → K 系数修正 → 与市场基准锚（0.27）相除得到 **R 指数**。它不回答「哪台车好」，只回答「这个价格里装了多少配置」——但你不需要看懂 0.441 这种小数，我们把它翻译成人话：
 
-- **★ 星级 + 档位词**：由**同价位百分位**映射（超值=段内前 10%）——「超过同价位 51%」就绝不会标五星，星级与百分位永远自洽（v3.6）；
-- **同价位百分位**：每款车都告诉你「超过同价位 XX% 的车型」；
-- **四段价位分榜**：10万以下 / 10-15万 / 15-20万 / 20万+ 各出 Top10——同价位才公平。
+- **R 档 + 档位词**：按 R 指数绝对值映射 超值区（R≥1.25）/ 优秀（≥1.10）/ 正常（≥0.95）/ 偏低（≥0.80）/ 低配感（<0.80），与官网现行展示一致；旧「同价位百分位五星」口径已退役；
+- **比同价位**：每款车都告诉你「修正后密度比同价位局部典型密度高/低多少」（比值 − 1），官网榜单的主排序就是它；
+- **五档价位**：10 万以下 / 10 – 15 万 / 15 – 20 万 / 20 – 30 万 / 30 万以上（353 款分别为 55 / 149 / 69 / 52 / 28 款）。
 
-官方在线版：**密度选车 DensityPick** — https://cdm.lessgo.top/ （车系页横比全版本，版本页看 30 项参数卡、星级、百分位与证据底稿）。
+官方在线版：**密度选车 DensityPick** — https://cdm.lessgo.top/ （车系页横比全版本，版本页看 30 项参数卡、R 档、比同价位与证据底稿）。
 
-### 定版总榜 · Top 5（v3.7 现行口径）
-
-| # | 车型 | P0（万元） | 密度 | R 指数 | 星级（同价位百分位口径） |
-|---|---|---|---|---|---|
-| 1 | 零跑A05 405舒享 | 6.39 | 0.440 | 1.63 | ★★★★ 优秀（超同价位 83%） |
-| 2 | 零跑A10 403悦享 | 6.98 | 0.416 | 1.54 | ★★★★ 优秀（超同价位 81%） |
-| 3 | 秦PLUS DM-i 三代（限时） | 7.99 | 0.391 | 1.45 | ★★★ 良好（超同价位 72%） |
-| 4 | 海狮05 DM-i 220启航 | 9.79 | 0.333 | 1.23 | ★★ 偏低（超同价位 40%） |
-| 5 | Lafa5 515Max（2027款已上市） | 9.78 | 0.332 | 1.23 | ★★ 偏低（超同价位 38%） |
-
-> P0/密度/R 为 **v3.7 混合权重（主观 70% × CRITIC 30%）现行值**；星级列为同价位百分位口径（全库 340 款批内、与官网版本页一致）——星级看「同价位段内相对表现」，R 保留为绝对水平参考列，两者相互独立。v3.7 加权层升级对榜单冲击极小：全库 Top10 十款全保留、序次零变动（R 最大相对漂移 2.16%），定版榜 Top5 序次不变。全榜单与逐项分底稿见 [scoring/inputs/site-batch-inputs.yaml](scoring/inputs/site-batch-inputs.yaml)；机器可读新旧对照见 [scoring/verification/v37-compare.json](scoring/verification/v37-compare.json)。四段价位 Top10 分榜见官网 `/bands/`。
 
 ## 30 秒上手（3 步）
 
@@ -45,8 +34,8 @@ The **Config Density Model (CDM)** answers one question with a single ruler: *ho
 # 0. 环境：Python ≥ 3.10，依赖仅 PyYAML
 pip install -r scoring/requirements.txt
 
-# 1. 复算 v3.7 现行全库 340 款（默认权重即 v3.7 定版，含对齐校验，0 失败承诺）
-python scoring/engine/score.py --input scoring/inputs/site-batch-inputs.yaml --verify
+# 1. 复算 v3.7 现行全库 353 款（默认权重即 v3.7 定版；逐项明细 337 款，dims-only 16 款）
+python scoring/engine/score.py --input scoring/inputs/production-353.yaml --verify
 
 # 1′. 历史版本复现：v3.5 定版总榜 50 款（挂对应历史权重表）
 python scoring/engine/score.py --input scoring/verification/v3.5-inputs.yaml \
@@ -54,11 +43,11 @@ python scoring/engine/score.py --input scoring/verification/v3.5-inputs.yaml \
 ```
 
 ```text
-权重表 v3.7（维度合计 100% ✅，R 基准锚 0.27）｜输入 340 款
+权重表 v3.7（维度合计 100% ✅，R 基准锚 0.27）｜输入 353 款（逐项明细 337 款）
 ── 对齐校验（与报告值比对）──
-  ✅ 零跑A05 405舒享（舒享） R: 计算 0.0008 容差内对齐
-  …（定版 50 款 × 当量/密度/R 共 150 项逐项对齐）
-复算 340 款，对齐校验失败 0 项
+  ✅ 零跑A05 405舒享 R: 计算 0.0000 容差内对齐
+  …（快照内带 expected 的车型逐项对齐：当量 / 密度 / R）
+复算 353 款，对齐校验失败 0 项
 ```
 
 ```bash
@@ -97,25 +86,12 @@ python scoring/generator/sitegen.py
 
 > 完整权重表、打分锚点、K 条款、五阶梯细则见 [docs/model-spec.md](docs/model-spec.md)。
 
-### 同价位百分位 → 星级映射表（v3.6 展示层派生）
-
-星级映射源自 v3.6 起**由 R 绝对锚改为「比同价位百分位」**（锚点全库 340 款实际分布校准后写死在 `score.py` 的 `stars_from_pct()`，只影响展示、不影响公式链）；R 指数保留为**绝对水平参考列**（÷0.27 冻结锚）。修复 v3.5.1 的「超同价位 51% 拿五星、超 89% 只拿四星」价格偏置——星级与百分位永远自洽：
-
-| 同价位百分位 | 星级 | 档位词 | 含义 |
-|---|---|---|---|
-| ≥ 90% | ★★★★★ | 超值 | 同价位段头部（10% 以内） |
-| ≥ 75% | ★★★★ | 优秀 | 段内前 1/4 |
-| ≥ 50% | ★★★ | 良好 | 段内中游偏上 |
-| ≥ 25% | ★★ | 偏低 | 段内中游偏下 |
-| < 25% | ★ | 落后 | 段内后 1/4 |
-
-同一派生层还输出 `price_band`（四价位段）、信息披露度（披露义务 8 项沉默计数三档：全披露/部分披露/未披露，口径见 [docs/scoring-rules.md §3.2](docs/scoring-rules.md)）；官网由 sitegen 渲染并生成 `/bands/` 四段 Top10 分榜页。
 
 ## 成果榜
 
-- **v3.7 现行定版总榜**：懂车帝热销榜 TOP50 扩池口径（纯电＋插混＋增程），Top5 见上表（v3.7 混合权重全量重算，Top10 十款全保留）；
-- **全库 340 款在售版本（83 车系）**：全部落分并复算 0 失败（全库均占名次与排序，不因门槛标注剔除；2026-12-09 D 线并库 2026 新车补充批 38 车系）；
-- **四段价位 Top10 分榜**：10万以下（密度王 奇瑞QQ3 EV 310热爱版 · R1.81）/ 10-15万（海豹06 530舒享 · R1.20）/ 15-20万（宋Ultra EV 605领先 · R0.96）/ 20万+（小鹏P7 702 Max · R0.70），见官网 `/bands/`；
+- **v3.7 现行生产池**：353 款 / 84 车系（2026-12-05 价格核对），全部落分并复算 0 失败（全库均占名次与排序，不因门槛标注剔除）；其中 337 款有逐项明细、16 款仅维度分或待补（13 款 pending 无门槛标注）；
+
+- **五档价位**：10 万以下 55 款 / 10 – 15 万 149 款 / 15 – 20 万 69 款 / 20 – 30 万 52 款 / 30 万以上 28 款；官网榜单默认按「比同价位」降序排序，全榜名次 `rank` 按未舍入 R 降序（R 相等按 id 字典序）；
 - 历史版本（v1.x~v3.4）报告 HTML 以 **Git Tag + Release 资产**为存档口径，口径沿革见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 数据口径
@@ -124,8 +100,8 @@ python scoring/generator/sitegen.py
 - 数据时点 2026-11-10 ~ 12-05（懂车帝 2026-10 零售榜基准 + 行情核查 + 三线补采）；
 - **复算承诺**：榜单上每一个数字都能用上面第 1 步命令从逐项分底稿复现，偏差超容差即算失败；跨版本口径不可直比（五阶梯等口径升级会重排历史分数）；
 - 证据分级：官方实锤 > 车主口碑 > 推定 △；缺证据取中性档不赋证据档（[docs/scoring-rules.md §3](docs/scoring-rules.md)），未披露条款分类治理见 §3.2（披露义务类沉默按最低自证档保守推定，时间性缺失类维持中性——不奖励沉默、不错杀新车爬坡期）；
-- **数据覆盖审计（2026-12-09，2026-12-10 发布同步审计刷新）**：全库 340 款逐款核对 30 项计分项证据存在性——有证据赋分 **70.0%**（7144/10200），覆盖率最低维度为 D 驾控底盘 54.7%（D4 NVH / D6 口碑两项实测依赖项拖累）与 C 三电 58.8%（C7 整备官方未披露为主）；需补采重点版本 51 款。逐款覆盖矩阵、K 系数核验与补采清单见 [《全库覆盖审计报告》](docs/coverage-audit-340.md)，机器可读矩阵见 [scoring/verification/coverage-340.yaml](scoring/verification/coverage-340.yaml)；发布纪律见 [docs/RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md)。
-- **验证层自检（2026-12-11，只诊断不改公式链）**：①敏感性——30 项项权重 ±15% ×1000 次蒙特卡洛全流程重算，Top10 席位稳定率 **99.8%** / Top50 99.6% / 星级翻转率 2.71%；②共线——CRITIC 法 30×30 项间相关矩阵公开，「C/A/T 三重计分」质疑实测仅在 A 维智驾成立（维内均 ρ=+0.83）、C/T 维接近全库基线；③外部效度——懂车帝 2026-10 零售销量 × 车系密度 Spearman ρ=+0.183（n=31，段内分层 −0.20~+0.30，不显著）。全部口径、数字与诚实边界见 [docs/sensitivity.md](docs/sensitivity.md) 与 [docs/validity.md](docs/validity.md)，机器可读产物与复算脚本落 [scoring/verification/](scoring/verification/)。
+- **数据覆盖审计（2026-12-09，2026-12-10 发布同步审计刷新；历史 340 款批口径，已归档）**：全库 340 款逐款核对 30 项计分项证据存在性——有证据赋分 **70.0%**（7144/10200），覆盖率最低维度为 D 驾控底盘 54.7%（D4 NVH / D6 口碑两项实测依赖项拖累）与 C 三电 58.8%（C7 整备官方未披露为主）；需补采重点版本 51 款。逐款覆盖矩阵、K 系数核验与补采清单见 [《全库覆盖审计报告》](docs/coverage-audit-340.md)，机器可读矩阵见 [scoring/verification/coverage-340.yaml](scoring/verification/coverage-340.yaml)；发布纪律见 [docs/RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md)。
+- **验证层自检（2026-12-11，只诊断不改公式链）**：①敏感性——30 项项权重 ±15% ×1000 次蒙特卡洛全流程重算，Top10 席位稳定率 **99.8%** / Top50 99.6% / 旧星级口径翻转率 2.71%；②共线——CRITIC 法 30×30 项间相关矩阵公开，「C/A/T 三重计分」质疑实测仅在 A 维智驾成立（维内均 ρ=+0.83）、C/T 维接近全库基线；③外部效度——懂车帝 2026-10 零售销量 × 车系密度 Spearman ρ=+0.183（n=31，段内分层 −0.20~+0.30，不显著）。全部口径、数字与诚实边界见 [docs/sensitivity.md](docs/sensitivity.md) 与 [docs/validity.md](docs/validity.md)，机器可读产物与复算脚本落 [scoring/verification/](scoring/verification/)。
 
 ## 仓库导览
 
@@ -134,16 +110,18 @@ python scoring/generator/sitegen.py
 
 ```
 scoring/
-├── engine/        打分引擎 score.py（公式链全流水线 + 展示层派生 r_stars/price_band）
+├── engine/        打分引擎 score.py（公式链全流水线 + 展示层派生 R 档 r_band / 五档 price_band）
 ├── facts/         事实库 line_*.py ×5（纯事实不含分数）
 ├── generator/     sitegen.py 官网生成 · autofill.py 全量落分 · oneoff/ 一次性定版
 ├── config/        k-rules.yaml K 条款 + weights/ v3.0~v3.7 权重表（v3.7 = 主观×CRITIC 70/30 混合定版）
-├── inputs/        v3.5-pool-inputs / site-batch-inputs / site-trims-pending / cars.example
+├── inputs/        production-353.yaml（现行生产快照） / v3.5-pool-inputs / site-trims-pending / cars.example
 └── verification/  复算底稿（定版总榜 50 款 · v3.4 终榜 · v3.7 新旧对照 v37-compare.json）+ 验证层（CRITIC 共线 / MC 权重扰动 / 外部效度脚本与产物）
 docs/              方法论宪法 8 篇 + guides/ 4 篇 + RELEASE-CHECKLIST 发布清单 + sensitivity/validity 验证层披露 + assets/（图表）
+scoring/release/    发布流水线 publish.py（版本化结果 JSON + manifest，--verify 重算校验）
+scoring/baseline/   局部基准 v1 参考实现（独立版本号 local-baseline-v1）
 data/              evidence/ 50 份底稿 + screenshots/ + reference/ + sales-ranking/ + market/
 reports/           v3.4/ v3.5/ 版本导读（报告 HTML 原件见 Tag / Release）
-archive/           历史口径沿革（v1.x~v3.3 · Tag / Release 溯源索引）
+archive/           历史口径沿革（v1.x~v3.7 · Tag / Release 溯源索引；v3.7-340/ 为 340 款旧口径只读归档）
 ```
 
 </details>
@@ -169,10 +147,10 @@ P0=官方指导价（限时价带时效戳），P1=终端入手价。P1 受地�
 密度是「每万元」口径；高速 ACC＋并线只是**智驾门槛标注**——只展示、不改分、不改排序，标注 ✅/⚠️/❌ 的车都按同一套公式链与名次排序；名次差异来自配置当量、价格与 K 修正，而非门槛标注。
 
 **7. 权重是怎么来的？会不会拍脑袋？**
-三源交叉（消费者调研 × 权威评测体系 × 用户画像），调权必须附敏感性自检；权重表合计 100% 由脚本强制验算（[scoring/config/weights/v3.5.yaml](scoring/config/weights/v3.5.yaml)）。**敏感性自检已从承诺落成数字（2026-12-11）**：30 项项权重 ±15% 均匀扰动 ×1000 次全流程重算——Top10 席位稳定率 **99.8%**、Top50 **99.6%**、星级翻转率仅 **2.71%**、Top1 保持率 100%（seed 固定可复算）；同页附 CRITIC 共线诊断（「C/A/T 三重计分」仅在 A 维智驾成立、维内均 ρ=+0.83）——见 [docs/sensitivity.md](docs/sensitivity.md)。
+三源交叉（消费者调研 × 权威评测体系 × 用户画像），调权必须附敏感性自检；权重表合计 100% 由脚本强制验算（[scoring/config/weights/v3.5.yaml](scoring/config/weights/v3.5.yaml)）。**敏感性自检已从承诺落成数字（2026-12-11）**：30 项项权重 ±15% 均匀扰动 ×1000 次全流程重算——Top10 席位稳定率 **99.8%**、Top50 **99.6%**、旧星级口径翻转率仅 **2.71%**、Top1 保持率 100%（seed 固定可复算）；同页附 CRITIC 共线诊断（「C/A/T 三重计分」仅在 A 维智驾成立、维内均 ρ=+0.83）——见 [docs/sensitivity.md](docs/sensitivity.md)。
 
-**8. 星级和百分位是拍脑袋的吗？**
-星级映射源＝同价位百分位（≥90% 五星 / ≥75% 四星 / ≥50% 三星 / ≥25% 两星 / <25% 一星），锚点按全库 340 款实际分布校准后写死在代码中（`stars_from_pct()`，分布记录见 [docs/r-index.md](docs/r-index.md)）；百分位由同价位段真实排名计算——均为展示层派生，不改变任何公式链与复算结果。
+**8. R 档和百分位是什么口径？**
+R 档按 R 指数绝对值映射（≥1.25 超值区 / ≥1.10 优秀 / ≥0.95 正常 / ≥0.80 偏低 / <0.80 低配感），与官网现行 `rBandOf()` 一致；同价位百分位（`pct`）由五档价位段内真实 R 分布计算，仅作展示、不参与排序。旧的五星制（`stars_from_pct()`）已退役，只保留用于历史复现。以上均为展示层派生，不改变任何公式链与复算结果。
 
 **9. 可以商用吗？**
 分层许可：`scoring/` 代码 MIT、文档 CC BY-SA 4.0、数据底稿 CC BY-NC-SA 4.0——商用前请看 [LICENSES/](LICENSES/) 细则。

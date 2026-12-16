@@ -29,7 +29,7 @@
    "snapshot_name": "A06 630舒享"
   },
   {
-   "name": "深蓝S05 520智行",
+   "name": "深蓝S05 520智行权益",
    "trim_slug": "shenlan-s05-520zhixing",
    "clause": "K1b",
    "k": 0.9486195965417867,
@@ -65,7 +65,7 @@
    "snapshot_name": "A06 630激光耀享"
   },
   {
-   "name": "MG07 610激光",
+   "name": "MG07 610激光限时",
    "trim_slug": "mg07-610jiguang",
    "clause": "K1a",
    "k": 0.8995000000000001,
@@ -77,7 +77,7 @@
    "snapshot_name": "MG07 610激光限时"
   },
   {
-   "name": "深蓝S07 600智行AI激光",
+   "name": "深蓝S07 600智行AI激光限时（指导）",
    "trim_slug": "shenlan-s07-600jiguang",
    "clause": "K2b",
    "k": 0.9196763285024157,
@@ -89,7 +89,7 @@
    "snapshot_name": "深蓝S07 600智行AI激光限时（指导）"
   },
   {
-   "name": "银河E8 两驱龙腾",
+   "name": "银河E8 两驱龙腾（先享）",
    "trim_slug": "galaxy-e8-2wd-longteng",
    "clause": "K1b",
    "k": 0.9526920634920635,

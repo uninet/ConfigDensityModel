@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""发布流水线（实施票 02/03）：一次运行产出版本化发布产物与发布清单（manifest）。
+"""发布流水线（实施票 02/03/04/05）：一次运行产出版本化发布产物与发布清单（manifest）。
 
 用法（在仓库根目录执行）：
     python scoring/release/publish.py                 # 按 scoring/release/release.yaml 发布
@@ -9,7 +9,8 @@
 
 发布产物（releases/<release_id>/，全部只读）：
     manifest.json   发布清单（强制绑定版本、commit、哈希、计数、逐车 k 生效值表）
-    results.json    版本化评分结果（340 款，字段与 score.py --json 一致，另含局部基准 v1 的 local_typical_density / vs_same_price）
+    results.json    版本化评分结果（生产口径 353 款 / 84 车系 / 五档价位；含全榜名次 rank、R 档 r_band_id/r_band、
+                    price_band_id，以及局部基准 v1 的 local_typical_density / vs_same_price；主排序 vs_same_price）
     snapshot.yaml   数据快照原始字节拷贝
     weights.yaml    权重表原始字节拷贝
     k-rules.yaml    K 规则表原始字节拷贝
@@ -44,16 +45,18 @@ if str(ENGINE) not in sys.path:
 if str(BASELINE) not in sys.path:
     sys.path.insert(0, str(BASELINE))
 from score import load_weights, score_car  # noqa: E402
-from bands import band_percentiles, stars_from_pct  # noqa: E402
+from bands import band_percentiles, price_band_id, r_band  # noqa: E402
 from local_baseline_v1 import BASELINE_VERSION, local_baseline  # noqa: E402
 
-GENERATOR_VERSION = '0.3.0'
+GENERATOR_VERSION = '0.4.0'
 VALID_K_STATUSES = ('active', 'not_landed')
 DEFAULT_CONFIG = SCORING / 'release' / 'release.yaml'
-DEFAULT_INPUT = SCORING / 'inputs' / 'site-batch-inputs.yaml'
+DEFAULT_INPUT = SCORING / 'inputs' / 'production-353.yaml'
 DEFAULT_WEIGHTS = SCORING / 'config' / 'weights' / 'v3.7.yaml'
 DEFAULT_K_RULES = SCORING / 'config' / 'k-rules.yaml'
 DEFAULT_OUT = REPO / 'releases'
+PRIMARY_SORT = 'vs_same_price'
+DISPLAY_ONLY_FIELDS = ('pct', 'band_n')
 
 REQUIRED_CONFIG = ('release_id', 'baseline_version', 'data_snapshot_version', 'price_check_date')
 REQUIRED_MANIFEST = (
@@ -124,14 +127,14 @@ def _load_yaml(path: Path, label: str):
 
 
 def resolve_series_slugs(cars: list) -> list:
-    '按快照 series 字段 / 登记表 TRIMS 解析每款车的车系 slug；解析不到即失败。'
+    '按快照 series_slug（生产快照）/ series 字段 / 登记表 TRIMS 解析每款车的车系 slug；解析不到即失败。'
     gen_dir = str(SCORING / 'generator')
     if gen_dir not in sys.path:
         sys.path.insert(0, gen_dir)
     import sitegen  # 版本元数据登记表（rank / norm_name → (trim_slug, series_slug, energy)）
     slugs = []
     for car in cars:
-        slug = car.get('series')
+        slug = car.get('series_slug') or car.get('series')
         if not slug:
             key = car.get('rank') if car.get('rank') is not None else sitegen.norm_name(car['name'])
             meta = sitegen.TRIMS.get(key)
@@ -180,23 +183,39 @@ def score_rows(snapshot_cars: list, weights: dict) -> list:
     pct_list = band_percentiles(results)
     # 局部基准 v1 是独立参考模块：只吃「P0 + 未舍入的修正后密度」，CDM 核心不吸收它
     baseline = local_baseline([(res['p0'], res['density']) for res in results])
+    ranks = rank_results(results, snapshot_cars)
     rows = []
     for i, res in enumerate(results):
         pct, band_n = pct_list[i]
-        stars, tier = stars_from_pct(pct)
-        res['pct'], res['band_n'], res['stars'], res['tier'] = pct, band_n, stars, tier
+        rb = r_band(res['r'])
+        res['pct'], res['band_n'] = pct, band_n
         rows.append({
+            'id': snapshot_cars[i].get('id'),
             'name': res['name'], 'p0': res['p0'], 'k': res['k'], 'k3': res['k3'], 'gate': res['gate'],
             'k_clause': snapshot_cars[i].get('k_clause'),
             'dims': res['dims'], 'equivalent': round(res['equivalent'], 4),
             'paper_density': round(res['paper_density'], 5),
             'density': round(res['density'], 5), 'r': round(res['r'], 4),
-            'price_band': res['price_band'], 'pct': res['pct'], 'band_n': res['band_n'],
-            'stars': res['stars'], 'tier': res['tier'],
+            'price_band': res['price_band'], 'price_band_id': price_band_id(res['p0']),
+            'r_band_id': rb['id'], 'r_band': rb['label'],
+            'rank': ranks[i], 'pct': res['pct'], 'band_n': res['band_n'],
             'local_typical_density': baseline[i]['local_typical_density'],
             'vs_same_price': baseline[i]['vs_same_price'],
         })
     return rows
+
+
+def _row_sort_id(car: dict) -> str:
+    return str(car.get('id') or car.get('trim_slug') or car['name'])
+
+
+def rank_results(raw_results: list, cars: list) -> list:
+    '全榜名次：按未舍入 R 降序；R 完全相等按 id 字典序破平局（对齐官网 cars.sort(key=(-r, id))）。'
+    order = sorted(range(len(raw_results)), key=lambda i: (-raw_results[i]['r'], _row_sort_id(cars[i])))
+    ranks = [0] * len(raw_results)
+    for rank, i in enumerate(order, start=1):
+        ranks[i] = rank
+    return ranks
 
 
 def validate_k_rules(k_rules, source='K 规则表') -> None:
@@ -237,9 +256,16 @@ def publish(config_path: Path, out_root: Path, input_path: Path, weights_path: P
     for path, label in ((input_path, '数据快照'), (weights_path, '权重表'), (k_rules_path, 'K 规则表')):
         if not Path(path).is_file():
             raise ReleaseError(f'{label}文件不存在：{path}')
+    resolved_input = Path(input_path).resolve()
+    archive_root = (REPO / 'archive').resolve()
+    if resolved_input == archive_root or archive_root in resolved_input.parents:
+        raise ReleaseError(f'归档快照只读、不参与生产计算，不得作为发布输入：{input_path}')
     snapshot = _load_yaml(input_path, '数据快照')
     if not isinstance(snapshot, dict) or not isinstance(snapshot.get('cars'), list) or not snapshot['cars']:
         raise ReleaseError(f'数据快照缺少非空 cars 列表：{input_path}')
+    snap_id = snapshot.get('snapshot_id')
+    if snap_id is not None and snap_id != cfg['data_snapshot_version']:
+        raise ReleaseError(f"数据快照 snapshot_id 与 data_snapshot_version 不一致：快照 {snap_id!r}，配置 {cfg['data_snapshot_version']!r}")
     weights_raw = _load_yaml(weights_path, '权重表')
     if not isinstance(weights_raw, dict) or not weights_raw.get('model_version'):
         raise ReleaseError(f'权重表缺少 model_version：{weights_path}')
@@ -267,6 +293,10 @@ def publish(config_path: Path, out_root: Path, input_path: Path, weights_path: P
         'baseline_version': BASELINE_VERSION,
         'data_snapshot_version': cfg['data_snapshot_version'],
         'generator_version': GENERATOR_VERSION,
+        'primary_sort': PRIMARY_SORT,
+        'display_only': list(DISPLAY_ONLY_FIELDS),
+        'r_band_version': 'online-r-bands-v3.7',
+        'price_band_version': 'online-price-buckets-5',
         'results': rows,
     }
     results_bytes = (json.dumps(results_doc, ensure_ascii=False, indent=1) + '\n').encode('utf-8')
@@ -289,7 +319,8 @@ def publish(config_path: Path, out_root: Path, input_path: Path, weights_path: P
         'price_check_date': cfg['price_check_date'],
         'generated_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
         'generator_version': GENERATOR_VERSION,
-        'k_effective': [{'name': c['name'], 'k': float(c.get('k', 1.0)), 'k_clause': c.get('k_clause')} for c in cars],
+        'k_effective': [{'id': c.get('id'), 'name': c['name'], 'k': float(c.get('k', 1.0)),
+                         'k_clause': c.get('k_clause')} for c in cars],
     }
     manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
 
@@ -395,6 +426,10 @@ def verify(release_dir: Path) -> int:
             for key in ('baseline_version', 'data_snapshot_version'):
                 if doc.get(key) != m.get(key):
                     errors.append(f'results.json 的 {key} 与 manifest 不一致')
+            if doc.get('primary_sort') != PRIMARY_SORT:
+                errors.append(f"results.json 的主排序字段应为 {PRIMARY_SORT}：{doc.get('primary_sort')!r}")
+            if doc.get('display_only') != list(DISPLAY_ONLY_FIELDS):
+                errors.append(f"results.json 的展示专用字段应为 {list(DISPLAY_ONLY_FIELDS)}：{doc.get('display_only')!r}")
             rows = doc.get('results')
             if not isinstance(rows, list) or len(rows) != m.get('car_count'):
                 errors.append('results.json 车型数与 manifest car_count 不一致')
@@ -405,21 +440,29 @@ def verify(release_dir: Path) -> int:
                 try:
                     cars = yaml.safe_load(snap.read_text(encoding='utf-8'))['cars']
                     rel_weights = load_weights(wpath)
-                    raw = [score_car(car, rel_weights) for car in cars]
-                    expected = local_baseline([(res['p0'], res['density']) for res in raw])
-                    for i, (row, exp) in enumerate(zip(rows, expected)):
-                        for key in ('local_typical_density', 'vs_same_price'):
+                    # 全字段重算（票05）：与发布流水线同一算式重算整张结果，逐车逐字段比对
+                    expected_rows = score_rows(cars, rel_weights)
+                    for i, (row, exp) in enumerate(zip(rows, expected_rows)):
+                        for key, want in exp.items():
                             got = row.get(key)
-                            if not isinstance(got, (int, float)) or abs(float(got) - exp[key]) > 1e-9:
-                                errors.append(f"results.json 第 {i} 款 {row.get('name')} 的 {key} 与重算不一致：{got} ≠ {exp[key]}")
-                                break
-                    for i, (row, res) in enumerate(zip(rows, raw)):
-                        for key, digits in (('paper_density', 5), ('density', 5), ('r', 4)):
-                            got = row.get(key)
-                            want = round(res[key], digits)
-                            if not isinstance(got, (int, float)) or abs(float(got) - want) > 1e-9:
+                            if isinstance(want, float):
+                                if not isinstance(got, (int, float)) or abs(float(got) - want) > 1e-9:
+                                    errors.append(f"results.json 第 {i} 款 {row.get('name')} 的 {key} 与重算不一致：{got} ≠ {want}")
+                                    break
+                            elif isinstance(want, dict):
+                                if not isinstance(got, dict) or set(got) != set(want) or any(
+                                        abs(float(got[k]) - float(want[k])) > 1e-9 for k in want):
+                                    errors.append(f"results.json 第 {i} 款 {row.get('name')} 的 {key} 与重算不一致")
+                                    break
+                            elif got != want:
                                 errors.append(f"results.json 第 {i} 款 {row.get('name')} 的 {key} 与重算不一致：{got} ≠ {want}")
                                 break
+                    for i, row in enumerate(rows):
+                        if not isinstance(row.get('rank'), int) or not (1 <= row['rank'] <= len(rows)):
+                            errors.append(f"results.json 第 {i} 款 {row.get('name')} 的 rank 缺失或越界")
+                            break
+                    if sorted(r['rank'] for r in rows if isinstance(r.get('rank'), int)) != list(range(1, len(rows) + 1)):
+                        errors.append('results.json 的全榜名次不是 1..N 的排列')
                 except Exception as exc:  # noqa: BLE001
                     errors.append(f'局部基准无法重算校验：{exc}')
         except Exception as exc:  # noqa: BLE001

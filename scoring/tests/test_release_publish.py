@@ -22,7 +22,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 PUBLISH = ROOT / "scoring" / "release" / "publish.py"
-SNAPSHOT = ROOT / "scoring" / "inputs" / "site-batch-inputs.yaml"
+SNAPSHOT = ROOT / "scoring" / "inputs" / "production-353.yaml"
 WEIGHTS = ROOT / "scoring" / "config" / "weights" / "v3.7.yaml"
 K_RULES = ROOT / "scoring" / "config" / "k-rules.yaml"
 
@@ -42,7 +42,7 @@ ARTIFACTS = {
 BASE_CONFIG = {
     "release_id": "test-release-a",
     "baseline_version": "local-baseline-v1",
-    "data_snapshot_version": "site-batch-2026-12-05",
+    "data_snapshot_version": "production-353-2026-12-05",
     "price_check_date": "2026-12-05",
 }
 MISSING = object()
@@ -111,7 +111,7 @@ class PublishPipelineTest(unittest.TestCase):
         self.assertEqual(m['release_id'], 'test-release-a')
         self.assertEqual(m['model_version'], 'v3.7')
         self.assertEqual(m['baseline_version'], 'local-baseline-v1')
-        self.assertEqual(m['data_snapshot_version'], 'site-batch-2026-12-05')
+        self.assertEqual(m['data_snapshot_version'], 'production-353-2026-12-05')
         self.assertEqual(m['price_check_date'], '2026-12-05')
         head = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=str(ROOT), capture_output=True,
                               text=True, check=True).stdout.strip()
@@ -138,15 +138,20 @@ class PublishPipelineTest(unittest.TestCase):
         for row, car in zip(m['k_effective'], cars):
             self.assertEqual(row['name'], car['name'])
             self.assertAlmostEqual(float(row['k']), float(car['k']), places=12)
-        # results.json：340 款 × 评分字段
+        # results.json：353 款 × 评分字段（生产口径五档价位 + R 档，官网无五星制）
         results = json.loads((rel / 'results.json').read_text(encoding='utf-8'))
         self.assertEqual(results['release_id'], 'test-release-a')
         self.assertEqual(results['model_version'], 'v3.7')
         rows = results['results']
         self.assertEqual(len(rows), len(cars))
-        for f in ('name', 'p0', 'k', 'k3', 'gate', 'dims', 'equivalent', 'paper_density',
-                  'density', 'r', 'price_band', 'pct', 'band_n', 'stars', 'tier'):
+        for f in ('id', 'name', 'p0', 'k', 'k3', 'gate', 'k_clause', 'dims', 'equivalent', 'paper_density',
+                  'density', 'r', 'price_band', 'price_band_id', 'r_band_id', 'r_band', 'rank',
+                  'pct', 'band_n', 'local_typical_density', 'vs_same_price'):
             self.assertIn(f, rows[0], f'results 缺字段 {f}')
+        self.assertNotIn('stars', rows[0], '官网现行无五星制字段，旧 stars 已退役')
+        self.assertNotIn('tier', rows[0], '官网现行无五星制字段，旧 tier 已退役')
+        self.assertEqual(results['primary_sort'], 'vs_same_price')
+        self.assertEqual(results['display_only'], ['pct', 'band_n'])
         # 发布产物只读
         for fname in ARTIFACTS:
             mode = stat.S_IMODE((rel / fname).stat().st_mode)
@@ -159,8 +164,8 @@ class PublishPipelineTest(unittest.TestCase):
         m = self._read(rel)
         cars = self.snapshot['cars']
         self.assertEqual(m['car_count'], len(cars))
-        self.assertEqual(m['car_count'], 340)
-        self.assertEqual(m['series_count'], 83)
+        self.assertEqual(m['car_count'], 353)
+        self.assertEqual(m['series_count'], 84)
         self.assertEqual(m['item_detail_car_count'], 337)
         self.assertEqual(m['item_detail_car_count'], sum(1 for c in cars if c.get('items')))
 
@@ -247,13 +252,18 @@ class PublishPipelineTest(unittest.TestCase):
         out = self.tmp / 'out-archive'
         rel1 = self._publish_ok(out, self._config(name='cfg-archive-1.yaml', release_id='test-archive-r1'))
         before = {p.name: p.read_bytes() for p in sorted(rel1.iterdir())}
-        rel2 = self._publish_ok(out, self._config(name='cfg-archive-2.yaml', release_id='test-archive-r2',
-                                                  data_snapshot_version='site-batch-2026-12-05-r2'))
+        # 新版本（不同 release_id；快照版本由 snapshot_id 强绑定，r2 仍使用同一生产快照）
+        rel2 = self._publish_ok(out, self._config(name='cfg-archive-2.yaml', release_id='test-archive-r2'))
         after = {p.name: p.read_bytes() for p in sorted(rel1.iterdir())}
         self.assertEqual(before, after, '发布新版本修改了历史归档')
         self.assertEqual(self._read(rel1)['release_id'], 'test-archive-r1')
         self.assertEqual(self._read(rel2)['release_id'], 'test-archive-r2')
-        self.assertEqual(self._read(rel2)['data_snapshot_version'], 'site-batch-2026-12-05-r2')
+        self.assertEqual(self._read(rel2)['data_snapshot_version'], 'production-353-2026-12-05')
+        # snapshot_id 与 data_snapshot_version 不一致 → 发布失败（防版本错绑）
+        proc_bad = self._publish(out, self._config(name='cfg-archive-3.yaml', release_id='test-archive-r3',
+                                                   data_snapshot_version='production-353-2026-12-05-r2'))
+        self.assertNotEqual(proc_bad.returncode, 0, '快照 snapshot_id 与配置版本不一致应发布失败')
+        self.assertFalse((out / 'test-archive-r3').exists())
         # 同 release_id 重复发布被拒绝，且不改写已有归档
         proc = self._publish(out, self._config(name='cfg-archive-1b.yaml', release_id='test-archive-r1'))
         self.assertNotEqual(proc.returncode, 0, '同 release_id 重复发布应被拒绝')
@@ -268,7 +278,7 @@ class PublishPipelineTest(unittest.TestCase):
         mpath = copy / 'manifest.json'
         mpath.chmod(0o644)
         m = json.loads(mpath.read_text(encoding='utf-8'))
-        m['item_detail_car_count'] = 340
+        m['item_detail_car_count'] = 353
         mpath.write_text(json.dumps(m, ensure_ascii=False, indent=2), encoding='utf-8')
         self.assertNotEqual(self._run('--verify', copy).returncode, 0, '计数与快照不符应校验失败')
 

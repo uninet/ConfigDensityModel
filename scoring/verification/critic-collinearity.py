@@ -23,7 +23,7 @@ import numpy as np
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-INPUT = ROOT / "scoring/inputs/site-batch-inputs.yaml"
+INPUT = ROOT / "archive/v3.7-340/site-batch-inputs.yaml"
 WEIGHTS = ROOT / "scoring/config/weights/v3.5.yaml"
 OUT_JSON = ROOT / "scoring/verification/critic-collinearity.json"
 

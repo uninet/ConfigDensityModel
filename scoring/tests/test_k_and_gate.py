@@ -18,7 +18,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 PUBLISH = ROOT / "scoring" / "release" / "publish.py"
-SNAPSHOT = ROOT / "scoring" / "inputs" / "site-batch-inputs.yaml"
+SNAPSHOT = ROOT / "scoring" / "inputs" / "production-353.yaml"
 K_RULES = ROOT / "scoring" / "config" / "k-rules.yaml"
 FIXTURE = ROOT / "scoring" / "tests" / "fixtures" / "online-k-and-gate.json"
 
@@ -137,7 +137,8 @@ class KAndGateTest(unittest.TestCase):
         self.assertEqual(len(base), len(mod))
         for a, b in zip(base, mod):
             self.assertEqual(a["name"], b["name"])
-            for key in ("paper_density", "density", "r", "pct", "stars", "tier", "local_typical_density", "vs_same_price"):
+            for key in ("paper_density", "density", "r", "pct", "band_n", "r_band_id", "r_band", "rank",
+                        "price_band_id", "local_typical_density", "vs_same_price"):
                 self.assertEqual(a[key], b[key], f"{a['name']} 的 {key} 受 K3 影响")
 
     def test_k_rules_without_status_fails_publication(self):
@@ -191,8 +192,10 @@ class KAndGateTest(unittest.TestCase):
         self.assertEqual(want["✅"], 233)
         self.assertEqual(want["⚠️"], 89)
         self.assertEqual(want["❌"], 18)
+        self.assertEqual(cnt[None], self.fixture["gate_unlabelled_count"])
         self.assertEqual(sum(cnt.values()), len(rows))
         self.assertEqual(len([r for r in rows if r["gate"] == "❌"]), 18)
+        self.assertEqual(len(rows), self.fixture["online_car_count"])
 
         # 把所有 gate 改成同一个值：分数、k 生效值、局部基准逐行完全一致（gate 不改分）
         cars = [dict(c) for c in self.snapshot["cars"]]
@@ -202,12 +205,12 @@ class KAndGateTest(unittest.TestCase):
         self.assertEqual([r["gate"] for r in rows2], ["✅"] * len(rows2))
         for a, b in zip(rows, rows2):
             self.assertEqual(a["name"], b["name"])
-            for key in ("density", "r", "paper_density", "equivalent", "pct", "stars", "tier", "k",
-                        "local_typical_density", "vs_same_price"):
+            for key in ("density", "r", "paper_density", "equivalent", "pct", "band_n", "r_band_id", "r_band",
+                        "rank", "price_band", "price_band_id", "k", "local_typical_density", "vs_same_price"):
                 self.assertEqual(a[key], b[key], f"{a['name']} 的 {key} 受 gate 影响")
 
-        # ❌ 行仍带完整分数与名次序位：按未舍入 R 降序，第 1 名是 ❌ 车
-        ordered = sorted(rows, key=lambda r: -r["r"])
+        # ❌ 行仍带完整分数与名次序位：按 R 降序，第 1 名是 ❌ 车（全榜名次 rank 1..353 不剔除任何 ❌ 车）
+        ordered = sorted(rows, key=lambda r: (-r["r"], r["id"]))
         self.assertEqual(ordered[0]["gate"], "❌")
         self.assertGreater(ordered[0]["r"], 2.0)
         by = self._by_name(rows)
@@ -224,7 +227,7 @@ class KAndGateTest(unittest.TestCase):
         rows = self._by_name(self._results(rel))
         self.assertFalse(rows[dropped].get("gate"))
         for name, row in rows.items():
-            for key in ("density", "r", "paper_density", "equivalent", "pct"):
+            for key in ("density", "r", "paper_density", "equivalent", "pct", "r_band_id", "rank"):
                 self.assertEqual(base[name][key], row[key], f"{name} 的 {key} 受 gate 缺失影响")
 
     def test_k_binding_requires_active_clause_for_non_unit_k(self):

@@ -5,17 +5,13 @@
 ========================================
 流水线：逐项打分 → 维度分 → 当量 → ÷ P0 → × K → 修正后密度 → R 指数（÷0.27 基准锚）
 
-── 展示层派生字段（v3.6，只派生、不改公式链，--verify 校验的 equivalent/density/r 零改动）──
-    price_band：价位段（由 P0 派生）：<10 → "10万以下"；[10,15) → "10-15万"；[15,20) → "15-20万"；≥20 → "20万+"。
-    pct：同价位百分位＝段内（R 更低款数 + 0.5×并列款数）÷ 段内总款数 × 100（批内计算）。
-    stars / tier：**同价位百分位 → 5 星制 + 中文档位词**（v3.6 起映射源由 R 绝对锚改为同价位相对表现，
-        修复「超同价位 53% 拿五星、超 87% 只拿四星」的价格偏置；锚点全库 340 款实际分布校准后写死，见 docs/r-index.md）：
-        pct ≥ 90% → ★★★★★ 超值
-        pct ≥ 75% → ★★★★  优秀
-        pct ≥ 50% → ★★★   良好
-        pct ≥ 25% → ★★    偏低
-        pct <  25% → ★     落后
-    R 指数保留为**绝对水平参考列**（÷0.27 冻结锚），不再参与星级映射。
+── 展示层派生字段（对齐官网现行 353 款生产口径，只派生、不改公式链）──
+    price_band：五档价位（由 P0 派生，与官网 PRICE_BUCKETS 逐字一致）：
+        <10 → "10 万以下"；[10,15) → "10 – 15 万"；[15,20) → "15 – 20 万"；[20,30) → "20 – 30 万"；≥30 → "30 万以上"。
+    r_band_id / r_band：R 档（与官网 rBandOf 一致）：super 超值区 R≥1.25；excellent 优秀 1.10≤R<1.25；
+        normal 正常 0.95≤R<1.10；low 偏低 0.80≤R<0.95；floor 低配感 R<0.80。官网现行没有五星制字段，旧 stars/tier 已退役。
+    pct / band_n：批内同价位百分位（按五档价位分组，纯展示派生，不参与排序；主排序是「比同价位」）。
+    全榜名次 rank 与主排序在发布流水线（scoring/release/publish.py）产出，score.py 不负责。
 
 用法：
     python scoring/engine/score.py --input scoring/inputs/cars.example.yaml
@@ -42,7 +38,7 @@ from pathlib import Path
 import yaml
 
 from bands import (PRICE_BANDS, PRICE_BAND_SLUGS, band_percentiles,
-                   price_band, r_stars, stars_from_pct)
+                   price_band, price_band_id, r_band)
 from derivation import derive, items_to_dims
 
 DEFAULT_WEIGHTS = Path(__file__).resolve().parents[1] / "config" / "weights" / "v3.7.yaml"
@@ -97,16 +93,16 @@ def main() -> int:
                         if sum(1 for x in results if x["name"] == r["name"]) > 1})
     if dup_names:
         print(f"⚠️ 批内存在 {len(dup_names)} 组重名车款（百分位已按款独立计算）：{dup_names}", file=sys.stderr)
-    batch_note = "" if len(cars) >= 2 else "（⚠️ 批内仅 1 款，百分位为自指值、星级无意义，展示以全库批内为准）"
-    print(f"{'#':>3}  {'车款':<26}{'P0':>7}  {'当量':>6}  {'密度':>7}  {'R':>6}  {'价位段':<7} {'同价位百分位':>8} {'星级':<6} 门槛")
-    print("-" * 108)
+    batch_note = "" if len(cars) >= 2 else "（⚠️ 批内仅 1 款，百分位为自指值，展示以全库批内为准）"
+    print(f"{'#':>3}  {'车款':<26}{'P0':>7}  {'当量':>6}  {'密度':>7}  {'R':>6}  {'价位档':<10} {'R 档':<6} {'同价位百分位':>8} 门槛")
+    print("-" * 112)
     for i, res in enumerate(results):
         pct, band_n = pct_list[i]
-        stars, tier = stars_from_pct(pct)
-        res["pct"], res["band_n"], res["stars"], res["tier"] = pct, band_n, stars, tier
+        rb = r_band(res["r"])
+        res["pct"], res["band_n"], res["r_band_id"], res["r_band"] = pct, band_n, rb["id"], rb["label"]
         print(f"{res['name']:<26}{res['p0']:>7.2f}  {res['equivalent']:>6.3f}  "
-              f"{res['density']:>7.3f}  {res['r']:>6.2f}  {res['price_band']:<7} "
-              f"{pct:>5}%({band_n:>3})  {stars} {tier}  {res['gate']}{batch_note if len(cars) < 2 else ''}")
+              f"{res['density']:>7.3f}  {res['r']:>6.2f}  {res['price_band']:<10} {rb['label']:<6} "
+              f"{pct:>5}%({band_n:>3})  {res['gate']}{batch_note if len(cars) < 2 else ''}")
 
     n_fail = 0
     if args.verify or any(r["expected"] for r in results):
@@ -140,8 +136,9 @@ def main() -> int:
                 "dims": r["dims"], "equivalent": round(r["equivalent"], 4),
                 "paper_density": round(r["paper_density"], 5),
                 "density": round(r["density"], 5), "r": round(r["r"], 4),
-                "price_band": r["price_band"], "pct": r["pct"], "band_n": r["band_n"],
-                "stars": r["stars"], "tier": r["tier"]}
+                "price_band": r["price_band"], "price_band_id": price_band_id(r["p0"]),
+                "r_band_id": r["r_band_id"], "r_band": r["r_band"],
+                "pct": r["pct"], "band_n": r["band_n"]}
                for r in results]
         Path(args.json).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"已导出 JSON → {args.json}")
