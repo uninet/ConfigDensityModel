@@ -24202,6 +24202,7 @@ cars:
   p0: 4.48
   k: 1.0
   gate: ❌
+  reference_area: true
   series: miniev5
   trim_slug: miniev5-205zhenxiang
   energy: 纯电
@@ -24305,6 +24306,7 @@ cars:
   p0: 5.48
   k: 1.0
   gate: ❌
+  reference_area: true
   series: miniev5
   trim_slug: miniev5-301zhenxiang
   energy: 纯电
@@ -24403,6 +24405,7 @@ cars:
   p0: 5.89
   k: 1.0
   gate: ⚠️
+  reference_area: true
   series: qq3ev
   trim_slug: qq3ev-310reai
   energy: 纯电
@@ -24502,6 +24505,7 @@ cars:
   p0: 7.89
   k: 1.0
   gate: ⚠️
+  reference_area: true
   series: qq3ev
   trim_slug: qq3ev-420reai
   energy: 纯电
@@ -24597,6 +24601,7 @@ cars:
   p0: 8.89
   k: 1.0
   gate: ✅
+  reference_area: true
   series: qq3ev
   trim_slug: qq3ev-420modeng
   energy: 纯电
@@ -24692,6 +24697,7 @@ cars:
   p0: 4.49
   k: 1.0
   gate: ❌
+  reference_area: true
   series: bentao
   trim_slug: bentao-222yuexiang
   energy: 纯电
@@ -24793,6 +24799,7 @@ cars:
   p0: 5.49
   k: 1.0
   gate: ❌
+  reference_area: true
   series: bentao
   trim_slug: bentao-328yuexiang
   energy: 纯电
@@ -24891,6 +24898,7 @@ cars:
   p0: 5.68
   k: 1.0
   gate: ❌
+  reference_area: true
   series: bingopro
   trim_slug: bingopro-330zunxiang
   energy: 纯电
@@ -24992,6 +25000,7 @@ cars:
   p0: 7.08
   k: 1.0
   gate: ⚠️
+  reference_area: true
   series: bingopro
   trim_slug: bingopro-403qijian
   energy: 纯电

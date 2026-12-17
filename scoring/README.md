@@ -94,7 +94,7 @@ python scoring/engine/score.py --input my.yaml --weights scoring/config/weights/
 | 50 条 | 全量池中带 expected 的对齐记录（47 推荐席 rank 行 + 3 门槛外参考行；2026-12-10 发布同步审计回归后口径） | 同上 |
 | **50 款** | v3.5 定版总榜（全部带 expected 对齐校验） | `verification/v3.5-inputs.yaml` |
 | 340 页 + 13 页 | 官网车型详情页数 + 待补占位页数（sitegen 产物口径） | site/ 与 CHANGELOG |
-| 4 款 | A00 参考区底账行（reference_area，不进推荐席） | 同上 pool 输入 |
+| 4 款（9 版本） | A00 参考区车系（reference_area，进池但不进榜；池内 9 版本带 `reference_area: true`） | 同上 pool 输入 |
 | **70.0%** | 全库 30 项证据覆盖率（2026-12-10 刷新：有证据 A/B 计分格 7144/10200；最低维 D 54.7%、C 58.8%；需补采 51 款） | `verification/coverage-340.yaml`（报告见 [docs/coverage-audit-340.md](../docs/coverage-audit-340.md)） |
 
 > 注意：`- name:` 文本行数 ≠ cars 记录数（340）——差额为 pending/参考区条目，请以 YAML 解析计数为准。

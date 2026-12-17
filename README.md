@@ -6,8 +6,7 @@
 [![复算](https://img.shields.io/badge/%E5%A4%8D%E7%AE%97-340%E6%AC%BE%200%E5%A4%B1%E8%B4%A5-success)](scoring/verification/v3.5-inputs.yaml)
 [![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%20%2B%20CC%20BY--NC-green)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
-<!-- TODO(CI badge)：待 .github/workflows/verify.yml 落库后在此处启用——
-[![verify](https://github.com/uninet/config-density-model/actions/workflows/verify.yml/badge.svg)](https://github.com/uninet/config-density-model/actions/workflows/verify.yml) -->
+[![verify](https://github.com/uninet/config-density-model/actions/workflows/verify.yml/badge.svg)](https://github.com/uninet/config-density-model/actions/workflows/verify.yml)
 
 <details>
 <summary><b>English Abstract</b></summary>
@@ -75,7 +74,7 @@ python scoring/generator/sitegen.py
 
 | 维度 | S 安全 | D 驾控 | A 智驾 | C 三电 | T 座舱 | P 空间 | F 舒适 |
 |---|---|---|---|---|---|---|---|
-| 权重 | 19% | 21% | 6% | 27% | 7% | 11% | 9% |
+| 权重（v3.7 现行） | 16.86% | 19.83% | 7.12% | 25.50% | 8.95% | 11.72% | 10.01% |
 
 ![七维权重](docs/assets/weights-7d.svg)
 
@@ -115,7 +114,7 @@ python scoring/generator/sitegen.py
 
 - **v3.7 现行定版总榜**：懂车帝热销榜 TOP50 扩池口径（纯电＋插混＋增程），Top5 见上表（v3.7 混合权重全量重算，Top10 十款全保留）；
 - **全库 340 款在售版本（83 车系）**：全部落分并复算 0 失败（推荐席 50 款之外见官网版本库；2026-12-09 D 线并库 2026 新车补充批 38 车系）；
-- **四段价位 Top10 分榜**：10万以下（密度王 奇瑞QQ3 EV 310热爱版 · R1.81）/ 10-15万（海豹06 530舒享 · R1.20）/ 15-20万（宋Ultra EV 605领先 · R0.96）/ 20万+（小鹏P7 702 Max · R0.70），见官网 `/bands/`；
+- **四段价位 Top10 分榜**：10万以下（密度王 东风纳米01 2026款 330 智趣版 · R1.66）/ 10-15万（海豹06 2027款 530KM舒享 · R1.20）/ 15-20万（宋Ultra EV 605领先 · R0.96）/ 20万+（小鹏P7 2026款 702 Max · R0.70），见官网 `/bands/`；分榜已先过滤门槛 ❌ 与 A00 参考区车型（宏光MINIEV / 奔腾小马 / QQ3 EV / 缤果Pro，**进池但不进榜**，不占榜位）；
 - 历史版本（v1.x~v3.4）报告 HTML 以 **Git Tag + Release 资产**为存档口径，口径沿革见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 数据口径
@@ -169,7 +168,7 @@ P0=官方指导价（限时价带时效戳），P1=终端入手价。P1 受地�
 密度是「每万元」口径，且高速 ACC＋并线是推荐席硬门槛——门槛不过，密度再高也只进参考区、不进榜。
 
 **7. 权重是怎么来的？会不会拍脑袋？**
-三源交叉（消费者调研 × 权威评测体系 × 用户画像），调权必须附敏感性自检；权重表合计 100% 由脚本强制验算（[scoring/config/weights/v3.5.yaml](scoring/config/weights/v3.5.yaml)）。**敏感性自检已从承诺落成数字（2026-12-11）**：30 项项权重 ±15% 均匀扰动 ×1000 次全流程重算——Top10 席位稳定率 **99.8%**、Top50 **99.6%**、星级翻转率仅 **2.71%**、Top1 保持率 100%（seed 固定可复算）；同页附 CRITIC 共线诊断（「C/A/T 三重计分」仅在 A 维智驾成立、维内均 ρ=+0.83）——见 [docs/sensitivity.md](docs/sensitivity.md)。
+三源交叉（消费者调研 × 权威评测体系 × 用户画像），调权必须附敏感性自检；权重表合计 100% 由脚本强制验算（[scoring/config/weights/v3.7.yaml](scoring/config/weights/v3.7.yaml)）。**敏感性自检已从承诺落成数字（2026-12-11）**：30 项项权重 ±15% 均匀扰动 ×1000 次全流程重算——Top10 席位稳定率 **99.8%**、Top50 **99.6%**、星级翻转率仅 **2.71%**、Top1 保持率 100%（seed 固定可复算）；同页附 CRITIC 共线诊断（「C/A/T 三重计分」仅在 A 维智驾成立、维内均 ρ=+0.83）——见 [docs/sensitivity.md](docs/sensitivity.md)。
 
 **8. 星级和百分位是拍脑袋的吗？**
 星级映射源＝同价位百分位（≥90% 五星 / ≥75% 四星 / ≥50% 三星 / ≥25% 两星 / <25% 一星），锚点按全库 340 款实际分布校准后写死在代码中（`stars_from_pct()`，分布记录见 [docs/r-index.md](docs/r-index.md)）；百分位由同价位段真实排名计算——均为展示层派生，不改变任何公式链与复算结果。

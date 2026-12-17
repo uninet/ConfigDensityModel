@@ -1,0 +1,41 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r scoring/requirements.txt
+
+      - name: Unit tests
+        run: python -m unittest discover -s scoring/tests -v
+
+      - name: Verify 340 current (default v3.7)
+        run: python scoring/engine/score.py --input scoring/inputs/site-batch-inputs.yaml --verify
+
+      - name: Verify v3.5 Top50 (historical)
+        run: python scoring/engine/score.py --input scoring/verification/v3.5-inputs.yaml --weights scoring/config/weights/v3.5.yaml --verify
+
+      - name: Verify v3.4 Top50 (historical)
+        run: python scoring/engine/score.py --input scoring/verification/v3.4-top50-inputs.yaml --weights scoring/config/weights/v3.4.yaml --verify
+
+      - name: Regenerate static site
+        run: python scoring/generator/sitegen.py
+
+      - name: Ensure site artifacts match committed source
+        run: |
+          git diff --exit-code
+          test -z "$(git status --porcelain)"

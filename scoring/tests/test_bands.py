@@ -79,3 +79,41 @@ class TestSeriesRegistry(unittest.TestCase):
         self.assertEqual(SERIES["titan7"][0], "钛7")
         self.assertEqual(SERIES["nx8"][0], "日产NX8纯电")
         self.assertEqual(SERIES["n70"][0], "澎程N70")
+
+
+class TestSiteRankingFilter(unittest.TestCase):
+    def _trim(self, **kw):
+        base = dict(display="t", p0=8.0, r=1.0, density=0.3, pct=50,
+                    stars="★★★", tier="良好", energy="纯电",
+                    gate="✅", reference_area=False)
+        base.update(kw)
+        return base
+
+    def test_rank_eligible_filters_gate_and_reference_area(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "generator"))
+        from sitegen import rank_eligible, pick_band_top, pick_band_best
+        no_gate = self._trim(display="❌车", gate="❌", r=2.0)
+        ref = self._trim(display="参考区", gate="✅", reference_area=True, r=1.9)
+        ok = self._trim(display="进榜", gate="⚠️", r=1.5)
+        self.assertFalse(rank_eligible(no_gate))
+        self.assertFalse(rank_eligible(ref))
+        self.assertTrue(rank_eligible(ok))
+        self.assertEqual([t["display"] for t in pick_band_top([no_gate, ref, ok])], ["进榜"])
+        self.assertIs(pick_band_best([no_gate, ref, ok]), ok)
+
+    def test_highlights_derived_excluding_veto_and_reference(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "generator"))
+        from sitegen import build_highlights
+        veto = self._trim(display="门槛❌", gate="❌", density=0.9, r=3.0)
+        ref = self._trim(display="参考区", gate="✅", reference_area=True, density=0.8, r=2.5)
+        overall = self._trim(display="全场王", gate="⚠️", density=0.5, r=1.8, pct=80)
+        phev = self._trim(display="插混王", gate="✅", density=0.4, r=1.5, energy="插混")
+        b1015 = self._trim(display="10-15段王", gate="✅", density=0.3, r=1.2, pct=100)
+        b20 = self._trim(display="20万王", gate="✅", density=0.2, r=0.8, pct=99)
+        band_info = {"10-15万": {"best": b1015}, "20万+": {"best": b20}}
+        cards = build_highlights([veto, ref, overall, phev, b1015, b20], band_info)
+        rendered = str(cards)
+        self.assertIn("全场王", rendered)
+        self.assertIn("插混王", rendered)
+        self.assertNotIn("门槛❌", rendered)
+        self.assertNotIn("参考区", rendered)

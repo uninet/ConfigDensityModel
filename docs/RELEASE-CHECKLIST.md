@@ -11,13 +11,13 @@
 - [ ] `README.md` badge：`release-vX.Y`（X.Y = CHANGELOG 最新定版节）；
 - [ ] `CITATION.cff`：`version` 与 `date-released`；
 - [ ] `docs/model-spec.md`：标题行与顶部版本注记；
-- [ ] sitegen 页面标识：`scoring/generator/sitegen.py` 中页面 `<title>`（版本页/车系页/占位页为「密度选车 vX.Y」）与 `SERIES · V3.X` kicker；
+- [ ] sitegen 页面标识：`scoring/generator/sitegen.py` 的 `MODEL_VERSION` 一处常量统一驱动页面 `<title>`（「密度选车 vX.Y」）、kicker（`TRIM DETAIL · VX.Y` / `SERIES · VX.Y`）与页脚；
 - [ ] `CHANGELOG.md` 最新节版本号 = 上述全部位置。
 
 ```bash
 grep -n "release-v" README.md && grep -n "^version" CITATION.cff \
   && grep -n "· v3" docs/model-spec.md | head -3 \
-  && grep -n "密度选车 v3" scoring/generator/sitegen.py | head -4
+  && grep -n "MODEL_VERSION" scoring/generator/sitegen.py | head -4
 ```
 
 ## B. 计数口径一致性（README ↔ 官网 ↔ 仓库）
@@ -34,7 +34,7 @@ grep -n "release-v" README.md && grep -n "^version" CITATION.cff \
 - [ ] **星级映射表**：README「同价位百分位 → 星级映射表」= `score.py stars_from_pct()` 写死锚点 = `docs/r-index.md` 分布记录，三者一致；
 - [ ] **R 参考列措辞**：R 分色图例保留「绝对水平参考列……星级按同价位百分位另列」口径；
 - [ ] **信息披露度标签**：抽查 3 类版本页各 1 款——定版逐项行（如 零跑A05 405舒享）、分线 autofill 行（任一 D 线款）、dims 直录行（宋Pro DM-i 133进取限时 等 3 款，应显示「无逐项分底稿待补齐」）；
-- [ ] **版本徽标**：定版 rank 行「v3.5 总榜第 N 名」；门槛 ❌ 行一律「门槛外参考行（❌ 不计推荐席）」（含定版参考行与分线 ❌ 行，新增标识由 🆕 前缀承担）；分线新增 ✅/⚠️ 行「官网版本库新增版本」；
+- [ ] **版本徽标**：定版 rank 行「v3.5 总榜第 N 名」；门槛 ❌ 行一律「门槛外参考行（❌ 不计推荐席）」（含定版参考行与分线 ❌ 行，新增标识由 🆕 前缀承担）；A00 参考区行一律「A00 参考区车型（进池但不进榜）」；分线新增 ✅/⚠️ 行「官网版本库新增版本」；
 - [ ] **旧锚点清零**：`grep -rn "R≥1.25\|1.10~\|0.95~" site/ scoring/generator/ README.md` 中不得出现「由 R 锚定星级」的旧口径表述（R 分色图例与 docs/r-index.md 的 R 解读区属合法保留）。
 
 ## D. 数据与产物同步
@@ -47,16 +47,18 @@ grep -n "release-v" README.md && grep -n "^version" CITATION.cff \
 
 ## E. 验证三件套（全绿才可 push）
 
+- [ ] **清单命令必须当期实跑通过**：本节所有命令必须在本次发布 commit 上实跑全绿；口径升级时先同步改写清单命令，禁止沿用过期权重表（例如现行 340 款必须走默认 v3.7，不得再挂 v3.5.yaml）。
+
 ```bash
-# ① 三套复算（全部必须 0 失败）
-python scoring/engine/score.py --input scoring/inputs/site-batch-inputs.yaml \
-       --weights scoring/config/weights/v3.5.yaml --verify          # 全库 340 款
+# ① 三套复算（全部必须 0 失败；默认权重表即 v3.7 现行口径）
+python scoring/engine/score.py --input scoring/inputs/site-batch-inputs.yaml --verify            # 全库 340 款（默认 v3.7）
 python scoring/engine/score.py --input scoring/verification/v3.5-inputs.yaml \
-       --weights scoring/config/weights/v3.5.yaml --verify          # v3.5 定版 50 款
+       --weights scoring/config/weights/v3.5.yaml --verify          # v3.5 定版 50 款（历史复现）
 python scoring/engine/score.py --input scoring/verification/v3.4-top50-inputs.yaml \
        --weights scoring/config/weights/v3.4.yaml --verify          # v3.4 终榜 50 款（历史复现）
 
-# ② 全站重生成 + 链接自检（sitegen 自带 check_links）
+# ② 单元测试 + 全站重生成 + 链接自检（sitegen 自带 check_links）
+python -m unittest discover -s scoring/tests -v
 python scoring/generator/sitegen.py
 
 # ③ 覆盖审计刷新（本批发团 inputs/锚点有变动时必跑；幂等）
