@@ -5,7 +5,7 @@
 ====================================
 从「打分输入 YAML（批量多版本）+ 权重表 + 报告备注（--report 可选）」一键生成纯静态官网：
 
-    首页 index.html（项目简介 + v3.5 定版总榜 50 款）
+    首页 index.html（项目简介 + v3.8 现行全量池 + 定版 50 席）
       └─ 车系详情页 /series/<slug>/   （车系概览 + 该系全部版本列表与分数）
            └─ 车型详情页 /trim/<slug>/ （七维分 + 当量/密度/R + 30 项参数卡 + 备注分段 + 证据引用 + 复算对齐）
 
@@ -19,7 +19,7 @@
     Git Tag / Release 资产，缺失时自动跳过、不影响从事实库重建）。
 
 用法（在仓库根目录执行）：
-    python scoring/generator/sitegen.py                          # 默认：v3.5 定版全量池 → site/
+    python scoring/generator/sitegen.py                          # 默认：v3.8 现行全量池 → site/
     python scoring/generator/sitegen.py --input my.yaml          # 追加/替换车系版本后再生成
     python scoring/generator/sitegen.py --check-only             # 只校验链接完整性，不写文件
 
@@ -47,29 +47,70 @@ from bands import (PRICE_BANDS, PRICE_BAND_SLUGS, STAR_RULE_VERSION, BAND_RULE_V
 from series_registry import SERIES, BRAND_ORDER  # noqa: E402
 from autofill import disclosure_of  # 信息披露度（v3.6 §3.2）：定版 50 款逐项分入池后按同一公式实时计算
 
-# ─────────────── 价位段分榜（展示层派生：锚点口径见 score.py / docs） ───────────────
+# ─────────────── 站点级常量（版本标识单一真源） ───────────────
+MODEL_VERSION = "v3.8"
+MODEL_VERSION_TAG = MODEL_VERSION.upper()
 SITE_DEFAULT = REPO / "site"
 DOMAIN = "cdm.lessgo.top"
 REPO_URL = "https://github.com/uninet/config-density-model"
-DATA_POINT = "2026-11-10 ~ 12-05"  # 与 README 数据口径区 / v3.5 定版池声明一致（发布同步审计 2026-12-10 修正，原值 11-30 系 D 线并库前残留）
+DATA_POINT = "2026-11-10 ~ 12-05"  # 与 README 数据口径区声明一致
 
-# 车系登记表 / 品牌展示顺序由 engine/series_registry.py 唯一拥有（本站是从 registry 派生的 adapter）。
-SITE_DEFAULT = REPO / "site"
-DOMAIN = "cdm.lessgo.top"
-REPO_URL = "https://github.com/uninet/config-density-model"
-DATA_POINT = "2026-11-10 ~ 12-05"  # 与 README 数据口径区 / v3.5 定版池声明一致（发布同步审计 2026-12-10 修正，原值 11-30 系 D 线并库前残留）
 
-# 车系登记表 / 品牌展示顺序由 engine/series_registry.py 唯一拥有（本站是从 registry 派生的 adapter）。
-SITE_DEFAULT = REPO / "site"
-DOMAIN = "cdm.lessgo.top"
-REPO_URL = "https://github.com/uninet/config-density-model"
-DATA_POINT = "2026-11-10 ~ 12-05"  # 与 README 数据口径区 / v3.5 定版池声明一致（发布同步审计 2026-12-10 修正，原值 11-30 系 D 线并库前残留）
+# ─────────────── 进榜资格与分榜挑选（❌ 门槛外 + A00 参考区不进榜） ───────────────
+def rank_eligible(t: dict) -> bool:
+    """进榜资格：排除 ❌ 门槛外与 reference_area（A00 参考区）车型。"""
+    gate = str(t.get("gate") or "").strip()
+    return not gate.startswith("❌") and not bool(t.get("reference_area"))
 
-# 车系登记表 / 品牌展示顺序由 engine/series_registry.py 唯一拥有（本站是从 registry 派生的 adapter）。
-SITE_DEFAULT = REPO / "site"
-DOMAIN = "cdm.lessgo.top"
-REPO_URL = "https://github.com/uninet/config-density-model"
-DATA_POINT = "2026-11-10 ~ 12-05"  # 与 README 数据口径区 / v3.5 定版池声明一致（发布同步审计 2026-12-10 修正，原值 11-30 系 D 线并库前残留）
+
+def pick_band_top(trims, n: int = 10) -> list:
+    """价位段 TopN：先按进榜资格过滤，再按 R（并列看密度）降序。"""
+    pool = [t for t in trims if rank_eligible(t)]
+    return sorted(pool, key=lambda t: (-float(t["r"]), -float(t["density"])))[:n]
+
+
+def pick_band_best(trims):
+    """段内密度王：仅在有进榜资格的车型中按 R（并列看密度）取最高。"""
+    pool = [t for t in trims if rank_eligible(t)]
+    if not pool:
+        return None
+    return max(pool, key=lambda t: (float(t["r"]), float(t["density"])))
+
+
+def pick_series_best(trims):
+    """车系密度王：仅在有进榜资格的版本中按密度（并列看 R）取最高；全为参考区则返回 None。"""
+    pool = [t for t in trims if rank_eligible(t)]
+    if not pool:
+        return None
+    return max(pool, key=lambda t: (float(t["density"]), float(t["r"])))
+
+
+def derive_home_highlights(trims, band_info: dict) -> dict:
+    """首页亮点实时派生（禁止硬编码）：全场密度王 / 插混最高 / 10-15万段王 / 20万+段王。"""
+    eligible = [t for t in trims if rank_eligible(t)]
+    if not eligible:
+        raise ValueError("无具备进榜资格的车型，无法派生首页亮点")
+    overall = max(eligible, key=lambda t: (float(t["density"]), float(t["r"])))
+    phev_pool = [t for t in eligible if t.get("energy") == "插混"]
+    phev_best = max(phev_pool, key=lambda t: (float(t["density"]), float(t["r"]))) if phev_pool else None
+    band_15 = (band_info.get("10-15万") or {}).get("best")
+    band_20 = (band_info.get("20万+") or {}).get("best")
+    for t in (overall, phev_best, band_15, band_20):
+        assert t is None or rank_eligible(t), "首页亮点不得包含 ❌ 门槛外或 A00 参考区车型"
+    return {"overall": overall, "phev": phev_best, "band_15": band_15, "band_20": band_20}
+
+
+def fmt_weight(v) -> str:
+    return f"{float(v):.2f}"
+
+
+def dim_header_cells(weights: dict) -> str:
+    return "".join(f'<th>{d}<br>{fmt_weight(weights["dims"][d])}%</th>' for d in DIM_ORDER)
+
+
+def dim_weight_summary(weights: dict) -> str:
+    return " / ".join(f"{d}{fmt_weight(weights['dims'][d])}" for d in DIM_ORDER)
+
 
 # ─────────────────────── 版本登记表（推荐席按名次键，门槛外按车名键） ───────────────────────
 # slug 命名沿用 /trim/<车系slug>-<版本>/ 约定（如 lafa5-515max）
@@ -422,7 +463,7 @@ def page_shell(title: str, depth: int, body: str, kicker: str = "CONFIG DENSITY 
   </nav>"""
     footer = f"""
   <footer>
-    配置密度模型 v3.8 · 现行口径（权重沿用 v3.7 70/30 混合；v3.8 算法口径修复：K 条款制/❌退出星级/价格结构化/段边界缓冲/锚点复核） · 数据时点 {DATA_POINT}｜本站由 <code>scoring/generator/sitegen.py</code> 自动生成（纯静态 HTML，可复算、可申诉）<br>
+    配置密度模型 {MODEL_VERSION} · 现行口径（权重沿用 v3.7 70/30 混合；{MODEL_VERSION} 算法口径修复：K 条款制/❌退出星级/价格结构化/段边界缓冲/锚点复核） · 数据时点 {DATA_POINT}｜本站由 <code>scoring/generator/sitegen.py</code> 自动生成（纯静态 HTML，可复算、可申诉）<br>
     模型为个人研究性质的开源评价项目，不构成任何购车建议；密度只衡量「买到什么」，不代表整车质量与综合产品力。<br>
     方法论与全部证据底稿见 <a href="{REPO_URL}" target="_blank" rel="noopener">GitHub 仓库</a>；第三方数据版权归原平台所有。域名 {DOMAIN}（CNAME）。
   </footer>"""
@@ -513,7 +554,7 @@ def find_k_code(text: str):
 def dim_bars_html(dims, weights) -> str:
     rows = []
     for d in DIM_ORDER:
-        v = float(dims[d]); w = int(weights["dims"][d])
+        v = float(dims[d]); w = fmt_weight(weights["dims"][d])
         bar_cls = "bar hot" if v >= 4.0 else "bar"
         rows.append(
             f'<div class="dimrow"><div class="lbl">{d} {DIM_NAMES[d]} <small>{w}%</small></div>'
@@ -532,7 +573,7 @@ def items_section_html(weights, items: dict, depth: int) -> str:
     filled = 0
     for d in DIM_ORDER:
         members = dim_members.get(d, [])
-        dw = int(weights["dims"][d])
+        dw = fmt_weight(weights["dims"][d])
         cards = []
         for code, meta in members:
             name = meta["name"] if isinstance(meta, dict) else meta
@@ -565,7 +606,7 @@ def evidence_html(series_slug: str, depth: int, ev_lines=None) -> str:
         "<li><code>git tag v3.5 / Release 资产</code>　v3.5 定版报告原件（口径沿革存档）</li>",
         "<li><code>scoring/verification/v3.5-inputs.yaml</code>　总榜 50 款复算输入（本页分数同源）</li>",
         "<li><code>scoring/inputs/site-batch-inputs.yaml</code>　官网版本库打分输入（逐项分＋证据级＋P0＋时间戳）</li>",
-        "<li><code>scoring/config/weights/v3.8.yaml</code>　7 维 30 项逐项权重表（权重沿用 v3.7：主观 70% × CRITIC 客观 30% 逐项混合；v3.8 锚点 0.30）</li>",
+        f"<li><code>scoring/config/weights/{MODEL_VERSION}.yaml</code>　7 维 30 项逐项权重表（权重沿用 v3.7：主观 70% × CRITIC 客观 30% 逐项混合；{MODEL_VERSION} 锚点 0.30）</li>",
         "<li><code>scoring/config/display-rules.yaml</code>　星级阈值 / 价位段缓冲 / 锚点复核唯一真源（随版本记录）</li>",
         "<li><code>docs/model-spec.md</code>　模型规格 / 打分锚点 / 价格口径</li>",
         "<li><code>scoring/config/k-rules.yaml</code>　K 系数条款（可申诉可解除）</li>",
@@ -593,14 +634,16 @@ def render_trim_page(ctx: dict) -> str:
     name = t["display"]
     series_slug = t["series"]
     series_name, brand = SERIES[series_slug]
-    if t["rank"]:
-        rank_badge = f'v3.5 总榜第 {t["rank"]} 名'
-    elif t.get("gate") == "❌":
+    if t.get("reference_area"):
+        rank_badge = "A00 参考区（不进榜、不占推荐席）"
+    elif t["rank"]:
+        rank_badge = f'定版总榜第 {t["rank"]} 名'
+    elif str(t.get("gate") or "").startswith("❌"):
         # 门槛硬判优先：定版门槛外参考行（银河E8龙腾/海豚420活力/星愿410中配等 rank=None 行）
         # 与分线 ❌ 行统一按「门槛外参考行」标注，不再误挂「新增版本」徽标；新增标识由 🆕 前缀保留
         rank_badge = "门槛外参考行（❌ 不计推荐席）"
     elif t.get("is_new_trim"):
-        rank_badge = '官网版本库新增版本（不占 v3.5 定版推荐席名次，全量重排待下一版定版）'
+        rank_badge = '官网版本库新增版本（不占定版推荐席名次，全量重排待下一版定版）'
     else:
         rank_badge = "门槛外参考行（❌ 不计推荐席）"
     newtag = "🆕 " if t.get("is_new_trim") else ""
@@ -703,7 +746,7 @@ def render_trim_page(ctx: dict) -> str:
                      f'口径警示 · 冲突项取径与待核标注（均标△，不静默改口径）</h2>'
                      f'{ann_html}<ul style="margin:6px 0 0 20px;font-size:13px;color:#78350f">{items_w}</ul>'
                      f'<p class="lead" style="margin-top:8px">冲突项按证据等级取口径：官方/多源一致（A）＞单源（B）＞推定（△）；'
-                     f'正式重估口径以现行 v3.8 口径重算为准（权重沿用 v3.7 70/30 混合，公式链沿用定版）。</p></div>')
+                     f'正式重估口径以现行 {MODEL_VERSION} 口径重算为准（权重沿用 v3.7 70/30 混合，公式链沿用定版）。</p></div>')
 
     new_line = f'<span>🆕 {esc(t["line"])}新增版本</span>' if (t.get("is_new_trim") and t.get("line")) else ""
 
@@ -713,7 +756,7 @@ def render_trim_page(ctx: dict) -> str:
     <a href="{rel(depth, 'series/' + series_slug + '/')}">{esc(series_name)}</a> › <b>{esc(name)}</b></div>
 
   <div class="hero" style="margin-top:12px;padding:26px 30px 22px">
-    <div class="kicker">TRIM DETAIL · V3.8</div>
+    <div class="kicker">TRIM DETAIL · {MODEL_VERSION_TAG}</div>
     <h1>{newtag}{esc(name)}</h1>
     <div class="sub">{rank_badge}｜{esc(brand)} · <a href="{rel(depth, 'series/' + series_slug + '/')}" style="color:#bfdbfe">{esc(series_name)} 车系</a></div>
     <div class="meta">
@@ -744,7 +787,7 @@ def render_trim_page(ctx: dict) -> str:
 
   <div class="card">
     <h2><span class="no">SEVEN DIMENSIONS</span>七维分 · S/D/A/C/T/P/F</h2>
-    <p class="lead">维度分＝Σ(项分×项权重)÷维度权重（归一化 0–5）；权重 S16.86 / D19.83 / A7.12 / C25.50 / T8.95 / P11.72 / F10.01＝100%（v3.7 混合定案，v3.8 沿用）。</p>
+    <p class="lead">维度分＝Σ(项分×项权重)÷维度权重（归一化 0–5）；权重 {dim_weight_summary(t['weights'])}＝100%（v3.7 混合定案，{MODEL_VERSION} 沿用）。</p>
     {dim_bars_html(t['dims'], t['weights'])}
   </div>
 
@@ -782,7 +825,7 @@ def render_trim_page(ctx: dict) -> str:
     <div class="segrid2">{''.join(f'<a href="{rel(depth, "trim/" + s + "/")}">{esc(n)}</a>' for s, n in t['siblings'] if s != t['slug']) or '<span class="lead">本车系暂无其他已打分版本</span>'}</div>
   </div>
 </div>"""
-    return page_shell(f"{name} · 密度选车 v3.8", depth, body)
+    return page_shell(f"{name} · 密度选车 {MODEL_VERSION}", depth, body)
 
 
 def render_pending_page(ctx: dict) -> str:
@@ -795,7 +838,7 @@ def render_pending_page(ctx: dict) -> str:
   <div class="crumbs"><a href="{rel(depth, '')}">首页</a> › <a href="{rel(depth, 'series/')}">车系目录</a> ›
     <a href="{rel(depth, 'series/' + t['series'] + '/')}">{esc(series_name)}</a> › <b>{esc(t['name'])}</b></div>
   <div class="hero" style="margin-top:12px;padding:26px 30px 22px">
-    <div class="kicker">TRIM PLACEHOLDER · PENDING</div>
+    <div class="kicker">TRIM PLACEHOLDER · PENDING · {MODEL_VERSION_TAG}</div>
     <h1>⏳ {esc(t['name'])}</h1>
     <div class="sub">{esc(brand)} · <a href="{rel(depth, 'series/' + t['series'] + '/')}" style="color:#bfdbfe">{esc(series_name)} 车系</a> · 版本页占位（数据收集中）</div>
     <div class="meta"><span>{energy_chip(t.get('energy', '纯电'))}</span><span>⏳ 未打分</span><span>URL 已预留：/trim/{t['slug']}/</span></div>
@@ -814,7 +857,7 @@ def render_pending_page(ctx: dict) -> str:
     <p class="lead" style="margin-top:10px">登记于 <code>scoring/inputs/site-trims-pending.yaml</code>；补齐后把该条目迁入打分输入 YAML 并重跑 <code>python scoring/generator/sitegen.py</code>。</p>
   </div>
 </div>"""
-    return page_shell(f"{t['name']}（待补）· 密度选车 v3.8", depth, body)
+    return page_shell(f"{t['name']}（待补）· 密度选车 {MODEL_VERSION}", depth, body)
 
 
 def render_series_page(ctx: dict) -> str:
@@ -822,7 +865,7 @@ def render_series_page(ctx: dict) -> str:
     s = ctx
     depth = 2
     name, brand = SERIES[s["slug"]]
-    best = max(s["trims"], key=lambda t: t["density"])
+    best = pick_series_best(s["trims"])
     gates = {"✅": 0, "⚠️": 0, "❌": 0}
     for t in s["trims"]:
         g = (t["gate"] or "").strip()
@@ -834,8 +877,8 @@ def render_series_page(ctx: dict) -> str:
 
     rows = []
     for t in s["trims"]:
-        row_cls = ' class="refrow"' if t["ref"] else (' class="newrow"' if t.get("is_new_trim") else "")
-        rank_cell = t["rank"] or ("＋" if t.get("is_new_trim") else "参")
+        row_cls = ' class="refrow"' if (t["ref"] or t.get("reference_area")) else (' class="newrow"' if t.get("is_new_trim") else "")
+        rank_cell = t["rank"] or ("参" if t.get("reference_area") else ("＋" if t.get("is_new_trim") else "参"))
         rows.append(
             f'<tr{row_cls}><td class="ctr rank">{rank_cell}</td>'
             f'<td class="carmodel"><b><a href="{rel(depth, "trim/" + t["slug"] + "/")}">{esc(t["display"])}</a></b>'
@@ -867,19 +910,19 @@ def render_series_page(ctx: dict) -> str:
 <div class="wrap">
   <div class="crumbs"><a href="{rel(depth, '')}">首页</a> › <a href="{rel(depth, 'series/')}">车系目录</a> › <b>{esc(name)}</b></div>
   <div class="hero" style="margin-top:12px;padding:26px 30px 22px">
-    <div class="kicker">SERIES · V3.8</div>
+    <div class="kicker">SERIES · {MODEL_VERSION_TAG}</div>
     <h1>{esc(name)}</h1>
-    <div class="sub">{esc(brand)} 车系 · 已入池 {len(s['trims'])} 款在打分版本（v3.8 现行口径）</div>
+    <div class="sub">{esc(brand)} 车系 · 已入池 {len(s['trims'])} 款在打分版本（{MODEL_VERSION} 现行口径）</div>
     <div class="meta"><span>{energy_chip(s['energy'])}</span><span>档位 {esc(band_str)}</span>
-      <span>门槛 {gate_txt}</span><span>车系密度王 {esc(best['display'])} {f3(best['density'])}</span></div>
+      <span>门槛 {gate_txt}</span><span>{f"车系密度王 {esc(best['display'])} {f3(best['density'])}" if best else "A00 参考区（不进榜）"}</span></div>
   </div>
 
   <div class="card">
     <h2><span class="no">TRIMS · 全版本</span>该系全部已打分版本 · 分数列表</h2>
-    <p class="lead">点击车款名进入版本详情页（七维分 + 全项参数卡 + 备注与证据）；「参」＝门槛外参考行（❌ 不占推荐席位次）；「＋」＝分线检索新增在售版本（官网版本库，全量重排待下一版定版）。</p>
+    <p class="lead">点击车款名进入版本详情页（七维分 + 全项参数卡 + 备注与证据）；「参」＝门槛外或 A00 参考区参考行（❌/参考区不占推荐席位次、不进分榜）；「＋」＝分线检索新增在售版本（官网版本库，全量重排待下一版定版）。</p>
     <div class="tbl-wrap" style="max-height:none">
       <table class="rank">
-        <tr><th>#</th><th class="lft">车款 / 版本 / P0</th><th>S</th><th>D</th><th>A</th><th>C</th><th>T</th><th>P</th><th>F</th>
+        <tr><th>#</th><th class="lft">车款 / 版本 / P0</th>{dim_header_cells(s["weights"])}
             <th>当量</th><th>密度</th><th>R</th><th>门槛</th><th class="lft">一句备注（优｜劣）</th></tr>
         {''.join(rows)}
       </table>
@@ -891,14 +934,14 @@ def render_series_page(ctx: dict) -> str:
     <h2><span class="no">SERIES OVERVIEW</span>车系概览</h2>
     <div class="statgrid">
       <div class="stat"><div class="t">已打分版本</div><div class="v">{len(s['trims'])} 款</div><div class="d">＋{len(s['pending'])} 款待补占位</div></div>
-      <div class="stat"><div class="t">车系密度王</div><div class="v">{f3(best['density'])}</div><div class="d">{esc(best['display'])} · R {f2(best['r'])}</div></div>
+      <div class="stat"><div class="t">车系密度王</div><div class="v">{f3(best['density']) if best else "—"}</div><div class="d">{f"{esc(best['display'])} · R {f2(best['r'])}" if best else "A00 参考区（不进榜、不占推荐席）"}</div></div>
       <div class="stat"><div class="t">门槛构成</div><div class="v">{gate_txt}</div><div class="d">硬门槛：高速 ACC＋并线辅助</div></div>
       <div class="stat"><div class="t">能量形式</div><div class="v">{esc(s['energy'])}</div><div class="d">{esc(band_str)}</div></div>
     </div>
     {'<h3 class="dimh">同品牌其他车系</h3><div class="segrid2">' + sibling_brands + '</div>' if sibling_brands else ''}
   </div>
 </div>"""
-    return page_shell(f"{name} 车系 · 密度选车 v3.8", depth, body)
+    return page_shell(f"{name} 车系 · 密度选车 {MODEL_VERSION}", depth, body)
 
 
 def render_series_index(ctx: dict) -> str:
@@ -913,9 +956,11 @@ def render_series_index(ctx: dict) -> str:
             info = ctx["series_info"][slug]
             pending_n = len(ctx["pending_by_series"].get(slug, []))
             pend = f"＋{pending_n} 待补" if pending_n else ""
+            best_txt = (f'密度王 {f3(info["best"]["density"])} · R {f2(info["best"]["r"])}'
+                        if info.get("best") else "A00 参考区（不进榜）")
             cards.append(f'<a class="secard" href="{"../" * depth}series/{slug}/">'
                          f'<div class="nm">{esc(SERIES[slug][0])}{" ⏳" if pending_n else ""}</div>'
-                         f'<div class="ct">{info["n"]} 款已打分{pend}｜密度王 {f3(info["best"]["density"])} · R {f2(info["best"]["r"])}</div></a>')
+                         f'<div class="ct">{info["n"]} 款已打分{pend}｜{best_txt}</div></a>')
         secs.append(f'<div class="brandsec"><h3>{esc(brand)}</h3><div class="segrid">{"".join(cards)}</div></div>')
     # A00 小车参考区（C线底账：不占榜位、不评分，仅版本/价格/状态底账）
     ref = ctx.get("reference_area") or []
@@ -939,31 +984,69 @@ def render_series_index(ctx: dict) -> str:
 <div class="wrap">
   <div class="crumbs"><a href="{rel(depth, '')}">首页</a> › <b>车系目录</b></div>
   <div class="hero" style="margin-top:12px;padding:26px 30px 22px">
-    <div class="kicker">SERIES INDEX</div>
+    <div class="kicker">SERIES INDEX · {MODEL_VERSION_TAG}</div>
     <h1>全部车系目录 · {len(ctx['series_info'])} 车系 / {ctx['n_trims']} 款版本</h1>
     <div class="sub">按品牌分组；点入车系查看「该系全部版本列表与分数」，再点入版本查看 30 项参数卡与七维分详情。</div>
-    <div class="meta"><span>现行 v3.8 · 权重沿用 v3.7 主客观 70/30 混合</span><span>覆盖纯电 / 插混 / 增程</span><span>数据时点 {DATA_POINT}</span></div>
+    <div class="meta"><span>现行 {MODEL_VERSION} · 权重沿用 v3.7 主客观 70/30 混合</span><span>覆盖纯电 / 插混 / 增程</span><span>数据时点 {DATA_POINT}</span></div>
   </div>
   <div class="card">{''.join(secs)}</div>
   {ref_html}
 </div>"""
-    return page_shell("车系目录 · 配置密度模型", depth, body)
+    return page_shell(f"车系目录 · 配置密度模型（{MODEL_VERSION}）", depth, body)
 
 
 def render_home(ctx: dict) -> str:
     depth = 0
     w = ctx["weights"]
     weight_cells = "".join(
-        f'<td class="num"><b>{w["dims"][d]:g}%</b><br><small style="color:var(--muted)">{DIM_NAMES[d]}</small></td>'
+        f'<td class="num"><b>{fmt_weight(w["dims"][d])}%</b><br><small style="color:var(--muted)">{DIM_NAMES[d]}</small></td>'
         for d in DIM_ORDER)
+    dim_headers = dim_header_cells(w)
+
+    hl = derive_home_highlights(ctx["trims"], ctx.get("band_info") or {})
+    assert hl["overall"] is not None and rank_eligible(hl["overall"])
+
+    def _stat(title: str, value: str, detail: str) -> str:
+        return (f'<div class="stat"><div class="t">{esc(title)}</div>'
+                f'<div class="v">{esc(value)}</div><div class="d">{esc(detail)}</div></div>')
+
+    def _pct_stars(t: dict) -> str:
+        pct = "—" if t.get("pct") is None else f"{t['pct']}%"
+        return f"超同价位 {pct} · {t.get('stars', '—')}"
+
+    overall = hl["overall"]
+    band15 = hl["band_15"]
+    band20 = hl["band_20"]
+    phev = hl["phev"]
+    highlight_cards = [
+        _stat("全场密度王", overall["display"],
+              f"{f3(overall['density'])} 当量/万 · P0 {f2(overall['p0'])}万 · R{f2(overall['r'])} · {_pct_stars(overall)}"),
+    ]
+    if band15 is not None:
+        highlight_cards.append(_stat("10-15万段王", band15["display"],
+                                     f"R{f2(band15['r'])} · {_pct_stars(band15)}"))
+    if phev is not None:
+        highlight_cards.append(_stat("插混最高密度", phev["display"],
+                                     f"{f3(phev['density'])} 当量/万 · P0 {f2(phev['p0'])}万 · R{f2(phev['r'])} · {_pct_stars(phev)}"))
+    if band20 is not None:
+        highlight_cards.append(_stat("20万+段王", band20["display"],
+                                     f"R{f2(band20['r'])} · {_pct_stars(band20)}"))
+    band_counts = " / ".join(
+        f"{b} {ctx['band_info'][b]['n']} 款" for b in PRICE_BANDS if b in ctx.get("band_info", {}))
+    highlight_cards.append(_stat("四段价位分榜", "每段 Top10",
+                                 f"有效进榜 {sum(1 for t in ctx['trims'] if rank_eligible(t))} 款 · {band_counts}"))
+    highlight_cards.append(_stat(f"星级五档（同价位百分位 · {STAR_RULE_VERSION}）", "≥90% ★★★★★超值",
+                                 "≥75%优秀 / ≥50%良好 / ≥25%偏低 / <25%落后（R 为绝对参考列）"))
+    highlights_html = "".join(highlight_cards)
 
     rows = []
     new_rows = []
     for t in ctx["trims"]:
         if t.get("is_new_trim"):
-            row_cls = ""
+            row_cls = ' class="refrow"' if t.get("reference_area") else ""
+            ref_tag = ' <span class="pill">A00 参考区</span>' if t.get("reference_area") else ""
             new_rows.append(
-                f'<tr{row_cls}><td class="carmodel"><b><a href="trim/{t["slug"]}/">{esc(t["display"])}</a></b>'
+                f'<tr{row_cls}><td class="carmodel"><b><a href="trim/{t["slug"]}/">{esc(t["display"])}</a></b>{ref_tag}'
                 f'<br><span class="price">{esc(t.get("price_display") or (t["price"] or f2(t["p0"]) + "万"))}</span></td>'
                 f'<td class="num">{f2(t["dims"]["S"])}</td><td class="num">{f2(t["dims"]["D"])}</td>'
                 f'<td class="num">{f2(t["dims"]["A"])}</td><td class="num">{f2(t["dims"]["C"])}</td>'
@@ -1004,12 +1087,12 @@ def render_home(ctx: dict) -> str:
     body = f"""
 <div class="wrap">
   <div class="hero" style="margin-top:12px">
-    <div class="kicker">CONFIG DENSITY MODEL · OFFICIAL SITE</div>
+    <div class="kicker">CONFIG DENSITY MODEL · OFFICIAL SITE · {MODEL_VERSION_TAG}</div>
     <h1>密度选车 DensityPick · 一把尺子横评在售车</h1>
     <div class="sub">每万元官方指导价买到多少配置当量？我们把它算成 R 指数——口径完全公开、证据逐项可查、可申诉、任何人 30 秒可复算。
-      现行 v3.8 覆盖<b>懂车帝热销榜 TOP50 全量扩池（纯电＋插混＋增程）＋ 2026 新车补充批</b>，数据时点 {DATA_POINT}。</div>
+      现行 {MODEL_VERSION} 覆盖<b>懂车帝热销榜 TOP50 全量扩池（纯电＋插混＋增程）＋ 2026 新车补充批</b>，数据时点 {DATA_POINT}。</div>
     <div class="meta">
-      <span>现行 v3.8</span><span>{len(ctx['trims'])} 款 / {len(ctx['series_info'])} 车系</span>
+      <span>现行 {MODEL_VERSION}</span><span>{len(ctx['trims'])} 款 / {len(ctx['series_info'])} 车系</span>
       <span>同价位百分位星级 · 信息披露度 · 四段价位 Top10 分榜</span>
       <span>复算 0 失败</span><span>域名 {DOMAIN}</span>
     </div>
@@ -1019,7 +1102,7 @@ def render_home(ctx: dict) -> str:
     <h2><span class="no">WHAT IS THIS</span>这是什么 · 模型原理速览</h2>
     <pre>逐项打分(0-5锚点) → 维度分 → 配置当量 → ÷ 官方指导价 P0 → × K系数 → 修正后密度 → R指数(÷{ctx['weights']['anchor']:.2f}基准锚)</pre>
     <table class="rank" style="min-width:640px;max-width:760px">
-      <tr><th class="lft">七维 30 项权重（v3.8：沿用 v3.7 70/30 混合定案）</th>{weight_cells}</tr>
+      <tr><th class="lft">七维 30 项权重（{MODEL_VERSION}：沿用 v3.7 70/30 混合定案）</th>{weight_cells}</tr>
     </table>
     <ul style="margin:10px 0 0 20px;font-size:13.5px">
       <li><b>7 维 30 项权重体系</b>：安全 / 驾控底盘 / 智驾 / 三电 / 座舱 / 空间 / 舒适，权重源自消费者调研 × 权威评测体系 × 用户画像三源交叉；</li>
@@ -1031,15 +1114,8 @@ def render_home(ctx: dict) -> str:
   </div>
 
   <div class="card">
-    <h2><span class="no">HIGHLIGHTS</span>v3.5 定版速览</h2>
-    <div class="statgrid">
-      <div class="stat"><div class="t">全场密度王</div><div class="v">零跑A05 0.441</div><div class="d">6.39万 · R1.64 · 超同价位 89%</div></div>
-      <div class="stat"><div class="t">10-15万段王</div><div class="v">海豹06 530舒享</div><div class="d">R1.21 · 超同价位 99% · ★★★★★</div></div>
-      <div class="stat"><div class="t">插混最高密度</div><div class="v">秦PLUS DM-i 0.394</div><div class="d">7.99万限时 · R1.46 · 超同价位 61%</div></div>
-      <div class="stat"><div class="t">20万+段王</div><div class="v">钛7EV 755闪充版</div><div class="d">R0.67 · 800V · 超同价位 94% ★★★★★</div></div>
-      <div class="stat"><div class="t">四段价位分榜</div><div class="v">每段 Top10</div><div class="d">10万以下 / 10-15万 / 15-20万 / 20万+</div></div>
-      <div class="stat"><div class="t">星级五档（同价位百分位）</div><div class="v">≥90% ★★★★★超值</div><div class="d">≥75%优秀 / ≥50%良好 / ≥25%偏低 / &lt;25%落后（R 为绝对参考列）</div></div>
-    </div>
+    <h2><span class="no">HIGHLIGHTS</span>{MODEL_VERSION} 现行口径速览</h2>
+    <div class="statgrid">{highlights_html}</div>
   </div>
 
   <div class="card" style="border-color:#bbf7d0;background:#f0fdf4">
@@ -1053,7 +1129,7 @@ def render_home(ctx: dict) -> str:
   </div>
 
   <div class="card">
-    <h2><span class="no">RANKING · 50</span>v3.5 定版总榜 · {len(rows)} 款（点车款名进版本详情页）</h2>
+    <h2><span class="no">RANKING · 50</span>{MODEL_VERSION} 现行总榜 · 定版 50 席 · {len(rows)} 款（点车款名进版本详情页）</h2>
     <p class="lead">七维分（S安全/D驾控/A智驾/C三电/T座舱/P空间/F舒适）→ 当量 → ×K → 修正密度 → R指数。「参」＝门槛外参考行（❌），不占推荐席位次。</p>
     <div class="legend" style="display:flex;gap:14px;font-size:12px;color:var(--muted);margin:6px 0 10px;flex-wrap:wrap">
       <b>门槛：</b><span class="ok">✅</span>达标　<span class="warn">⚠️</span>半达标　<span class="no">❌</span>不达标
@@ -1062,7 +1138,7 @@ def render_home(ctx: dict) -> str:
     <div class="tbl-wrap">
       <table class="rank">
         <tr><th>#</th><th class="lft">车款 / 版本 / P0价格</th>
-          <th>S<br>19%</th><th>D<br>21%</th><th>A<br>6%</th><th>C<br>27%</th><th>T<br>7%</th><th>P<br>11%</th><th>F<br>9%</th>
+          {dim_headers}
           <th>当量</th><th>修正密度</th><th>R</th><th>门槛</th><th>档位</th><th class="lft">一句备注（优｜劣）</th></tr>
         {''.join(rows)}
       </table>
@@ -1071,11 +1147,11 @@ def render_home(ctx: dict) -> str:
 
   <div class="card" style="border-color:#bfdbfe;background:#fbfdff">
     <h2 style="border-left-color:#10b981"><span class="no" style="color:#059669">NEW TRIMS · 官网版本库</span>分线检索新增在售版本 · {len(new_rows)} 款（点车款名进版本详情页）</h2>
-    <p class="lead">全库 {len(ctx['trims'])} 款在售版本中，v3.5 定版推荐席 50 款之外的全部版本均在此列（分线检索灌入，分数由锚点规则逐项落分，K=1.0；证据级与冲突项标△见各版本页；全量重排待下一版定版）。</p>
+    <p class="lead">全库 {len(ctx['trims'])} 款在售版本中，定版推荐席 50 款之外的全部版本均在此列（分线检索灌入，分数由锚点规则逐项落分，K=1.0；证据级与冲突项标△见各版本页；全量重排待下一版定版）。标注「A00 参考区」的版本仅作底账展示，不进分榜/段王/首页亮点。</p>
     <div class="tbl-wrap">
       <table class="rank">
         <tr><th class="lft">车款 / 版本 / P0价格</th>
-          <th>S<br>19%</th><th>D<br>21%</th><th>A<br>6%</th><th>C<br>27%</th><th>T<br>7%</th><th>P<br>11%</th><th>F<br>9%</th>
+          {dim_headers}
           <th>当量</th><th>修正密度</th><th>R</th><th>门槛</th><th>档位</th><th class="lft">一句备注（优｜劣）</th></tr>
         {''.join(new_rows)}
       </table>
@@ -1091,18 +1167,18 @@ def render_home(ctx: dict) -> str:
 
   <div class="card" style="border-color:#bfdbfe;background:#fbfdff">
     <h2 style="border-left-color:#2563eb"><span class="no">PRICE BANDS</span>价位段分榜 · 每段 Top10</h2>
-    <p class="lead">同价位才公平：按官方指导价分四段（10万以下 / 10-15万 / 15-20万 / 20万+；v3.8 起临界带缓冲 0.15 万），每段按 R 指数取 Top10；每款展示星级＋档位词＋「超过同价位 XX%」——星级由同价位百分位映射（阈值唯一真源 display-rules.yaml；❌ 门槛外不参与百分位与星级）（≥90% ★★★★★超值 / ≥75% ★★★★优秀 / ≥50% ★★★良好 / ≥25% ★★偏低 / <25% ★落后），R 保留为绝对水平参考列（展示层派生，不改公式链）。</p>
+    <p class="lead">同价位才公平：按官方指导价分四段（10万以下 / 10-15万 / 15-20万 / 20万+；{MODEL_VERSION} 起临界带缓冲 0.15 万），每段在具备进榜资格的车型中（排除 ❌ 门槛外与 A00 参考区）按 R 指数取 Top10；每款展示星级＋档位词＋「超过同价位 XX%」——星级由同价位百分位映射（阈值唯一真源 display-rules.yaml；❌ 门槛外不参与百分位与星级）（≥90% ★★★★★超值 / ≥75% ★★★★优秀 / ≥50% ★★★良好 / ≥25% ★★偏低 / <25% ★落后），R 保留为绝对水平参考列（展示层派生，不改公式链）。</p>
     <div class="segrid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
-      {''.join(f'<a class="secard" href="bands/{PRICE_BAND_SLUGS[b]}/"><div class="nm">{esc(b)}</div><div class="ct">{ctx["band_info"][b]["n"]} 款同段 · Top10</div></a>' for b in PRICE_BANDS if b in ctx.get("band_info", {}))}
+      {''.join(f'<a class="secard" href="bands/{PRICE_BAND_SLUGS[b]}/"><div class="nm">{esc(b)}</div><div class="ct">{ctx["band_info"][b]["n"]} 款可进榜 · Top10</div></a>' for b in PRICE_BANDS if b in ctx.get("band_info", {}))}
     </div>
   </div>
 
   <div class="card">
     <h2><span class="no">PIPELINE</span>数据管线 · 可复算可扩展</h2>
     <p class="lead">本站全部页面由 <code>scoring/generator/sitegen.py</code> 从打分输入 YAML 自动生成；新增版本只需追加输入行，无需手写 HTML。</p>
-    <pre># 复算 v3.5 定版总榜 50 款（0 失败承诺；历史口径用 --legacy-k）
+    <pre># 复算 v3.5 定版总榜 50 款（历史口径用 --legacy-k）
 python scoring/engine/score.py --input scoring/verification/v3.5-inputs.yaml --weights scoring/config/weights/v3.5.yaml --legacy-k --verify  # v3.5 定版 50 款历史复现
-python scoring/engine/score.py --input scoring/inputs/site-batch-inputs.yaml --verify  # v3.8 现行 340 款全量复算（冻结基线 scoring/verification/v3.8-baseline-340.yaml）
+python scoring/engine/score.py --input scoring/inputs/site-batch-inputs.yaml --verify  # {MODEL_VERSION} 现行 340 款全量复算（冻结基线 scoring/verification/{MODEL_VERSION}-baseline-340.yaml）
 
 # 重新生成官网（含批量多版本打分与占位页）
 python scoring/generator/sitegen.py</pre>
@@ -1113,7 +1189,7 @@ python scoring/generator/sitegen.py</pre>
     </ul>
   </div>
 </div>"""
-    return page_shell("密度选车 DensityPick · 配置密度模型官网（v3.8）", depth, body)
+    return page_shell(f"密度选车 DensityPick · 配置密度模型官网（{MODEL_VERSION} 现行口径）", depth, body)
 
 
 def render_bands_index(ctx: dict) -> str:
@@ -1127,20 +1203,20 @@ def render_bands_index(ctx: dict) -> str:
         slug = PRICE_BAND_SLUGS[band]
         cards.append(f'<a class="secard" href="{"../" * depth}bands/{slug}/">'
                      f'<div class="nm">{esc(band)} 段 Top10</div>'
-                     f'<div class="ct">{info["n"]} 款已打分｜段内密度王 {esc(info["best"]["display"])} · R {f2(info["best"]["r"])}</div></a>')
+                     f'<div class="ct">{info["n"]} 款可进榜（同段共 {info.get("n_all", info["n"])} 款）｜段内密度王 {esc(info["best"]["display"])} · R {f2(info["best"]["r"])}</div></a>')
     body = f"""
 <div class="wrap">
   <div class="crumbs"><a href="{rel(depth, '')}">首页</a> › <b>价位段分榜</b></div>
   <div class="hero" style="margin-top:12px;padding:26px 30px 22px">
-    <div class="kicker">PRICE BAND LEADERBOARDS</div>
+    <div class="kicker">PRICE BAND LEADERBOARDS · {MODEL_VERSION_TAG}</div>
     <h1>价位段分榜 · 同价位才公平</h1>
-    <div class="sub">按官方指导价 P0 划分四个价位段（10万以下 / 10-15万 / 15-20万 / 20万+），每段按 R 指数取 Top10；
-      星级与档位词为展示层派生（锚点写死见 <code>scoring/engine/score.py</code>），不改公式链。</div>
-    <div class="meta"><span>四段 Top10</span><span>{ctx['n_trims']} 款全池</span><span>数据时点 {DATA_POINT}</span></div>
+    <div class="sub">按官方指导价 P0 划分四个价位段（10万以下 / 10-15万 / 15-20万 / 20万+），每段在具备进榜资格的车型中按 R 指数取 Top10
+      （排除 ❌ 门槛外与 A00 参考区）；星级与档位词为展示层派生（阈值唯一真源 <code>scoring/config/display-rules.yaml</code>），不改公式链。</div>
+    <div class="meta"><span>四段 Top10</span><span>{ctx['n_trims']} 款全池</span><span>现行 {MODEL_VERSION}</span><span>数据时点 {DATA_POINT}</span></div>
   </div>
   <div class="card"><div class="segrid">{''.join(cards)}</div></div>
 </div>"""
-    return page_shell("价位段分榜 · 配置密度模型", depth, body)
+    return page_shell(f"价位段分榜 · 配置密度模型（{MODEL_VERSION}）", depth, body)
 
 
 def render_band_page(ctx: dict) -> str:
@@ -1164,11 +1240,11 @@ def render_band_page(ctx: dict) -> str:
 <div class="wrap">
   <div class="crumbs"><a href="{rel(depth, '')}">首页</a> › <a href="{rel(depth, 'bands/')}">价位段分榜</a> › <b>{esc(b['band'])}</b></div>
   <div class="hero" style="margin-top:12px;padding:26px 30px 22px">
-    <div class="kicker">PRICE BAND · TOP 10</div>
+    <div class="kicker">PRICE BAND · TOP 10 · {MODEL_VERSION_TAG}</div>
     <h1>{esc(b['band'])} 段 Top10</h1>
-    <div class="sub">该价位段共 {b['n']} 款已打分版本，按 R 指数降序取前 10；
+    <div class="sub">该价位段共 {b.get('n_all', b['n'])} 款已打分版本，其中 {b['n']} 款具备进榜资格（排除 ❌ 门槛外与 A00 参考区），按 R 指数降序取前 10；
       「超过同价位」＝段内 R 排名百分位（段内 R 更低款数＋0.5×并列款数）÷ 段内有效总款数（排除 ❌ 门槛外）× 100。</div>
-    <div class="meta"><span>{b['n']} 款同段</span><span>段内密度王 {esc(b['best']['display'])} R {f2(b['best']['r'])}</span><span>数据时点 {DATA_POINT}</span></div>
+    <div class="meta"><span>{b['n']} 款可进榜 / 同段 {b.get('n_all', b['n'])} 款</span><span>段内密度王 {esc(b['best']['display'])} R {f2(b['best']['r'])}</span><span>数据时点 {DATA_POINT}</span></div>
   </div>
   <div class="card">
     <h2><span class="no">TOP 10 · {esc(b['band'])}</span>同价位密度榜 · 点车款名进版本详情页</h2>
@@ -1181,7 +1257,7 @@ def render_band_page(ctx: dict) -> str:
     <p class="lead" style="margin-top:8px">星级映射口径 {esc(STAR_RULE_VERSION)}（唯一真源 scoring/config/display-rules.yaml）：≥90% ★★★★★ 超值｜≥75% ★★★★ 优秀｜≥50% ★★★ 良好｜≥25% ★★ 偏低｜&lt;25% ★ 落后；❌ 门槛外不参与百分位与星级；R 为绝对水平参考列（锚点见 docs/r-index.md）。</p>
   </div>
 </div>"""
-    return page_shell(f"{b['band']} 段 Top10 · 配置密度模型", depth, body)
+    return page_shell(f"{b['band']} 段 Top10 · 配置密度模型（{MODEL_VERSION}）", depth, body)
 
 
 def render_site_readme(ctx: dict) -> str:
@@ -1194,7 +1270,7 @@ def render_site_readme(ctx: dict) -> str:
 
 ```
 site/
-├── index.html                  首页：项目简介 + v3.5 定版总榜 50 款（{len(ctx['trims'])} 款）
+├── index.html                  首页：项目简介 + {MODEL_VERSION} 现行全量池（{len(ctx['trims'])} 款）
 ├── CNAME                       GitHub Pages 自定义域名
 ├── series/index.html           车系总目录（{len(ctx['series_info'])} 车系，按品牌分组）
 ├── series/<slug>/index.html    车系详情页：车系概览 + 该系全部版本列表与分数 + 待补占位
@@ -1237,7 +1313,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="配置密度模型 · 静态官网生成器")
     ap.add_argument("--input", default=str(REPO / "scoring/inputs/site-batch-inputs.yaml"),
                     help="打分输入 YAML（默认 autofill 全量产物 site-batch-inputs.yaml；v3.5-pool-inputs.yaml 为定版50款口径）")
-    ap.add_argument("--weights", default=str(REPO / "scoring/config/weights/v3.8.yaml"))
+    ap.add_argument("--weights", default=str(REPO / f"scoring/config/weights/{MODEL_VERSION}.yaml"))
     ap.add_argument("--report", default="",
                     help="可选：报告 HTML 路径（展示信息补充源；默认空＝纯事实库重建，历史报告见 Tag/Release）")
     ap.add_argument("--pending", default=str(REPO / "scoring/inputs/site-trims-pending.yaml"))
@@ -1306,6 +1382,7 @@ def main() -> int:
         trims.append({
             "slug": slug, "series": series_slug, "energy": car.get("energy") or energy,
             "rank": car.get("rank"), "ref": bool(rep.get("ref")) and not is_new_trim,
+            "reference_area": bool(car.get("reference_area")),
             "display": car.get("display") or rep.get("name") or car["name"],
             "price": car.get("price_note") or rep.get("price", ""),
             "price_display": _price_display(res, car.get("price_note") or rep.get("price", "")),
@@ -1352,14 +1429,18 @@ def main() -> int:
     band_members = {}
     for t in trims:
         band_members.setdefault(t["price_band"], []).append(t)
-    # 价位段 Top10（供首页卡片与分榜页使用）
+    # 价位段 Top10 与段内密度王（供首页卡片与分榜页使用）：先排除 ❌ 门槛外与 A00 参考区
     band_info = {}
     for band in PRICE_BANDS:
         grp = band_members.get(band) or []
         if not grp:
             continue
-        top = sorted(grp, key=lambda t: (-t["r"], -t["density"]))[:10]
-        band_info[band] = {"n": len(grp), "best": max(grp, key=lambda t: t["r"]), "top": top}
+        top = pick_band_top(grp, 10)
+        best = pick_band_best(grp)
+        assert best is not None and rank_eligible(best), f"{band} 段无可进榜车型或段王资格异常"
+        assert all(rank_eligible(t) for t in top), f"{band} 段 Top10 混入 ❌/参考区车型"
+        band_info[band] = {"n": sum(1 for t in grp if rank_eligible(t)), "n_all": len(grp),
+                           "best": best, "top": top}
 
     # ② 版本页（全量再生成）
     for t in trims:
@@ -1397,7 +1478,7 @@ def main() -> int:
                        key=lambda b: ["10万以下", "10-15万", "15-20万", "20万+"].index(b) if b in ["10万以下", "10-15万", "15-20万", "20万+"] else 9)
         energies = {t["energy"] for t in trims_s}
         energy = "纯电" if energies == {"纯电"} else ("插混" if energies == {"插混"} else ("增程" if energies == {"增程"} else "/".join(sorted(energies))))
-        info = {"n": len(trims_s), "best": max(trims_s, key=lambda t: t["density"]), "bands": bands, "energy": energy}
+        info = {"n": len(trims_s), "best": pick_series_best(trims_s), "bands": bands, "energy": energy}
         series_info[slug] = info
         by_brand.setdefault(SERIES[slug][1], []).append(slug)
 
@@ -1408,7 +1489,7 @@ def main() -> int:
         brand_siblings = [s for s in by_brand.get(brand, []) if s != slug]
         ctx_s = {"slug": slug, "trims": trims_s, "pending": pending_by_series.get(slug, []),
                  "bands": series_info[slug]["bands"], "energy": series_info[slug]["energy"],
-                 "brand_siblings": brand_siblings}
+                 "weights": weights, "brand_siblings": brand_siblings}
         (out_dir / "series" / slug).mkdir(parents=True, exist_ok=True)
         (out_dir / "series" / slug / "index.html").write_text(render_series_page(ctx_s), encoding="utf-8")
         n_pages += 1
@@ -1435,7 +1516,8 @@ def main() -> int:
         slug = PRICE_BAND_SLUGS[band]
         (out_dir / "bands" / slug).mkdir(parents=True, exist_ok=True)
         (out_dir / "bands" / slug / "index.html").write_text(
-            render_band_page({"band": band, "n": info["n"], "best": info["best"], "top": info["top"]}),
+            render_band_page({"band": band, "n": info["n"], "n_all": info.get("n_all", info["n"]),
+                              "best": info["best"], "top": info["top"]}),
             encoding="utf-8")
         n_pages += 1
 

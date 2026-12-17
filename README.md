@@ -6,8 +6,7 @@
 [![复算](https://img.shields.io/badge/%E5%A4%8D%E7%AE%97-340%E6%AC%BE%200%E5%A4%B1%E8%B4%A5-success)](scoring/verification/v3.8-baseline-340.yaml)
 [![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%20%2B%20CC%20BY--NC-green)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
-<!-- TODO(CI badge)：待 .github/workflows/verify.yml 落库后在此处启用——
-[![verify](https://github.com/uninet/config-density-model/actions/workflows/verify.yml/badge.svg)](https://github.com/uninet/config-density-model/actions/workflows/verify.yml) -->
+[![verify](https://github.com/uninet/config-density-model/actions/workflows/verify.yml/badge.svg)](https://github.com/uninet/config-density-model/actions/workflows/verify.yml)
 
 <details>
 <summary><b>English Abstract</b></summary>
@@ -23,7 +22,7 @@ The **Config Density Model (CDM)** answers one question with a single ruler: *ho
 
 - **★ 星级 + 档位词**：由**同价位百分位**映射（超值=段内前 10%）——「超过同价位 51%」就绝不会标五星，星级与百分位永远自洽（v3.6；v3.8 阈值单源化于 display-rules.yaml，❌ 门槛外不参与星级与百分位）；
 - **同价位百分位**：每款车都告诉你「超过同价位 XX% 的车型」；
-- **四段价位分榜**：10万以下 / 10-15万 / 15-20万 / 20万+ 各出 Top10——同价位才公平。
+- **四段价位分榜**：10万以下 / 10-15万 / 15-20万 / 20万+ 各出 Top10——同价位才公平；分榜 Top10、段内密度王与首页亮点统一排除 ❌ 门槛外与 A00 参考区车型（9 个 A00 版本标 `reference_area: true`，不进榜）。
 
 官方在线版：**密度选车 DensityPick** — https://cdm.lessgo.top/ （车系页横比全版本，版本页看 30 项参数卡、星级、百分位与证据底稿）。
 
@@ -117,8 +116,8 @@ python scoring/generator/sitegen.py
 ## 成果榜
 
 - **v3.8 现行定版总榜**：懂车帝热销榜 TOP50 扩池口径（纯电＋插混＋增程），Top5 见上表（v3.8 算法口径修复后全量重算，权重沿用 v3.7 70/30 混合）；
-- **全库 340 款在售版本（83 车系）**：全部落分并复算 0 失败；有效展示池 322 款（18 款 ❌ 门槛外不参与百分位/星级）；全量冻结基线 [v3.8-baseline-340.yaml](scoring/verification/v3.8-baseline-340.yaml)；
-- **四段价位 Top10 分榜**（有效池密度王）：10万以下（奇瑞QQ3 EV 310热爱版 · R1.63）/ 10-15万（海豹06 530舒享 · R1.08）/ 15-20万（宋Ultra EV 605领先 · R0.86）/ 20万+（小鹏P7 702 Max · R0.63），见官网 `/bands/`；
+- **全库 340 款在售版本（83 车系）**：全部落分并复算 0 失败；有效展示池 322 款（18 款 ❌ 门槛外不参与百分位/星级）；其中宏光MINIEV/奔腾小马/QQ3 EV/缤果Pro 共 9 个 A00 版本标 `reference_area: true`（仅作参考区底账，不进分榜/段王/首页亮点，分榜有效进榜 318 款）；全量冻结基线 [v3.8-baseline-340.yaml](scoring/verification/v3.8-baseline-340.yaml)；
+- **四段价位 Top10 分榜**（有效池密度王，已剔除 ❌ 门槛外与 A00 参考区）：10万以下（东风纳米01 330智趣版 · R1.50）/ 10-15万（海豹06 530舒享 · R1.08）/ 15-20万（宋Ultra EV 605领先 · R0.86）/ 20万+（小鹏P7 702 Max · R0.63），见官网 `/bands/`；
 - 历史版本（v1.x~v3.7）报告 HTML 与对照产物以 **Git Tag + Release 资产**为存档口径（v3.7 对照 [v37-compare.json](scoring/verification/v37-compare.json)），口径沿革见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 数据口径

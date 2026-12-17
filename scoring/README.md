@@ -16,11 +16,16 @@
 
 ## 文件清单（全量登记）
 
-> 覆盖本目录全部 33 个 tracked 文件（README 本体除外；2026-12-09 覆盖审计新增 2 件、2026-12-11 验证层新增 6 件）。`v3.5-inputs.yaml` 已改名 `inputs/v3.5-pool-inputs.yaml`，消除与 `verification/v3.5-inputs.yaml` 的同名歧义（前者=v3.5 定版池输入 266 条，后者=定版总榜 50 款复算底稿）。
+> 覆盖本目录全部 52 个文件（README 本体除外；2026-12-17 v3.8 算法口径修复与 P0 一致性修复后计数）。`v3.5-inputs.yaml` 已改名 `inputs/v3.5-pool-inputs.yaml`，消除与 `verification/v3.5-inputs.yaml` 的同名歧义（前者=v3.5 定版池输入 266 条，后者=定版总榜 50 款复算底稿）。
 
 | 文件 | 说明 |
 |---|---|
 | `engine/score.py` | 打分主脚本：项分→维度分→当量→密度→R 全流水线（`--json` 可导出机器可读结果） |
+| `engine/derivation.py` | 五步公式链唯一实现（含 K 条款制/价格结构化/价位段缓冲派生） |
+| `engine/bands.py` | 价位段、同价位百分位与星级映射（阈值唯一真源 display-rules.yaml；❌ 不参与） |
+| `engine/k_rules.py` | K 条款强制校验（已登记乘积、禁止 K>1、下限 0.80 soft-veto、K3 限档绑定） |
+| `engine/prices.py` | 价格口径校验（P0 官方指导价、限时价展示列、期限/非 guide 告警） |
+| `tests/` | unittest 回归测试（K 条款/价格/段缓冲/❌ 排除/进榜资格/首页亮点/340 冻结基线/站点一致性） |
 | `generator/sitegen.py` | 静态官网生成器：批量多版本落分 → `site/` 首页/车系页/版本页 + CNAME |
 | `generator/autofill.py` | 官网全量落分引擎：事实库（facts/line_*.py）→ 按 docs/model-spec 锚点规则逐版落 30 项分 + 证据级 → `inputs/site-batch-inputs.yaml`（`--line A/B/ALL` 分批） |
 | `generator/oneoff/v35_final.py` | v3.5 定版收官脚本（一次性留档）：池内 50 款新阶梯重估 → `inputs/v3.5-pool-inputs.yaml` + `verification/` 两件 |
@@ -94,12 +99,10 @@ python scoring/engine/score.py --input my.yaml --weights scoring/config/weights/
 
 | 数字 | 口径 | 出处 |
 |---|---|---|
-| **340 款** | 全量池打分输入记录数（badge「复算 340 款 0 失败」即此口径；2026-12-09 D 线并库后） | `inputs/site-batch-inputs.yaml` cars 计数 |
-| 50 条 | 全量池中带 expected 的对齐记录（47 推荐席 rank 行 + 3 门槛外参考行；2026-12-10 发布同步审计回归后口径） | 同上 |
-| **340 款** | v3.8 现行全库（340/340 带 expected 对齐校验 + 冻结基线） | `inputs/site-batch-inputs.yaml`、`verification/v3.8-baseline-340.yaml` |
-| **50 款** | v3.5 定版总榜（全部带 expected 对齐校验） | `verification/v3.5-inputs.yaml` |
+| **340 款** | v3.8 现行全库（340/340 带 expected 对齐校验 + 冻结基线；badge「复算 340 款 0 失败」即此口径） | `inputs/site-batch-inputs.yaml`、`verification/v3.8-baseline-340.yaml` |
+| **50 款** | v3.5 定版总榜（全部带 expected 对齐校验；历史复算） | `verification/v3.5-inputs.yaml` |
 | 340 页 + 13 页 | 官网车型详情页数 + 待补占位页数（sitegen 产物口径） | site/ 与 CHANGELOG |
-| 4 款 | A00 参考区底账行（reference_area，不进推荐席） | 同上 pool 输入 |
+| **9 款（4 车系）** | A00 参考区版本（`reference_area: true`，宏光MINIEV / 奔腾小马 / QQ3 EV / 缤果Pro；不进分榜 Top10、段王与首页亮点） | `inputs/site-batch-inputs.yaml` |
 | **70.0%** | 全库 30 项证据覆盖率（2026-12-10 刷新：有证据 A/B 计分格 7144/10200；最低维 D 54.7%、C 58.8%；需补采 51 款） | `verification/coverage-340.yaml`（报告见 [docs/coverage-audit-340.md](../docs/coverage-audit-340.md)） |
 
 > 注意：`- name:` 文本行数 ≠ cars 记录数（340）——差额为 pending/参考区条目，请以 YAML 解析计数为准。
@@ -109,6 +112,6 @@ python scoring/engine/score.py --input my.yaml --weights scoring/config/weights/
 - **零重依赖**：仅 PyYAML；
 - **分层兼容垫片**：`generator/` 三个脚本头部通过 `sys.path` 注入 `facts/` 与 `engine/`（标准库 pathlib 实现），使 `import line_a`、`from score import …` 等导入语句与直接脚本调用方式保持不变——垫片勿删；
 - 权重表加载时强制校验「合计 100%」；
-- 输入支持 `items`（30 项逐项分）或 `dims`（七维分）两种粒度，互斥；
+- 输入支持 `items`（30 项逐项分）或 `dims`（七维分）两种粒度，互斥；A00 参考区版本标 `reference_area: true`，分榜 Top10 / 段内密度王 / 首页亮点生成前统一按 `rank_eligible()` 剔除 ❌ 门槛外与参考区车型；
 - `expected` 字段用于对齐校验，`--verify` 模式任一超容差即退出码 1（可接入 CI）；
 - `oneoff/` 内为一次性定版脚本（如 v35_final.py），硬编码定版时点路径，仅供沿革复现，不随常规迭代维护。

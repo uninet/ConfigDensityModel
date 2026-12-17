@@ -47,18 +47,23 @@ grep -n "release-v" README.md && grep -n "^version" CITATION.cff \
 
 ## E. 验证三件套（全绿才可 push）
 
+- [ ] **清单命令必须当期实跑通过**：以下命令逐条复制执行，以当期实跑输出为准，不得沿用旧版结果或只跑其中一部分。
+
 ```bash
-# ① 三套复算（全部必须 0 失败；历史 K 口径加 --legacy-k）
-python scoring/engine/score.py --input scoring/inputs/site-batch-inputs.yaml --verify   # v3.8 现行全库 340 款（默认 v3.8 权重）
+# ① 复算（全部必须 0 失败；现行用 v3.8 默认权重，历史版本挂对应权重表并加 --legacy-k）
+python scoring/engine/score.py --input scoring/inputs/site-batch-inputs.yaml --verify   # v3.8 现行全库 340 款
 python scoring/engine/score.py --input scoring/verification/v3.5-inputs.yaml \
        --weights scoring/config/weights/v3.5.yaml --legacy-k --verify          # v3.5 定版 50 款
 python scoring/engine/score.py --input scoring/verification/v3.4-top50-inputs.yaml \
        --weights scoring/config/weights/v3.4.yaml --legacy-k --verify          # v3.4 终榜 50 款（历史复现）
+python scoring/engine/score.py --input scoring/inputs/v3.5-pool-inputs.yaml \
+       --weights scoring/config/weights/v3.5.yaml --legacy-k --verify          # v3.5 定版池 266 款（历史复现）
 python scoring/verification/anchor-review.py                                 # 锚点年度复核校验
-python -m unittest discover -s scoring/tests                                 # 单元测试（含 K/价格/段缓冲/❌/340 冻结基线）
+python -m unittest discover -s scoring/tests                                 # 单元测试（含 K/价格/段缓冲/❌/进榜资格/首页亮点/340 冻结基线）
 
-# ② 全站重生成 + 链接自检（sitegen 自带 check_links）
+# ② 全站重生成 + 链接自检（sitegen 自带 check_links；CI 会校验产物无未提交 diff）
 python scoring/generator/sitegen.py
+python scoring/generator/sitegen.py --check-only
 
 # ③ 覆盖审计刷新（本批发团 inputs/锚点有变动时必跑；幂等）
 python scoring/generator/oneoff/audit-coverage-340.py
