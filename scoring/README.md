@@ -10,9 +10,9 @@
 | ① 引擎 | `engine/` | `score.py` 打分主脚本：项分→维度分→当量→密度→R 全流水线（`--json` 可导出机器可读结果） |
 | ② 事实库 | `facts/` | `line_*.py` ×5：三线参数卡结构化转录 + 池内映射，**纯事实不含分数** |
 | ③ 生成器 | `generator/` | `sitegen.py` 静态官网生成、`autofill.py` 全量落分引擎；`oneoff/` 收纳一次性定版脚本 |
-| ④ 规则配置 | `config/` | `k-rules.yaml` K 条款机器可读化 + `weights/` 各版本机器可读权重表 |
+| ④ 规则配置 | `config/` | `k-rules.yaml` K 条款机器可读化 + `display-rules.yaml` 展示层唯一真源（星级阈值/价位段缓冲/锚点复核）+ `weights/` 各版本机器可读权重表 |
 | ⑤ 批次输入 | `inputs/` | 全量池输入、官网版本库打分输入、待补版本登记表、单车示例 |
-| ⑥ 复算底稿与验证层 | `verification/` | 定版总榜真实输入（含 expected）、历史终榜输入、新旧分数对比数据 + 验证层三件套（CRITIC 共线 / MC 权重扰动 / 外部效度） |
+| ⑥ 复算底稿与验证层 | `verification/` | 定版总榜真实输入（含 expected）、历史终榜输入、v3.8 全量 340 冻结基线、新旧分数对比数据 + 验证层（CRITIC 共线 / MC 权重扰动 / 外部效度 / 锚点年度复核） |
 
 ## 文件清单（全量登记）
 
@@ -34,10 +34,13 @@
 | `inputs/site-batch-inputs.yaml` | 官网版本库打分输入（autofill --line ALL 产物，340 条逐项分 + 证据级 + P0 + 时间戳；D线 2026-12-09 并库后口径，sitegen 默认输入） |
 | `inputs/site-trims-pending.yaml` | 官网待补版本登记表（在售未入池版本 → 自动生成占位页） |
 | `inputs/cars.example.yaml` | 打分输入示例：单车 30 项参数卡 |
-| `config/weights/v3.0~v3.7.yaml` | 各版本机器可读权重表（**v3.7 定版主用**：主观 × CRITIC 70/30 逐项混合，头注含构造公式与 α 定案依据；历史版仅供复现） |
-| `config/k-rules.yaml` | K 系数条款机器可读化（在用条款与挂账项分列） |
+| `config/weights/v3.0~v3.8.yaml` | 各版本机器可读权重表（**v3.8 现行主用**：权重沿用 v3.7 70/30 混合，锚点 0.30；v3.7 定版锚 0.27 保留；历史版仅供复现） |
+| `config/display-rules.yaml` | 展示层派生唯一真源：星级阈值（v3.6-pct-v1）、价位段临界带缓冲（v3.8-buffer-v1）、价格结构枚举与锚点年度复核元数据 |
+| `config/k-rules.yaml` | K 系数条款机器可读化（8 款在用条款均登记来源；engine 强制条款乘积、禁止 K>1、下限 0.80 soft-veto、K3 限档绑定） |
 | `requirements.txt` | 依赖清单（仅 PyYAML，零重依赖） |
 | `verification/v3.5-inputs.yaml` | v3.5 定版总榜 50 款真实输入（含 expected 值） |
+| `verification/v3.8-baseline-340.yaml` | v3.8 全量 340 款冻结基线（K/价格结构/密度/R/价位段/百分位/星级，回归校验用） |
+| `verification/anchor-review.py` | 锚点年度复核校验脚本（8-12 万中位密度、365 天时效、漂移声明与 effective_anchor 一致性） |
 | `verification/v3.4-top50-inputs.yaml` | v3.4 终榜 50 款真实输入（历史复现） |
 | `verification/v3.5-compare.json` | v3.4 → v3.5 新旧分数对比数据（升降位/分数变化，报告页生成用） |
 | `verification/coverage-340.yaml` | 全库 340 款覆盖审计矩阵（2026-12-09 快照：权重表/K 系数/门槛核验 + 30 项逐项证据存在性 + 逐款 7 维覆盖与补采清单） |
@@ -56,9 +59,10 @@ pip install -r scoring/requirements.txt
 # 单车打分
 python scoring/engine/score.py --input scoring/inputs/cars.example.yaml
 
-# v3.5 定版复算验证（总榜 50 款，0 失败承诺；注意显式指定 v3.5 权重表）
-python scoring/engine/score.py --input scoring/inputs/site-batch-inputs.yaml --verify   # v3.7 现行全库 340 款（默认权重）
-python scoring/engine/score.py --input scoring/verification/v3.5-inputs.yaml --weights scoring/config/weights/v3.5.yaml --verify   # v3.5 定版 50 款历史复现
+# v3.8 现行复算（全库 340 款含全量 expected 对齐校验，0 失败承诺）
+python scoring/engine/score.py --input scoring/inputs/site-batch-inputs.yaml --verify   # v3.8 现行全库 340 款（默认 v3.8 权重/锚 0.30）
+python scoring/engine/score.py --input scoring/verification/v3.5-inputs.yaml --weights scoring/config/weights/v3.5.yaml --legacy-k --verify   # v3.5 定版 50 款历史复现（历史 K 口径）
+python scoring/verification/anchor-review.py   # 锚点年度复核与漂移声明校验
 
 # 打分结果导出 JSON（供下游管线使用）
 python scoring/engine/score.py --input scoring/verification/v3.4-top50-inputs.yaml --json out.json
@@ -82,8 +86,8 @@ python scoring/engine/score.py --input my.yaml --weights scoring/config/weights/
 
 - **同源验证**：`verification/v3.5-inputs.yaml` 的 30 项逐项分、当量、密度、R 取自 v3.5 定版总榜 50 款底稿（新阶梯＋新权重全量重估口径）；
 - **对齐结果**：50 款全量复算，当量 / 密度 / R 与底稿 expected 值偏差均在容差内（密度 ≤ 0.001、R ≤ 0.01），**0 失败**；全库 340 款复算同样 0 失败（D 线 2026 新车补充批并库后）；
-- 公式链：`当量 = Σ(维度分×维度权重)÷100` → `密度 = 当量÷P0×K总` → `R = 密度÷0.27`，与 [docs/model-spec.md](../docs/model-spec.md) 完全一致；
-- K 总来自报告口径（如 MG4 K1b×0.95），条款明细见 [config/k-rules.yaml](config/k-rules.yaml)；
+- 公式链：`当量 = Σ(维度分×维度权重)÷100` → `密度 = 当量÷P0×K总` → `R = 密度÷0.30`（v3.8 年度复核新锚；v3.7 及更早 ÷0.27），与 [docs/model-spec.md](../docs/model-spec.md) 完全一致；
+- K 总来自已登记条款乘积（如 MG4 K1b×0.95），8 款在用条款与来源见 [config/k-rules.yaml](config/k-rules.yaml)；K 强制条款制、禁止 K>1、下限 0.80 soft-veto、K3 限档绑定；
 - **覆盖审计**（2026-12-09 初审，2026-12-10 发布同步审计刷新）：全库 340 款逐款核对权重落位与 30 项证据存在性（有证据 70.0%、缺证据→中性 29.1%、冻结无逐项 0.9%），两处 v3.4 遗留 K>1.0（B10/H10）已于 v3.6 撤销清零（p0 指导价口径重落，榜单值不变）——详见 [《全库覆盖审计报告》](../docs/coverage-audit-340.md) 与 `verification/coverage-340.yaml`。
 
 ### 口径速查（计数统一，2026-12-07 按数据实数核对）
@@ -92,6 +96,7 @@ python scoring/engine/score.py --input my.yaml --weights scoring/config/weights/
 |---|---|---|
 | **340 款** | 全量池打分输入记录数（badge「复算 340 款 0 失败」即此口径；2026-12-09 D 线并库后） | `inputs/site-batch-inputs.yaml` cars 计数 |
 | 50 条 | 全量池中带 expected 的对齐记录（47 推荐席 rank 行 + 3 门槛外参考行；2026-12-10 发布同步审计回归后口径） | 同上 |
+| **340 款** | v3.8 现行全库（340/340 带 expected 对齐校验 + 冻结基线） | `inputs/site-batch-inputs.yaml`、`verification/v3.8-baseline-340.yaml` |
 | **50 款** | v3.5 定版总榜（全部带 expected 对齐校验） | `verification/v3.5-inputs.yaml` |
 | 340 页 + 13 页 | 官网车型详情页数 + 待补占位页数（sitegen 产物口径） | site/ 与 CHANGELOG |
 | 4 款 | A00 参考区底账行（reference_area，不进推荐席） | 同上 pool 输入 |

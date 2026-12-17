@@ -1,10 +1,50 @@
 # K 系数条款机器可读化（与 docs/k-coefficients.md 同源）
-# K总 = K1 × K2 × K4，下限 0.80；K3 作用于分子（当量扣减）
-in_use:            # v3.4 在用条款（作用于分子外乘法修正）
+# 口径（v3.8 起由 engine/k_rules.py 强制执行）：
+#   1) K_total = k-rules.yaml 已登记条款 factor 的乘积；禁止 k>1；
+#   2) in_use 是登记真源，输入行的 k_clauses 必须与登记一致、k 必须等于条款乘积；
+#   3) 落地下限 0.80：条款乘积 <0.80 时取 0.80 并显式触发 soft-veto 告警；
+#   4) K3 作用于分子（当量扣减），仅允许 0 / -0.05 / -0.15，且非 0 时必须绑定 k3_clause: K3。
+in_use:            # 在用条款（作用于分子外乘法修正；按车款名登记）
   MG4 437智趣:
-    clause: K1b
+    clauses: [K1b]
     factor: 0.95
     reason: 车机卡顿+异味（行业弹性框架）；通风按摩有实证 F 上行
+    source: "docs/k-coefficients.md §3；data/evidence/2026-11/line-c-mg07-mg4-reputation-value-20261108.md"
+  A06 630舒享:
+    clauses: [K1a]
+    factor: 0.90
+    reason: 城市 NOA 期货未兑现（289 宗投诉，K1a 实锤）
+    source: "docs/k-coefficients.md §3 K1a cases；docs/coverage-audit-340.md §2.3"
+  A06 630激光耀享:
+    clauses: [K1a]
+    factor: 0.90
+    reason: 城市 NOA 期货未兑现（289 宗投诉，K1a 实锤）
+    source: "docs/k-coefficients.md §3 K1a cases；docs/coverage-audit-340.md §2.3"
+  MG07 610激光限时:
+    clauses: [K1a]
+    factor: 0.90
+    reason: R7 宣传/R6 交付争议官方道歉（K1a 实锤）
+    source: "docs/k-coefficients.md §3 K1a cases；data/evidence/2026-11/line-c-mg07-mg4-reputation-value-20261108.md"
+  深蓝S05 520智行权益:
+    clauses: [K1a]
+    factor: 0.90
+    reason: OTA 3.2.0 静默锁电实锤（K1a；原按 K1b 近似 0.95，v3.8 按已登记条款重核）
+    source: "docs/k-coefficients.md §3 K1a cases；data/evidence/2026-11/shenlan-s05-file-check-20261127.md"
+  萤火虫420自在:
+    clauses: [K2c]
+    factor: 0.95
+    reason: 质量口碑个案档（≤2 起；v3.3 曾用 0.98，现行条款表 K2c=0.95，v3.8 对齐）
+    source: "docs/k-coefficients.md §3 K2c；docs/coverage-audit-340.md §2.3；data/evidence/2026-11/line-c-4cars-scoring-evidence-risk-alert-20261107.md"
+  深蓝S07 600智行AI激光限时（指导）:
+    clauses: [K2b]
+    factor: 0.92
+    reason: 质量口碑通病档（K2b 族；v3.4 定版沿用）
+    source: "docs/k-coefficients.md §3 K2b；docs/coverage-audit-340.md §2.3"
+  银河E8 两驱龙腾（先享）:
+    clauses: [K1b]
+    factor: 0.95
+    reason: 入门 800V 宣传 vs 400V 实况（宣传兑现弹性档 K1b）
+    source: "docs/k-coefficients.md §3 K1b；docs/coverage-audit-340.md §2.3；data/evidence/2026-11/comfort-config-survey-150k-250k.md"
 on_probation:      # 预警挂账：公示不扣分，触发后按条款执行
   - car: Q06 NOA
     clause: K1a
@@ -31,6 +71,7 @@ clauses:
         relief: 同类投诉≥3起→自动升级K2b/K2a复审,
         cases: [L07家充档案, B01幽灵刹车个案]}
   K3:  {name: 技术代差, molecular_deduction: [-0.05, -0.15],
+        allowed_deductions: [0.0, -0.05, -0.15], clause_no: K3,
         trigger: 座舱芯片跨代且无升级路径−0.05/档；官方承诺免费升级未完成−0.15,
         relief: 完成升级/OTA兑现→撤销,
         cases: [2022款001 8155未升级−0.15]}
@@ -43,6 +84,10 @@ clauses:
         relief: 实测回落至1.3倍以内→撤销,
         cases: [V23实测19-22度]}
 synthesis:
-  formula: "K_total = K1 * K2 * K4"
+  formula: "K_total = K1 * K2 * K4（已登记条款 factor 乘积）"
   floor: 0.80
-  soft_veto: "K_total < 0.80 不判修正死刑，触发软否决转人工复核"
+  forbid_k_gt_1: true
+  require_registered_clauses: true
+  k3_allowed: [0.0, -0.05, -0.15]
+  k3_clause: K3
+  soft_veto: "K_total < 0.80 时落地下限 0.80 并显式标记 soft_veto、输出告警转人工复核"

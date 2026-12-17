@@ -11,10 +11,10 @@
 | [k-coefficients.md](k-coefficients.md) | K 系数 | 四类折扣条款表（宣传兑现/质量口碑/技术代差/持有结构），可申诉可解除 |
 | [gate-and-veto.md](gate-and-veto.md) | 硬门槛 | 推荐席准入线（高速 ACC＋并线辅助）与否决规则 |
 | [weighting-basis.md](weighting-basis.md) | 权重依据 | 三源交叉（消费者调研 × 权威评测 × 用户画像）+ 敏感性自检 |
-| [r-index.md](r-index.md) | R 指数 | ÷0.27 基准锚的定义与解读 |
-| [price-denominators.md](price-denominators.md) | 价格口径 | P0/P1 分母规则与限时价时效戳 |
+| [r-index.md](r-index.md) | R 指数 | 基准锚（v3.8 起 0.30；v3.7 及更早 0.27）、年度复核与漂移声明、星级百分位口径 |
+| [price-denominators.md](price-denominators.md) | 价格口径 | P0 官方指导价 / P1 辅助列、结构化 p0_basis / promo_until 期限校验 |
 | [limitations.md](limitations.md) | 边界声明 | 模型不适用的场景与已知局限 |
-| [sensitivity.md](sensitivity.md) | **敏感性自检与共线诊断** | 权重 ±15%×1000 次 Top10 稳定率 99.8% + CRITIC 共线实测（A 维智驾才是真共线簇），只披露不改公式 |
+| [sensitivity.md](sensitivity.md) | **敏感性自检与共线诊断** | **v3.5 主观权重项级** ±15%×1000 次 Top10 稳定率 99.8%（不覆盖维度层与 v3.7 混合层，不作为 v3.7/v3.8 背书）+ CRITIC 共线实测（A 维智驾才是真共线簇），只披露不改公式 |
 | [validity.md](validity.md) | **外部效度检验** | 密度 × 月度销量 Spearman ρ=+0.183（n=31，不显著）+ 诚实边界声明——密度分不是销量预测器 |
 
 ## 实操指南（guides/ 4 篇）
@@ -35,4 +35,4 @@
 ## 配套资产
 
 - [assets/](assets/)：README 引用的 SVG 图表（仓库架构 / 五步公式链 / 七维权重 / 门槛×K 流程），随仓库直接维护；
-- 机器可读规则本体在 [scoring/config/](../scoring/config/)（权重表 + K 条款）；文档与引擎锚点一致性由复算对齐（`score.py --verify`）守门。
+- 机器可读规则本体在 [scoring/config/](../scoring/config/)（权重表 + K 条款 + display-rules.yaml 展示层单源）；文档与引擎锚点一致性由复算对齐（`score.py --verify`）与锚点年度复核（`anchor-review.py`）守门；v3.8 全量冻结基线见 [scoring/verification/v3.8-baseline-340.yaml](../scoring/verification/v3.8-baseline-340.yaml)。

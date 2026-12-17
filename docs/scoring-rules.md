@@ -71,3 +71,30 @@
 ## 8. 跨级公平性
 
 相对值计分项（如 C7 轻量化）只做同级对比，跨级阅读时须读作「同级相对水平」。
+
+## 9. 口径控制（v3.8 算法审查修复）
+
+### 9.1 K 收回条款制
+
+- `k` 必须等于 [k-rules.yaml](../scoring/config/k-rules.yaml) 已登记条款 `factor` 的乘积（`k_clauses` 须与 `in_use` 登记一致）；**禁止 K>1**；未登记条款的 `k≠1` 拒绝复算；
+- 落地下限 0.80：条款乘积 <0.80 时按 0.80 计并显式标记 `soft_veto` + 告警，转人工复核；
+- K3 仅允许 `0 / -0.05 / -0.15`（当量分子扣减），非 0 时必须绑定 `k3_clause: K3`；
+- 历史版本复算用 `--legacy-k` 关闭乘积等式（仍校验 K>1 与 K3 档位）；现行 340 款全量强制条款制。
+
+### 9.2 ❌ 门槛外退出星级与百分位（计算池与展示池分离）
+
+- 计算池：全部 340 款参与密度/R 计算；
+- 展示池（百分位/星级）：仅 ✅/⚠️ 有效池 322 款；❌ 门槛外不进入段内百分位分母与排名，`pct=None`、星级展示「— 门槛外」；
+- 分榜 Top 排序的门槛过滤由展示层一致性规则另行处理，不改变本口径。
+
+### 9.3 价格口径结构化
+
+- P0 统一为官方指导价；限时/权益/先享价降为展示列（`promo_price` + `promo_until`）；
+- `p0_basis` 必填枚举：`guide` / `guide_range_low` / `preorder` / `promo_pending_guide`；非 `guide` 显式告警；
+- `promo_until` 为 ISO 日期，早于校验日标记 `promo_expired` 并告警；缺期限戳告警。详见 [price-denominators.md](price-denominators.md)。
+
+### 9.4 价位段临界带缓冲与星级版本化
+
+- 价位段边界 `10 / 15 / 20` 万，缓冲 `0.15` 万（边界上移，`display-rules.yaml` `price_band`，可配置）；
+- 星级阈值唯一真源 `scoring/config/display-rules.yaml` `star_mapping`（`rule_version: v3.6-pct-v1`），`bands.py` 只加载不重复写死；`score.py --json` 与官网随结果输出 `star_rule_version` / `band_rule_version`；
+- 锚点年度复核：见 [r-index.md](r-index.md)「锚点年度复核与漂移声明」，校验脚本 `scoring/verification/anchor-review.py`。

@@ -1,0 +1,48 @@
+# 展示层派生规则（唯一真源；随模型版本记录，v3.8 起生效）
+# 注意：本文件只承载展示层派生口径（价位段缓冲 / 星级映射 / 锚点年度复核元数据），
+#       不参与 当量→密度→R 公式链。
+model_version: v3.8
+
+star_mapping:
+  rule_version: v3.6-pct-v1
+  source: 同价位百分位（按 R 段内排名）
+  note: v3.6 起映射源由 R 绝对锚改为同价位百分位；v3.8 单源化写入本文件并随版本记录，阈值未变。
+  thresholds:
+    - {min_pct: 90, stars: "★★★★★", label: 超值}
+    - {min_pct: 75, stars: "★★★★", label: 优秀}
+    - {min_pct: 50, stars: "★★★", label: 良好}
+    - {min_pct: 25, stars: "★★", label: 偏低}
+    - {min_pct: 0, stars: "★", label: 落后}
+
+price_band:
+  rule_version: v3.8-buffer-v1
+  boundaries: [10, 15, 20]     # 万元，官方指导价 P0
+  buffer: 0.15                 # 万元；临界带缓冲，建议值 0.15（覆盖 24 款贴线车）
+  mode: upper                  # 边界整体上移 buffer：P0 < B+buffer 归入较低段
+  rationale: >-
+    仓库原规则仅定义 <10 / [10,15) / [15,20) / >=20 硬边界，无缓冲条款；
+    实测 340 款中 24 款距 10/15/20 万不足 0.15 万，调价即跨段会造成成片改星。
+    无历史归属状态可做真正滞回，故实现为可配置的单侧缓冲（默认边界上移 0.15 万），
+    调价向下穿越时不会立即跨段；建议值 0.15 万，可按需调整后重算。
+
+price_structure:
+  p0_basis_allowed: [guide, guide_range_low, preorder, promo_pending_guide]
+  promo_expiry_check_as_of: "2026-12-17"
+  note: >-
+    P0 统一为官方指导价；限时/权益/先享价仅作展示列（promo_price + promo_until）。
+    p0_basis 非 guide 的车型必须显式标注并告警；限时价期限早于校验日视为已过期。
+
+anchor_review:
+  previous_version: v3.7
+  previous_anchor: 0.27
+  interval_days: 365
+  reviewed_on: "2026-12-17"
+  reference_band: [8, 12]
+  reference_stat: median_density
+  drift_threshold: 0.01
+  observed_median: 0.3024
+  observed_n: 76
+  drift: 0.1201
+  effective_anchor: 0.30
+  decision: drift_declared_new_anchor
+  declaration_ref: "docs/r-index.md#锚点年度复核与漂移声明v38-2026-12-17"

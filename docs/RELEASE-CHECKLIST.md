@@ -48,13 +48,14 @@ grep -n "release-v" README.md && grep -n "^version" CITATION.cff \
 ## E. 验证三件套（全绿才可 push）
 
 ```bash
-# ① 三套复算（全部必须 0 失败）
-python scoring/engine/score.py --input scoring/inputs/site-batch-inputs.yaml \
-       --weights scoring/config/weights/v3.5.yaml --verify          # 全库 340 款
+# ① 三套复算（全部必须 0 失败；历史 K 口径加 --legacy-k）
+python scoring/engine/score.py --input scoring/inputs/site-batch-inputs.yaml --verify   # v3.8 现行全库 340 款（默认 v3.8 权重）
 python scoring/engine/score.py --input scoring/verification/v3.5-inputs.yaml \
-       --weights scoring/config/weights/v3.5.yaml --verify          # v3.5 定版 50 款
+       --weights scoring/config/weights/v3.5.yaml --legacy-k --verify          # v3.5 定版 50 款
 python scoring/engine/score.py --input scoring/verification/v3.4-top50-inputs.yaml \
-       --weights scoring/config/weights/v3.4.yaml --verify          # v3.4 终榜 50 款（历史复现）
+       --weights scoring/config/weights/v3.4.yaml --legacy-k --verify          # v3.4 终榜 50 款（历史复现）
+python scoring/verification/anchor-review.py                                 # 锚点年度复核校验
+python -m unittest discover -s scoring/tests                                 # 单元测试（含 K/价格/段缓冲/❌/340 冻结基线）
 
 # ② 全站重生成 + 链接自检（sitegen 自带 check_links）
 python scoring/generator/sitegen.py

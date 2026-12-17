@@ -12,11 +12,21 @@ from bands import (PRICE_BANDS, PRICE_BAND_SLUGS, band_percentiles,
 
 class TestPriceBand(unittest.TestCase):
     def test_boundaries(self):
-        cases = [(6.39, "10万以下"), (9.99, "10万以下"), (10.0, "10-15万"),
-                 (14.99, "10-15万"), (15.0, "15-20万"), (19.99, "15-20万"),
-                 (20.0, "20万+"), (99.0, "20万+")]
+        # v3.8 临界带缓冲：边界上移 0.15 万（display-rules.yaml）
+        cases = [(6.39, "10万以下"), (9.99, "10万以下"), (10.0, "10万以下"),
+                 (10.15, "10-15万"), (14.99, "10-15万"), (15.0, "10-15万"),
+                 (15.15, "15-20万"), (19.99, "15-20万"), (20.0, "15-20万"),
+                 (20.15, "20万+"), (99.0, "20万+")]
         for p0, want in cases:
             self.assertEqual(price_band(p0), want, f"p0={p0}")
+
+    def test_buffer_configurable(self):
+        from bands import BAND_RULE_VERSION, STAR_RULE_VERSION
+        self.assertEqual(price_band(10.0, buffer=0.0), "10-15万")
+        self.assertEqual(price_band(10.0, buffer=0.15, mode="upper"), "10万以下")
+        self.assertEqual(price_band(15.0, buffer=0.15, mode="lower"), "15-20万")
+        self.assertTrue(STAR_RULE_VERSION)
+        self.assertTrue(BAND_RULE_VERSION)
 
     def test_autofill_and_score_agree(self):
         # 回归：autofill.band_of 曾漏掉 <10 分支，而真源输入确有 p0=6.39/6.79/8.98
@@ -56,6 +66,19 @@ class TestPercentiles(unittest.TestCase):
         # 单款组 → (0+0.5×1)/1=50。与 score.py 历史实现逐字一致。
         self.assertEqual([pct for pct, _ in out], [17, 67, 67, 50])
         self.assertEqual([n for _, n in out], [3, 3, 3, 1])
+
+    def test_gate_fail_excluded_from_pool_and_stars(self):
+        # ❌ 门槛外不参与百分位与星级（计算池与展示池分离）
+        results = [
+            {"price_band": "10万以下", "r": 1.0, "gate": "✅"},
+            {"price_band": "10万以下", "r": 2.0, "gate": "✅"},
+            {"price_band": "10万以下", "r": 9.0, "gate": "❌"},
+        ]
+        out = band_percentiles(results)
+        self.assertEqual(out[0], (25, 2))   # R=1.0: (0+0.5)/2*100=25
+        self.assertEqual(out[1], (75, 2))   # R=2.0: (1+0.5)/2*100=75
+        self.assertEqual(out[2], (None, 2)) # ❌ 不入池、不参与星级
+        self.assertEqual(stars_from_pct(None), (None, None))
 
 
 if __name__ == "__main__":
