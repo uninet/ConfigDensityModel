@@ -9,6 +9,8 @@
 site/
 ├── index.html                  首页：项目简介 + v3.5 定版总榜 50 款（340 款）
 ├── CNAME                       GitHub Pages 自定义域名
+├── robots.txt                  抓取规则（允许抓取并指向 sitemap.xml）
+├── sitemap.xml                 全站 URL 索引（首页 / series / bands / trim）
 ├── series/index.html           车系总目录（83 车系，按品牌分组）
 ├── series/<slug>/index.html    车系详情页：车系概览 + 该系全部版本列表与分数 + 待补占位
 ├── bands/index.html            价位段分榜目录（10万以下 / 10-15万 / 15-20万 / 20万+）
