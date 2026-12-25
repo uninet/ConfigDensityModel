@@ -337,6 +337,21 @@ def esc(s) -> str:
     return html.escape(str(s), quote=False)
 
 
+def esc_attr(s) -> str:
+    return html.escape(str(s), quote=True)
+
+
+def site_url(path: str = "") -> str:
+    """站点绝对 URL：首页为根路径，目录页统一带尾斜杠。"""
+    return f"https://{DOMAIN}/" + path.lstrip("/")
+
+
+def full_car_name(brand: str, name: str) -> str:
+    """车型全称：车系名已含品牌词时不再重复拼接品牌。"""
+    tokens = [x for x in re.split(r"[\s（）()]+", brand) if x]
+    return name if any(tok in name for tok in tokens) else f"{brand} {name}"
+
+
 def norm_name(s: str) -> str:
     """车名规范化：去 △、空白、尾注（...），用于报告行与 YAML 输入的对齐。"""
     s = re.sub(r"（[^）]*）", "", str(s))
@@ -386,8 +401,37 @@ def rel(depth: int, target: str) -> str:
     return "../" * depth + target
 
 
-def page_shell(title: str, depth: int, body: str, kicker: str = "CONFIG DENSITY MODEL") -> str:
-    """统一页面外壳：导航 + 内容 + 页脚。"""
+def jsonld_itemlist(name: str, items) -> dict:
+    """ItemList 结构化数据；items 为 (名称, 站内路径) 序列。"""
+    return {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": name,
+        "numberOfItems": len(items),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": n, "url": site_url(p)}
+            for i, (n, p) in enumerate(items, 1)
+        ],
+    }
+
+
+def jsonld_website() -> dict:
+    return {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "密度选车 · 配置密度模型",
+        "alternateName": "配置密度模型官网",
+        "url": site_url(""),
+        "description": "以七维 30 项参数卡与官方指导价计算每万元配置当量与 R 指数，公开可复算的新能源车配置密度排行榜。",
+        "inLanguage": "zh-CN",
+        "publisher": {"@type": "Organization", "name": "配置密度模型", "url": REPO_URL},
+    }
+
+
+def page_shell(title: str, depth: int, body: str, kicker: str = "CONFIG DENSITY MODEL",
+               path: str = "", description: str = "", og_type: str = "website",
+               jsonld=None) -> str:
+    """统一页面外壳：SEO 头部 + 导航 + 内容 + 页脚。"""
     nav = f"""
   <nav class="topnav">
     <span class="brand">⚙️ 配置密度模型</span>
@@ -403,12 +447,28 @@ def page_shell(title: str, depth: int, body: str, kicker: str = "CONFIG DENSITY 
     模型为个人研究性质的开源评价项目，不构成任何购车建议；密度只衡量「买到什么」，不代表整车质量与综合产品力。<br>
     方法论与全部证据底稿见 <a href="{REPO_URL}" target="_blank" rel="noopener">GitHub 仓库</a>；第三方数据版权归原平台所有。域名 {DOMAIN}（CNAME）。
   </footer>"""
+    canonical = site_url(path)
+    desc = description or "配置密度模型官网：以七维 30 项参数卡与官方指导价横评在售新能源车，公开可复算的配置密度排行榜。"
+    seo_head = f"""<meta name="description" content="{esc_attr(desc)}">
+<link rel="canonical" href="{esc_attr(canonical)}">
+<meta property="og:type" content="{esc_attr(og_type)}">
+<meta property="og:site_name" content="密度选车 · 配置密度模型">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="{esc_attr(title)}">
+<meta property="og:description" content="{esc_attr(desc)}">
+<meta property="og:url" content="{esc_attr(canonical)}">
+<meta name="twitter:card" content="summary">"""
+    ld_blocks = ""
+    for obj in jsonld or []:
+        raw = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        ld_blocks += f'\n<script type="application/ld+json">{raw}</script>'
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(title)}</title>
+{seo_head}{ld_blocks}
 <style>{CSS}</style>
 </head>
 <body>
@@ -728,7 +788,34 @@ def render_trim_page(ctx: dict) -> str:
     <div class="segrid2">{''.join(f'<a href="{rel(depth, "trim/" + s + "/")}">{esc(n)}</a>' for s, n in t['siblings'] if s != t['slug']) or '<span class="lead">本车系暂无其他已打分版本</span>'}</div>
   </div>
 </div>"""
-    return page_shell(f"{name} · 密度选车 v3.7", depth, body)
+    title = f"{name} · 配置密度、参数配置与指导价｜{brand}"
+    desc = (f"{full_car_name(brand, name)}（{t['energy']}，{t['price_band']}）官方指导价 {f2(t['p0'])} 万元，"
+            f"配置密度 {f3(t['density'])}、R 指数 {f2(t['r'])}，{t['stars']} {t['tier']}，"
+            f"含七维分、30 项参数卡与同价位百分位。")
+    product = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": name,
+        "brand": {"@type": "Brand", "name": brand},
+        "category": f"新能源汽车 · {t['energy']}",
+        "description": desc,
+        "url": site_url(f"trim/{t['slug']}/"),
+        "offers": {
+            "@type": "Offer",
+            "price": int(round(float(t["p0"]) * 10000)),
+            "priceCurrency": "CNY",
+            "availability": "https://schema.org/InStock",
+            "url": site_url(f"trim/{t['slug']}/"),
+        },
+        "additionalProperty": [
+            {"@type": "PropertyValue", "name": "配置密度", "value": f3(t["density"])},
+            {"@type": "PropertyValue", "name": "R指数", "value": f2(t["r"])},
+            {"@type": "PropertyValue", "name": "配置当量", "value": f3(t["equivalent"])},
+            {"@type": "PropertyValue", "name": "价位段", "value": t["price_band"]},
+        ],
+    }
+    return page_shell(title, depth, body, path=f"trim/{t['slug']}/", description=desc,
+                      og_type="product", jsonld=[product])
 
 
 def render_pending_page(ctx: dict) -> str:
@@ -760,7 +847,19 @@ def render_pending_page(ctx: dict) -> str:
     <p class="lead" style="margin-top:10px">登记于 <code>scoring/inputs/site-trims-pending.yaml</code>；补齐后把该条目迁入打分输入 YAML 并重跑 <code>python scoring/generator/sitegen.py</code>。</p>
   </div>
 </div>"""
-    return page_shell(f"{t['name']}（待补）· 密度选车 v3.7", depth, body)
+    title = f"{t['name']}（待补）· 参数配置与配置密度占位页｜{brand}"
+    desc = (f"{full_car_name(brand, t['name'])}（{t.get('energy', '纯电')}）在售版本参数与配置密度页面占位，"
+            f"数据收集中，后续补齐官方指导价、30 项参数卡与七维评分。")
+    webpage = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": title,
+        "description": desc,
+        "url": site_url(f"trim/{t['slug']}/"),
+        "inLanguage": "zh-CN",
+    }
+    return page_shell(title, depth, body, path=f"trim/{t['slug']}/", description=desc,
+                      jsonld=[webpage])
 
 
 def render_series_page(ctx: dict) -> str:
@@ -844,18 +943,27 @@ def render_series_page(ctx: dict) -> str:
     {'<h3 class="dimh">同品牌其他车系</h3><div class="segrid2">' + sibling_brands + '</div>' if sibling_brands else ''}
   </div>
 </div>"""
-    return page_shell(f"{name} 车系 · 密度选车 v3.7", depth, body)
+    title = f"{name} 车系 · 配置密度排行榜与参数对比｜密度选车"
+    desc = (f"{full_car_name(brand, name)} 车系在售 {len(s['trims'])} 款版本（{s['energy']}，{band_str}）"
+            f"配置密度与 R 指数排行，含各版本指导价、七维分、30 项参数卡与同价位百分位对比。")
+    itemlist = jsonld_itemlist(
+        f"{name} 车系在售版本配置密度排行",
+        [(t["display"], f"trim/{t['slug']}/") for t in s["trims"]])
+    return page_shell(title, depth, body, path=f"series/{s['slug']}/", description=desc,
+                      jsonld=[itemlist])
 
 
 def render_series_index(ctx: dict) -> str:
     depth = 1
     secs = []
+    series_items = []
     for brand in BRAND_ORDER:
         slugs = ctx["by_brand"].get(brand, [])
         if not slugs:
             continue
         cards = []
         for slug in slugs:
+            series_items.append((SERIES[slug][0], f"series/{slug}/"))
             info = ctx["series_info"][slug]
             pending_n = len(ctx["pending_by_series"].get(slug, []))
             pend = f"＋{pending_n} 待补" if pending_n else ""
@@ -893,7 +1001,12 @@ def render_series_index(ctx: dict) -> str:
   <div class="card">{''.join(secs)}</div>
   {ref_html}
 </div>"""
-    return page_shell("车系目录 · 配置密度模型", depth, body)
+    title = f"全部车系目录 · 新能源车配置密度与参数对比｜密度选车"
+    desc = (f"按品牌浏览全部 {len(ctx['series_info'])} 个在售车系与 {ctx['n_trims']} 款新能源车版本，"
+            f"查看各车系配置密度、R 指数、指导价与七维 30 项参数卡对比，覆盖纯电、插混与增程车型。")
+    itemlist = jsonld_itemlist("全部车系目录", series_items)
+    return page_shell(title, depth, body, path="series/", description=desc,
+                      jsonld=[itemlist])
 
 
 def render_home(ctx: dict) -> str:
@@ -1059,7 +1172,18 @@ python scoring/generator/sitegen.py</pre>
     </ul>
   </div>
 </div>"""
-    return page_shell("密度选车 DensityPick · 配置密度模型官网（v3.5 定版）", depth, body)
+    title = "密度选车 · 新能源车配置密度排行榜与参数对比｜配置密度模型官网"
+    desc = (f"配置密度模型官网：以七维 30 项参数卡与官方指导价计算每万元配置当量、密度与 R 指数，"
+            f"提供 {len(ctx['trims'])} 款在售新能源车（纯电/插混/增程）配置密度排行榜、"
+            f"价位段 Top10 与车系参数对比，口径公开可复算。")
+    ranked = sorted((t for t in ctx["trims"] if t.get("rank")),
+                    key=lambda t: t["rank"])
+    home_ld = [
+        jsonld_website(),
+        jsonld_itemlist(f"v3.5 定版总榜 {len(ranked)} 款配置密度排行",
+                        [(t["display"], f"trim/{t['slug']}/") for t in ranked]),
+    ]
+    return page_shell(title, depth, body, path="", description=desc, jsonld=home_ld)
 
 
 def render_bands_index(ctx: dict) -> str:
@@ -1086,7 +1210,14 @@ def render_bands_index(ctx: dict) -> str:
   </div>
   <div class="card"><div class="segrid">{''.join(cards)}</div></div>
 </div>"""
-    return page_shell("价位段分榜 · 配置密度模型", depth, body)
+    title = "新能源车价位段分榜 · 10万以下/10-15万/15-20万/20万+ Top10｜密度选车"
+    desc = (f"按官方指导价划分 10万以下、10-15万、15-20万、20万+ 四个价位段，每段取配置密度 R 指数 Top10，"
+            f"共覆盖 {ctx['n_trims']} 款在售新能源车，含星级、档位词与同价位百分位。")
+    band_items = [(f"{band} 段 Top10", f"bands/{PRICE_BAND_SLUGS[band]}/")
+                  for band in PRICE_BANDS if band in ctx["band_info"]]
+    itemlist = jsonld_itemlist("新能源车价位段分榜", band_items)
+    return page_shell(title, depth, body, path="bands/", description=desc,
+                      jsonld=[itemlist])
 
 
 def render_band_page(ctx: dict) -> str:
@@ -1127,7 +1258,26 @@ def render_band_page(ctx: dict) -> str:
     <p class="lead" style="margin-top:8px">星级映射锚点（v3.6 起沿用，映射源＝同价位百分位，全库 340 款分布校准后写死）：≥90% ★★★★★ 超值｜≥75% ★★★★ 优秀｜≥50% ★★★ 良好｜≥25% ★★ 偏低｜&lt;25% ★ 落后；R 为绝对水平参考列（锚点见 docs/r-index.md）。</p>
   </div>
 </div>"""
-    return page_shell(f"{b['band']} 段 Top10 · 配置密度模型", depth, body)
+    title = f"{b['band']}新能源车配置密度 Top10 排行榜｜密度选车"
+    desc = (f"{b['band']}价位段 {b['n']} 款在售新能源车按配置密度 R 指数排序 Top10，"
+            f"段内密度王 {b['best']['display']}（R {f2(b['best']['r'])}），"
+            f"含当量、修正密度、星级与同价位百分位对比。")
+    itemlist = jsonld_itemlist(
+        f"{b['band']}价位段配置密度 Top10",
+        [(t["display"], f"trim/{t['slug']}/") for t in b["top"]])
+    return page_shell(title, depth, body, path=f"bands/{PRICE_BAND_SLUGS[b['band']]}/",
+                      description=desc, jsonld=[itemlist])
+
+
+def render_robots_txt() -> str:
+    return f"User-agent: *\nAllow: /\n\nSitemap: {site_url('sitemap.xml')}\n"
+
+
+def render_sitemap_xml(paths) -> str:
+    urls = "\n".join(f"  <url><loc>{esc_attr(site_url(p))}</loc></url>" for p in paths)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f'{urls}\n</urlset>\n')
 
 
 def render_site_readme(ctx: dict) -> str:
@@ -1142,6 +1292,8 @@ def render_site_readme(ctx: dict) -> str:
 site/
 ├── index.html                  首页：项目简介 + v3.5 定版总榜 50 款（{len(ctx['trims'])} 款）
 ├── CNAME                       GitHub Pages 自定义域名
+├── robots.txt                  抓取规则（允许抓取并指向 sitemap.xml）
+├── sitemap.xml                 全站 URL 索引（首页 / series / bands / trim）
 ├── series/index.html           车系总目录（{len(ctx['series_info'])} 车系，按品牌分组）
 ├── series/<slug>/index.html    车系详情页：车系概览 + 该系全部版本列表与分数 + 待补占位
 ├── bands/index.html            价位段分榜目录（10万以下 / 10-15万 / 15-20万 / 20万+）
@@ -1376,10 +1528,20 @@ def main() -> int:
             encoding="utf-8")
         n_pages += 1
 
-    # ⑤ CNAME + README
+    # ⑤ CNAME + robots/sitemap + README
     (out_dir / "CNAME").write_text(DOMAIN + "\n", encoding="utf-8")
+    sitemap_paths = [""]
+    sitemap_paths.append("series/")
+    sitemap_paths += [f"series/{slug}/" for slug in by_series if slug in SERIES]
+    sitemap_paths.append("bands/")
+    sitemap_paths += [f"bands/{PRICE_BAND_SLUGS[b]}/" for b in PRICE_BANDS if b in band_info]
+    sitemap_paths += [f"trim/{t['slug']}/" for t in trims]
+    sitemap_paths += [f"trim/{p['slug']}/" for plist in pending_by_series.values() for p in plist]
+    sitemap_paths = list(dict.fromkeys(sitemap_paths))
+    (out_dir / "robots.txt").write_text(render_robots_txt(), encoding="utf-8")
+    (out_dir / "sitemap.xml").write_text(render_sitemap_xml(sitemap_paths), encoding="utf-8")
     (out_dir / "README.md").write_text(render_site_readme({"trims": trims, "series_info": series_info}), encoding="utf-8")
-    n_pages += 2
+    n_pages += 4
 
     # ⑥ 待补登记表落盘（自动同步合并后清单：注册文件 ∪ 输入 pending，已转正自动剔除）
     ppath.parent.mkdir(parents=True, exist_ok=True)
@@ -1396,17 +1558,19 @@ def main() -> int:
                 f.write(f"  - series: {p['series']}\n    name: {p['name']}\n    slug: {p['slug']}\n"
                         f"    note: {p['note']}\n    source: {p['source']}\n")
 
-    print(f"✔ 生成 {n_pages} 个文件 → {out_dir}/（首页 {1} + 车系目录 1 + 车系页 {len(by_series)} + 版本页 {len(trims)} + 占位页 {sum(len(v) for v in pending_by_series.values())} + CNAME/README）")
+    print(f"✔ 生成 {n_pages} 个文件 → {out_dir}/（首页 {1} + 车系目录 1 + 车系页 {len(by_series)} + 版本页 {len(trims)} + 占位页 {sum(len(v) for v in pending_by_series.values())} + 分榜页 {1 + len(band_info)} + CNAME/README/robots/sitemap）")
     return check_links(out_dir)
 
 
 def check_links(out_dir: Path) -> int:
-    """站内链接完整性自检：所有相对 href 必须能落到实际文件。"""
+    """站内链接与 SEO 基础项自检：相对链接可落地、每页有 canonical、sitemap/robots 齐全。"""
     out_dir = Path(out_dir)
     broken = []
     pages = list(out_dir.rglob("*.html"))
     for page in pages:
         text = page.read_text(encoding="utf-8")
+        if 'rel="canonical"' not in text:
+            broken.append(f"{page.relative_to(out_dir)} → 缺少 canonical")
         for m in re.finditer(r'href="([^"]+)"', text):
             href = m.group(1)
             if href.startswith(("http://", "https://", "#", "mailto:")):
@@ -1414,12 +1578,36 @@ def check_links(out_dir: Path) -> int:
             target = (page.parent / href).resolve()
             if not (target.exists() and (target.is_dir() or target.suffix == ".html")):
                 broken.append(f"{page.relative_to(out_dir)} → {href}")
+    page_urls = set()
+    for page in pages:
+        relp = page.relative_to(out_dir)
+        if relp.name == "index.html":
+            d = relp.parent.as_posix()
+            page_urls.add(site_url("" if d == "." else d + "/"))
+        else:
+            page_urls.add(site_url(relp.as_posix()))
+    sitemap = out_dir / "sitemap.xml"
+    if not sitemap.exists():
+        broken.append("sitemap.xml 缺失")
+    else:
+        locs = re.findall(r"<loc>([^<]+)</loc>", sitemap.read_text(encoding="utf-8"))
+        loc_set = set(locs)
+        for loc in locs:
+            if not loc.startswith(f"https://{DOMAIN}/"):
+                broken.append(f"sitemap.xml → 非本站 URL：{loc}")
+            elif loc not in page_urls:
+                broken.append(f"sitemap.xml → 无对应页面：{loc}")
+        for u in sorted(page_urls - loc_set):
+            broken.append(f"sitemap.xml → 漏收页面：{u}")
+    robots = out_dir / "robots.txt"
+    if not robots.exists() or f"Sitemap: {site_url('sitemap.xml')}" not in robots.read_text(encoding="utf-8"):
+        broken.append("robots.txt 缺失或未指向 sitemap.xml")
     if broken:
-        print(f"✗ 站内链接断裂 {len(broken)} 处：", file=sys.stderr)
+        print(f"✗ 站内链接/SEO 自检失败 {len(broken)} 处：", file=sys.stderr)
         for b in broken[:20]:
             print("   " + b, file=sys.stderr)
         return 1
-    print(f"✔ 链接自检通过：{len(pages)} 个页面，站内链接全部可落地")
+    print(f"✔ 链接自检通过：{len(pages)} 个页面，站内链接、canonical、sitemap 与 robots 全部可落地")
     return 0
 
 
