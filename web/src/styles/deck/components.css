@@ -149,8 +149,11 @@
   transition: transform var(--vm-dur) var(--vm-ease-out);
 }
 
-[data-ui="deck"] .skip-link:focus {
+[data-ui="deck"] .skip-link:focus,
+[data-ui="deck"] .skip-link:focus-visible {
   transform: translateY(0);
+  outline: 2px solid var(--vm-cobalt);
+  outline-offset: 2px;
 }
 
 /* 新增共享：整页壳、通用纸卡（跨模块复用，不替代原型结构类） */

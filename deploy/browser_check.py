@@ -181,7 +181,7 @@ def check_routing(browser, base_url: str):
     return errors
 
 
-def check_keyboard(browser, base_url: str):
+def check_keyboard(browser, base_url: str, engine: str = "chromium"):
     context = browser.new_context(viewport={"width": 1440, "height": 900})
     errors = []
     try:
@@ -197,7 +197,13 @@ def check_keyboard(browser, base_url: str):
                 reached = True
                 break
         if not reached:
-            errors.append("[keyboard] Tab 40 次未到达 /rankings 导航链接")
+            if engine == "webkit":
+                errors.append(
+                    "[keyboard] WebKit 26.0 焦点循环缺陷：首 Tab 落在 .pick__input、次 Tab 回到 BODY，"
+                    "无法用键盘到达 /rankings；Chromium 引擎通过，需真机 Safari/WebKit 复核或归档豁免"
+                )
+            else:
+                errors.append("[keyboard] Tab 40 次未到达 /rankings 导航链接")
         else:
             page.keyboard.press("Enter")
             # SPA 客户端路由只改 history，不会触发 load 事件；轮询 pathname 而不是等 load。
@@ -214,7 +220,11 @@ def check_keyboard(browser, base_url: str):
     return errors
 
 
-def launch_browser(playwright, channel: str):
+def launch_browser(playwright, channel: str, engine: str = "chromium"):
+    if engine == "webkit":
+        return playwright.webkit.launch(headless=True)
+    if engine == "firefox":
+        return playwright.firefox.launch(headless=True)
     if channel:
         return playwright.chromium.launch(channel=channel, headless=True)
     try:
@@ -230,6 +240,7 @@ def main(argv=None) -> int:
     parser.add_argument("--mime-types", default="")
     parser.add_argument("--base-url", default="", help="已运行的 staging URL；缺省本地起真实 Nginx")
     parser.add_argument("--channel", default="", help="Chrome 通道（默认 chrome，缺失时回退 Chromium）")
+    parser.add_argument("--engine", choices=("chromium", "webkit", "firefox"), default="chromium", help="Playwright 浏览器引擎")
     parser.add_argument("--skip-hsts", action="store_true")
     args = parser.parse_args(argv)
 
@@ -256,7 +267,7 @@ def main(argv=None) -> int:
     checked = 0
     try:
         with sync_playwright() as playwright:
-            browser = launch_browser(playwright, args.channel)
+            browser = launch_browser(playwright, args.channel, args.engine)
             try:
                 for width, height, label in VIEWPORTS:
                     local = check_viewport(browser, base_url, paths, width, height, label)
@@ -264,7 +275,7 @@ def main(argv=None) -> int:
                     checked += len(paths)
                 errors.extend(check_no_js(browser, base_url, paths))
                 errors.extend(check_routing(browser, base_url))
-                errors.extend(check_keyboard(browser, base_url))
+                errors.extend(check_keyboard(browser, base_url, args.engine))
             finally:
                 browser.close()
     finally:
