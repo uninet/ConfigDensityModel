@@ -4,7 +4,7 @@
 
 - 本记录基于本地可核验结果；未 push、未部署腾讯云、未发布、未对外发送。
 - 分支：`release/phase2-preflight`（从 detached HEAD `f1cb418` 收编，已无冲突合入 `origin/main` 的 `7bc8e57`）。
-- 结论：**代码与本地/准生产模拟门禁全绿；生产上线与真实 GitHub Actions 仍待外部授权与配置。**
+- 结论：**本地/准生产模拟门禁（含 Chromium + WebKit 26 双引擎）全绿；仅 Firefox 因本机 macOS headless 限制未实测（需 ubuntu-latest CI），生产上线与真实 GitHub Actions 仍待外部授权与配置。**
 
 ## 1. 已完成（本地验证）
 
@@ -24,19 +24,25 @@
    - `car-detail`：默认七维条形图（`.radar-mobile-bars` 显示，SVG 雷达不显示），无 5–6px 文字。
    - `compare` / `matrix` / `items` / `market`：移动端专用重排视图生效，`matrix` 滚动提示可见，`dot-grid` 390 已隐藏（不出现塌陷空框）。
    - 代码：`web/src/pages/car-detail.tsx`、`web/src/pages/rankings.tsx`、`web/src/styles/deck/components.css`。
-6. **浏览器门禁扩展**：`deploy/browser_check.py` 新增 `--engine chromium|webkit|firefox`；已安装官方 Playwright Chromium 145 / WebKit 26 / Firefox 146。
+6. **浏览器门禁扩展与 WebKit 26 键盘 P1 修复**：`deploy/browser_check.py` 新增 `--engine chromium|webkit|firefox`，并移除 WebKit 专项“记录问题”豁免，恢复严格断言。`web/src/components/app-shell.tsx` 首页为 `a[href]` 显式 `tabIndex = 0`（WebKit 26 在 `<main tabindex="-1">` 前会跳过隐式可聚焦链接，导致 `#pick-input` ↔ `BODY` 循环）。实测 Chromium 145 与 WebKit 26 `browser_check` 8 页 × 4 视口 = 32 次、门禁 1–8 全通过。
+7. **旧文档口径同步**：`docs/RELEASE-CHECKLIST.md` 重写为 `web/` 唯一官网 + `dp-v3.7-freeze-r1` 353/84/337/五档 + 腾讯云 Nginx 发布 + 门禁 1–8；`docs/implementation-architecture.md:16,:66,:222,:309,:425` 已同步为“workflow 与部署脚本已落地，真实 Actions 待 push 后验证”。
+8. **CI 三引擎配置**：`.github/workflows/verify.yml` 门禁 6 已安装 `chromium webkit firefox` 并顺序执行三引擎 `browser_check`（尚未在 GitHub 实跑）。
 
 ## 2. 仍未闭环（阻断上线或有条件项）
 
-1. **WebKit 键盘焦点循环（新发现 P1）**：WebKit 26.0 下 `browser_check --engine webkit` 的 32 次页面×视口全部通过，但 `[keyboard]` 检出首 Tab 落在 `.pick__input`、次 Tab 回到 BODY，无法到达 `/rankings`；Chromium 同检查通过。需真机 Safari/WebKit 复核定位或由负责人书面豁免。
-2. **Firefox 启动失败（本机环境）**：Playwright Firefox 146 在本机 macOS headless 启动失败（100% CPU 挂起），未完成 Firefox 门禁；需 CI（ubuntu-latest）或真机 Firefox 补测。
+1. **Firefox 本机 headless 无法启动（P1 环境限制，非代码问题）**：Playwright Firefox 146.0.1 在本机 macOS 以 100% CPU 挂起；实测 `MOZ_DISABLE_*_SANDBOX=1`、`MOZ_HEADLESS=1`、`LIBGL_ALWAYS_SOFTWARE=1`、`GALLIUM_DRIVER=llvmpipe`、`MOZ_WEBRENDER=0/1`、`firefox_user_prefs`（禁用硬件加速/软件 WebRender）及直接 `firefox --headless --screenshot` 均复现 `sandbox_extension_issue_file_to_process failed ... plugin-container.app: 1 (Operation not permitted)` 与 `RenderCompositorSWGL failed mapping default framebuffer`，启动超时。本机不能伪造 Firefox 通过；由 CI `ubuntu-latest` 执行：
+   ```bash
+   python -m playwright install --with-deps chromium webkit firefox
+   python deploy/browser_check.py --artifact web/dist-artifact --nginx-bin "$(command -v nginx)" --engine firefox
+   ```
+   （`.github/workflows/verify.yml` 门禁 6 已配置上述命令，push 后在真实 Actions 验收；亦可真机 Firefox 补测。）
 3. **human-craft-ui 第 5 轮盲测**：已修第 4 轮全部 2 P0 + 7 P1 并完成自动化复验，但尚未安排 3 位新隔离审查员复测（目标 0 P0/0 P1、综合 ≥9.0）。
 4. **真实 CI 与生产外部依赖**：未 push 到远端，`.github/workflows/verify.yml`、`release.yml`、`rollback.yml` 未在 GitHub Actions 实际运行；腾讯云生产机 SSH 强制命令/最小权限账户、TLS/HSTS 证书与自动续期、COS 备份桶/KMS、监控与 HTTPS 探针、`production` Environment secrets/vars 均未配置验证。
 5. **其他发布前补充验证**：VoiceOver/NVDA 实读、iOS/Android 真机、3–5 名目标用户任务测试、72 小时观察窗。
-6. **旧文档口径**：`docs/RELEASE-CHECKLIST.md` 仍是旧 `site/` + gh-pages + 340 款口径；`docs/implementation-architecture.md:222` 写“workflow 当前均待新增”（与 `:425` 已接线表述不一致），建议上线前同步。
+6. **真实 CI 与 iOS/Android Safari/Firefox 真机差异**：WebKit 26 桌面引擎已过门禁，仍建议真机复核键盘与读屏器表现。
 
 ## 3. 下一步（需授权的外部动作）
 
-1. 由负责人授权后 push `release/phase2-preflight`，在 GitHub 触发 `verify.yml` 与 `release.yml` 的 `verify` job，记录真实 CI 结果。
-2. 真机 Safari/Firefox 与读屏器补测，确认或豁免 WebKit 键盘焦点循环；补跑第 5 轮视觉盲测。
-3. 配置腾讯云与 `production` Environment 输入，再执行门禁 8 生产发布与切换后 smoke。
+1. 由负责人授权后 `cd /Users/yelon/Documents/Valuemoto/app-live && git status --short --branch && git push -u origin release/phase2-preflight`，在 GitHub 开 PR 并触发 `verify.yml` 与 `release.yml` 的 `verify` job（含 Firefox `browser_check`），记录真实 CI 结果。
+2. 真机 Safari/Firefox、VoiceOver/NVDA 与 3 位隔离审查员第 5 轮视觉盲测，3–5 名目标用户任务测试及 72 小时观察窗。
+3. 配 `production` Environment（`DEPLOY_SSH_KEY`、`DEPLOY_KNOWN_HOSTS`、`DEPLOY_HOST`、`DEPLOY_USER`、`DEPLOY_PORT`、`SITE_BASE_URL`）与腾讯云 CVM/轻量 Nginx（强制命令 SSH、TLS/HSTS、COS/KMS 备份、监控与外部 HTTPS 探针），审批后触发 `release.yml` 执行门禁 8 生产发布与切换后 smoke；异常走 `rollback.yml`。

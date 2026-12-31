@@ -678,6 +678,15 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const isHome = pathname === "/"
 
+  // WebKit 26 在首页的 tabindex="-1" main 前会跳过隐式可聚焦的 <a>，
+  // 使键盘焦点在 #pick-input 与 BODY 之间循环；显式 tabindex="0" 可恢复顺序导航。
+  useEffect(() => {
+    if (pathname !== "/") return
+    document.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((link) => {
+      link.tabIndex = 0
+    })
+  }, [pathname])
+
   return (
     <div className={isHome ? "vm-shell home-deck" : "vm-shell"} data-ui="deck">
       {/* t3 / T3：全局意图预取（挂在 document 上，站内所有链接自动生效）。

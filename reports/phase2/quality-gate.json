@@ -17,8 +17,8 @@
   },
   "perf": {
     "overview": {
-      "ttfb_ms": 1.1,
-      "lcp_mobile_ms": 332,
+      "ttfb_ms": 1.4,
+      "lcp_mobile_ms": 328,
       "cls_mobile": 0
     },
     "rankings": {
@@ -27,94 +27,94 @@
       "cls_mobile": 0
     },
     "car-detail": {
-      "ttfb_ms": 1.2,
-      "lcp_mobile_ms": 336,
+      "ttfb_ms": 1,
+      "lcp_mobile_ms": 300,
       "cls_mobile": 0
     },
     "compare": {
-      "ttfb_ms": 1,
-      "lcp_mobile_ms": 272,
+      "ttfb_ms": 0.9,
+      "lcp_mobile_ms": 276,
       "cls_mobile": 0
     },
     "method": {
-      "ttfb_ms": 1,
+      "ttfb_ms": 1.1,
       "lcp_mobile_ms": 288,
       "cls_mobile": 0
     },
     "matrix": {
-      "ttfb_ms": 1.2,
+      "ttfb_ms": 1.1,
       "lcp_mobile_ms": 260,
       "cls_mobile": 0
     },
     "search": {
-      "ttfb_ms": 1.1,
-      "lcp_mobile_ms": 264,
+      "ttfb_ms": 1.2,
+      "lcp_mobile_ms": 284,
       "cls_mobile": 0
     }
   },
   "budgets": {
     "overview": {
       "path": "/",
-      "html_gzip": 8589,
-      "js_initial_gzip": 247691,
-      "css_gzip": 52839,
-      "total_initial_gzip": 309119,
+      "html_gzip": 8591,
+      "js_initial_gzip": 247725,
+      "css_gzip": 52840,
+      "total_initial_gzip": 309156,
       "js_file_count": 12
     },
     "rankings": {
       "path": "/rankings/",
-      "html_gzip": 25640,
-      "js_initial_gzip": 261023,
-      "css_gzip": 52839,
-      "total_initial_gzip": 339502,
+      "html_gzip": 25642,
+      "js_initial_gzip": 261059,
+      "css_gzip": 52840,
+      "total_initial_gzip": 339541,
       "js_file_count": 18
     },
     "car-detail": {
       "path": "/cars/leapmotor-a05/comfort-405/",
-      "html_gzip": 10931,
-      "js_initial_gzip": 260061,
-      "css_gzip": 52839,
-      "total_initial_gzip": 323831,
+      "html_gzip": 10933,
+      "js_initial_gzip": 260098,
+      "css_gzip": 52840,
+      "total_initial_gzip": 323871,
       "js_file_count": 18
     },
     "compare": {
       "path": "/compare/",
-      "html_gzip": 5693,
-      "js_initial_gzip": 260163,
-      "css_gzip": 52839,
-      "total_initial_gzip": 318695,
+      "html_gzip": 5694,
+      "js_initial_gzip": 260199,
+      "css_gzip": 52840,
+      "total_initial_gzip": 318733,
       "js_file_count": 17
     },
     "method": {
       "path": "/method/",
-      "html_gzip": 9396,
-      "js_initial_gzip": 253217,
-      "css_gzip": 52839,
-      "total_initial_gzip": 315452,
+      "html_gzip": 9397,
+      "js_initial_gzip": 253250,
+      "css_gzip": 52840,
+      "total_initial_gzip": 315487,
       "js_file_count": 12
     },
     "matrix": {
       "path": "/matrix/",
-      "html_gzip": 11807,
-      "js_initial_gzip": 247499,
-      "css_gzip": 52839,
-      "total_initial_gzip": 312145,
+      "html_gzip": 11805,
+      "js_initial_gzip": 247532,
+      "css_gzip": 52840,
+      "total_initial_gzip": 312177,
       "js_file_count": 11
     },
     "search": {
       "path": "/search/",
-      "html_gzip": 9584,
-      "js_initial_gzip": 253291,
-      "css_gzip": 52839,
-      "total_initial_gzip": 315714,
+      "html_gzip": 9586,
+      "js_initial_gzip": 253326,
+      "css_gzip": 52840,
+      "total_initial_gzip": 315752,
       "js_file_count": 15
     },
     "series-detail": {
       "path": "/series/",
-      "html_gzip": 14264,
-      "js_initial_gzip": 251525,
-      "css_gzip": 52839,
-      "total_initial_gzip": 318628,
+      "html_gzip": 14265,
+      "js_initial_gzip": 251558,
+      "css_gzip": 52840,
+      "total_initial_gzip": 318663,
       "js_file_count": 13
     }
   },

@@ -181,7 +181,7 @@ def check_routing(browser, base_url: str):
     return errors
 
 
-def check_keyboard(browser, base_url: str, engine: str = "chromium"):
+def check_keyboard(browser, base_url: str):
     context = browser.new_context(viewport={"width": 1440, "height": 900})
     errors = []
     try:
@@ -197,13 +197,7 @@ def check_keyboard(browser, base_url: str, engine: str = "chromium"):
                 reached = True
                 break
         if not reached:
-            if engine == "webkit":
-                errors.append(
-                    "[keyboard] WebKit 26.0 焦点循环缺陷：首 Tab 落在 .pick__input、次 Tab 回到 BODY，"
-                    "无法用键盘到达 /rankings；Chromium 引擎通过，需真机 Safari/WebKit 复核或归档豁免"
-                )
-            else:
-                errors.append("[keyboard] Tab 40 次未到达 /rankings 导航链接")
+            errors.append("[keyboard] Tab 40 次未到达 /rankings 导航链接")
         else:
             page.keyboard.press("Enter")
             # SPA 客户端路由只改 history，不会触发 load 事件；轮询 pathname 而不是等 load。
@@ -275,7 +269,7 @@ def main(argv=None) -> int:
                     checked += len(paths)
                 errors.extend(check_no_js(browser, base_url, paths))
                 errors.extend(check_routing(browser, base_url))
-                errors.extend(check_keyboard(browser, base_url, args.engine))
+                errors.extend(check_keyboard(browser, base_url))
             finally:
                 browser.close()
     finally:

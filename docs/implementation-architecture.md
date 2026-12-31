@@ -13,7 +13,7 @@
 4. **基线阶段不新增 API。** 站点数据随构建打入静态产物，没有运行时评分接口，也没有 `/api` 代理。将来若确需 API，必须单独过 ADR，不得在页面中先埋隐式依赖。
 5. **GitHub 管代码与构建，腾讯云管运行与分发。** GitHub 是源码、评审、CI 和构建产物的来源；腾讯云 CVM/轻量应用服务器运行 Nginx，保存当前与历史静态构建并输出访问日志。生产服务器不拉源码构建，也不持有 GitHub 写入凭据。
 6. **先把发布链做可靠，再考虑 CDN。** 初期以 Nginx 原子切换 + 不可变哈希资产缓存为主；COS/EdgeOne 或腾讯云 CDN 是流量与地域覆盖需要时的演进项，不阻塞首期上线。
-7. **当前仍缺生产化闭环。** 仓库中尚没有受版本控制的 GitHub Actions workflow、Nginx 配置和部署脚本；这些属于本次实施范围，而不是“已经存在、只需确认”的组件。
+7. **生产化组件已在仓库落地，真实 CI 与生产运行仍待外部验证。** `.github/workflows/`、`deploy/` 的 Nginx/部署/演练脚本已收编并在本地准生产环境通过门禁 1–8；GitHub Actions 与腾讯云生产环境尚未真实运行。
 
 ## 0.1 评审冻结决议
 
@@ -63,8 +63,8 @@
 | 评分管线 | `scoring/engine/`、`scoring/baseline/`、`scoring/config/` 与 `scoring/release/publish.py` 负责计算、对账、绑定与发布；当前已产出 `releases/dp-v3.7-freeze-r1/` | Python 是评分唯一实现；Web 侧禁止恢复公式链、局部回归或手工派生表 |
 | 发布门禁 | `publish.py` 校验工作树干净、版本绑定、哈希、计数、同名 release 拒绝覆盖，并内置官网 353 款 golden 全量对账；`--verify` 可重算校验 | CI 必须复用上述 CLI 作为硬门禁，不能另写一套“看起来等价”的检查 |
 | 静态数据契约检验 | `web/scripts/sync_release.mjs` 校验 manifest 与 `results_sha256` 后原样拷入；`validate_data.mjs` 再核对 schema、投影值和发布原件；`release-consumption.test.ts` 断言前端不存在第二份评分实现 | 数据链条可以分层校验，但任何投影不得覆盖评分字段为另一套计算值 |
-| 协作与托管 | 代码托管在 GitHub；当前仓库只有 Issue/PR 模板，没有 `.github/workflows/*`；部署脚本明确未随仓库收编；`site/` 仍保留旧版静态生成器产物 | 需要补齐 CI/CD、部署配置和运行手册；`web/` 是目标官网，`site/` 的处置需评审确认，避免双官网 |
-| 文档口径 | `docs/architecture-design.md` 中的 Astro、在线 `/data/releases/` 拉取等属于设计建议；`docs/RELEASE-CHECKLIST.md` 仍出现 `site/` 与 gh-pages 口径 | 本草案吸收其“静态优先、单一评分真源、版本化、不可变发布”的原则，但以当前 React/Vite、打包进站和腾讯云目标为准；旧文档需标注或同步修订 |
+| 协作与托管 | 代码托管在 GitHub；`.github/workflows/{verify,release,rollback}.yml` 与 `deploy/` 脚本已收编；`site/` 仅作历史静态归档 | 待 push 后验证真实 CI/CD；`web/` 是唯一目标官网，`site/` 不再发布 |
+| 文档口径 | `docs/architecture-design.md` 中的 Astro、在线 `/data/releases/` 拉取等属于设计建议；`docs/RELEASE-CHECKLIST.md` 已同步到 `web/` + 腾讯云口径 | 本草案吸收其“静态优先、单一评分真源、版本化、不可变发布”的原则，以当前 React/Vite、打包进站和腾讯云目标为准 |
 | 安全与状态 | 站点现有持久状态只涉及浏览器本地主题/对比名单；公开页面不含用户账号或服务端个人数据；内部审计备注不能直接进入公开发布物 | 不需要会话、鉴权和业务数据库；内容脱敏与发布物白名单是安全边界的一部分 |
 
 ### 1.2 明确不存在的组件
@@ -219,7 +219,7 @@ flowchart LR
 
 ### 2.7 CI/CD、发布审批与回滚
 
-建议最小 workflow 集合（当前均待新增）：
+已落地的最小 workflow 集合（push 后需在 GitHub Actions 实跑验证）：
 
 | Workflow | 触发 | 门禁/动作 | 产物 |
 | --- | --- | --- | --- |
@@ -306,7 +306,7 @@ app-live/
 │   └── package.json     # 前端构建与测试入口
 ├── site/                # 历史静态站，只读归档，不作为第二线上官网
 ├── docs/                # 方法、发布清单、架构与本草案
-├── .github/             # 现有模板；workflows 待新增
+├── .github/             # 模板与 workflows（verify/release/rollback，真实 CI 待 push 后验证）
 └── deploy/              # 待建：Nginx 模板、打包、强制部署、原子切换与回滚脚本
 ```
 
@@ -422,8 +422,8 @@ sequenceDiagram
 - 算法契约与发布真源：`scoring/tests` 68 项全绿（含 CRITIC provenance 7 项、阶段二契约 7 项）；`publish.py --verify` 与 `reconcile.py --release` 通过（353 款 / 84 车系 / 337 逐项明细）。
 - 平台与门禁：`deploy/tests` 25 项全绿；真实 Nginx 静态爬取（门禁 5）、Playwright 8 页 × 4 视口（门禁 6）、axe + 移动端 LCP/CLS/TTFB + gzip 预算（门禁 7）全部通过；`web/performance-budget.json` 已按真实构建冻结。
 - 发布演练：`deploy/drill_phase2.py` 在隔离沙箱用真实 Nginx 跑通 D1–D7（正常切流、坏制品阻断、错误配置阻断并恢复、手动与自动回滚、flock 并发串行、`--keep` 与孤儿资产保护、备份恢复 RTO/RPO 实测），见 `reports/phase2/drills/`。
-- CI：`.github/workflows/verify.yml` 已含门禁 1–7；`release.yml` 切换后复用与候选相同的 `deploy/smoke.py --build-dir dist-artifact`（门禁 8）；`rollback.yml` 保留。
-- 尚未执行（需生产环境 / 审批 / 额外资源）：腾讯云生产机 SSH 强制命令与最小权限账户、真实 TLS/HSTS 证书、COS 跨地域/跨账号备份桶与 KMS、腾讯云监控与外部 HTTPS 探针、GitHub Actions 真实运行、WebKit/Firefox/真机/读屏器验收。本地改动未 commit/push。
+- CI：`.github/workflows/verify.yml` 已含门禁 1–7（门禁 6 覆盖 Chromium/WebKit/Firefox 三引擎）；`release.yml` 切换后复用与候选相同的 `deploy/smoke.py --build-dir dist-artifact`（门禁 8）；`rollback.yml` 保留。
+- 尚未执行（需生产环境 / 审批 / 额外资源）：腾讯云生产机 SSH 强制命令与最小权限账户、真实 TLS/HSTS 证书、COS 跨地域/跨账号备份桶与 KMS、腾讯云监控与外部 HTTPS 探针、GitHub Actions 真实运行、真机/读屏器与第 5 轮视觉盲测。
 
 ### 阶段 3：测试分层与上线前验收
 

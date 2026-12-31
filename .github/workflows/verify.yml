@@ -168,14 +168,17 @@ jobs:
         with:
           name: dist-artifact
           path: web/dist-artifact
-      - name: 安装 Nginx 与 Playwright Chromium
+      - name: 安装 Nginx 与 Playwright Chromium/WebKit/Firefox
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends nginx
           python -m pip install --disable-pip-version-check playwright
-          python -m playwright install --with-deps chromium
-      - name: 七类页 × 四视口、禁 JS、键盘与 301/404 验收
-        run: python deploy/browser_check.py --artifact web/dist-artifact --nginx-bin "$(command -v nginx)"
+          python -m playwright install --with-deps chromium webkit firefox
+      - name: 七类页 × 四视口、禁 JS、键盘与 301/404 验收（Chromium / WebKit / Firefox）
+        run: |
+          python deploy/browser_check.py --artifact web/dist-artifact --nginx-bin "$(command -v nginx)"
+          python deploy/browser_check.py --artifact web/dist-artifact --nginx-bin "$(command -v nginx)" --engine webkit
+          python deploy/browser_check.py --artifact web/dist-artifact --nginx-bin "$(command -v nginx)" --engine firefox
 
   quality-gate:
     name: 门禁 7 · 无障碍（axe WCAG 2.1 AA）与移动端性能/体积预算

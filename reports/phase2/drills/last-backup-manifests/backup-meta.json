@@ -1,6 +1,6 @@
 {
-  "created_at_epoch": 1798735833.215405,
-  "active_build_id": "drill-PRUNE-NEXT-PRUNE-NEXT14-735830",
-  "srv_archive_sha256": "1e1a66f51d17542226638030fbdc83975fbd8c3023376375f18369ceb0371f18",
-  "ngx_archive_sha256": "ffa156723ab75c3264915c59bcbdf8ed2e16795d005e1d6a9e0c41805d12a1f1"
+  "created_at_epoch": 1798738996.815735,
+  "active_build_id": "drill-PRUNE-NEXT-PRUNE-NEXT14-738994",
+  "srv_archive_sha256": "eb5c34d1f2bb5e1041528c9f2d66547d939853bd2de216e3df2b139ff539c2f3",
+  "ngx_archive_sha256": "3f96d3be1b1f00e3538c8fb509c564c1097a9326acf3480ca4b2da297a1634ec"
 }
