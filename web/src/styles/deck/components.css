@@ -5508,7 +5508,7 @@
 
 /* 详情页移动端七维条形 */
 [data-ui="deck"] .radar-mobile-bars {
-  display: grid;
+  display: none;
   gap: 15px;
   padding: 4px 0;
 }
@@ -6071,7 +6071,7 @@
   }
 
   [data-ui="deck"] .chart-panel {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   [data-ui="deck"] .chart-panel .dashboard {
@@ -6430,7 +6430,8 @@
   }
 
   [data-ui="deck"] .items-mobile-list,
-  [data-ui="deck"] .market-mobile-list {
+  [data-ui="deck"] .market-mobile-list,
+  [data-ui="deck"] .radar-mobile-bars {
     display: grid;
   }
 
@@ -6488,16 +6489,20 @@
     height: 44px;
   }
 
+  [data-ui="deck"] .market-chart-panel .panel__body,
+  [data-ui="deck"] .market-chart-panel .chart-wrap {
+    min-width: 0;
+  }
   [data-ui="deck"] .market-chart-panel .chart-wrap {
     overflow-x: auto;
     padding-bottom: 8px;
     overscroll-behavior-x: contain;
   }
-
   [data-ui="deck"] .market-chart-panel .chart-wrap svg {
     min-width: 760px;
     max-width: none;
   }
+  [data-ui="deck"] .market-chart-panel .chart-wrap svg text { font-size: 22px; }
 
   [data-ui="deck"] .market-chart-panel .chart-legend,
   [data-ui="deck"] .market-chart-panel .chart-note {

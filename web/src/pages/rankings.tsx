@@ -241,8 +241,8 @@ export default function RankingsPage() {
               <p className="panel__sub">图上的车与下面表格共用同一组筛选。点图上的点，仪表盘换成它。</p>
             </div>
           </div>
-          <details className="chart-details" open>
-            <summary className="chart-details__summary">查看价格—当量分布图<span>展开后可左右滑动查看完整图表</span></summary>
+          <details className="chart-details">
+            <summary className="chart-details__summary">查看价格—当量分布图<span>展开后可左右滑动查看放大图表</span></summary>
             <div className="chart-toolbar chart-tools">
               <div className="segmented" role="group" aria-label="图表类型">
                 <button type="button" className="segmented__btn" aria-pressed={chartMode === "scatter"} onClick={() => setChartMode("scatter")}>散点</button>

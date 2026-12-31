@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { Link, useParams } from "react-router-dom"
 import { AddToCompareButton } from "@/components/compare-dock"
 import { energyOf } from "@/components/filter-bar"
@@ -79,6 +79,14 @@ export default function CarDetailPage() {
   const { seriesSlug, trimSlug } = useParams<{ seriesSlug: string; trimSlug: string }>()
   const car = findCarBySemanticPath(seriesSlug, trimSlug)
   const [dimMode, setDimMode] = useState<"radar" | "bars">("radar")
+  const [isMobile, setIsMobile] = useState(false)
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 720px)")
+    const sync = () => setIsMobile(media.matches)
+    sync()
+    media.addEventListener("change", sync)
+    return () => media.removeEventListener("change", sync)
+  }, [])
 
   const averageDims = useMemo(() => {
     if (!car) return Object.fromEntries(DIM_ORDER.map((dim) => [dim, 0])) as Record<DimId, number>
@@ -196,7 +204,7 @@ export default function CarDetailPage() {
             </div>
           </div>
           <div className="panel__body">
-            {dimMode === "radar" ? (
+            {dimMode === "radar" && !isMobile ? (
               <div className="radar-wrap"><DeckRadar car={car} avg={averageDims} /></div>
             ) : (
               <div className="category-summary">

@@ -1,21 +1,21 @@
 # Valuemoto 阶段二发布与容灾演练报告（本地真实 Nginx）
 
-- 演练时间：2026-12-31T16:24:03+00:00 ~ 2026-12-31T16:24:25+00:00
+- 演练时间：2026-12-31T16:50:12+00:00 ~ 2026-12-31T16:50:35+00:00
 - 总体结论：**PASS**（7/7 通过）
-- Git HEAD：`a492e351e2b940341b5ac2b511ade46bc957c64e`；deploy/ 未提交变更文件数：0
+- Git HEAD：`fd65fc35d095881b3713d325c055326e6ec48ee5`；deploy/ 未提交变更文件数：0
 - 演练性质：本机临时沙箱中运行真实 `nginx` 与仓库 `install_build.py` / `rollback.py` / `smoke.py` / `verify_artifact.py`，非模拟控制流。
 
 ## 1. 场景结果
 
 | 编号 | 场景 | 结果 | 前 build_id | 后 build_id | 耗时(s) |
 | --- | --- | --- | --- | --- | ---: |
-| D1 | 正常发布与切流（真实 Nginx 主实例） | **PASS** | `None` | `drill-A-A1-734243` | 0.841 |
-| D2 | 坏制品阻断（篡改/内容损坏/路径穿越与 symlink） | **PASS** | `drill-A-A1-734243` | `drill-A-A1-734243` | 1.535 |
-| D3 | 错误 Nginx 配置阻断与自动恢复 | **PASS** | `drill-A-A1-734243` | `drill-A-A1-734243` | 1.099 |
-| D4 | 切换后回滚（手动回滚 + 线上 smoke 失败自动回滚） | **PASS** | `drill-A-A1-734243` | `drill-A-A1-734243` | 2.779 |
-| D5 | 并发发布串行化（flock 临界区重叠实测） | **PASS** | `drill-A-A1-734243` | `drill-D-D7-734250` | 6.218 |
-| D6 | 历史构建保留与 30 天孤儿资产清理保护 | **PASS** | `drill-D-D7-734250` | `drill-PRUNE-NEXT-PRUNE` | 5.894 |
-| D7 | 备份与灾难恢复演练（RPO/RTO 实测） | **PASS** | `drill-PRUNE-NEXT-PRUNE` | `drill-PRUNE-NEXT-PRUNE` | 2.4 |
+| D1 | 正常发布与切流（真实 Nginx 主实例） | **PASS** | `None` | `drill-A-A1-735812` | 0.847 |
+| D2 | 坏制品阻断（篡改/内容损坏/路径穿越与 symlink） | **PASS** | `drill-A-A1-735812` | `drill-A-A1-735812` | 1.61 |
+| D3 | 错误 Nginx 配置阻断与自动恢复 | **PASS** | `drill-A-A1-735812` | `drill-A-A1-735812` | 1.167 |
+| D4 | 切换后回滚（手动回滚 + 线上 smoke 失败自动回滚） | **PASS** | `drill-A-A1-735812` | `drill-A-A1-735812` | 2.821 |
+| D5 | 并发发布串行化（flock 临界区重叠实测） | **PASS** | `drill-A-A1-735812` | `drill-D-D7-735819` | 6.328 |
+| D6 | 历史构建保留与 30 天孤儿资产清理保护 | **PASS** | `drill-D-D7-735819` | `drill-PRUNE-NEXT-PRUNE` | 6.104 |
+| D7 | 备份与灾难恢复演练（RPO/RTO 实测） | **PASS** | `drill-PRUNE-NEXT-PRUNE` | `drill-PRUNE-NEXT-PRUNE` | 2.225 |
 
 ## 2. 逐场景证据明细
 
@@ -23,8 +23,8 @@
 
 ```json
 {
-  "build_id": "drill-A-A1-734243",
-  "active_conf_target": "sites/drill-A-A1-734243.conf",
+  "build_id": "drill-A-A1-735812",
+  "active_conf_target": "sites/drill-A-A1-735812.conf",
   "assertions": [
     "首页与代表页 200",
     "/market 301 到 /rankings/ 且保留 query",
@@ -51,7 +51,7 @@
   },
   "b2_robots_allow_all": {
     "rc": 1,
-    "active_after": "drill-A-A1-734243",
+    "active_after": "drill-A-A1-735812",
     "stderr_tail": "❌ candidate smoke: /robots.txt 内容不合规\n❌ install_build: 候选 smoke 失败，未切流"
   },
   "c_archive_attacks": {
@@ -68,12 +68,12 @@
 {
   "production_nginx_t_failure": {
     "rc": 1,
-    "restored_to": "drill-A-A1-734243",
+    "restored_to": "drill-A-A1-735812",
     "failed_dir_cleaned": true
   },
   "candidate_smoke_syntax_failure": {
     "rc": 1,
-    "active_still": "drill-A-A1-734243"
+    "active_still": "drill-A-A1-735812"
   }
 }
 ```
@@ -82,10 +82,10 @@
 
 ```json
 {
-  "manual_rollback": "drill-B-B4-734247 -> drill-A-A1-734243 通过（previous=drill-B-B4-734247）",
-  "auto_rollback": "切换后线上 smoke 失败（代理令 /robots.txt 返回 500）后，自动从 drill-A2-auto-A2-auto5-734248 切回 drill-A-A1-734243 并复验通过",
+  "manual_rollback": "drill-B-B4-735816 -> drill-A-A1-735812 通过（previous=drill-B-B4-735816）",
+  "auto_rollback": "切换后线上 smoke 失败（代理令 /robots.txt 返回 500）后，自动从 drill-A2-auto-A2-auto5-735817 切回 drill-A-A1-735812 并复验通过",
   "auto_rc": 1,
-  "before_scenario_active": "drill-A-A1-734243"
+  "before_scenario_active": "drill-A-A1-735812"
 }
 ```
 
@@ -97,7 +97,7 @@
     0,
     0
   ],
-  "winner_build_id": "drill-D-D7-734250",
+  "winner_build_id": "drill-D-D7-735819",
   "distinct_pids_observed": 2,
   "critical_intervals_recorded": 2,
   "critical_section_overlaps": 0,
@@ -112,11 +112,11 @@
   "keep_param": 3,
   "retained_after_6_installs": 3,
   "retained_dirs": [
-    "drill-RET4-RET411-734258",
-    "drill-RET5-RET512-734259",
-    "drill-RET6-RET613-734260"
+    "drill-RET4-RET411-735828",
+    "drill-RET5-RET512-735828",
+    "drill-RET6-RET613-735829"
   ],
-  "oldest_retained_rollback_target": "drill-RET4-RET411-734258",
+  "oldest_retained_rollback_target": "drill-RET4-RET411-735828",
   "orphan_asset_30d_rule": "verified (>31d unreferenced removed; fresh preserved)"
 }
 ```
@@ -126,10 +126,10 @@
 ```json
 {
   "scope": "本地单节点模拟备份/恢复（非腾讯云跨地域/跨账号对象存储异地备份）",
-  "restored_build_id": "drill-PRUNE-NEXT-PRUNE-NEXT14-734261",
+  "restored_build_id": "drill-PRUNE-NEXT-PRUNE-NEXT14-735830",
   "entries_verified": 2052,
   "hash_mismatches": 0,
-  "rto_seconds_measured": 0.692,
+  "rto_seconds_measured": 0.68,
   "rto_target_seconds": 3600,
   "rpo_window_after_backup_seconds": 0.001,
   "rpo_target_seconds": 86400,
