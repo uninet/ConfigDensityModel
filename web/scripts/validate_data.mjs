@@ -119,6 +119,14 @@ if (!isObj(catalog)) fail("site-catalog", "非对象")
 else {
   const trims = Array.isArray(catalog.trims) ? catalog.trims : []
   const series = Array.isArray(catalog.series) ? catalog.series : []
+  const meta = isObj(catalog.meta) ? catalog.meta : {}
+
+  if (meta.carCount !== 353) fail("site-catalog.meta.carCount", `${meta.carCount} ≠ 353`)
+  if (meta.seriesCount !== 84) fail("site-catalog.meta.seriesCount", `${meta.seriesCount} ≠ 84`)
+  if (meta.brandCount !== 39) fail("site-catalog.meta.brandCount", `${meta.brandCount} ≠ 39`)
+  if (meta.pageCount !== 446) fail("site-catalog.meta.pageCount", `${meta.pageCount} ≠ 446`)
+  if (trims.length !== 353) fail("site-catalog.trims.length", `${trims.length} ≠ 353`)
+  if (series.length !== 84) fail("site-catalog.series.length", `${series.length} ≠ 84`)
 
   // C1：车系页展示的最优密度必须等于该车系版本的最大修正后密度（bestDensity=round6(max density)，
   // 取自发布产物 density；不是 R 指数、也不是纸面密度）。
@@ -165,8 +173,12 @@ else {
   // 30 项口径回退记录：v3.5 定版 30 项（v3.6 的 A4/S4/C8/C9/T4 五个热点项退役），
   //  Owner 2026-12-10 决策；阈值由 200 上调到 300（实测余量 37）。见 G5-VERIFY.md §7②。
   const withItems = trims.filter((t) => isObj(t.items) && Object.keys(t.items).length === 30).length
-  if (withItems < 300)
-    fail("items coverage", `只有 ${withItems} 款有 30 项逐项分，低于 300`)
+  const emptyItems = trims.filter((t) => isObj(t.items) && Object.keys(t.items).length === 0).length
+  if (withItems !== 337 || emptyItems !== 16)
+    fail(
+      "items coverage",
+      `逐项覆盖应为 337 款完整 / 16 款空明细，实际 ${withItems} / ${emptyItems}`,
+    )
 
   // C6：判定依据不得只有一份（串车检测）
   const basisSources = new Set(trims.map((t) => t.itemBasisSource).filter(Boolean))
@@ -269,6 +281,21 @@ else {
       fail("C8 release 版本绑定", "results 顶层版本字段与 manifest 不一致")
     if (release.results.length !== manifest.car_count)
       fail("C8 release 车数", `results ${release.results.length} ≠ manifest.car_count ${manifest.car_count}`)
+    if (manifest.car_count !== 353 || manifest.series_count !== 84)
+      fail(
+        "C8 release 范围",
+        `manifest 应为 353 款 / 84 车系，实际 ${manifest.car_count} / ${manifest.series_count}`,
+      )
+    const expectedPriceBands = { lt10: 55, "10to15": 149, "15to20": 69, "20to30": 52, gte30: 28 }
+    const expectedRBands = { super: 32, excellent: 37, normal: 79, low: 89, floor: 116 }
+    for (const [id, expected] of Object.entries(expectedPriceBands)) {
+      const actual = release.results.filter((row) => row.price_band_id === id).length
+      if (actual !== expected) fail(`C8 price_band ${id}`, `${actual} ≠ ${expected}`)
+    }
+    for (const [id, expected] of Object.entries(expectedRBands)) {
+      const actual = release.results.filter((row) => row.r_band_id === id).length
+      if (actual !== expected) fail(`C8 r_band ${id}`, `${actual} ≠ ${expected}`)
+    }
     const relById = new Map()
     const relByTrim = new Map()
     for (const r of release.results) {

@@ -30,9 +30,22 @@ from pathlib import Path
 
 APP = Path(__file__).resolve().parent.parent
 REPO = APP.parent
-DEFAULT_RELEASE = REPO / "releases" / "dp-v3.7-freeze-r1"
+LOCK_PATH = APP / "release-lock.json"
 CARS_PATH = APP / "src" / "data" / "cars.json"
 CATALOG_PATH = APP / "src" / "data" / "site-catalog.json"
+
+
+def locked_release_id() -> str:
+    if not LOCK_PATH.is_file():
+        raise SystemExit(f"[siteModel] 缺少发布锁：{LOCK_PATH}")
+    lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
+    rid = lock.get("release_id")
+    if not isinstance(rid, str) or not rid:
+        raise SystemExit("[siteModel] 发布锁缺少 release_id")
+    return rid
+
+
+DEFAULT_RELEASE = REPO / "releases" / locked_release_id()
 
 RELEASE_FIELD_MAP = (
     ("rank", "rank"),
@@ -60,6 +73,10 @@ def _run(name: str, *args: str) -> None:
 
 def build(release_dir: Path = DEFAULT_RELEASE) -> dict:
     release_dir = Path(release_dir).resolve()
+    if release_dir.name != locked_release_id():
+        raise SystemExit(
+            f"[siteModel] 发布目录 {release_dir} 与发布锁 {locked_release_id()} 不一致"
+        )
     if not (release_dir / "manifest.json").is_file():
         raise SystemExit(f"[siteModel] 发布目录不存在或缺少 manifest.json：{release_dir}")
     _run("generate_data.py", "--release", str(release_dir))

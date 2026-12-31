@@ -444,19 +444,24 @@ def verify(release_dir: Path) -> int:
             errors.append(f'{fname} 哈希不一致：manifest {key}={m[key]}，实际 {actual}')
     # 快照计数与逐车 k 生效值表重算比对
     snap = release_dir / 'snapshot.yaml'
+    snap_cars = None
     if snap.is_file():
         try:
             cars = yaml.safe_load(snap.read_text(encoding='utf-8'))['cars']
+            snap_cars = cars
             counts = snapshot_counts(cars)
             for k, v in counts.items():
                 if m.get(k) != v:
                     errors.append(f'{k} 与快照不一致：manifest {m.get(k)}，快照 {v}')
+            if any(abs(float(car.get('k3', 0.0) or 0.0)) > 1e-12 for car in cars):
+                errors.append('快照含非零 k3：K3 为 not_landed，k3 必须恒为 0 且不得进入乘法链')
             k_eff = m.get('k_effective')
             if not isinstance(k_eff, list) or len(k_eff) != len(cars):
                 errors.append(f'k_effective 条数与快照不一致：manifest {len(k_eff) if isinstance(k_eff, list) else k_eff}，快照 {len(cars)}')
             else:
                 for row, car in zip(k_eff, cars):
-                    if row.get('name') != car['name'] or abs(float(row.get('k')) - float(car.get('k', 1.0))) > 1e-12:
+                    if row.get('name') != car['name'] or abs(float(row.get('k')) - float(car.get('k', 1.0))) > 1e-12 \
+                            or row.get('k_clause') != car.get('k_clause'):
                         errors.append(f"k_effective 与快照不一致：{row.get('name')}")
                         break
         except Exception as exc:  # noqa: BLE001
@@ -481,6 +486,8 @@ def verify(release_dir: Path) -> int:
             rows = doc.get('results')
             if not isinstance(rows, list) or len(rows) != m.get('car_count'):
                 errors.append('results.json 车型数与 manifest car_count 不一致')
+            elif any(abs(float(row.get('k3', 0.0) or 0.0)) > 1e-12 for row in rows if isinstance(row, dict)):
+                errors.append('results.json 含非零 k3：K3 为 not_landed，k3 必须恒为 0')
             elif m.get('baseline_version') != BASELINE_VERSION:
                 errors.append(f"manifest baseline_version 与局部基准模块不一致：{m.get('baseline_version')} ≠ {BASELINE_VERSION}")
             elif snap.is_file() and wpath.is_file():
@@ -527,6 +534,12 @@ def verify(release_dir: Path) -> int:
         try:
             kr = yaml.safe_load(kpath.read_text(encoding='utf-8'))
             validate_k_rules(kr, '发布产物 k-rules.yaml ')
+            clauses = kr.get('clauses') if isinstance(kr, dict) else None
+            k3_clause = clauses.get('K3') if isinstance(clauses, dict) else None
+            if isinstance(k3_clause, dict) and k3_clause.get('status') != 'not_landed':
+                errors.append('发布产物 k-rules.yaml 的 K3 必须为 not_landed（未落地条款不得生效）')
+            if snap_cars is not None:
+                validate_k_bindings(snap_cars, kr)
         except ReleaseError as exc:
             errors.append(str(exc))
         except Exception as exc:  # noqa: BLE001

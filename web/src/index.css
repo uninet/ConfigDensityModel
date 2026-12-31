@@ -13,6 +13,8 @@
 @import "@fontsource-variable/geist";
 @import "./styles/slate/design.css";
 @import "./styles/shell.css";
+@import "./styles/deck/tokens.css";
+@import "./styles/deck/components.css";
 
 @custom-variant dark (&:is(.dark *));
 

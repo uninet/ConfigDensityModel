@@ -23,6 +23,30 @@ export const DETAIL_PATH_RE = /^\/cars\/(?!c\d+(?:\/|$))[^/]+\/[^/]+$/
 export const LEGACY_ID_PATH_RE = /^\/cars\/c\d+(?:\/|$)/
 
 /**
+ * 九个可索引的静态入口。动态车系、车型页面由数据另行展开。
+ * 预渲染、sitemap、404 断言和页面数门禁都必须使用这一份清单。
+ */
+export const STATIC_ENTRY_PATHS = [
+  "/",
+  "/rankings",
+  "/matrix",
+  "/search",
+  "/compare",
+  "/method",
+  "/series",
+  "/model",
+  "/k-rules",
+]
+
+/**
+ * 固定 301 路由。它们不是可索引页面，不进入 sitemap。
+ * 服务端 301 由构建脚本生成；App 内同样保留客户端兜底跳转。
+ */
+export const LEGACY_REDIRECTS = [
+  { from: "/market", to: "/rankings", status: 301 },
+]
+
+/**
  * 路由清单。每项：
  *   pattern   React Router 路径
  *   key       PageModules / ROUTE_CHUNK / 预取去重的唯一键
@@ -32,6 +56,8 @@ export const LEGACY_ID_PATH_RE = /^\/cars\/c\d+(?:\/|$)/
 export const ROUTE_MANIFEST = [
   { key: "overview",     pattern: "/",                          chunk: "src/pages/overview.tsx",       match: (p) => p === "/" },
   { key: "rankings",     pattern: "/rankings",                  chunk: "src/pages/rankings.tsx",      match: (p) => p === "/rankings" },
+  { key: "matrix",       pattern: "/matrix",                    chunk: "src/pages/matrix.tsx",         match: (p) => p === "/matrix" },
+  { key: "search",       pattern: "/search",                    chunk: "src/pages/search.tsx",         match: (p) => p === "/search" },
   { key: "carDetail",    pattern: "/cars/:seriesSlug/:trimSlug", chunk: "src/pages/car-detail.tsx",    match: (p) => DETAIL_PATH_RE.test(p) },
   { key: "compare",      pattern: "/compare",                   chunk: "src/pages/compare.tsx",       match: (p) => p === "/compare" },
   { key: "model",        pattern: "/model",                     chunk: "src/pages/model.tsx",         match: (p) => p === "/model" },
@@ -50,6 +76,12 @@ export function routeKeyForPath(pathname) {
     if (route.match(p)) return route.key
   }
   return null
+}
+
+/** 固定重定向的唯一查询入口；未命中返回 null。 */
+export function redirectForPath(pathname) {
+  const p = String(pathname).replace(/\/+$/, "") || "/"
+  return LEGACY_REDIRECTS.find((redirect) => redirect.from === p) ?? null
 }
 
 /** route key → Vite manifest 键；null = 无需 preload。 */

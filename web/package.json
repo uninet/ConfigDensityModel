@@ -1,5 +1,5 @@
 {
-  "name": "densitypick-web",
+  "name": "valuemoto-web",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -7,11 +7,15 @@
     "dev": "vite",
     "prebuild": "node scripts/validate_data.mjs && node scripts/gen-antd-css.mjs",
     "build": "tsc -b && vite build",
+    "build:site": "node scripts/build_site.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "gen:antd-css": "node scripts/gen-antd-css.mjs",
     "generate:data": "python3.11 scripts/generate_site_model.py",
     "sync:release": "node scripts/sync_release.mjs",
+    "generate:redirects": "node scripts/generate_redirects.mjs --out generated",
+    "verify:site": "node scripts/verify_site.mjs --dist dist",
+    "generate:security": "node scripts/generate_security_headers.mjs --dist dist",
     "test": "vitest run",
     "test:watch": "vitest",
     "validate:data": "node scripts/validate_data.mjs"

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "description": "首轮真实构建锁定的 gzip 体积预算（字节）；预算即上限，不得超，减小允许",
+  "largest_single_js_chunk_gzip": 163984,
+  "pages": {
+    "overview": {
+      "html_gzip": 8593,
+      "js_initial_gzip": 247695,
+      "css_gzip": 52805,
+      "total_initial_gzip": 309093
+    },
+    "rankings": {
+      "html_gzip": 25652,
+      "js_initial_gzip": 261036,
+      "css_gzip": 52805,
+      "total_initial_gzip": 339493
+    },
+    "car-detail": {
+      "html_gzip": 10935,
+      "js_initial_gzip": 259967,
+      "css_gzip": 52805,
+      "total_initial_gzip": 323707
+    },
+    "compare": {
+      "html_gzip": 5694,
+      "js_initial_gzip": 260169,
+      "css_gzip": 52805,
+      "total_initial_gzip": 318668
+    },
+    "method": {
+      "html_gzip": 9398,
+      "js_initial_gzip": 253220,
+      "css_gzip": 52805,
+      "total_initial_gzip": 315423
+    },
+    "matrix": {
+      "html_gzip": 11808,
+      "js_initial_gzip": 247502,
+      "css_gzip": 52805,
+      "total_initial_gzip": 312115
+    },
+    "search": {
+      "html_gzip": 9586,
+      "js_initial_gzip": 253294,
+      "css_gzip": 52805,
+      "total_initial_gzip": 315685
+    },
+    "series-detail": {
+      "html_gzip": 14267,
+      "js_initial_gzip": 251528,
+      "css_gzip": 52805,
+      "total_initial_gzip": 318600
+    }
+  }
+}

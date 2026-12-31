@@ -29,9 +29,29 @@ from pathlib import Path
 
 WEB = Path(__file__).resolve().parent.parent
 REPO = WEB.parent
-DEFAULT_RELEASE = REPO / "releases" / "dp-v3.7-freeze-r1"
+LOCK_PATH = WEB / "release-lock.json"
 DEFAULT_OUT = WEB / "src" / "data"
 SEEDS = Path(__file__).resolve().parent / "seeds"
+
+
+def locked_release_id() -> str:
+    """发布锁是站点消费 release 的唯一绑定来源，不允许静默回退到硬编码 ID。"""
+    if not LOCK_PATH.is_file():
+        raise SystemExit(f"缺少发布锁：{LOCK_PATH}")
+    lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
+    rid = lock.get("release_id")
+    if not isinstance(rid, str) or not rid:
+        raise SystemExit("发布锁缺少 release_id")
+    return rid
+
+
+def ensure_locked_release(release_dir: Path) -> None:
+    expected = locked_release_id()
+    if Path(release_dir).resolve().name != expected:
+        raise SystemExit(f"发布目录 {release_dir} 与发布锁 {expected} 不一致")
+
+
+DEFAULT_RELEASE = REPO / "releases" / locked_release_id()
 
 DIM_ORDER = ["S", "D", "A", "C", "T", "P", "F"]
 DIM_NAMES = {
@@ -124,6 +144,7 @@ def atomic_write_pretty(path: Path, payload) -> str:
 
 def read_release(release_dir: Path) -> dict:
     """读取并校验发布产物；任何绑定不一致直接失败。"""
+    ensure_locked_release(release_dir)
     release_dir = Path(release_dir).resolve()
     mpath = release_dir / "manifest.json"
     rpath = release_dir / "results.json"

@@ -36,6 +36,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 import {
   canonPath, chunkKeyForRoute, routeKeyForPath,
   DETAIL_PATH_RE, LEGACY_ID_PATH_RE, SITE_BASE_URL as BASE,
+  STATIC_ENTRY_PATHS,
 } from "../src/lib/route-manifest.mjs"
 const OUT = path.join(ROOT, "dist-prerender")
 const DIST_INDEX = path.join(ROOT, "dist", "index.html")
@@ -50,7 +51,7 @@ const DIST_INDEX = path.join(ROOT, "dist", "index.html")
  * 就在构建期直接报错，而不是悄悄产出不一致的 robots.txt。
  */
 const ROBOTS_SRC = path.join(ROOT, "public", "robots.txt")
-const SITE = "密度选车 DensityPick"
+const SITE = "Valuemoto"
 
 function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
@@ -209,7 +210,12 @@ async function main() {
     .map((m) => m[0])
     .join("\n    ")
 
-  const vite = await createServer({ root: ROOT, server: { middlewareMode: true }, appType: "custom", logLevel: "error" })
+  const vite = await createServer({
+    root: ROOT,
+    server: { middlewareMode: true, hmr: false },
+    appType: "custom",
+    logLevel: "error",
+  })
   let catalog, mod, metaFor, resolveRoute, pages, introForTrimSlug, AppTree
   try {
     catalog = (await vite.ssrLoadModule("/src/lib/site-catalog.ts")).SITE_CATALOG
@@ -230,6 +236,8 @@ async function main() {
     pages = {
       overview: (await vite.ssrLoadModule("/src/pages/overview.tsx")).default,
       rankings: (await vite.ssrLoadModule("/src/pages/rankings.tsx")).default,
+      matrix: (await vite.ssrLoadModule("/src/pages/matrix.tsx")).default,
+      search: (await vite.ssrLoadModule("/src/pages/search.tsx")).default,
       carDetail: (await vite.ssrLoadModule("/src/pages/car-detail.tsx")).default,
       compare: (await vite.ssrLoadModule("/src/pages/compare.tsx")).default,
       model: (await vite.ssrLoadModule("/src/pages/model.tsx")).default,
@@ -312,20 +320,19 @@ async function main() {
     ...metaForPath("/"),
     ogImage: `${BASE}/og-home.png`,
   })
-  // ② 车系列表
   await write("/series", table, metaForPath("/series"))
-  // ③ 46 车系——规范路径 /series/{seriesSlug}（英文品牌/车系名，非拼音 key）
+  // ② 84 车系——规范路径 /series/{seriesSlug}（英文品牌/车系名，非拼音 key）
   for (const s of catalog.series) {
     const p = `/series/${s.slug}`
     // 车系页展示最优版本的得分介绍（与 series-detail.tsx 同源）。
     await write(p, table, metaForPath(p, s.bestSlug))
   }
-  // ④ 276 打分版本——规范路径 /cars/{seriesSlug}/{semanticSlug}。
+  // ③ 353 打分版本——规范路径 /cars/{seriesSlug}/{semanticSlug}。
   // 语义路由的唯一真源在 App.tsx（path="/cars/:seriesSlug/:trimSlug"）；
   // 这里保留同名模式并逐条校验产出 URL 的形态，防止 detailPath 数据回归成
   // 数字 ID（例如 /cars/c171）却仍被预渲染成正文。
-  // 276 cars 与 276 trims 的 detailPath 完全相同：每个车型只预渲染一次正文，
-  // 避免同 URL 双写覆盖；legacy /trim/ 与 /cars/:id 由 301 指向这里。
+  // 每个车型只预渲染一次正文，避免同 URL 双写覆盖；
+  // legacy /trim/ 与 /cars/:id 由 301 指向这里。
   const detailPaths = new Set()
   for (const t of catalog.trims) {
     if (!t.detailPath) continue
@@ -337,15 +344,16 @@ async function main() {
     }
     await write(p, table, metaForPath(p, t.slug))
   }
-  // ⑤ 13 待补版本（metaFor 的 pending 分支已产出 noindex,nofollow 与待补文案）
+  // ④ 待补版本（当前 release 为 0 款；如未来出现，保持 noindex,nofollow）
   for (const t of catalog.pendingTrims) {
     const p = `/trim/${t.slug}`
     await write(p, table, metaForPath(p))
   }
 
-  // SPA 原有具名路由也做预渲染（无 client 路由时不会被静态托管命中）
-  const spaRoutes = ["/rankings", "/compare", "/model", "/k-rules", "/method"]
-  for (const p of spaRoutes) {
+  // ⑤ 其余九个可索引静态入口中的七个；/ 与 /series 已在上方写入。
+  // STATIC_ENTRY_PATHS 是唯一清单，新增静态页时不会只改路由却漏掉预渲染。
+  for (const p of STATIC_ENTRY_PATHS) {
+    if (p === "/" || p === "/series") continue
     await write(p, table, metaForPath(p), true)
   }
   // P0：不再预渲染 /cars/:id 数字 ID 详情（仅由 301 兼容），规范正文已在
@@ -365,7 +373,7 @@ async function main() {
     const body = renderToString(tree)
     const doc = `<!doctype html>\n<html lang="zh-CN">\n  <head>\n    ${headFor({
       title: `页面未找到 · ${SITE}`,
-      description: "密度选车 DensityPick：该地址没有对应的车或页面。请返回总览或车系目录重新检索。",
+      description: "Valuemoto：该地址没有对应的车或页面。请返回首页或车系目录重新检索。",
       robots: "noindex,follow",
       // 错误地址不该声明规范 URL：否则搜索引擎会把 404 的规范地址记成首页，
       // 与「404 页必须 noindex」的意图冲突。og:url 同理省略。
@@ -375,6 +383,15 @@ async function main() {
   }
 
   const indexed = rows.filter((r) => !r.noindex && r.inSitemap).map((r) => canonPath(r.path))
+  const uniqueIndexed = [...new Set(indexed)]
+  if (uniqueIndexed.length !== indexed.length) {
+    throw new Error(`预渲染出现重复 canonical：${indexed.length} 条中仅 ${uniqueIndexed.length} 条唯一`)
+  }
+  if (indexed.length !== 446) {
+    throw new Error(
+      `可索引页面应为 446（9 静态入口 + 84 车系 + 353 车型），实际 ${indexed.length}`,
+    )
+  }
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed.map((u) => `  <url><loc>${BASE}${u}</loc></url>`).join("\n")}\n</urlset>\n`
   await fs.writeFile(path.join(OUT, "sitemap.xml"), sitemap, "utf8")
   // G3：原样搬运 public/robots.txt（含 Disallow: /api/、/admin/），不写模板。

@@ -61,6 +61,10 @@ export type Car = {
   priceBandId?: string
   rBand?: string
   rBandId?: string
+  /** 发布产物同价位百分位（0–100，仅展示，不参与排序/分档）。 */
+  pct?: number
+  /** 发布产物该车所在价位档总数。 */
+  bandN?: number
 }
 
 /** 红线声明（数据真源 cars.json.redlines），前端与构建期断言共用同一类型契约 */

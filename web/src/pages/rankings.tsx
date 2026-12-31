@@ -1,558 +1,599 @@
 import { useMemo, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
-import type { Car } from "@/lib/types"
-import { Button } from "@/components/ui/button"
 import { AddToCompareButton } from "@/components/compare-dock"
-import {
-  DEFAULT_FILTERS,
-  FilterBar,
-  energyOf,
-  filtersFromSearchParams,
-  filtersToSearchParams,
-  withPriceDefaultSort,
-  type FilterState,
-} from "@/components/filter-bar"
-import { ANCHOR, BASELINE_VERSION, carDetailHref, CARS, DATA_AS_OF, DATA_SNAPSHOT_VERSION, MODEL_VERSION } from "@/lib/data"
-import ElectricTypeGuide from "@/components/electric-type-guide"
-import { carHaystack } from "@/lib/search"
-import {
-  PRICE_BUCKETS,
-  matchesScenes,
-  sortCars,
-  type SortKey,
-} from "@/lib/model"
-import {
-  bucketOf,
-  formatDelta,
-  lacksItems,
-  peerDelta,
-} from "@/lib/peer"
+import { energyOf } from "@/components/filter-bar"
+import { CARS, CAR_COUNT, carDetailHref } from "@/lib/data"
+import { bandCode, bandIndex, bandStyle, formatWan, gateInfo, shortCarName } from "@/lib/deck-view"
 import { displayDensity } from "@/lib/display-density"
-import { GATE_FAIL_IDS } from "@/pages/gate-flags"
-import { SITE_CATALOG, TRIM_BY_SLUG } from "@/lib/site-catalog"
+import { PRICE_BUCKETS } from "@/lib/model"
+import { peerDelta } from "@/lib/peer"
+import { carHaystack } from "@/lib/search"
+import type { Car } from "@/lib/types"
 
-/** G4② · 智驾门槛只读展示标注：只查常量，不参与打分/排序/名次。 */
-function isGateFail(carId: string): boolean {
-  return GATE_FAIL_IDS.has(carId)
-}
-
-/** 设计稿 20 行/页；名次用 car.rank（全榜固定名次），不因筛选重排。 */
-const PAGE_SIZE = 20
-
-/**
- * 车型 → 品牌：cars.json 无 brand 字段，按 trimSlug → site-catalog.trims[].series
- * → site-catalog.series[].brand 派生。缺失记空串，不做猜测。
- */
-const SERIES_BY_KEY = new Map(SITE_CATALOG.series.map((s) => [s.key, s] as const))
-const BRAND_BY_CAR_ID = new Map<string, string>(
-  CARS.map((car) => {
-    const trim = car.trimSlug ? TRIM_BY_SLUG.get(car.trimSlug) : undefined
-    const brand = trim ? SERIES_BY_KEY.get(trim.series)?.brand : undefined
-    return [car.id, brand ?? ""] as const
-  }),
-)
-const BRANDS = [...new Set([...BRAND_BY_CAR_ID.values()].filter(Boolean))].sort((a, b) =>
-  a.localeCompare(b, "zh-Hans-CN"),
-)
-
-/**
- * 设计稿的五种排序键：delta→peer、r、density、price→p0、name。
- * 另保留「终榜排名」以便按官方名次浏览（既有能力，不删）。
- */
-const VISIBLE_SORTS: { key: SortKey; label: string }[] = [
-  { key: "peer", label: "比同价位" },
-  { key: "r", label: "R 指数" },
-  { key: "density", label: "密度" },
-  { key: "p0", label: "价格" },
-  { key: "name", label: "车名" },
-  { key: "rank", label: "终榜排名" },
-]
-
-/** v3.6 车型类别（库内实际 7 类，含 MPV；见 runs/2026-12-10/sync-v36/series-bodytype.json）；"最值得买"= 组内按配置密度降序。 */
-const BODY_TYPES = ["两厢车", "三厢车", "掀背轿车", "SUV", "轿跑SUV", "轿跑", "MPV"] as const
-
-/**
- * 每组取「生效密度」TOP n；密度 = 每万元买到的配置，组内可直接比较。
- *
- * 排序键必须是生效密度（= 当量 ÷ P0 × effectiveK），不能是 car.density：
- * 后者乘的是 cars.json 里的原始 K，而 method 页「三、K 修正系数」已声明
- * 「无条款的 K 一律按 1.00 计算，不做隐藏的加减分」。
- */
 export function topByDensity(pool: Car[], n = 3): Car[] {
   return [...pool]
     .sort((a, b) => displayDensity(b).density - displayDensity(a).density || a.rank - b.rank)
     .slice(0, n)
 }
 
-/** 一条"最值得买"推荐（复用现有 rank-row 视觉，避免引入新样式）。 */
-function PickRow({ car, index, badge }: { car: Car; index: number; badge?: string }) {
+type SortKey = "r" | "eq" | "price" | "pct"
+
+const ENERGIES = ["纯电", "插混", "增程"]
+const R_BANDS = [...new Map(CARS.map((car) => [car.rBandId, car.rBand])).entries()].filter(
+  ([id]) => Boolean(id),
+)
+
+const TIERS = PRICE_BUCKETS.map((bucket) => {
+  const pool = CARS.filter((car) => car.priceBandId === bucket.id)
+  return {
+    bucket,
+    count: pool.length,
+    avgR: pool.length ? pool.reduce((sum, car) => sum + car.r, 0) / pool.length : 0,
+  }
+})
+
+function compareCars(a: Car, b: Car, key: SortKey, dir: "asc" | "desc"): number {
+  const value = (car: Car) => {
+    if (key === "r") return car.r
+    if (key === "eq") return car.equivalent
+    if (key === "price") return car.p0
+    return car.pct ?? 0
+  }
+  const delta = value(a) - value(b)
+  if (Math.abs(delta) > 1e-10) return dir === "asc" ? delta : -delta
+  return a.rank - b.rank
+}
+
+function SortGlyph({ direction }: { direction?: "asc" | "desc" }) {
   return (
-    <Link className="rank-row" to={carDetailHref(car)}>
-      <span className="rank-no">{String(index).padStart(2, "0")}</span>
-      <span className="rank-name">
-        <span className="rank-title">{car.name}</span>
-        {badge ? <span className="tag-gap" title={badge}>{badge}</span> : null}
-        <small>
-          {car.bodyType ?? "未分类"} · {car.p0.toFixed(2)} 万 · 密度{" "}
-          {displayDensity(car).densityText}
-        </small>
-      </span>
-      <span className="rank-r">R {car.r.toFixed(2)}</span>
-    </Link>
+    <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" fill="none">
+      <path
+        d={direction === "asc" ? "m3 7 3-3 3 3" : "m3 5 3 3 3-3"}
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   )
 }
 
-function sanitizePage(params: URLSearchParams): number {
-  const p = Number(params.get("page") ?? "1")
-  return Number.isInteger(p) && p > 0 ? p : 1
-}
-
 export default function RankingsPage() {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const [filters, setFilters] = useState<FilterState>(() => filtersFromSearchParams(searchParams))
-  const [page, setPage] = useState(() => sanitizePage(searchParams))
-  // 品牌独立于 FilterState：filter-bar 的往返契约锁住字段集合，品牌单独走 URL。
-  const brand = searchParams.get("brand") ?? "all"
+  const [params, setParams] = useSearchParams()
+  const [chartMode, setChartMode] = useState<"scatter" | "bars">("scatter")
+  const [selectedId, setSelectedId] = useState("")
+  const [desktopShown, setDesktopShown] = useState(30)
+  const [mobileShown, setMobileShown] = useState(10)
 
-  const rows = useMemo(() => {
-    const q = filters.query.trim().toLowerCase()
-    const bucket = PRICE_BUCKETS.find((b) => b.id === filters.price)
+  const query = (params.get("q") ?? "").trim()
+  const rawPrice = params.get("price") ?? params.get("tier") ?? "all"
+  const price = TIERS.some((tier) => tier.bucket.id === rawPrice) ? rawPrice : "all"
+  const energy = ENERGIES.includes(params.get("energy") ?? "") ? (params.get("energy") as string) : "all"
+  const band = R_BANDS.some(([id]) => id === params.get("band")) ? (params.get("band") as string) : "all"
+  const gatePass = params.get("gate") === "pass"
+  const sortParam = params.get("sort")
+  const sort: SortKey = sortParam === "eq" || sortParam === "price" || sortParam === "pct" ? sortParam : "r"
+  const defaultDir = sort === "price" ? "asc" : "desc"
+  const dirParam = params.get("dir")
+  const dir: "asc" | "desc" = dirParam === "asc" || dirParam === "desc" ? dirParam : defaultDir
 
-    const filtered = CARS.filter((car) => {
-      if (q && !carHaystack(car).includes(q)) return false
-      if (
-        filters.highlight !== "all" &&
-        !car.highlights.some((h) => h.verified && h.dimension === filters.highlight)
-      )
-        return false
-      if (filters.band !== "all" && car.rBandId !== filters.band) return false
-      if (bucket && car.priceBandId !== bucket.id) return false
-      if (brand !== "all" && BRAND_BY_CAR_ID.get(car.id) !== brand) return false
-      if (filters.energy !== "all" && energyOf(car.id) !== filters.energy) return false
-      if (!matchesScenes(car, filters.scenes)) return false
-      if (filters.recommendedOnly && !car.highlights.some((h) => h.verified)) return false
-      return true
+  function update(mutate: (next: URLSearchParams) => void) {
+    const next = new URLSearchParams(params)
+    mutate(next)
+    setParams(next, { replace: true })
+  }
+
+  function setFilter(key: string, value: string) {
+    update((next) => {
+      if (!value || value === "all") next.delete(key)
+      else next.set(key, value)
     })
-
-    if (filters.sortKey === "peer") {
-      const sign = filters.sortDir === "asc" ? 1 : -1
-      return [...filtered].sort(
-        (a, b) => sign * (peerDelta(a) - peerDelta(b)) || a.rank - b.rank,
-      )
-    }
-    return sortCars(filtered, filters.sortKey, filters.sortDir)
-  }, [filters, brand])
-
-  const totalPages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE))
-  const currentPage = Math.min(page, totalPages)
-  const pageRows = rows.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
-
-  function goToPage(next: number) {
-    const clamped = Math.max(1, Math.min(next, totalPages))
-    setPage(clamped)
-    const params = new URLSearchParams(searchParams)
-    if (clamped === 1) params.delete("page")
-    else params.set("page", String(clamped))
-    setSearchParams(params, { replace: true })
+    setDesktopShown(30)
+    setMobileShown(10)
   }
 
-  function update(next: FilterState) {
-    setFilters(next)
-    setPage(1)
-    const params = filtersToSearchParams(next)
-    if (brand !== "all") params.set("brand", brand)
-    setSearchParams(params, { replace: true })
+  function setSort(key: SortKey) {
+    update((next) => {
+      const nextDir: "asc" | "desc" = key === sort ? (dir === "asc" ? "desc" : "asc") : key === "price" ? "asc" : "desc"
+      if (key === "r" && nextDir === "desc") {
+        next.delete("sort")
+        next.delete("dir")
+      } else {
+        next.set("sort", key)
+        if (nextDir === (key === "price" ? "asc" : "desc")) next.delete("dir")
+        else next.set("dir", nextDir)
+      }
+    })
   }
 
-  function updateBrand(next: string) {
-    setPage(1)
-    const params = new URLSearchParams(searchParams)
-    if (next === "all") params.delete("brand")
-    else params.set("brand", next)
-    params.delete("page")
-    setSearchParams(params, { replace: true })
+  function clearFilters() {
+    update((next) => {
+      for (const key of ["q", "price", "tier", "energy", "band", "gate"]) next.delete(key)
+    })
+    setDesktopShown(30)
+    setMobileShown(10)
   }
 
-  function resetAll() {
-    setFilters({ ...DEFAULT_FILTERS })
-    setPage(1)
-    setSearchParams(new URLSearchParams(), { replace: true })
-  }
+  const filtered = useMemo(() => {
+    const needle = query.toLowerCase()
+    return CARS.filter((car) => {
+      if (needle && !carHaystack(car).includes(needle)) return false
+      if (price !== "all" && car.priceBandId !== price) return false
+      if (energy !== "all" && energyOf(car.id) !== energy) return false
+      if (band !== "all" && car.rBandId !== band) return false
+      if (gatePass && car.gateLabel !== "✅") return false
+      return true
+    }).sort((a, b) => compareCars(a, b, sort, dir))
+  }, [band, dir, energy, gatePass, price, query, sort])
 
-  function toggleSort(key: SortKey) {
-    const active = filters.sortKey === key
-    if (active) {
-      // 同键再点切换方向；写回 canonical key，URL 别名由 filter-bar 负责。
-      update({ ...filters, sortDir: filters.sortDir === "asc" ? "desc" : "asc" })
-      return
-    }
-    const sortDir: "asc" | "desc" = key === "name" || key === "rank" || key === "p0" ? "asc" : "desc"
-    update({ ...filters, sortKey: key, sortDir })
-  }
+  const selected = filtered.find((car) => car.id === selectedId) ?? filtered[0]
+  const desktopRows = filtered.slice(0, desktopShown)
+  const mobileRows = filtered.slice(0, mobileShown)
+  const dirty = Boolean(query || price !== "all" || energy !== "all" || band !== "all" || gatePass)
 
   return (
-    <div className="wrap">
-      <section className="page-head" aria-labelledby="headline">
-        <p className="kicker">
-          全榜 {CARS.length} 款 · 数据 {MODEL_VERSION} · 基准 {BASELINE_VERSION} · 快照 {DATA_SNAPSHOT_VERSION} · 价格核对至 {DATA_AS_OF}
-        </p>
-        <h1 className="headline" id="headline">
-          按「比同价位多买多少」
-          <br />
-          排的<em>全榜</em>
-        </h1>
-        <div className="headline-note">
-          <p>
-            每一行是「这台车每万元买到的配置，比同价位典型水平多多少」。
-            <strong>名次用全榜固定名次</strong>，不随筛选重排；标 △ 的行缺少逐项明细。
-          </p>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="list-heading">
-        <div className="section-head">
-          <h2 id="list-heading">全部 {CARS.length} 款</h2>
-          <p className="aside">按价位筛选后，排序规则不变；翻页会保留筛选条件。</p>
-        </div>
-
-        <FilterBar
-          filters={filters}
-          onChange={update}
-          resultCount={rows.length}
-          totalCount={CARS.length}
-        />
-
-        {/* 品牌筛选：cars.json 无 brand 字段，从 site-catalog 的 series→brand 派生 */}
-        <div className="filter-controls" style={{ marginTop: 8 }}>
-          <label className="kicker kicker-muted" htmlFor="rank-brand">品牌</label>
-          <select
-            id="rank-brand"
-            aria-label="按品牌筛选"
-            value={brand}
-            onChange={(e) => updateBrand(e.target.value)}
-            style={{
-              minHeight: 32,
-              padding: "0 10px",
-              border: "1px solid var(--color-line)",
-              borderRadius: "var(--radius-sm)",
-              background: "var(--color-surface)",
-              color: "var(--color-text)",
-            }}
-          >
-            <option value="all">全部品牌</option>
-            {BRANDS.map((b) => (
-              <option key={b} value={b}>{b}</option>
-            ))}
-          </select>
-        </div>
-
-        {/* 五档分段导航：价位是 5 档，切档同步默认排序（既有 withPriceDefaultSort 口径） */}
-        <nav aria-label="按价位分段" className="filter-bar" style={{ marginTop: 8 }}>
-          <button
-            type="button"
-            aria-pressed={filters.price === "all"}
-            aria-current={filters.price === "all" ? "page" : undefined}
-            className={filters.price === "all" ? "chip is-active" : "chip"}
-            onClick={() => update(withPriceDefaultSort(filters, "all"))}
-          >
-            全部
-          </button>
-          {PRICE_BUCKETS.map((bucket) => (
-            <button
-              key={bucket.id}
-              type="button"
-              aria-pressed={filters.price === bucket.id}
-              aria-current={filters.price === bucket.id ? "page" : undefined}
-              className={filters.price === bucket.id ? "chip is-active" : "chip"}
-              onClick={() => update(withPriceDefaultSort(filters, bucket.id))}
-            >
-              {bucket.label}
-            </button>
-          ))}
+    <div className="container container--wide">
+      <div className="page-head">
+        <nav className="crumbs" aria-label="面包屑">
+          <Link to="/">首页</Link><span className="crumbs__sep" aria-hidden="true">/</span><span>市场对比</span>
         </nav>
-
-        {/* 五种排序（delta / r / density / price / name）+ 终榜排名 */}
-        <div className="row-actions" role="group" aria-label="排序方式" style={{ marginTop: 12 }}>
-          <span className="kicker kicker-muted">排序</span>
-          {VISIBLE_SORTS.map((opt) => {
-            const active = filters.sortKey === opt.key
-            return (
-              <button
-                key={opt.key}
-                type="button"
-                name="sort"
-                aria-pressed={active}
-                onClick={() => toggleSort(opt.key)}
-                className={active ? "chip is-active" : "chip"}
-              >
-                {opt.label}
-                {active ? (
-                  <span aria-hidden="true">{filters.sortDir === "asc" ? "↑" : "↓"}</span>
-                ) : null}
-              </button>
-            )
-          })}
-        </div>
-
-        {/* 微条图例：正 = 多给配置 */}
-        <p className="figure-meta" style={{ marginTop: 8 }}>
-          比同价位：<span className="bucket-bar" style={{ width: 40, display: "inline-block" }} aria-hidden="true"><i style={{ width: "100%", background: "var(--pos)" }} /></span>
-          正 = 多给配置
-        </p>
-
-        {totalPages > 1 ? (
-          <Pager
-            currentPage={currentPage}
-            totalPages={totalPages}
-            rowsCount={rows.length}
-            onGoTo={goToPage}
-            position="top"
-          />
-        ) : null}
-
-        <div className="list-head" aria-hidden="true">
-          <span>名次</span>
-          <span>车型 · 价位档 · 指导价 · 密度</span>
-          <span className="list-head-delta">比同价位</span>
-          <span>R</span>
-        </div>
-
-        <ol className="rank-list">
-          {pageRows.map((car) => {
-            const href = carDetailHref(car)
-            const gap = lacksItems(car)
-            // 全榜固定名次：筛选/排序都不改这个数（搜索结果也和详情页一致）。
-            const shownRank = car.rank
-            const delta = peerDelta(car)
-            const microWidth = Math.max(2, Math.min(100, Math.abs(delta) * 100 * 3))
-            return (
-              <li key={car.id}>
-                <Link className="rank-row" to={href} data-rank={shownRank}>
-                  <span className="rank-no">{String(shownRank).padStart(3, "0")}</span>
-                  <span className="rank-name">
-                    <span className="rank-title">{car.name}</span>
-                    {gap ? (
-                      <span className="tag-gap" title="缺少逐项明细，按维度折算">△</span>
-                    ) : null}
-                    {isGateFail(car.id) ? (
-                      <span
-                        data-gate-fail="1"
-                        title="该车未通过上游智驾准入门槛，仅作全榜参考，不影响本页名次与排序"
-                        style={{
-                          display: "inline-block", marginLeft: 6, padding: "0 6px",
-                          border: "1px solid var(--color-line-strong, currentColor)",
-                          borderRadius: 3, fontSize: "0.68em", lineHeight: 1.6,
-                          color: "var(--color-text-muted, inherit)", whiteSpace: "nowrap",
-                        }}
-                      >
-                        上游智驾门槛未通过
-                      </span>
-                    ) : null}
-                    <small>
-                      {bucketOf(car).label} · {car.p0.toFixed(2)} 万 · 密度{" "}
-                      {displayDensity(car).densityText}
-                    </small>
-                  </span>
-                  <span className="rank-delta">
-                    <span className="bucket-bar" style={{ width: 40, display: "inline-block", marginRight: 6 }} aria-hidden="true">
-                      <i style={{ width: `${microWidth}%`, background: delta < 0 ? "var(--neg)" : "var(--pos)" }} />
-                    </span>
-                    {formatDelta(delta)}
-                  </span>
-                  <span className="rank-r">R {car.r.toFixed(2)}</span>
-                </Link>
-                <div className="row-actions" style={{ justifyContent: "flex-end", marginTop: -4, marginBottom: 8 }}>
-                  <AddToCompareButton carId={car.id} name={car.name} />
-                </div>
-              </li>
-            )
-          })}
-        </ol>
-
-        {rows.length === 0 ? (
-          <div className="py-16 text-center">
-            <p className="font-heading text-lg font-semibold">没有符合条件的车型</p>
-            <p className="mt-2 text-sm text-muted-foreground">
-              试试放宽筛选条件，或清空筛选条件。
+        <div className="page-hero">
+          <div className="page-hero__copy">
+            <p className="kicker"><span className="kdots" aria-hidden="true"><i /><i /><i /><i /><i /></span>市场对比 · {CAR_COUNT} 款</p>
+            <h1 className="page-title">把价格、当量和 R，放回同一张表。</h1>
+            <p className="page-lede">
+              五个价格带各有自己的位置。先看图和仪表盘，再进表格逐项比较；名次只读官方 <b>rank</b>，筛选不会重排名次。
             </p>
-            <Button size="sm" variant="outline" className="mt-5" onClick={resetAll}>
-              清空筛选条件
-            </Button>
           </div>
-        ) : null}
+          <div className="page-hero__art">
+            <div className="tier-sheet" role="group" aria-label="五个价格带速览">
+              {TIERS.map((tier) => (
+                <button
+                  key={tier.bucket.id}
+                  className="tier-tile"
+                  type="button"
+                  style={bandStyle(tier.bucket.id)}
+                  aria-pressed={price === tier.bucket.id}
+                  onClick={() => {
+                    setFilter("price", price === tier.bucket.id ? "all" : tier.bucket.id)
+                    if (typeof document !== "undefined") {
+                      document.getElementById("market-table")?.scrollIntoView({ behavior: "smooth", block: "start" })
+                    }
+                  }}
+                >
+                  <span className="tier-tile__code">{bandCode(tier.bucket.id)}</span>
+                  <strong className="tier-tile__label">{tier.bucket.label}</strong>
+                  <span className="tier-tile__meta">{tier.count} 款 · 均 R {tier.avgR.toFixed(2)}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
 
-        {totalPages > 1 ? (
-          <Pager
-            currentPage={currentPage}
-            totalPages={totalPages}
-            rowsCount={rows.length}
-            onGoTo={goToPage}
-            position="bottom"
-          />
-        ) : null}
+      <section className="section" aria-label="筛选条件">
+        <div className="panel">
+          <div className="panel__body">
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 12, alignItems: "end" }}>
+              <label className="field">
+                <span className="field__label">关键词</span>
+                <input
+                  className="field__input"
+                  type="search"
+                  value={query}
+                  placeholder="品牌、车系或车型"
+                  onChange={(event) => {
+                    const value = event.target.value
+                    update((next) => {
+                      if (value.trim()) next.set("q", value)
+                      else next.delete("q")
+                    })
+                  }}
+                />
+              </label>
+              <label className="field">
+                <span className="field__label">价格带</span>
+                <select className="field__input" value={price} onChange={(event) => setFilter("price", event.target.value)}>
+                  <option value="all">全部</option>
+                  {TIERS.map((tier) => <option key={tier.bucket.id} value={tier.bucket.id}>{tier.bucket.label}</option>)}
+                </select>
+              </label>
+              <label className="field">
+                <span className="field__label">能源</span>
+                <select className="field__input" value={energy} onChange={(event) => setFilter("energy", event.target.value)}>
+                  <option value="all">全部</option>
+                  {ENERGIES.map((item) => <option key={item} value={item}>{item}</option>)}
+                </select>
+              </label>
+              <label className="field">
+                <span className="field__label">R 档</span>
+                <select className="field__input" value={band} onChange={(event) => setFilter("band", event.target.value)}>
+                  <option value="all">全部</option>
+                  {R_BANDS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+                </select>
+              </label>
+              <label style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 40, fontSize: 13 }}>
+                <input
+                  type="checkbox"
+                  checked={gatePass}
+                  onChange={(event) => {
+                    update((next) => {
+                      if (event.target.checked) next.set("gate", "pass")
+                      else next.delete("gate")
+                    })
+                    setDesktopShown(30)
+                    setMobileShown(10)
+                  }}
+                />
+                只看智驾门槛通过
+              </label>
+              <button type="button" className="btn btn--ghost btn--sm" disabled={!dirty} onClick={clearFilters}>清除筛选</button>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section className="section" aria-labelledby="picks-heading">
-        <div className="section-head">
-          <h2 id="picks-heading">最值得买 · 分档与车型类别</h2>
-          <p className="aside">
-            各组内按「配置密度」排前三：每万元买到的配置越多越值。密度用生效 K 计算
-            （无条款依据的 K 按 1.00，与<Link to="/method#k">方法页 K 口径</Link>一致），
-            与上表「比同价位」是两个尺度：这里比的是组内绝对密度，不看价位邻域。
-          </p>
+      <section className="chart-panel" aria-label="配置当量与价格分布">
+        <div className="panel market-chart-panel">
+          <div className="panel__head">
+            <div>
+              <h2 className="panel__title">{chartMode === "scatter" ? "配置当量 × 官方指导价" : "R 指数前 20 款"}</h2>
+              <p className="panel__sub">图上的车与下面表格共用同一组筛选。点图上的点，仪表盘换成它。</p>
+            </div>
+          </div>
+          <details className="chart-details" open>
+            <summary className="chart-details__summary">查看价格—当量分布图<span>展开后可左右滑动查看完整图表</span></summary>
+            <div className="chart-toolbar chart-tools">
+              <div className="segmented" role="group" aria-label="图表类型">
+                <button type="button" className="segmented__btn" aria-pressed={chartMode === "scatter"} onClick={() => setChartMode("scatter")}>散点</button>
+                <button type="button" className="segmented__btn" aria-pressed={chartMode === "bars"} onClick={() => setChartMode("bars")}>柱状</button>
+              </div>
+              <label className="chart-picker">
+                <span className="field__label">当前车型</span>
+                <select
+                  className="field__input"
+                  value={selected?.id ?? ""}
+                  disabled={!filtered.length}
+                  onChange={(event) => setSelectedId(event.target.value)}
+                >
+                  {filtered.slice(0, 80).map((car) => <option key={car.id} value={car.id}>{car.name}</option>)}
+                </select>
+              </label>
+            </div>
+            <div className="panel__body">
+              <div className="chart-wrap">
+                {filtered.length ? (
+                  <MarketChart mode={chartMode} cars={filtered} selectedId={selected?.id} onSelect={setSelectedId} />
+                ) : (
+                  <div className="table-empty"><strong>这个筛选下没有车型</strong><p>换个价格带，或取消「只看智驾门槛通过」。</p></div>
+                )}
+              </div>
+              <ul className="chart-legend">
+                <li><i className="legend-swatch" style={{ background: "var(--vm-cobalt)" }} />当前车型</li>
+                <li><i className="legend-swatch" style={{ background: "var(--vm-band-2)" }} />散点 = 一款车</li>
+                <li><i className="legend-swatch legend-swatch--line" style={{ background: "var(--vm-forest)" }} />0 = 同价位典型水平</li>
+              </ul>
+              <p className="chart-note">散点横轴为官方指导价，纵轴为比同价位；柱状图按 R 指数从高到低，最多 20 根。</p>
+            </div>
+          </details>
         </div>
 
-        <div className="grid gap-x-12 gap-y-4 pb-2 sm:grid-cols-2">
-          {PRICE_BUCKETS.map((bucket) => {
-            const pool = CARS.filter((c) => c.priceBandId === bucket.id)
-            const picks = topByDensity(pool)
-            return (
-              <div key={bucket.id}>
-                <h3 className="font-heading text-lg font-semibold">
-                  {bucket.label} · 最值得买
-                </h3>
-                <ol className="rank-list">
-                  {picks.map((car, i) => (
-                    <li key={car.id}>
-                      <PickRow car={car} index={i + 1} badge={car.liftbackFlag ? "掀背" : undefined} />
-                    </li>
-                  ))}
-                </ol>
+        <aside className="dashboard" aria-label="当前车型仪表盘">
+          {selected ? (
+            <>
+              <div className="dashboard__heading">
+                <div>
+                  <div className="dashboard__title">当前车型 · #{selected.rank}</div>
+                  <h2 className="dashboard__vehicle">
+                    {selected.name}{" "}
+                    <span className={gateInfo(selected.gateLabel).badgeClass}>{gateInfo(selected.gateLabel).label}</span>
+                  </h2>
+                </div>
+                <Link className="dashboard__detail" to={carDetailHref(selected)}>看详情</Link>
               </div>
-            )
-          })}
-          {BODY_TYPES.map((bt) => {
-            const pool = CARS.filter((c) => c.bodyType === bt)
-            if (!pool.length) return null
-            const picks = topByDensity(pool)
-            return (
-              <div key={bt}>
-                <h3 className="font-heading text-lg font-semibold">{bt} · 最值得买</h3>
-                <ol className="rank-list">
-                  {picks.map((car, i) => (
-                    <li key={car.id}>
-                      <PickRow car={car} index={i + 1} badge={car.liftbackFlag ? "掀背" : undefined} />
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            )
-          })}
-        </div>
-        <p className="chart-caption-note">
-          本库无严格越野车 / 旅行车分类；钛7、长城H10 等方盒子承载式 SUV 归入「SUV」，理想 i6 归入「SUV」，
-          均为近似归类（推断，未做硬派越野/纯旅行车核实）。「掀背」标记为大开口后备箱三厢车型，
-          其空间实用性 P 维已加 +0.05 当量。
-        </p>
+              <RCard car={selected} />
+              <EquivalentCard car={selected} />
+              <PercentileCard car={selected} />
+            </>
+          ) : (
+            <div className="dashboard__heading">
+              <div><div className="dashboard__title">当前车型</div><p className="dashboard__vehicle">没有符合条件的车型</p></div>
+            </div>
+          )}
+        </aside>
       </section>
 
-      <ElectricTypeGuide idPrefix="evtype-rankings" />
-
-      <section className="section" aria-labelledby="howto-heading">
-        <div className="section-head">
-          <h2 id="howto-heading">读懂全榜的五个口径</h2>
+      <section className="section" id="market-table" aria-labelledby="market-table-title">
+        <div className="section__head">
+          <div>
+            <p className="section__eyebrow section--cobalt">逐辆比较</p>
+            <h2 className="section__title" id="market-table-title">挑一档，一辆一辆比。</h2>
+            <p className="section__desc">默认按 R 指数从高到低。点列头换指标，点一行就在上面仪表盘里看它。</p>
+          </div>
         </div>
-        <dl className="method-strip">
-          <div className="method-item">
-            <dt>比同价位</dt>
-            <dd>
-              密度 ÷ 同价位典型水平 − 1。典型水平是每台车 ±15% 价格邻域内的局部拟合值，不是全站平均。
-            </dd>
+        <div className="panel market-table-panel">
+          <div className="panel__head">
+            <p className="panel__sub">已载入 <strong>{desktopRows.length}</strong> / {filtered.length} 款</p>
+            <p className="chart-note">
+              智驾门槛只标注，不参与打分、K 修正与排序；<Link to="/method#gate">查看口径</Link>
+            </p>
           </div>
-          <div className="method-item">
-            <dt>密度</dt>
-            <dd>
-              配置当量 ÷ 指导价，即每万元买到多少配置。当量 = 30 项得分 × 权重之和。
-            </dd>
+          <div className="table-scroll market-table-scroll">
+            <table className="data-table market-table">
+              <thead>
+                <tr>
+                  <th scope="col">车型</th>
+                  <SortableHead label="指导价" sort="price" current={sort} dir={dir} onSort={setSort} />
+                  <SortableHead label="配置当量" sort="eq" current={sort} dir={dir} onSort={setSort} />
+                  <SortableHead label="R 指数" sort="r" current={sort} dir={dir} onSort={setSort} />
+                  <SortableHead label="同价位百分位" sort="pct" current={sort} dir={dir} onSort={setSort} />
+                  <th scope="col">智驾门槛</th>
+                  <th scope="col">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                {desktopRows.map((car) => {
+                  const gate = gateInfo(car.gateLabel)
+                  const active = car.id === selected?.id
+                  return (
+                    <tr
+                      key={car.id}
+                      data-rank={car.rank}
+                      className={active ? "is-selected" : ""}
+                      aria-current={active ? "true" : undefined}
+                      tabIndex={0}
+                      onClick={() => setSelectedId(car.id)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                          event.preventDefault()
+                          setSelectedId(car.id)
+                        }
+                      }}
+                    >
+                      <td>
+                        <Link className="vehicle-cell" to={carDetailHref(car)} onClick={(event) => event.stopPropagation()}>
+                          <strong className="vehicle-cell__name">{shortCarName(car.name)}</strong>
+                          <span className="vehicle-cell__tags">{car.priceBand} · 官方 #{car.rank}</span>
+                        </Link>
+                      </td>
+                      <td className="is-numeric">¥{car.p0.toFixed(2)} 万</td>
+                      <td className="is-numeric">{formatWan(car.equivalent)}</td>
+                      <td className="is-numeric">{car.r.toFixed(2)}</td>
+                      <td className="is-numeric">{Math.round(car.pct ?? 0)}%</td>
+                      <td><span className={gate.badgeClass}>{gate.label}</span></td>
+                      <td>
+                        <div className="row-actions">
+                          <AddToCompareButton carId={car.id} name={car.name} />
+                          <Link to={carDetailHref(car)} className="rr-detail">详情</Link>
+                        </div>
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+            {!filtered.length ? <div className="table-empty"><strong>这个筛选下没有车型</strong><p>换个价格带，或取消「只看智驾门槛通过」。</p></div> : null}
           </div>
-          <div className="method-item">
-            <dt>R 指数</dt>
-            <dd>
-              密度 ÷ 锚点 {ANCHOR}。与价位强负相关，只用于和同价位车比较，不建议跨价位看。
-            </dd>
+          <div className="market-mobile-list">
+            {mobileRows.map((car) => {
+              const gate = gateInfo(car.gateLabel)
+              const active = car.id === selected?.id
+              return (
+                <article key={car.id} className={`m-vehicle-card${active ? " is-active" : ""}`} style={bandStyle(car.priceBandId)}>
+                  <div className="m-vehicle-card__top">
+                    <div>
+                      <div className="m-vehicle-card__name"><Link to={carDetailHref(car)}>{shortCarName(car.name)}</Link></div>
+                      <div className="m-vehicle-card__meta">{car.priceBand} · 官方 #{car.rank} · {car.rBand}</div>
+                    </div>
+                  </div>
+                  <div className="m-vehicle-card__metrics">
+                    <div><span>指导价</span><b>¥{car.p0.toFixed(2)}</b></div>
+                    <div><span>当量</span><b>{car.equivalent.toFixed(2)}</b></div>
+                    <div><span>R</span><b>{car.r.toFixed(2)}</b></div>
+                    <div><span>同价位</span><b>{Math.round(car.pct ?? 0)}%</b></div>
+                  </div>
+                  <div className="m-vehicle-card__foot">
+                    <span className={gate.badgeClass}>{gate.label}</span>
+                    <div className="m-vehicle-card__actions">
+                      <button type="button" className="btn btn--ghost btn--sm" onClick={() => setSelectedId(car.id)}>看这款</button>
+                      <AddToCompareButton carId={car.id} name={car.name} />
+                      <Link className="m-vehicle-card__detail" to={carDetailHref(car)}>详情</Link>
+                    </div>
+                  </div>
+                </article>
+              )
+            })}
           </div>
-          <div className="method-item">
-            <dt>△ 标记</dt>
-            <dd>缺少逐项明细，该车分数按维度等比折算，可信度低一档。</dd>
-          </div>
-          <div className="method-item">
-            <dt>门槛标注</dt>
-            <dd>
-              标「上游智驾门槛未通过」的车未满足上游智驾准入线，仅作全榜参考；
-              标注不改变名次与排序，口径见<Link to="/method#gate">方法页</Link>。
-            </dd>
-          </div>
-        </dl>
-        <p className="chart-caption-note">
-          口径与数据来源见<Link to="/method#anchor">方法与口径</Link>，
-          量不准的地方见<Link to="/method#limitations">已知局限</Link>。
-        </p>
+          {desktopShown < filtered.length ? (
+            <div className="panel__body">
+              <button type="button" className="btn btn--ghost" onClick={() => { setDesktopShown((n) => n + 30); setMobileShown((n) => n + 10) }}>再载入 30 款</button>
+            </div>
+          ) : null}
+          {mobileShown < filtered.length ? (
+            <div className="panel__body">
+              <button type="button" className="btn btn--ghost btn--block" onClick={() => setMobileShown((n) => n + 10)}>再载入 10 款</button>
+            </div>
+          ) : null}
+        </div>
       </section>
     </div>
   )
 }
 
-/** 分页控件：顶部/底部同款。翻页只改展示行，不动任何评分数值。 */
-function Pager({
-  currentPage,
-  totalPages,
-  rowsCount,
-  onGoTo,
-  position,
+function SortableHead({
+  label,
+  sort,
+  current,
+  dir,
+  onSort,
 }: {
-  currentPage: number
-  totalPages: number
-  rowsCount: number
-  onGoTo: (page: number) => void
-  position: "top" | "bottom"
+  label: string
+  sort: SortKey
+  current: SortKey
+  dir: "asc" | "desc"
+  onSort: (key: SortKey) => void
 }) {
-  const from = (currentPage - 1) * PAGE_SIZE + 1
-  const to = Math.min(currentPage * PAGE_SIZE, rowsCount)
-  const start = Math.max(1, currentPage - 2)
-  const end = Math.min(totalPages, start + 4)
-  const pages = Array.from({ length: end - start + 1 }, (_, i) => start + i)
+  const active = current === sort
   return (
-    <nav
-      aria-label={position === "top" ? "排行榜分页（顶部）" : "排行榜分页（底部）"}
-      className="pager"
-    >
-      <span aria-live="polite" className="pager-info">
-        第 <b>{from}–{to}</b> 条，共 <b>{rowsCount}</b> 条
-        <span className="mx-2 text-line-strong">·</span> 第 {currentPage} / {totalPages} 页
-      </span>
-      <span className="pager-links">
-        <button
-          type="button"
-          disabled={currentPage <= 1}
-          aria-label="上一页"
-          onClick={() => onGoTo(currentPage - 1)}
-          className={currentPage <= 1 ? "pager-disabled" : undefined}
-        >
-          上一页
-        </button>
-        {pages.map((p) => (
-          <button
-            key={p}
-            type="button"
-            aria-label={`第 ${p} 页`}
-            aria-current={p === currentPage ? "page" : undefined}
-            onClick={() => onGoTo(p)}
-            className={p === currentPage ? "pager-cur" : undefined}
-            style={p === currentPage ? { background: "var(--gold)", color: "var(--gold-ink)", fontWeight: 600 } : undefined}
-          >
-            {p}
-          </button>
-        ))}
-        <button
-          type="button"
-          disabled={currentPage >= totalPages}
-          aria-label="下一页"
-          onClick={() => onGoTo(currentPage + 1)}
-          className={currentPage >= totalPages ? "pager-disabled" : undefined}
-        >
-          下一页
-        </button>
-      </span>
-    </nav>
+    <th scope="col" className="is-numeric" aria-sort={active ? (dir === "asc" ? "ascending" : "descending") : "none"}>
+      <button type="button" onClick={() => onSort(sort)}>
+        {label} {active ? <SortGlyph direction={dir} /> : <SortGlyph />}
+      </button>
+    </th>
   )
+}
+
+function MarketChart({
+  mode,
+  cars,
+  selectedId,
+  onSelect,
+}: {
+  mode: "scatter" | "bars"
+  cars: Car[]
+  selectedId?: string
+  onSelect: (id: string) => void
+}) {
+  if (mode === "bars") {
+    const top = [...cars].sort((a, b) => b.r - a.r || a.rank - b.rank).slice(0, 20)
+    const maxR = Math.max(...top.map((car) => car.r), 1)
+    const H = Math.max(440, top.length * 21 + 28)
+    return (
+      <svg viewBox={`0 0 760 ${H}`} role="group" aria-label="按 R 指数从高到低排列的前 20 款车型柱状图">
+        {top.map((car, index) => {
+          const y = 16 + index * 21
+          const width = Math.max(3, (car.r / maxR) * 455)
+          const active = car.id === selectedId
+          return (
+            <g key={car.id} role="button" tabIndex={0} aria-label={`选择 ${car.name}，R ${car.r.toFixed(2)}`} onClick={() => onSelect(car.id)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") onSelect(car.id) }}>
+              <text x={8} y={y + 12} fontSize="11" fill="var(--vm-ink-3)">{shortCarName(car.name).slice(0, 18)}</text>
+              <rect x="225" y={y + 2} width={width.toFixed(1)} height="13" rx="4" fill={active ? "var(--vm-cobalt)" : `var(--vm-band-${bandIndex(car.priceBandId)})`} opacity={active ? 1 : 0.66} />
+              <text x={Math.min(740, 235 + width)} y={y + 13} fontSize="11" fontWeight="600" fill="var(--vm-ink-2)">{car.r.toFixed(2)}</text>
+            </g>
+          )
+        })}
+      </svg>
+    )
+  }
+
+  const W = 760
+  const H = 440
+  const PL = 58
+  const PR = 22
+  const PT = 28
+  const PB = 48
+  const xs = cars.map((car) => car.p0)
+  const ys = cars.map((car) => peerDelta(car) * 100)
+  const xMin = Math.max(0, Math.floor(Math.min(...xs) / 5) * 5 - 5)
+  const xMax = Math.ceil((Math.max(...xs) + 5) / 5) * 5
+  const yMin = Math.floor((Math.min(...ys) - 3) / 5) * 5
+  const yMax = Math.ceil((Math.max(...ys) + 3) / 5) * 5
+  const xOf = (value: number) => PL + ((value - xMin) / Math.max(1, xMax - xMin)) * (W - PL - PR)
+  const yOf = (value: number) => PT + ((yMax - value) / Math.max(1, yMax - yMin)) * (H - PT - PB)
+  const xTicks = Array.from({ length: 6 }, (_, i) => xMin + ((xMax - xMin) * i) / 5)
+  const yTicks = Array.from({ length: 5 }, (_, i) => yMin + ((yMax - yMin) * i) / 4)
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`${cars.length} 款车型的指导价与比同价位散点图`}>
+      {yTicks.map((tick) => (
+        <g key={`y-${tick}`}>
+          <line x1={PL} y1={yOf(tick)} x2={W - PR} y2={yOf(tick)} stroke="var(--vm-chart-grid)" strokeWidth="1" />
+          <text x={PL - 9} y={yOf(tick) + 4} textAnchor="end" fontSize="11" fill="var(--vm-muted)">{Math.round(tick)}%</text>
+        </g>
+      ))}
+      {xTicks.map((tick) => (
+        <text key={`x-${tick}`} x={xOf(tick)} y={H - 20} textAnchor="middle" fontSize="11" fill="var(--vm-muted)">{Math.round(tick)} 万</text>
+      ))}
+      <line x1={PL} y1={yOf(0)} x2={W - PR} y2={yOf(0)} stroke="var(--vm-forest)" strokeWidth="1.8" strokeDasharray="6 4" />
+      <line x1={PL} y1={H - PB} x2={W - PR} y2={H - PB} stroke="var(--vm-line-strong)" strokeWidth="1.2" />
+      {cars.map((car) => {
+        const active = car.id === selectedId
+        return (
+          <circle
+            key={car.id}
+            cx={xOf(car.p0)}
+            cy={yOf(peerDelta(car) * 100)}
+            r={active ? 6 : 3.6}
+            fill={`var(--vm-band-${bandIndex(car.priceBandId)})`}
+            fillOpacity={active ? 1 : 0.56}
+            stroke={active ? "var(--vm-ink)" : "none"}
+            strokeWidth={active ? 1.8 : 0}
+            role="button"
+            tabIndex={0}
+            aria-label={`选择 ${car.name}，${car.p0.toFixed(2)} 万，比同价位 ${Math.round(peerDelta(car) * 100)}%`}
+            onClick={() => onSelect(car.id)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault()
+                onSelect(car.id)
+              }
+            }}
+          >
+            <title>{car.name}</title>
+          </circle>
+        )
+      })}
+      <text x={W - PR} y={H - 5} textAnchor="end" fontSize="11" fill="var(--vm-muted)">官方指导价（万元）</text>
+      <text x={PL - 6} y={PT - 8} fontSize="11" fill="var(--vm-muted)">比同价位（%）</text>
+    </svg>
+  )
+}
+
+function RCard({ car }: { car: Car }) {
+  const progress = Math.max(0, Math.min(1, car.r / 3))
+  const angle = -90 + progress * 180
+  return (
+    <div className="metric-card metric-card--r">
+      <div className="metric-card__top">
+        <span className="metric-card__label">R 指数</span>
+        <span className="metric-card__pill">{car.rBand}</span>
+      </div>
+      <div className="metric-card__row">
+        <div>
+          <div className="metric-card__value">{car.r.toFixed(2)}</div>
+          <p className="metric-card__sub">0–3 市场锚点刻度 · 官方 #{car.rank}</p>
+        </div>
+        <div className="r-dial" role="img" aria-label={`R 指数 ${car.r.toFixed(2)}，位于 0 到 3 刻度的 ${Math.round(progress * 100)}%`}>
+          <svg viewBox="0 0 104 56" aria-hidden="true">
+            <path className="r-dial__track" d="M 16 48 A 36 36 0 0 1 88 48" pathLength="100" />
+            <path className="r-dial__fill" d="M 16 48 A 36 36 0 0 1 88 48" pathLength="100" strokeDasharray="100 100" strokeDashoffset={100 - progress * 100} />
+            <line className="r-dial__needle" x1="52" y1="48" x2="52" y2="20" style={{ transformOrigin: "52px 48px", transform: `rotate(${angle}deg)` }} />
+            <circle className="r-dial__hub" cx="52" cy="48" r="3.2" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function EquivalentCard({ car }: { car: Car }) {
+  const peers = CARS.filter((peer) => peer.priceBandId === car.priceBandId)
+  const avg = peers.reduce((sum, peer) => sum + peer.equivalent, 0) / Math.max(1, peers.length)
+  return (
+    <div className="metric-card">
+      <div className="metric-card__top">
+        <span className="metric-card__label">配置当量</span>
+        <span className="metric-card__pill">{energyOf(car.id) ?? "未披露"}</span>
+      </div>
+      <div className="metric-card__value metric-card__value--sm">{car.equivalent.toFixed(2)} 万</div>
+      <p className="metric-card__sub">同价位均值 {avg.toFixed(2)} 万 · K {effectiveKLike(car).toFixed(2)}</p>
+    </div>
+  )
+}
+
+function PercentileCard({ car }: { car: Car }) {
+  return (
+    <div className="metric-card">
+      <div className="metric-card__top">
+        <span className="metric-card__label">同价位百分位</span>
+        <span className="metric-card__pill">{car.priceBand}</span>
+      </div>
+      <div className="metric-card__value">{Math.round(car.pct ?? 0)}%</div>
+      <p className="metric-card__sub">{car.priceBand} 内 {car.bandN ?? "—"} 款中的位置 · 仅展示</p>
+    </div>
+  )
+}
+
+function effectiveKLike(car: Car): number {
+  return typeof car.kEffective === "number" ? car.kEffective : car.k
 }

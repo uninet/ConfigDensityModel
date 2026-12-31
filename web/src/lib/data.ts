@@ -197,6 +197,8 @@ function buildCar(row: unknown[], pools: Pools): Car {
     priceBandId: rel.price_band_id,
     rBand: rel.r_band,
     rBandId: rel.r_band_id,
+    pct: rel.pct,
+    bandN: rel.band_n,
   } as Car
 }
 

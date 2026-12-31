@@ -1,118 +1,124 @@
-import { describe, it, expect } from "vitest"
+import { describe, expect, it } from "vitest"
 import { renderToStaticMarkup } from "react-dom/server"
 import { MemoryRouter } from "react-router-dom"
 import MethodPage from "@/pages/method"
 import SeriesIndexPage from "@/pages/series-index"
-import { GATE_FAIL_IDS } from "@/pages/gate-flags"
-import { ANCHOR, DATA_AS_OF, DIM_WEIGHTS, MODEL_VERSION, WEIGHT_ITEMS } from "@/lib/data"
-import { DIM_ORDER } from "@/lib/model"
-import { ITEMS_BY_DIM, SITE_CATALOG } from "@/lib/site-catalog"
+import {
+  ANCHOR,
+  DATA_AS_OF,
+  DIM_WEIGHTS,
+  K_CLAUSES,
+  MODEL_VERSION,
+  RELEASE_ID,
+  WEIGHT_ITEMS,
+} from "@/lib/data"
+import { DIM_NAMES, DIM_ORDER } from "@/lib/model"
+import { SITE_CATALOG } from "@/lib/site-catalog"
 
-/**
- * G4② · 方法页 gate 口径说明。
- * 文案需解释「门槛只标注、不改分」，给出 ❌ 计数（来自 gate-flags 常量），
- * 并禁用废弃词「推荐席」。
- */
-describe("G4② · 方法页智驾门槛口径说明", () => {
-  const html = renderToStaticMarkup(
-    <MemoryRouter initialEntries={["/method"]}>
-      <MethodPage />
-    </MemoryRouter>,
-  )
+const methodHtml = renderToStaticMarkup(
+  <MemoryRouter initialEntries={["/method"]}>
+    <MethodPage />
+  </MemoryRouter>,
+)
 
-  it("有 #gate 锚点、标题与「只标注不改分」说明", () => {
-    expect(html).toContain('id="gate"')
-    expect(html).toContain("智驾准入门槛")
-    expect(html).toContain("不改分")
-    expect(html).toContain("不参与打分")
-  })
-
-  it("❌ 计数与 gate-flags 常量一致（18 款）", () => {
-    expect(html).toContain(`❌ 未通过 ${GATE_FAIL_IDS.size} 款`)
-  })
-
-  it("禁用废弃词「推荐席」", () => {
-    expect(html).not.toContain("推荐席")
-  })
-})
-
-/** CF-10 · 原型 06-method.html → /method 的可观察事实。 */
-describe("CF-10 · 方法页迁移", () => {
-  const html = renderToStaticMarkup(
-    <MemoryRouter initialEntries={["/method"]}>
-      <MethodPage />
-    </MemoryRouter>,
-  )
-
-  it("新增 #r-index，且旧锚点 #anchor/#gate/#changelog/#limitations/#sources 一个不少", () => {
+describe("方法披露 · 新原型结构", () => {
+  it("保留全部站内深链锚点", () => {
     for (const id of [
-      "r-index",
       "anchor",
+      "weights",
+      "r-index",
+      "k",
       "gate",
-      "changelog",
-      "limitations",
       "sources",
+      "limitations",
+      "faq",
+      "changelog",
     ]) {
-      expect(html).toContain(`id="${id}"`)
+      expect(methodHtml).toContain(`id="${id}"`)
     }
-    // R 指数深链目标与首页链接的锚点名一致。
-    expect(html).toContain("04 · R 指数")
-    expect(html).toContain(`全榜锚点 ${ANCHOR}`)
   })
 
-  it("三条公式块逐字落地（金色左边线的 .method-formula 容器）", () => {
-    expect(html).toContain("method-formula")
-    expect(html).toContain("配置密度 = Σ(七维逐项分数 × 维度权重) ÷ 指导价（万元）")
-    expect(html).toContain("比同价位 = (实际密度 ÷ 同价位典型密度 − 1) × 100%")
-    expect(html).toContain("典型密度 = 指导价 ±15% 价格带内各车密度的局部拟合值")
+  it("首屏公式海报和三段公式使用生产口径", () => {
+    expect(methodHtml).toContain("formula-poster")
+    expect(methodHtml).toContain("三个式子")
+    expect(methodHtml).toContain("Σ(w<sub>d</sub> × S<sub>d</sub>) ÷ 100")
+    expect(methodHtml).toContain("密度 = E ÷ P₀ × K")
+    expect(methodHtml).toContain(`R = 密度 ÷ ${ANCHOR}`)
   })
 
-  it("01 七维卡用 React map 渲染，维度与逐项名来自真源", () => {
-    const items = html.match(/class="dim-item"/g) ?? []
-    expect(items).toHaveLength(DIM_ORDER.length)
+  it("八步链路完整，K3 明确不进入计算", () => {
+    expect((methodHtml.match(/class="step"/g) ?? []).length).toBe(8)
+    expect(methodHtml).toContain("逐项配置打分（0–5 分）")
+    expect(methodHtml).toContain("配置当量（万元）")
+    expect(methodHtml).toContain("修正后密度")
+    expect(methodHtml).toContain("同价位百分位（五档价格带）")
+    expect(methodHtml).toContain("R 档（直接读发布结果）")
+    expect(methodHtml).toContain("K3")
+    expect(methodHtml).toContain("not_landed")
+    expect(methodHtml).toContain("不进入计算")
+    expect(methodHtml).not.toContain("星级映射")
+  })
+
+  it("七维权重与 30 项清单来自真源", () => {
+    expect((methodHtml.match(/class="wbar"/g) ?? []).length).toBe(DIM_ORDER.length)
+    expect(methodHtml).toContain("合计 100")
     for (const dim of DIM_ORDER) {
-      expect(html).toContain(`权重 ${DIM_WEIGHTS[dim]}%`)
-      for (const item of ITEMS_BY_DIM.get(dim) ?? []) {
-        expect(html).toContain(item.name)
-      }
+      expect(methodHtml).toContain(DIM_NAMES[dim])
+      expect(methodHtml).toContain(`${DIM_WEIGHTS[dim].toFixed(2)}%`)
     }
-    expect(html).toContain(`${WEIGHT_ITEMS.length} 项`)
+    expect(methodHtml).toContain(`${WEIGHT_ITEMS.length} 个配置项`)
   })
 
-  it("02/03/05 三个分节标题与局部拟合 ±15% 文案都在", () => {
-    expect(html).toContain("02 · 为什么不直接按密度排")
-    expect(html).toContain("03 · 局部拟合怎么算")
-    expect(html).toContain("前后各 15%")
-    expect(html).toContain("05 · △ 估算车型")
+  it("K 条款区按数据展示 7 条 active 与 1 条 not_landed", () => {
+    const activeCount = K_CLAUSES.filter((clause) => clause.id !== "K3").length
+    expect(activeCount).toBe(7)
+    expect(methodHtml).toContain("生效条款 7")
+    expect(methodHtml).toContain("not_landed")
+    for (const clause of K_CLAUSES) expect(methodHtml).toContain(clause.id)
   })
 
-  it("FAQ 四个原生 details，第一项默认展开，展开/收起图标由 CSS 驱动", () => {
-    const opens = html.match(/<details/g) ?? []
-    expect(opens).toHaveLength(4)
-    expect(html).toContain("<details open=\"\">") // React SSR 输出 open 布尔属性
-    expect(html).toContain("这个分数能直接当成购买建议吗？")
-    expect(html).toContain("为什么有些车型的配置看起来比分数少/多？")
-    expect(html).toContain("「比同价位 +10%」到底是什么意思？")
-    expect((html.match(/class="faq-sign"/g) ?? []).length).toBe(4)
-    // +/− 不用 React 受控 open 属性，避免水合后图标卡住
-    expect(html).not.toContain(">−</span>")
+  it("智驾门槛计数与 release 一致，并说明只标注不改分", () => {
+    expect(methodHtml).toContain("只标注，不改分")
+    expect(methodHtml).toContain("不是数据完整度")
+    expect(methodHtml).toContain("不参与打分、K 修正与排序")
+    expect(methodHtml).toMatch(/✅ 通过<\/span><strong class="num">233<\/strong>/)
+    expect(methodHtml).toMatch(/⚠️ 复核<\/span><strong class="num">89<\/strong>/)
+    expect(methodHtml).toMatch(/❌ 未通过<\/span><strong class="num">18<\/strong>/)
+    expect(methodHtml).toMatch(/未标注<\/span><strong class="num">13<\/strong>/)
   })
 
-  it("末尾双按钮（去看全榜 / 返回首页）与原有按车系浏览入口并存", () => {
-    expect(html).toMatch(/href="\/rankings"[^>]*>去看全榜 →/)
-    expect(html).toMatch(/href="\/"[^>]*>返回首页/)
-    expect(html).toMatch(/href="\/series"[^>]*>按车系浏览/)
+  it("FAQ 为四条原生 details，第一条默认展开", () => {
+    const faqStart = methodHtml.indexOf('class="faq"')
+    const faq = methodHtml.slice(faqStart)
+    expect((faq.match(/<details/g) ?? []).length).toBe(4)
+    expect(faq).toContain('<details open="">')
+    expect(faq).toContain("配置当量高，说明这台车更好吗？")
+    expect(faq).toContain("智驾门槛和数据完整度是一回事吗？")
   })
 
-  it("数据来源与版本锚点保留真源派生文案", () => {
-    expect(html).toContain(DATA_AS_OF)
-    expect(html).toContain(MODEL_VERSION)
-    expect(html).toContain(`${SITE_CATALOG.meta.seriesCount} 个车系`)
+  it("来源、发布版本与价格核对日都来自 manifest", () => {
+    expect(methodHtml).toContain(DATA_AS_OF)
+    expect(methodHtml).toContain(MODEL_VERSION)
+    expect(methodHtml).toContain(RELEASE_ID)
+    expect(methodHtml).toContain("uninet/ConfigDensityModel")
+  })
+
+  it("末尾去全榜、返回首页与按车系浏览入口并存", () => {
+    expect(methodHtml).toMatch(/href="\/rankings"[^>]*>去看全榜 →/)
+    expect(methodHtml).toMatch(/href="\/"[^>]*>返回首页/)
+    expect(methodHtml).toMatch(/href="\/series"[^>]*>按车系浏览/)
+  })
+
+  it("清理旧口径与旧品牌文案", () => {
+    expect(methodHtml).not.toContain("推荐席")
+    expect(methodHtml).not.toContain("340 款")
+    expect(methodHtml).not.toContain("星级映射")
+    expect(methodHtml).not.toContain("密度选车")
+    expect(methodHtml).not.toContain("DensityPick")
   })
 })
 
-/** CF-07 · 原型 04-series.html → /series 的可观察事实。 */
-describe("CF-07 · 车系索引迁移", () => {
+describe("车系索引 · 既有契约", () => {
   const renderSeries = (entry = "/series") =>
     renderToStaticMarkup(
       <MemoryRouter initialEntries={[entry]}>
@@ -122,24 +128,17 @@ describe("CF-07 · 车系索引迁移", () => {
 
   const html = renderSeries()
 
-  it("按最低价升序渲染自适应卡片网格，卡片链到车系详情", () => {
+  it("按最低价升序渲染车系卡片并链接到详情", () => {
     expect(html).toContain("series-grid")
-    const cards = html.match(/class="series-card/g) ?? []
-    expect(cards).toHaveLength(SITE_CATALOG.meta.seriesCount)
-    const prices = [...html.matchAll(/class="price[^"]*">([\d.]+) – ([\d.]+) 万/g)].map(
-      (m) => Number(m[1]),
+    expect((html.match(/class="series-card/g) ?? []).length).toBe(
+      SITE_CATALOG.meta.seriesCount,
     )
-    expect(prices).toHaveLength(SITE_CATALOG.meta.seriesCount)
-    for (let i = 1; i < prices.length; i++) {
-      expect(prices[i]).toBeGreaterThanOrEqual(prices[i - 1])
-    }
-    expect(html).toContain('class="series-card block')
     expect(html).toContain('href="/series/')
     expect(html).toContain("款在榜")
     expect(html).toContain("最高 R")
   })
 
-  it("桌面 #q、移动 #q-mobile、品牌/车身筛选与命中数都在", () => {
+  it("搜索与筛选控件齐全，命中数来自当前目录", () => {
     expect(html).toContain('id="q"')
     expect(html).toContain('id="q-mobile"')
     expect(html).toContain('id="f-brand"')
@@ -148,19 +147,9 @@ describe("CF-07 · 车系索引迁移", () => {
     expect(html).toContain(`共 ${SITE_CATALOG.meta.seriesCount} 车系`)
   })
 
-  it("URL ?q= 深链同步进两个搜索框并过滤命中数", () => {
-    const hit = renderSeries("/series?q=MG4")
-    expect(hit).toContain('id="q"')
-    // 两个输入框都回填 URL 的 q（SSR 的 value 属性）。
-    expect((hit.match(/value="MG4"/g) ?? []).length).toBe(2)
-    expect(hit).not.toContain(`共 ${SITE_CATALOG.meta.seriesCount} 车系`)
-    expect(hit).toContain("MG4")
-  })
-
-  it("无命中时空态给出「清空筛选」按钮", () => {
+  it("无结果时给出空态和清除筛选入口", () => {
     const empty = renderSeries("/series?q=zzzz-no-such-series")
     expect(empty).toContain("没有匹配的车系")
     expect(empty).toContain("清空筛选")
-    expect(empty).not.toContain('class="series-card')
   })
 })

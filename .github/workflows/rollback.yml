@@ -1,0 +1,106 @@
+name: rollback
+
+# 回滚（不重新构建）：经固定指纹 SSH 强制回滚命令，在共用发布锁内原子切换到目标历史 build
+# （含对应 Nginx/CSP/重定向片段），重载并 smoke；与 release.yml 共用 concurrency 组串行执行。
+on:
+  workflow_dispatch:
+    inputs:
+      build_id:
+        description: "目标历史 build_id（留空 = 回滚到服务器 previous 记录）"
+        required: false
+        default: ""
+      reason:
+        description: "回滚原因 / 事件单"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: valuemoto-production
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+    name: 生产回滚（需 production 审批）
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: 校验输入 build_id
+        env:
+          TARGET_BUILD_ID: ${{ inputs.build_id }}
+        run: |
+          set -euo pipefail
+          if [ -n "$TARGET_BUILD_ID" ] && ! printf '%s' "$TARGET_BUILD_ID" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$'; then
+            echo "❌ build_id 非法（仅允许字母数字与 ._-，最长 128）：$TARGET_BUILD_ID" >&2
+            exit 1
+          fi
+      - name: 配置固定指纹 SSH
+        env:
+          ROLLBACK_SSH_KEY: ${{ secrets.ROLLBACK_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          if [ -z "$ROLLBACK_SSH_KEY" ] || [ -z "$DEPLOY_KNOWN_HOSTS" ]; then
+            echo "❌ 缺少 production Environment secrets：ROLLBACK_SSH_KEY / DEPLOY_KNOWN_HOSTS" >&2
+            exit 1
+          fi
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$ROLLBACK_SSH_KEY" > "$HOME/.ssh/valuemoto_rollback"
+          chmod 600 "$HOME/.ssh/valuemoto_rollback"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$HOME/.ssh/valuemoto_known_hosts"
+          chmod 644 "$HOME/.ssh/valuemoto_known_hosts"
+      - name: 强制命令回滚
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT }}
+          TARGET_BUILD_ID: ${{ inputs.build_id }}
+        run: |
+          set -euo pipefail
+          if [ -z "$DEPLOY_HOST" ] || [ -z "$DEPLOY_USER" ]; then
+            echo "❌ 缺少 production Environment vars：DEPLOY_HOST / DEPLOY_USER" >&2
+            exit 1
+          fi
+          export GITHUB_ACTOR="${GITHUB_ACTOR:-github-actions}"
+          cmd="rollback"
+          if [ -n "$TARGET_BUILD_ID" ]; then
+            cmd="rollback $TARGET_BUILD_ID"
+          fi
+          ssh -i "$HOME/.ssh/valuemoto_rollback" -p "${DEPLOY_PORT:-22}" \
+            -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15 \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/valuemoto_known_hosts" \
+            "${DEPLOY_USER}@${DEPLOY_HOST}" "$cmd"
+      - name: 公网复验版本标识
+        env:
+          SITE_BASE_URL: ${{ vars.SITE_BASE_URL }}
+          TARGET_BUILD_ID: ${{ inputs.build_id }}
+        run: |
+          set -euo pipefail
+          base="${SITE_BASE_URL:-https://cdm.lessgo.top}"
+          served="$(curl -fsS --retry 6 --retry-delay 3 --max-time 10 "$base/build-info.json")"
+          printf '%s\n' "$served" | python3 -c "import json,sys;d=json.load(sys.stdin);print('live build_id:', d['build_id'], 'release:', d.get('release_id'), 'model:', d.get('model_version'))"
+          if [ -n "$TARGET_BUILD_ID" ]; then
+            actual="$(printf '%s' "$served" | python3 -c "import json,sys;print(json.load(sys.stdin)['build_id'])")"
+            if [ "$actual" != "$TARGET_BUILD_ID" ]; then
+              echo "❌ 回滚后线上 build_id 不一致：$actual ≠ $TARGET_BUILD_ID" >&2
+              exit 1
+            fi
+          fi
+      - name: 回滚记录
+        if: always()
+        env:
+          RESULT: ${{ job.status }}
+          TARGET_BUILD_ID: ${{ inputs.build_id }}
+          REASON: ${{ inputs.reason }}
+        run: |
+          {
+            echo "### Valuemoto 回滚"
+            echo ""
+            echo "- 结果：$RESULT"
+            echo "- 目标 build_id：\`${TARGET_BUILD_ID:-previous}\`"
+            echo "- 操作者：\`$GITHUB_ACTOR\`"
+            echo "- 原因：$REASON"
+            echo "- run：$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } >> "$GITHUB_STEP_SUMMARY"

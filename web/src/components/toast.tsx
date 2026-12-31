@@ -51,12 +51,19 @@ export function ToastViewport() {
 
   return (
     <div
-      className={toast.message ? "toast show" : "toast"}
+      className="toast-region"
       role="status"
       aria-live="polite"
       aria-atomic="true"
     >
-      {toast.message}
+      {toast.message ? (
+        <div className="toast">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none">
+            <path d="m3 8.4 3.1 3.1L13 4.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          {toast.message}
+        </div>
+      ) : null}
     </div>
   )
 }

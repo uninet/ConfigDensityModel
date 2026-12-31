@@ -1,9 +1,18 @@
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom"
 import { canonicalUrl, SITE_BASE_URL } from "@/lib/route-manifest.mjs"
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { ANCHOR, BASELINE_VERSION, DATA_AS_OF, DATA_SNAPSHOT_VERSION, MODEL_VERSION, RELEASE_ID, findCar } from "@/lib/data"
+import {
+  ANCHOR,
+  BASELINE_VERSION,
+  CARS,
+  DATA_AS_OF,
+  DATA_SNAPSHOT_VERSION,
+  MODEL_VERSION,
+  RELEASE_ID,
+  carDetailHref,
+  findCar,
+} from "@/lib/data"
 import { CompareBadge, CompareDock } from "@/components/compare-dock"
-import { ThemeToggle } from "@/components/theme-toggle"
 import { ToastViewport } from "@/components/toast"
 import { findCarByDetailPath } from "@/lib/data"
 import {
@@ -15,6 +24,7 @@ import {
 import { specForTrim } from "@/lib/car-spec"
 import { Disclaimer } from "@/components/disclaimer"
 import { LinkPrefetch } from "@/components/link-prefetch"
+import { carHaystack } from "@/lib/search"
 import type { Highlight } from "@/lib/types"
 
 /**
@@ -25,14 +35,13 @@ import type { Highlight } from "@/lib/types"
  * 二者路由保留（外部链接与旧书签不断），从导航移入 `/method` 内互链。
  */
 const NAV = [
-  { to: "/", label: "总览", end: true },
-  { to: "/rankings", label: "排行榜", end: false },
-  { to: "/series", label: "车系目录", end: false },
-  { to: "/compare", label: "对比台", end: false },
-  { to: "/method", label: "方法与口径", end: false },
+  { to: "/rankings", label: "市场对比", end: false },
+  { to: "/matrix", label: "配置矩阵", end: false },
+  { to: "/compare", label: "配置对比", end: false },
+  { to: "/method", label: "方法披露", end: false },
 ]
 
-const SITE_NAME = "密度选车 DensityPick"
+const SITE_NAME = "Valuemoto"
 const BASE_URL = SITE_BASE_URL
 
 /**
@@ -139,14 +148,24 @@ type RouteInfo =
 
 const STATIC_META: Record<string, { title: string; description: string }> = {
   "/": {
-    title: `${SITE_NAME} · 用密度这把尺子选车`,
+    title: `${SITE_NAME} · 一档一张头名，把配置放回价格里`,
     description:
-      `密度选车 DensityPick：用密度这把尺子选车。把「每万元买到多少配置当量」折算成单一可比数值，用 R 指数对照 ${ANCHOR} 市场锚点，直读比市场平均多买或少买多少。收录 ${SITE_CATALOG.meta.carCount} 款车、${SITE_CATALOG.meta.seriesCount} 个车系、7 维 30 项（${MODEL_VERSION}）。`,
+      `${SITE_NAME} 用配置当量与同价位残差比较 ${SITE_CATALOG.meta.carCount} 款在售车型。五个价格带各有头名，七维 30 项公开口径，R 指数对照 ${ANCHOR} 市场锚点，口径可复核。`,
   },
   "/rankings": {
-    title: `排行榜 · ${SITE_NAME}`,
+    title: `市场对比 · ${SITE_NAME}`,
     description:
-      `按「比同价位多买多少」排列的主流新能源车型排行榜：10 万以下、10–15 万、15–20 万、20–30 万、30 万以上五档，基于 ${SITE_CATALOG.meta.carCount} 款车、7 维 30 项公开口径逐项复算。`,
+      `按五个价格带比较 ${SITE_CATALOG.meta.carCount} 款车型的配置当量、R 指数与同价位表现。支持价位、能源、品牌与关键词筛选，数据来自公开发布结果。`,
+  },
+  "/matrix": {
+    title: `配置矩阵 · ${SITE_NAME}`,
+    description:
+      `逐项比较 ${SITE_CATALOG.meta.carCount} 款车型的 30 项配置得分。支持按配置维度、价格带、能源和关键词筛选；缺少逐项证据的车型明确显示为空值。`,
+  },
+  "/search": {
+    title: `搜索车型 · ${SITE_NAME}`,
+    description:
+      `在 ${SITE_CATALOG.meta.carCount} 款车型中搜索品牌、车系、中文车名或英文版本名，并按能源、价格档与官方名次筛选。`,
   },
   "/series": {
     title: `车系目录 · ${SITE_NAME}`,
@@ -154,7 +173,7 @@ const STATIC_META: Record<string, { title: string; description: string }> = {
       `按品牌浏览 ${SITE_CATALOG.meta.seriesCount} 个车系与 ${SITE_CATALOG.meta.trimCount} 个版本。每个车系页汇总在售版本密度、R 指数与已核实亮点，附公开证据链。`,
   },
   "/compare": {
-    title: `对比台 · ${SITE_NAME}`,
+    title: `配置对比 · ${SITE_NAME}`,
     description:
       `把最多 4 台车并排横比：七维配置当量、密度（每万元买到多少）、同价位残差与 R 指数逐项对照，最优值金色高亮。基于 ${SITE_CATALOG.meta.carCount} 款车、7 维 30 项公开口径复算，可查每台车的七维详情。`,
   },
@@ -169,7 +188,7 @@ const STATIC_META: Record<string, { title: string; description: string }> = {
       "K 系数触发与豁免规则，用于把纸面密度修正为可比较的兑现后密度，下限 0.80，逐条给出证据来源与申诉方式。",
   },
   "/method": {
-    title: `方法与口径 · ${SITE_NAME}`,
+    title: `方法披露 · ${SITE_NAME}`,
     description:
       "从配置当量到 R 指数的四步计算方法、市场基准锚、数据边界与证据分级，附十项局限与可复算说明。",
   },
@@ -494,7 +513,7 @@ export function metaFor(info: RouteInfo, introText?: string): {
         "@graph": [
           breadcrumb([
             { name: "总览", path: "/" },
-            { name: "排行榜", path: "/rankings" },
+            { name: "市场对比", path: "/rankings" },
             { name: `${label} 车型详情`, path: info.path },
           ]),
           org,
@@ -519,15 +538,11 @@ export function metaFor(info: RouteInfo, introText?: string): {
     }
   }
 
-  // T09：404 页。原实现返回 index,follow + canonical 自指（实测 canonical 为
-  // https://cdm.lessgo.top/__no_such_page__），叠加 nginx SPA fallback 一律 200，
-  // 构成典型软 404：任意拼错路径都会被搜索引擎收录。
-  // 改为 noindex,follow（follow 保留，让爬虫仍能沿站内链离开），
-  // canonical 指回站点根，避免把不存在的路径声明成规范地址。
+  // 404 不声明 canonical / og:url，避免把错误地址或站点根误当成规范内容。
   return {
     title: `页面未找到 · ${SITE_NAME}`,
-    description: `密度选车 DensityPick：该页面不存在或已迁移。请返回总览或车系目录浏览 ${SITE_CATALOG.meta.trimCount} 个版本的配置密度评分。`,
-    canonical: canonicalUrl("/"),
+    description: `${SITE_NAME}：该页面不存在或已迁移。请返回首页、市场对比或车系目录继续浏览。`,
+    canonical: "",
     jsonld: null,
     robots: "noindex,follow",
   }
@@ -560,6 +575,17 @@ function upsertLink(rel: string, href: string, hreflang?: string): void {
   el.setAttribute("href", href)
 }
 
+function removeLink(rel: string, hreflang?: string): void {
+  const selector = hreflang
+    ? `link[rel="${rel}"][hreflang="${hreflang}"]`
+    : `link[rel="${rel}"]:not([hreflang])`
+  for (const el of document.head.querySelectorAll(selector)) el.remove()
+}
+
+function removeMeta(attr: "name" | "property", key: string): void {
+  for (const el of document.head.querySelectorAll(`meta[${attr}="${key}"]`)) el.remove()
+}
+
 /**
  * 应用运行时统一写入 SEO 元数据（H04/H06/H07/H08/H09/H12/H15）。
  * SSR/预渲染入口由 scripts/prerender.mjs 自行生成 head，useEffect 不在服务端执行，
@@ -575,13 +601,20 @@ function applySeoMetadata(pathname: string): void {
   upsertMeta("name", "description", m.description)
   upsertMeta("property", "og:title", m.title)
   upsertMeta("property", "og:description", m.description)
-  upsertMeta("property", "og:url", m.canonical)
   upsertMeta("name", "twitter:image:alt", `${m.title} · 配置密度对比图`)
 
-  upsertLink("canonical", m.canonical)
-  // H12：单语站点做自指 hreflang + x-default，避免多语歧义
-  upsertLink("alternate", m.canonical, "zh-CN")
-  upsertLink("alternate", m.canonical, "x-default")
+  if (m.canonical) {
+    upsertMeta("property", "og:url", m.canonical)
+    upsertLink("canonical", m.canonical)
+    // H12：单语站点做自指 hreflang + x-default，避免多语歧义
+    upsertLink("alternate", m.canonical, "zh-CN")
+    upsertLink("alternate", m.canonical, "x-default")
+  } else {
+    removeMeta("property", "og:url")
+    removeLink("canonical")
+    removeLink("alternate", "zh-CN")
+    removeLink("alternate", "x-default")
+  }
 
   let ld = document.head.querySelector<HTMLScriptElement>('script[data-dsh-seo="jsonld"]')
   if (!ld) {
@@ -643,8 +676,10 @@ export function AppShell({ children }: { children: ReactNode }) {
     }
   }, [menuOpen])
 
+  const isHome = pathname === "/"
+
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className={isHome ? "vm-shell home-deck" : "vm-shell"} data-ui="deck">
       {/* t3 / T3：全局意图预取（挂在 document 上，站内所有链接自动生效）。
           只预取指针指向/键盘聚焦的那一个路由，每页最多 2 个，不预热整站。 */}
       <LinkPrefetch />
@@ -653,43 +688,40 @@ export function AppShell({ children }: { children: ReactNode }) {
         跳到主内容
       </a>
 
-      {/* 顶栏：品牌标 + 常驻搜索 + 导航 + 对比台入口 + 主题切换 + 移动菜单按钮。
-          CF-13/14/15：外壳交互在原型 site.js 里有对应实现，这里用 React 状态重写。 */}
-      <header className="site-nav">
-        <div className="wrap">
+      <header className="topbar">
+        <div className="topbar__inner">
           <NavLink className="brand" to="/">
-            <svg className="brand-mark" viewBox="0 0 18 18" aria-hidden="true" fill="none">
-              <rect x="0.75" y="0.75" width="16.5" height="16.5" stroke="currentColor" strokeWidth="1.5" />
-              <path d="M4 13.2V4.8M4 9h10M14 13.2V4.8" stroke="currentColor" strokeWidth="1.5" />
+            <svg className="brand__mark" viewBox="0 0 28 28" aria-hidden="true" fill="none">
+              <rect x="2" y="2" width="24" height="24" rx="5" fill="var(--vm-ink)" />
+              <path d="M7 18.8 11.5 9l3.2 6.1L16.4 9 21 18.8" stroke="var(--vm-cream)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              <circle cx="21" cy="8" r="2.2" fill="var(--vm-cobalt)" />
             </svg>
-            <span className="brand-name">密度选车</span>
-            <span className="brand-en">DensityPick</span>
+            <span className="brand__name">Valuemoto</span>
           </NavLink>
 
-          <NavSearch />
+          {!isHome ? <NavSearch /> : null}
 
           <nav
             ref={navRef}
             id="site-nav"
-            className={menuOpen ? "nav-links open" : "nav-links"}
+            className={menuOpen ? "nav is-open" : "nav"}
             aria-label="主导航"
           >
             {NAV.map((item) => (
-              <NavLink key={item.to} to={item.to} end={item.end}>
+              <NavLink key={item.to} to={item.to} end={item.end} className="nav__link">
                 {item.label}
               </NavLink>
             ))}
           </nav>
 
-          <div className="header-actions">
-            <ThemeToggle />
-            <Link className="compare-link" to="/compare">
-              对比台 <CompareBadge />
+          <div className="topbar__tools">
+            <Link className="compare-link" data-compare-link to="/compare">
+              配置对比 <CompareBadge />
             </Link>
             <button
               ref={menuBtnRef}
               type="button"
-              className="menu-toggle"
+              className="nav-toggle"
               aria-controls="site-nav"
               aria-expanded={menuOpen}
               aria-label={menuOpen ? "关闭菜单" : "打开菜单"}
@@ -703,41 +735,62 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main id="main" ref={mainRef} tabIndex={-1} className="flex-1 focus:outline-none">
+      <main id="main" ref={mainRef} tabIndex={-1} className="vm-shell__main page">
         {children}
       </main>
 
-      <footer className="site-foot">
-        <div className="wrap foot-grid">
-          <div className="foot-main">
-            <p className="foot-note">
-              <b>独立数据项目，不做导购、不接厂商。</b>
-              分数由公开资料逐项复算，无法核实的项按中性档计分并在车型页标注 △。
-            </p>
-            <p className="foot-meta">
-              <span>数据 {MODEL_VERSION}</span>
-              <span>基准 {BASELINE_VERSION}</span>
-              <span>数据快照 {DATA_SNAPSHOT_VERSION}</span>
-              <span>发布 {RELEASE_ID}</span>
-              <span>价格核对至 {DATA_AS_OF}</span>
-              <span>持续迭代（重算锚点）</span>
-            </p>
+      <footer className="footer">
+        <div className="container container--wide">
+          <div className="footer__grid">
+            <div>
+              <NavLink className="brand" to="/">
+                <svg className="brand__mark" viewBox="0 0 28 28" aria-hidden="true" fill="none">
+                  <rect x="2" y="2" width="24" height="24" rx="5" fill="var(--vm-ink)" />
+                  <path d="M7 18.8 11.5 9l3.2 6.1L16.4 9 21 18.8" stroke="var(--vm-cream)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx="21" cy="8" r="2.2" fill="var(--vm-cobalt)" />
+                </svg>
+                <span className="brand__name">Valuemoto</span>
+              </NavLink>
+              <p className="footer__about">
+                把一辆车的配置折算成万元，再和官方指导价、同价位的车放在一起比。独立数据项目，不做导购、不接厂商。
+              </p>
+            </div>
+            <div>
+              <h2 className="footer__title">产品</h2>
+              <ul className="footer__list">
+                <li><Link to="/rankings">市场对比</Link></li>
+                <li><Link to="/matrix">配置矩阵</Link></li>
+                <li><Link to="/compare">配置对比</Link></li>
+                <li><Link to="/search">搜索车型</Link></li>
+                <li><Link to="/series">车系目录</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h2 className="footer__title">方法</h2>
+              <ul className="footer__list">
+                <li><Link to="/method">方法披露</Link></li>
+                <li><Link to="/method#weights">七维权重</Link></li>
+                <li><Link to="/method#limitations">已知局限</Link></li>
+                <li><Link to="/method#sources">数据来源</Link></li>
+                <li><Link to="/method#faq">常见问题</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h2 className="footer__title">数据</h2>
+              <ul className="footer__list">
+                <li><Link to="/model">模型权重</Link></li>
+                <li><Link to="/k-rules">K 系数规则</Link></li>
+                <li><Link to="/method#changelog">更新日志</Link></li>
+              </ul>
+            </div>
           </div>
-          <div className="foot-links">
-            <Link to="/method">方法与口径</Link>
-            <Link to="/method#changelog">更新日志</Link>
-            <Link to="/method#limitations">已知局限</Link>
-            <Link to="/method#sources">数据来源</Link>
-            <Link to="/series">车系目录</Link>
-            <Link to="/">回到总览</Link>
+          <div className="footer__bottom">
+            <span>数据 {MODEL_VERSION} · 基准 {BASELINE_VERSION} · 快照 {DATA_SNAPSHOT_VERSION}</span>
+            <span>发布 {RELEASE_ID} · 价格核对至 {DATA_AS_OF}</span>
           </div>
-        </div>
-        {/* 口径红线：免责声明必须每页可见（verify_redlines.py 红线 4 与
-            tests/02-disclaimer-visible.spec.mjs 都断言它在每个路由上恰好一份）。
-            它单独占一行、不挤在 foot-grid 里——四条规定正文排成两列网格后
-            只占 86px，和左侧品牌说明并排会把那一行撑到 200px 以上。 */}
-        <div className="wrap foot-disclaimer">
-          <Disclaimer />
+          <div className="footer__legal">
+            <Disclaimer />
+          </div>
         </div>
       </footer>
 
@@ -751,37 +804,109 @@ export function AppShell({ children }: { children: ReactNode }) {
 /**
  * 顶栏搜索：站内唯一的「按名字找车」入口。
  *
- * 提交后跳到 /rankings?q=...，由排行榜页负责解析与高亮；
- * 这里不维护候选列表，避免和排行榜的筛选逻辑出现两份真源。
+ * 输入时展示前 6 个直达建议；Enter 无选中项时进入全量搜索页。
  */
 function NavSearch() {
   const navigate = useNavigate()
+  const [query, setQuery] = useState("")
+  const [open, setOpen] = useState(false)
+  const [activeIndex, setActiveIndex] = useState(-1)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const needle = query.trim().toLowerCase()
+  const matches = needle
+    ? CARS.filter((car) => carHaystack(car).includes(needle)).sort((a, b) => a.rank - b.rank).slice(0, 6)
+    : []
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return
+      const target = event.target as HTMLElement | null
+      if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return
+      event.preventDefault()
+      inputRef.current?.focus()
+    }
+    document.addEventListener("keydown", onKeyDown)
+    return () => document.removeEventListener("keydown", onKeyDown)
+  }, [])
+
+  function go() {
+    const selected = matches[activeIndex]
+    if (selected) navigate(carDetailHref(selected))
+    else navigate(query.trim() ? `/search?q=${encodeURIComponent(query.trim())}` : "/search")
+    setOpen(false)
+  }
+
   return (
     <form
-      className="nav-search"
+      className="search"
       role="search"
       onSubmit={(e) => {
         e.preventDefault()
-        const value = new FormData(e.currentTarget).get("q")
-        const q = typeof value === "string" ? value.trim() : ""
-        navigate(q ? `/rankings?q=${encodeURIComponent(q)}` : "/rankings")
+        go()
       }}
     >
-      <svg className="nav-search-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none">
+      <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none">
         <circle cx="7" cy="7" r="4.6" stroke="currentColor" strokeWidth="1.4" />
         <path d="M10.4 10.4 14 14" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
       </svg>
-      {/* 用 aria-label 而不是 sr-only 的 <label>：sr-only 是 position:absolute 的
-          1px 裁剪盒，check_design 会把它判成「文字被截断」。 */}
       <input
+        ref={inputRef}
         id="site-q"
         name="q"
-        type="text"
+        type="search"
         inputMode="search"
         aria-label="搜索车型或品牌"
-        placeholder="搜车型或品牌，如「领克20」「零跑」"
+        placeholder="搜车型或品牌"
         autoComplete="off"
+        role="combobox"
+        aria-expanded={open && Boolean(needle)}
+        aria-controls="vm-search-listbox"
+        aria-autocomplete="list"
+        value={query}
+        onChange={(event) => {
+          setQuery(event.target.value)
+          setOpen(true)
+          setActiveIndex(-1)
+        }}
+        onFocus={() => setOpen(true)}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            setOpen(false)
+            setActiveIndex(-1)
+          } else if (event.key === "ArrowDown" && matches.length) {
+            event.preventDefault()
+            setActiveIndex((index) => (index + 1) % matches.length)
+          } else if (event.key === "ArrowUp" && matches.length) {
+            event.preventDefault()
+            setActiveIndex((index) => (index <= 0 ? matches.length - 1 : index - 1))
+          }
+        }}
       />
+      {open && needle ? (
+        <div className="search__results" id="vm-search-listbox" role="listbox" aria-label="车型搜索建议">
+          {matches.length ? (
+            matches.map((car, index) => (
+              <Link
+                key={car.id}
+                id={`vm-search-opt-${index}`}
+                className={index === activeIndex ? "search__item is-active" : "search__item"}
+                role="option"
+                aria-selected={index === activeIndex}
+                to={carDetailHref(car)}
+                onMouseEnter={() => setActiveIndex(index)}
+                onClick={() => setOpen(false)}
+              >
+                <span>{car.name}</span>
+                <small>¥{car.p0} 万 · #{car.rank}</small>
+              </Link>
+            ))
+          ) : (
+            <div className="search__empty">
+              没有匹配「{query.trim()}」。按 Enter 进入搜索页查看全部筛选。
+            </div>
+          )}
+        </div>
+      ) : null}
     </form>
   )
 }

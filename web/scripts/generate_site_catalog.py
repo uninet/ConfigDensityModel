@@ -204,7 +204,10 @@ def build_catalog(release: dict, seeds: dict) -> dict:
         "scoredTrimCount": len(trims),
         "pendingTrimCount": len(seed_meta.get("pendingTrims", [])),
         "trimCount": len(trims),
-        "pageCount": 1 + 1 + len(series_out) + len(trims) + len(seed_meta.get("pendingTrims", [])),
+        # 9 个可索引静态入口（/、/rankings、/matrix、/search、/compare、
+        # /method、/series、/model、/k-rules）+ 车系页 + 已评分车型页。
+        # 待补版本页保持 noindex，不计入可索引页面数。
+        "pageCount": 9 + len(series_out) + len(trims),
         "brandCount": len(brands),
         "dimCount": len(weights["dimensions"]),
         "itemCount": len(weights["items"]),

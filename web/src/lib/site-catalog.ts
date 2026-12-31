@@ -401,6 +401,8 @@ export const SITE_CATALOG: SiteCatalogDoc = (() => {
     meta[key] =
       key === "itemBasis" ? Object.fromEntries(itemIds.map((id, i) => [id, (value as string[])[i]])) : value
   }
+  // 旧瘦身投影仍可能保留历史 pageCount；以路由口径重算，避免首屏壳层与预渲染清单漂移。
+  meta.pageCount = 9 + series.length + trims.length
 
   return {
     meta: meta as SiteCatalogDoc["meta"],

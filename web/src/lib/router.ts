@@ -38,6 +38,8 @@ function once<T>(loader: () => Promise<T>): () => Promise<T> {
 /** 各页面懒加载器。App.tsx 的 lazy() 与本模块的预取必须使用同一组函数。 */
 export const loadOverview = once(() => import("@/pages/overview"))
 export const loadRankings = once(() => import("@/pages/rankings"))
+export const loadMatrix = once(() => import("@/pages/matrix"))
+export const loadSearch = once(() => import("@/pages/search"))
 export const loadCarDetail = once(() => import("@/pages/car-detail"))
 export const loadCompare = once(() => import("@/pages/compare"))
 export const loadModel = once(() => import("@/pages/model"))
@@ -48,6 +50,7 @@ export const loadSeriesDetail = once(() => import("@/pages/series-detail"))
 export const loadTrimDetail = once(() => import("@/pages/trim-detail"))
 
 function saveDataEnabled(): boolean {
+  if (typeof navigator === "undefined") return false
   return (navigator as MaybePrefetchNavigator).connection?.saveData === true
 }
 
@@ -79,6 +82,7 @@ const SLOW_EFFECTIVE_TYPES = new Set(["slow-2g", "2g", "3g"])
 const SLOW_DOWNLINK_MBPS = 1.3
 
 export function slowNetwork(): boolean {
+  if (typeof navigator === "undefined") return false
   const conn = (navigator as MaybePrefetchNavigator).connection
   if (!conn) return false
   if (conn.effectiveType && SLOW_EFFECTIVE_TYPES.has(conn.effectiveType)) return true
@@ -273,6 +277,8 @@ type RouteLoader = () => Promise<unknown>
 const LOADER_BY_KEY: Partial<Record<string, RouteLoader>> = {
   overview: loadOverview,
   rankings: loadRankings,
+  matrix: loadMatrix,
+  search: loadSearch,
   "series-index": loadSeriesIndex,
   "series-detail": loadSeriesDetail,
   "car-detail": loadCarDetail,
@@ -285,6 +291,7 @@ const LOADER_BY_KEY: Partial<Record<string, RouteLoader>> = {
 /** manifest key → 预取去重 key（历史沿用 kebab-case，与 manifest 的 camelCase 不同）。 */
 const PREFETCH_KEY: Record<string, string> = {
   overview: "overview", rankings: "rankings", carDetail: "car-detail",
+  matrix: "matrix", search: "search",
   compare: "compare", model: "model", kRules: "k-rules", method: "method",
   seriesIndex: "series-index", seriesDetail: "series-detail", trimDetail: "trim-detail",
 }

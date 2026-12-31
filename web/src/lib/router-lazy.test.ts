@@ -4,6 +4,8 @@ import { resolve } from "node:path"
 import {
   loadOverview,
   loadRankings,
+  loadMatrix,
+  loadSearch,
   loadCarDetail,
   loadCompare,
   loadModel,
@@ -27,7 +29,7 @@ import {
 
 /**
  * t6 / P2：路由级代码分割 + 单例预取。
- * 单元层断言：①10 个具名单例 loader 存在；②App.tsx 用 lazy(loadXxx) 共用同一 loader（不内联 import 造假）；
+ * 单元层断言：①12 个具名单例 loader 存在；②App.tsx 用 lazy(loadXxx) 共用同一 loader（不内联 import 造假）；
  * ③saveData 用户跳过预取；④预取走 requestIdleCallback 空闲调度。
  * 真实网络加速由浏览器 A/B 实测（t6/独立验收）覆盖，此处是可复跑的结构+行为门禁。
  */
@@ -37,19 +39,19 @@ afterEach(() => {
 
 describe("路由懒加载单例 loader（t6 / P2）", () => {
   const loaders = [
-    loadOverview, loadRankings, loadCarDetail, loadCompare, loadModel, loadKRules,
+    loadOverview, loadRankings, loadMatrix, loadSearch, loadCarDetail, loadCompare, loadModel, loadKRules,
     loadMethod, loadSeriesIndex, loadSeriesDetail, loadTrimDetail,
   ]
 
-  it("导出 10 个具名 lazy loader，均为可调用函数", () => {
-    expect(loaders).toHaveLength(10)
+  it("导出 12 个具名 lazy loader，均为可调用函数", () => {
+    expect(loaders).toHaveLength(12)
     for (const l of loaders) expect(typeof l).toBe("function")
   })
 
-  it("App.tsx 的 10 个 lazy 全部引用 router.ts 的 loadXxx（非内联 import，共用单例）", () => {
+  it("App.tsx 的 12 个 lazy 全部引用 router.ts 的 loadXxx（非内联 import，共用单例）", () => {
     const app = readFileSync(resolve(__dirname, "..", "App.tsx"), "utf8")
     const lazyLines = app.split("\n").filter((l) => /const \w+Page = lazy\(/.test(l))
-    expect(lazyLines).toHaveLength(10)
+    expect(lazyLines).toHaveLength(12)
     for (const l of lazyLines) {
       expect(l).toMatch(/lazy\(load\w+\)/) // 引用具名 loader
       expect(l).not.toMatch(/lazy\(\(\)\s*=>\s*import/) // 不含内联 import
@@ -176,6 +178,8 @@ describe("意图预取：按路径映射到同一组单例 loader（t3 / T3）",
     const cases: Array<[string, string]> = [
       ["/", "overview"],
       ["/rankings", "rankings"],
+      ["/matrix", "matrix"],
+      ["/search", "search"],
       ["/compare", "compare"],
       ["/series", "series-index"],
       ["/model", "model"],

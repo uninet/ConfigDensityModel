@@ -1,4 +1,4 @@
-# DensityPick robots.txt — t4 / H16
+# Valuemoto robots
 User-agent: *
 Allow: /
 Disallow: /api/

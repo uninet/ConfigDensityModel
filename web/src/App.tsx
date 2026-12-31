@@ -19,10 +19,12 @@ import {
   loadCarDetail,
   loadCompare,
   loadKRules,
+  loadMatrix,
   loadMethod,
   loadModel,
   loadOverview,
   loadRankings,
+  loadSearch,
   loadSeriesDetail,
   loadSeriesIndex,
   loadTrimDetail,
@@ -32,6 +34,8 @@ import {
 // 十页懒加载分包（t6 + t7）：lazy 与预取共用 router.ts 的单例 loader，首屏不加载全部页面代码
 const OverviewPage = lazy(loadOverview)
 const RankingsPage = lazy(loadRankings)
+const MatrixPage = lazy(loadMatrix)
+const SearchPage = lazy(loadSearch)
 const CarDetailPage = lazy(loadCarDetail)
 const ComparePage = lazy(loadCompare)
 const ModelPage = lazy(loadModel)
@@ -57,6 +61,8 @@ const TrimDetailPage = lazy(loadTrimDetail)
 export type PageModules = Record<
   | "overview"
   | "rankings"
+  | "matrix"
+  | "search"
   | "carDetail"
   | "compare"
   | "model"
@@ -72,6 +78,8 @@ export type PageModules = Record<
 const lazyPages: PageModules = {
   overview: OverviewPage,
   rankings: RankingsPage,
+  matrix: MatrixPage,
+  search: SearchPage,
   carDetail: CarDetailPage,
   compare: ComparePage,
   model: ModelPage,
@@ -133,7 +141,7 @@ class RouteErrorBoundary extends Component<
 
   componentDidCatch(error: Error, info: ErrorInfo) {
     // 静态站无上报后端，仅控制台留痕供排查
-    console.error("DensityPick 路由渲染异常", error, info.componentStack)
+    console.error("Valuemoto 路由渲染异常", error, info.componentStack)
   }
 
   render() {
@@ -211,6 +219,8 @@ export function AppTree({ pages }: { pages?: PageModules }) {
   const {
     overview: Overview,
     rankings: Rankings,
+    matrix: Matrix,
+    search: Search,
     carDetail: CarDetail,
     compare: Compare,
     model: Model,
@@ -230,6 +240,9 @@ export function AppTree({ pages }: { pages?: PageModules }) {
               <Routes>
                 <Route path="/" element={<Overview />} />
                 <Route path="/rankings" element={<Rankings />} />
+                <Route path="/matrix" element={<Matrix />} />
+                <Route path="/search" element={<Search />} />
+                <Route path="/market" element={<Navigate to="/rankings" replace />} />
                 {/* P0 SEO：详情链接一律车系英文名 slug，禁止 /cars/c171 数字 ID */}
                 <Route path="/cars/:seriesSlug/:trimSlug" element={<CarDetail />} />
                 <Route path="/compare" element={<Compare />} />

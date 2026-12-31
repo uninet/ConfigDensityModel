@@ -30,7 +30,12 @@ const INCLUDES = [
   "Tooltip", "Checkbox", "Typography", "Pagination", "Spin", "Empty",
 ]
 
-const vite = await createServer({ root: ROOT, server: { middlewareMode: true }, appType: "custom", logLevel: "error" })
+const vite = await createServer({
+  root: ROOT,
+  server: { middlewareMode: true, hmr: false },
+  appType: "custom",
+  logLevel: "error",
+})
 let antdTheme
 try {
   antdTheme = (await vite.ssrLoadModule("/src/lib/antd-theme.ts")).antdTheme

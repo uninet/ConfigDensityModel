@@ -27,9 +27,9 @@ export default function NotFoundPage() {
 
         <div className="nf-ways">
           <Link className="nf-way" to="/rankings">
-            <span className="nf-way-label">按名次找</span>
-            <span className="nf-way-title">排行榜</span>
-            <span className="nf-way-note">{CARS.length} 款按「比同价位」排序，带价格档筛选</span>
+            <span className="nf-way-label">按市场找</span>
+            <span className="nf-way-title">市场对比</span>
+            <span className="nf-way-note">{CARS.length} 款按 R 指数与同价位表现比较，带价格档筛选</span>
           </Link>
           <Link className="nf-way" to="/series">
             <span className="nf-way-label">按品牌找</span>
@@ -40,7 +40,7 @@ export default function NotFoundPage() {
           </Link>
           <Link className="nf-way" to="/">
             <span className="nf-way-label">先看结论</span>
-            <span className="nf-way-title">回到总览</span>
+            <span className="nf-way-title">回到首页</span>
             <span className="nf-way-note">每个价位最值的那一台，以及为什么</span>
           </Link>
         </div>

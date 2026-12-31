@@ -81,12 +81,19 @@ def atomic_write_json(path: Path, payload: dict) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="幂等写入 car-items.json 的 MG4/MG4X series 条目")
-    ap.add_argument("--release", default="../releases/dp-v3.7-freeze-r1",
+    ap.add_argument("--release", default=None,
                     help="公开仓库的发布产物目录（读 snapshot.yaml 的逐项证据，票 07 起不再读已归档的 site-batch-inputs.yaml）")
     ap.add_argument("--out", default="src/data")
     args = ap.parse_args()
 
-    release_dir = Path(args.release).resolve()
+    lock_path = Path(__file__).resolve().parent.parent / "release-lock.json"
+    lock = json.loads(lock_path.read_text(encoding="utf-8"))
+    locked_id = lock.get("release_id")
+    if not isinstance(locked_id, str) or not locked_id:
+        sys.exit("发布锁缺少 release_id")
+    release_dir = Path(args.release).resolve() if args.release else (Path(__file__).resolve().parents[2] / "releases" / locked_id)
+    if release_dir.name != locked_id:
+        sys.exit(f"发布目录 {release_dir} 与发布锁 {locked_id} 不一致")
     out = Path(args.out).resolve()
     cars_doc = json.loads((out / "cars.json").read_text(encoding="utf-8"))
     items_doc = json.loads((out / "car-items.json").read_text(encoding="utf-8"))

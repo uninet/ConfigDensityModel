@@ -64,7 +64,7 @@ export default function ModelPage() {
           模型权重
         </h1>
         <p className="mt-4 max-w-[62ch] text-[0.9375rem] leading-[1.75] text-muted-foreground">
-          密度选车 DensityPick {MODEL_VERSION} 的 {DIMENSIONS.length} 维权重与{" "}
+          Valuemoto {MODEL_VERSION} 的 {DIMENSIONS.length} 维权重与{" "}
           {WEIGHT_ITEMS.length} 项条目权重。维度权重合计 {formatPercent(totalWeight)}，
           条目权重按所属维度汇总。
         </p>

@@ -21,11 +21,10 @@ describe("MG4 / MG4X 拆分为两个独立车系（t4+t19 / P1）", () => {
   const cars = carsJson.cars as { id: string; trimSlug: string | null; name: string; series: string | null }[]
 
   it("site-catalog：MG4/MG4X 拆分不回退（series 数、页面数、trim 数与 meta 自洽）", () => {
-    // 具体车数随上游同步变化（v3.6 起 84 车系 / 353 版本 / 439 页），
-    // 这里守的是「meta 三个计数必须与数组实际长度一致」——拆分回退会立刻让它们对不上。
+    // 9 个静态入口 + 84 个车系页 + 353 个车型页 = 446 个可索引页面。
     expect(sc.series).toHaveLength(sc.meta.seriesCount)
     expect(sc.trims).toHaveLength(sc.meta.trimCount)
-    expect(sc.meta.pageCount).toBe(sc.meta.seriesCount + sc.meta.trimCount + 2)
+    expect(sc.meta.pageCount).toBe(sc.meta.seriesCount + sc.meta.trimCount + 9)
     expect(sc.meta.seriesCount).toBeGreaterThanOrEqual(46)
     expect(sc.meta.trimCount).toBeGreaterThanOrEqual(276)
   })

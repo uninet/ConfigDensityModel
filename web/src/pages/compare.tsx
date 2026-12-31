@@ -1,331 +1,527 @@
-import { useMemo } from "react"
-import { Link } from "react-router-dom"
-import { RadarChart } from "@/components/radar-chart"
+import { useEffect, useMemo, useRef, useState } from "react"
+import { Link, useSearchParams } from "react-router-dom"
 import { showToast } from "@/components/toast"
-import { CARS, CAR_BY_ID, carDetailHref } from "@/lib/data"
-import { displayDensity } from "@/lib/display-density"
-import { DIM_NAMES } from "@/lib/model"
-import { formatDelta, peerDelta } from "@/lib/peer"
-import { SITE_CATALOG } from "@/lib/site-catalog"
+import { CAR_BY_ID, CARS, carDetailHref } from "@/lib/data"
+import { energyOf } from "@/components/filter-bar"
+import { bandStyle, gateInfo, shortCarName } from "@/lib/deck-view"
+import { breakdownForCar } from "@/lib/car-items"
+import { DIM_NAMES, DIM_ORDER, PRICE_BUCKETS } from "@/lib/model"
+import { carHaystack } from "@/lib/search"
+import { ITEMS_BY_DIM, SERIES_BY_KEY, TRIM_BY_SLUG } from "@/lib/site-catalog"
 import type { Car } from "@/lib/types"
 import { COMPARE_LIMIT, useCompare } from "@/lib/use-compare"
-import { DIM_ORDER_FOR_RADAR } from "@/lib/visuals"
 
-/**
- * CF-11 / CF-16 独立对比台。
- *
- * 对比集真源是 shell-infra 的全局 store（cdm:compare:v1，上限 4，car.id），
- * 本页只读 useCompare() 并调 addCar/removeCar/clearCompare，不自建状态、
- * 不重复实现吸底条与 toast。SSR 首帧 ids 恒为空，水合后才读 localStorage，
- * 因此服务端静态页与客户端首帧一致（React #418 水合门禁）。
- *
- * 数值口径与全站统一：密度走 displayDensity（有效 K），「比同价位」走 peerDelta
- * + formatDelta，能源走 site-catalog.trims[].energy（cars.json 无能源字段）。
- */
-
-/** 逐车能源：cars.json 无能源字段，按 detailPath 从 site-catalog 取（与筛选栏同源）。 */
-const ENERGY_BY_PATH = new Map<string, string>(
-  SITE_CATALOG.trims
-    .filter((t) => Boolean(t.detailPath))
-    .map((t) => [t.detailPath as string, t.energy]),
-)
-
-type CompareRow = {
-  label: string
-  value: (car: Car) => string
-  /** 返回可比较的数值；undefined = 该行不参与最优高亮（能源/车身）。 */
-  score?: (car: Car) => number
-  mode?: "min" | "max"
-  /** 语义色（比同价位的正负）。 */
-  tone?: (car: Car) => "pos" | "neg" | ""
+function brandOf(car: Car): string {
+  const trim = car.trimSlug ? TRIM_BY_SLUG.get(car.trimSlug) : undefined
+  return (trim ? SERIES_BY_KEY.get(trim.series)?.brand : undefined) ?? "品牌未标注"
 }
 
-const ROWS: CompareRow[] = [
-  {
-    label: "指导价",
-    value: (car) => `${car.p0} 万`,
-    score: (car) => car.p0,
-    mode: "min",
-  },
-  {
-    label: "比同价位",
-    value: (car) => formatDelta(peerDelta(car)),
-    score: (car) => peerDelta(car),
-    mode: "max",
-    tone: (car) => (peerDelta(car) >= 0 ? "pos" : "neg"),
-  },
-  {
-    label: "配置密度",
-    value: (car) => displayDensity(car).densityText,
-    score: (car) => displayDensity(car).density,
-    mode: "max",
-  },
-  {
-    label: "R 指数",
-    value: (car) => car.r.toFixed(2),
-    score: (car) => car.r,
-    mode: "max",
-  },
-  {
-    label: "全榜名次",
-    value: (car) => `#${car.rank}`,
-    score: (car) => car.rank,
-    mode: "min",
-  },
-  {
-    label: "能源",
-    value: (car) => ENERGY_BY_PATH.get(car.detailPath ?? "") || "—",
-  },
-  {
-    label: "车身",
-    value: (car) => car.bodyType || "—",
-  },
+function makeSamples(): Car[] {
+  const picked: Car[] = []
+  const brands = new Set<string>()
+  for (const bucket of PRICE_BUCKETS) {
+    const candidate = CARS
+      .filter((car) => car.priceBandId === bucket.id && car.gateLabel === "✅")
+      .sort((a, b) => a.rank - b.rank)
+      .find((car) => !brands.has(brandOf(car)))
+    if (candidate) {
+      picked.push(candidate)
+      brands.add(brandOf(candidate))
+    }
+  }
+  return picked.slice(0, 3)
+}
+
+const SAMPLES = makeSamples()
+
+type KeyRow = {
+  label: string
+  value: (car: Car) => string
+  score?: (car: Car) => number
+  mode?: "min" | "max"
+}
+
+const KEY_ROWS: KeyRow[] = [
+  { label: "官方指导价", value: (car) => `¥${car.p0.toFixed(2)} 万`, score: (car) => car.p0, mode: "min" },
+  { label: "配置当量", value: (car) => `${car.equivalent.toFixed(2)} 万`, score: (car) => car.equivalent, mode: "max" },
+  { label: "R 指数", value: (car) => car.r.toFixed(2), score: (car) => car.r, mode: "max" },
+  { label: "R 档", value: (car) => car.rBand ?? "—" },
+  { label: "同价位百分位", value: (car) => `${Math.round(car.pct ?? 0)}%`, score: (car) => car.pct ?? 0, mode: "max" },
+  { label: "智驾门槛", value: (car) => gateInfo(car.gateLabel).label },
 ]
 
-/** 最优列索引集合；全平局时不高亮（与 CarCompare 的 bestIndexes 同一约定）。 */
-function bestIndexes(row: CompareRow, cars: Car[]): Set<number> {
-  if (!row.score || !row.mode) return new Set()
-  const values = cars.map(row.score)
-  if (values.some((v) => !Number.isFinite(v))) return new Set()
-  const best = row.mode === "min" ? Math.min(...values) : Math.max(...values)
-  const winners = values
-    .map((v, i) => (Math.abs(v - best) <= 1e-9 ? i : -1))
-    .filter((i) => i >= 0)
-  return winners.length === cars.length ? new Set() : new Set(winners)
+function bestWorst(cars: Car[], row: KeyRow): { best: Set<number>; worst: Set<number> } {
+  const best = new Set<number>()
+  const worst = new Set<number>()
+  if (cars.length < 2 || !row.score || !row.mode) return { best, worst }
+  const scores = cars.map(row.score)
+  if (scores.some((value) => !Number.isFinite(value))) return { best, worst }
+  const bestValue = row.mode === "min" ? Math.min(...scores) : Math.max(...scores)
+  const worstValue = row.mode === "min" ? Math.max(...scores) : Math.min(...scores)
+  if (Math.abs(bestValue - worstValue) < 1e-10) return { best, worst }
+  scores.forEach((value, index) => {
+    if (Math.abs(value - bestValue) < 1e-10) best.add(index)
+    if (Math.abs(value - worstValue) < 1e-10) worst.add(index)
+  })
+  return { best, worst }
+}
+
+function SlotSearch({
+  currentId,
+  onPick,
+}: {
+  currentId: string
+  onPick: (car: Car) => void
+}) {
+  const [query, setQuery] = useState("")
+  const [open, setOpen] = useState(false)
+  const needle = query.trim().toLowerCase()
+  const matches = useMemo(() => {
+    if (!needle) return []
+    return CARS
+      .filter((car) => car.id !== currentId && carHaystack(car).includes(needle))
+      .sort((a, b) => a.rank - b.rank)
+      .slice(0, 5)
+  }, [currentId, needle])
+
+  return (
+    <div className="pick-slot__searchwrap">
+      <span className="pick-slot__searchicon" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <circle cx="6.8" cy="6.8" r="4.3" stroke="currentColor" strokeWidth="1.4" />
+          <path d="m10 10 3.2 3.2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+        </svg>
+      </span>
+      <input
+        className="pick-slot__search"
+        type="search"
+        value={query}
+        placeholder="换车：搜品牌或车型"
+        aria-label="搜索替换车型"
+        onFocus={() => setOpen(true)}
+        onChange={(event) => {
+          setQuery(event.target.value)
+          setOpen(true)
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") setOpen(false)
+          if (event.key === "Enter" && matches[0]) {
+            event.preventDefault()
+            onPick(matches[0])
+            setQuery("")
+            setOpen(false)
+          }
+        }}
+      />
+      {open && needle ? (
+        <div className="search__results" role="listbox" aria-label="替换车型建议">
+          {matches.length ? matches.map((car) => (
+            <button
+              key={car.id}
+              type="button"
+              className="search__item"
+              role="option"
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => {
+                onPick(car)
+                setQuery("")
+                setOpen(false)
+              }}
+            >
+              <span>{shortCarName(car.name)}</span>
+              <small>¥{car.p0.toFixed(2)} 万</small>
+            </button>
+          )) : <div className="search__empty">没有匹配车型</div>}
+        </div>
+      ) : null}
+    </div>
+  )
 }
 
 export default function ComparePage() {
-  const { ids, count, add, remove, clear } = useCompare()
+  const [params, setParams] = useSearchParams()
+  const compare = useCompare()
+  const [ready, setReady] = useState(false)
+  const [editing, setEditing] = useState(true)
+  const initialised = useRef(false)
 
-  // ids 是 car.id；无效/已下架 id 直接忽略，不让脏数据弄坏表格。
-  const cars = useMemo(
-    () => ids.map((id) => CAR_BY_ID.get(id)).filter((c): c is Car => Boolean(c)),
-    [ids],
-  )
+  useEffect(() => {
+    if (initialised.current) return
+    initialised.current = true
+    const raw = params.get("ids")
+    if (raw) {
+      const values = raw.split(",").map((value) => value.trim()).filter(Boolean)
+      const unique = [...new Set(values)]
+      const valid = unique.filter((id) => CAR_BY_ID.has(id))
+      if (unique.length > COMPARE_LIMIT) showToast("链接最多保留 4 款，已截断")
+      if (valid.length !== unique.length) showToast("已跳过未知车型")
+      for (const id of valid.slice(0, COMPARE_LIMIT)) compare.add(id)
+    }
+    setReady(true)
+  }, [compare, params])
 
-  function handleAdd(id: string) {
-    if (!id) return
-    const result = add(id)
-    if (result === "duplicate") showToast("已在对比中")
-    else if (result === "full") showToast(`最多对比 ${COMPARE_LIMIT} 台`)
-    else showToast(`已加入对比：${CAR_BY_ID.get(id)?.name ?? ""}`)
+  useEffect(() => {
+    if (!ready) return
+    const expected = compare.ids.length ? compare.ids.join(",") : null
+    if ((params.get("ids") ?? null) === expected) return
+    const next = new URLSearchParams(params)
+    if (expected) next.set("ids", expected)
+    else next.delete("ids")
+    setParams(next, { replace: true })
+  }, [compare.ids, params, ready, setParams])
+
+  const cars = compare.ids.map((id) => CAR_BY_ID.get(id)).filter((car): car is Car => Boolean(car))
+  const itemData = cars.map((car) => ({ car, breakdown: breakdownForCar(car) }))
+  const comparableItems = itemData.map(({ breakdown }) => breakdown.source === "evidence")
+
+  function replaceAt(index: number, nextCar: Car) {
+    const old = cars[index]
+    if (old) compare.remove(old.id)
+    const result = compare.add(nextCar.id)
+    if (result === "full") showToast("最多对比 4 台")
   }
 
-  function handleClear() {
-    clear()
-    showToast("已清空对比")
+  function addSamples() {
+    for (const car of SAMPLES) compare.add(car.id)
+    setEditing(true)
+  }
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(window.location.href)
+      showToast("对比链接已复制")
+    } catch {
+      showToast("复制失败，请手动复制地址栏")
+    }
   }
 
   return (
-    <div className="wrap">
-      <section className="page-head">
-        <div className="kicker">对比台 · 最多 {COMPARE_LIMIT} 台</div>
-        <h1 className="headline">横着比，才看得出差在哪</h1>
-        <div className="headline-note">
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "flex-end",
-              gap: 20,
-              flexWrap: "wrap",
-            }}
-          >
-            <p className="lede">
-              最多四台车，比配置、比值不值、比每万元买到多少。
-              先从榜单里「加对比」，再来这里看结果。
-            </p>
+    <div className="container container--wide">
+      <div className="page-head">
+        <nav className="crumbs" aria-label="面包屑">
+          <Link to="/">首页</Link><span className="crumbs__sep" aria-hidden="true">/</span><span>配置对比</span>
+        </nav>
+        <div className="page-hero page-hero--solo">
+          <div className="page-hero__copy">
+            <p className="kicker"><span className="kdots" aria-hidden="true"><i /><i /><i /><i /></span>配置对比 · 最多 {COMPARE_LIMIT} 台</p>
+            <h1 className="page-title">把候选车并排放，先看关键数，再拆 30 项。</h1>
+            <p className="page-lede">四张票根槽位共享全站对比名单。1–4 台都会渲染表格；空项显示 —，不做比例折算。</p>
+          </div>
+        </div>
+      </div>
+
+      <section className={`section${editing ? " is-editing" : ""}`} data-picker-section aria-labelledby="picker-title">
+        <div className="section__head">
+          <div>
+            <h2 className="section__title" id="picker-title">选要对比的车</h2>
+            <p className="section__desc">点卡片里的输入框换车，搜品牌、车系或车型都行；和全站「加入对比」共用同一份名单。</p>
+          </div>
+          <div className="section__action">
+            <button type="button" className="btn btn--ghost btn--sm picker-toggle" onClick={() => setEditing((value) => !value)}>
+              {editing ? "收起编辑" : "编辑车型"}
+            </button>
+            <button type="button" className="btn btn--ghost btn--sm" onClick={copyLink}>复制链接</button>
             <button
               type="button"
-              className="btn btn-secondary btn-sm"
-              data-clear
-              onClick={handleClear}
-              disabled={count === 0}
+              className="btn btn--ghost btn--sm"
+              disabled={!compare.count}
+              onClick={() => {
+                if (window.confirm("清空全部已选车型？")) {
+                  compare.clear()
+                  showToast("已清空对比")
+                }
+              }}
             >
-              清空对比
+              清空全部
             </button>
           </div>
         </div>
+
+        <div className="picker-chips" aria-label="已选车型摘要">
+          {cars.map((car, index) => (
+            <span key={car.id} className="picker-chip" style={bandStyle(car.priceBandId)}>
+              <b>{String(index + 1).padStart(2, "0")}</b>
+              {shortCarName(car.name)}
+            </span>
+          ))}
+        </div>
+
+        <div className={editing ? "picker is-open" : "picker"} role="group" aria-label="对比槽位">
+          {Array.from({ length: COMPARE_LIMIT }, (_, index) => {
+            const car = cars[index]
+            if (!car) {
+              return (
+                <div
+                  className="pick-slot pick-slot--empty"
+                  key={`empty-${index}`}
+                >
+                  <span className="pick-slot__band"><span>{String(index + 1).padStart(2, "0")}</span></span>
+                  <button
+                    type="button"
+                    className="pick-slot__emptybody pick-slot__emptybtn"
+                    onClick={() => setEditing(true)}
+                  >
+                    <strong>空位 {String(index + 1).padStart(2, "0")}</strong>
+                    <span>去市场或搜索页挑一辆</span>
+                  </button>
+                  <span className="pick-slot__emptylinks">
+                    <Link to="/rankings">去市场</Link> · <Link to="/search">搜索</Link>
+                  </span>
+                </div>
+              )
+            }
+            return (
+              <article className="pick-slot" key={car.id} style={bandStyle(car.priceBandId)}>
+                <div className="pick-slot__band">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <span>{car.priceBand}</span>
+                </div>
+                <button
+                  className="pick-slot__remove"
+                  type="button"
+                  aria-label={`移除 ${car.name}`}
+                  onClick={() => compare.remove(car.id)}
+                >
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                  </svg>
+                </button>
+                <div className="pick-slot__car">
+                  <div>
+                    <Link className="pick-slot__name" to={carDetailHref(car)}>{shortCarName(car.name)}</Link>
+                    <div className="pick-slot__meta">{brandOf(car)} · {energyOf(car.id) ?? "未披露"} · ¥{car.p0.toFixed(2)} 万</div>
+                  </div>
+                </div>
+                <SlotSearch currentId={car.id} onPick={(next) => replaceAt(index, next)} />
+              </article>
+            )
+          })}
+        </div>
       </section>
 
-      <div className="compare-add-row">
-        <label className="muted" htmlFor="compare-add-select">
-          添加车型：
-        </label>
-        <select
-          id="compare-add-select"
-          className="select"
-          aria-label="选择要添加的车型"
-          defaultValue=""
-          onChange={(event) => {
-            handleAdd(event.currentTarget.value)
-            event.currentTarget.value = ""
-          }}
-        >
-          <option value="">选择一台车…</option>
-          {CARS.map((car) => (
-            <option key={car.id} value={car.id}>
-              {car.name} · {car.p0}万
-            </option>
-          ))}
-        </select>
-        <Link className="link" to="/rankings">
-          去全榜挑车 →
-        </Link>
-      </div>
-
-      {cars.length < 2 ? (
-        <div className="empty" style={{ marginTop: 40 }}>
-          <div className="empty-art" aria-hidden="true">
-            ⊞
+      {cars.length === 0 ? (
+        <section className="compare-empty" aria-labelledby="compare-empty-title">
+          <span className="compare-empty__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+          </span>
+          <h2 className="compare-empty__title" id="compare-empty-title">还没选车</h2>
+          <p className="compare-empty__desc">先看一组派生示例：三款都通过智驾门槛，来自不同价格带和品牌。也可以直接去市场或搜索页挑。</p>
+          <div className="compare-empty__actions">
+            <button type="button" className="btn btn--primary" onClick={addSamples}>对比这 {SAMPLES.length} 款</button>
+            <Link className="btn btn--ghost" to="/rankings">去市场挑</Link>
           </div>
-          <h3 className="empty-title">
-            {cars.length ? "已选1台，再加1台即可开始对比" : "对比台还是空的"}
-          </h3>
-          <p className="empty-text">
-            {cars.length ? (
-              <>
-                现在只有 <strong>{cars[0].name}</strong>，再去{" "}
-                <Link className="link" to="/rankings">
-                  全榜排名
-                </Link>{" "}
-                选一台，就能横着比。
-              </>
-            ) : (
-              <>
-                去{" "}
-                <Link className="link" to="/rankings">
-                  全榜排名
-                </Link>{" "}
-                或{" "}
-                <Link className="link" to="/">
-                  首页
-                </Link>{" "}
-                把感兴趣的车型「加对比」。
-              </>
-            )}
-          </p>
-        </div>
+        </section>
       ) : (
         <>
-          <section className="section" aria-labelledby="compare-head-heading">
-            <div className="section-head">
+          <section className="section compare-desktop" aria-labelledby="compare-key-title">
+            <div className="section__head">
               <div>
-                <p className="kicker">HEAD TO HEAD</p>
-                <h2 id="compare-head-heading">关键数字</h2>
+                <p className="section__eyebrow section--cobalt">一列一辆</p>
+                <h2 className="section__title" id="compare-key-title">先看几个关键数</h2>
+                <p className="section__desc">最优/最弱用文字胶囊标记并保留颜色冗余。指导价越低越省；当量、R、百分位越高越好。</p>
               </div>
-              <p className="aside">金色＝该列最优（价格取最低，其余取最高）</p>
             </div>
-            <div className="table-wrap" style={{ marginTop: 20 }}>
-              <table className="table" id="compare-table">
-                <thead>
-                  <tr>
-                    <th scope="col">指标</th>
-                    {cars.map((car) => (
-                      <th key={car.id} scope="col" style={{ textAlign: "center" }}>
-                        <Link to={carDetailHref(car)}>{car.name}</Link>
-                        <button
-                          type="button"
-                          className="btn btn-ghost btn-sm"
-                          data-rm={car.id}
-                          aria-label={`移除 ${car.name}`}
-                          onClick={() => remove(car.id)}
-                          style={{ marginLeft: 6 }}
-                        >
-                          ×
-                        </button>
-                        <div className="muted" style={{ fontSize: "var(--text-xs)", marginTop: 4, fontWeight: 400 }}>
-                          {ENERGY_BY_PATH.get(car.detailPath ?? "") || "—"} · {car.p0}万
-                        </div>
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {ROWS.map((row) => {
-                    const best = bestIndexes(row, cars)
-                    return (
-                      <tr key={row.label}>
-                        <th scope="row" className="muted" style={{ whiteSpace: "nowrap" }}>
-                          {row.label}
+            <div className="panel">
+              <div className="table-scroll">
+                <table className="data-table compare-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">指标</th>
+                      {cars.map((car) => (
+                        <th key={car.id} scope="col" className="cmp-car-head" style={bandStyle(car.priceBandId)}>
+                          <Link className="vehicle-cell" to={carDetailHref(car)}>
+                            <strong className="vehicle-cell__name">{shortCarName(car.name)}</strong>
+                            <span className="vehicle-cell__tags">{brandOf(car)} · {car.priceBand}</span>
+                          </Link>
                         </th>
-                        {cars.map((car, i) => {
-                          const isBest = best.has(i)
-                          const tone = row.tone?.(car) ?? ""
-                          const toneColor = tone === "pos" ? "var(--pos)" : tone === "neg" ? "var(--neg)" : undefined
-                          return (
-                            <td
-                              key={car.id}
-                              data-best={isBest ? "true" : undefined}
-                              style={{ textAlign: "center" }}
-                            >
-                              <span
-                                className={isBest ? "best-val" : undefined}
-                                style={{
-                                  color: isBest ? "var(--gold)" : toneColor,
-                                  fontWeight: isBest ? 700 : undefined,
-                                }}
-                              >
-                                {row.value(car)}
-                              </span>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {KEY_ROWS.map((row) => {
+                      const { best, worst } = bestWorst(cars, row)
+                      return (
+                        <tr key={row.label}>
+                          <td>{row.label}</td>
+                          {cars.map((car, index) => (
+                            <td key={car.id}>
+                              <span>{row.value(car)}</span>
+                              {best.has(index) ? <span className="chip chip--soft">最优</span> : worst.has(index) ? <span className="chip">最弱</span> : null}
                             </td>
-                          )
-                        })}
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
+                          ))}
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </section>
 
-          <section className="section" aria-labelledby="compare-radar-heading">
-            <div className="section-head">
+          <section className="section compare-desktop" aria-labelledby="compare-items-title">
+            <div className="section__head">
               <div>
-                <p className="kicker">SHAPE</p>
-                <h2 id="compare-radar-heading">七维配置当量（满分 5.0）</h2>
+                <p className="section__eyebrow section--green">逐项对比</p>
+                <h2 className="section__title" id="compare-items-title">再拆开看 30 项配置</h2>
+                <p className="section__desc">每项 0–5 分；蓝字是这一项的最高分，横条是得分条。无逐项证据的车型整列显示 —。</p>
               </div>
-              <p className="aside">金色越满配置越足</p>
             </div>
-            <div
-              className="compare-radar"
-              style={{ display: "flex", gap: 16, flexWrap: "wrap", justifyContent: "center", marginTop: 16 }}
-            >
-              {cars.map((car) => (
-                <div
-                  key={car.id}
-                  className="compare-radar-card"
-                  style={{
-                    flex: "1 1 260px",
-                    maxWidth: 320,
-                    background: "var(--color-surface)",
-                    border: "1px solid var(--color-line)",
-                    borderRadius: "var(--radius)",
-                    padding: 16,
-                  }}
-                >
-                  <h3 style={{ margin: "0 0 6px", textAlign: "center", fontFamily: "var(--font-heading)" }}>
-                    {car.name}
-                  </h3>
-                  <RadarChart
-                    size={300}
-                    label={`${car.name} 七维配置当量`}
-                    values={DIM_ORDER_FOR_RADAR.map((d) => car.dims[d])}
-                    names={DIM_NAMES}
-                  />
-                  <Link
-                    className="link"
-                    to={carDetailHref(car)}
-                    style={{ display: "block", textAlign: "center", marginTop: 6 }}
-                  >
-                    看七维详情 →
-                  </Link>
-                </div>
-              ))}
+            <div className="panel">
+              <div className="table-scroll">
+                <table className="data-table compare-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">维度 / 配置项</th>
+                      {cars.map((car) => (
+                        <th key={car.id} scope="col" className="cmp-car-head" style={bandStyle(car.priceBandId)}>
+                          <strong className="vehicle-cell__name">{shortCarName(car.name)}</strong>
+                          <span className="cmp-note">{comparableItems[cars.indexOf(car)] ? "30 项逐项证据" : "无逐项证据"}</span>
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {DIM_ORDER.map((dim) => (
+                      <CompareItemGroup
+                        key={dim}
+                        dim={dim}
+                        itemData={itemData}
+                      />
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section className="compare-mobile" aria-label="移动端对比">
+            <div className="compare-mobile__section">
+              <p className="section__eyebrow section--cobalt">一列一辆</p>
+              <h2 className="compare-mobile__title">关键数对比</h2>
+              <div className="m-compare-cards">
+                {cars.map((car, carIndex) => (
+                  <article className="m-compare-card" key={car.id} style={bandStyle(car.priceBandId)}>
+                    <div className="m-compare-card__head">
+                      <div>
+                        <Link className="m-compare-card__name" to={carDetailHref(car)}>{shortCarName(car.name)}</Link>
+                        <div className="m-compare-card__meta">{brandOf(car)} · {car.priceBand}</div>
+                      </div>
+                    </div>
+                    <dl className="m-compare-card__metrics">
+                      {KEY_ROWS.map((row) => {
+                        const { best, worst } = bestWorst(cars, row)
+                        return (
+                          <div className="m-compare-metric" key={row.label}>
+                            <dt>{row.label}</dt>
+                            <dd className={best.has(carIndex) ? "is-best" : worst.has(carIndex) ? "is-worst" : ""}>
+                              {row.value(car)}
+                              {best.has(carIndex) ? <span className="chip chip--soft">最优</span> : worst.has(carIndex) ? <span className="chip">最弱</span> : null}
+                            </dd>
+                          </div>
+                        )
+                      })}
+                    </dl>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <div className="compare-mobile__section">
+              <p className="section__eyebrow section--green">逐项对比</p>
+              <h2 className="compare-mobile__title">30 项配置</h2>
+              <div className="m-compare-items">
+                {DIM_ORDER.map((dim, dimIndex) => {
+                  const items = ITEMS_BY_DIM.get(dim) ?? []
+                  return (
+                    <details className="m-compare-group" key={dim} open={dimIndex === 0}>
+                      <summary><strong>{dim} · {DIM_NAMES[dim]}</strong><span>{items.length} 项</span></summary>
+                      <div className="m-compare-group__items">
+                        {items.map((item) => {
+                          const scores = itemData.map(({ breakdown }, carIndex) => (
+                            comparableItems[carIndex]
+                              ? breakdown.rows.find((row) => row.id === item.id)?.score ?? null
+                              : null
+                          ))
+                          const max = Math.max(...scores.filter((value): value is number => value !== null), Number.NEGATIVE_INFINITY)
+                          return (
+                            <div className="m-compare-item" key={item.id}>
+                              <div className="m-compare-item__head">
+                                <h3>{item.name}</h3>
+                                <span>{item.id} · 权重 {item.weight.toFixed(2)}</span>
+                              </div>
+                              <div className="m-compare-item__rows">
+                                {itemData.map(({ car }, carIndex) => {
+                                  const score = scores[carIndex]
+                                  const isBest = score !== null && Number.isFinite(max) && Math.abs(score - max) < 1e-9
+                                  return (
+                                    <div className={`m-compare-item__row${isBest ? " is-best" : ""}`} key={car.id}>
+                                      <span className="m-compare-item__name">{shortCarName(car.name)}</span>
+                                      <span className="m-compare-item__score">{score === null ? "—" : score.toFixed(1)}</span>
+                                      <span />
+                                      {score === null ? null : <span className="mini-bar"><span style={{ width: `${(score / 5) * 100}%` }} /></span>}
+                                    </div>
+                                  )
+                                })}
+                              </div>
+                            </div>
+                          )
+                        })}
+                      </div>
+                    </details>
+                  )
+                })}
+              </div>
             </div>
           </section>
         </>
       )}
     </div>
+  )
+}
+
+function CompareItemGroup({
+  dim,
+  itemData,
+}: {
+  dim: (typeof DIM_ORDER)[number]
+  itemData: { car: Car; breakdown: ReturnType<typeof breakdownForCar> }[]
+}) {
+  const items = ITEMS_BY_DIM.get(dim) ?? []
+  return (
+    <>
+      <tr className="item-row--group">
+        <th colSpan={itemData.length + 1} scope="colgroup">{dim} · {DIM_NAMES[dim]}（{items.length} 项）</th>
+      </tr>
+      {items.map((item) => {
+        const scores = itemData.map(({ breakdown }) => {
+          if (breakdown.source !== "evidence") return null
+          return breakdown.rows.find((row) => row.id === item.id)?.score ?? null
+        })
+        const max = Math.max(...scores.filter((value): value is number => value !== null), Number.NEGATIVE_INFINITY)
+        return (
+          <tr key={item.id}>
+            <td>
+              <span className="item-code">{item.id}</span>
+              <strong className="item-name">{item.name}</strong>
+            </td>
+            {itemData.map(({ car }, index) => {
+              const score = scores[index]
+              if (score === null) return <td key={car.id}><span className="matrix-cell--none">—</span></td>
+              const isBest = Number.isFinite(max) && Math.abs(score - max) < 1e-9
+              return (
+                <td key={car.id}>
+                  <div className="matrix-cell matrix-cell--score">
+                    <span className={`matrix-cell__val${isBest ? " is-best" : ""}`}>{score.toFixed(1)}</span>
+                    <span className={`matrix-cell__bar${isBest ? " is-best" : ""}`}>
+                      <span style={{ width: `${(score / 5) * 100}%` }} />
+                    </span>
+                  </div>
+                </td>
+              )
+            })}
+          </tr>
+        )
+      })}
+    </>
   )
 }

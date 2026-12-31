@@ -1,6 +1,6 @@
 import { useMemo } from "react"
 import { useNavigate } from "react-router-dom"
-import { CARS, carDetailHref } from "@/lib/data"
+import { CARS } from "@/lib/data"
 import { COMPARE_LIMIT, useCompare } from "@/lib/use-compare"
 import { showToast } from "@/components/toast"
 
@@ -25,50 +25,41 @@ export function CompareDock() {
   return (
     <aside
       id="compare-dock"
-      className={count > 0 ? "compare-dock show" : "compare-dock"}
-      aria-label="对比条"
+      className={count > 0 ? "compare-tray is-visible" : "compare-tray"}
+      aria-label="对比栏"
     >
-      <div className="compare-dock-in">
-        <span className="compare-dock-label">对比</span>
-        <div className="slots">
-          {slots.map((car, i) =>
-            car ? (
-              <span className="slot filled" key={car.id}>
-                <button
-                  type="button"
-                  className="slot-name"
-                  onClick={() => navigate(carDetailHref(car))}
-                  title={`查看 ${car.name}`}
-                >
-                  {car.name.replace(/（限时）/g, "")}
-                </button>
-                <button
-                  type="button"
-                  data-rm={car.id}
-                  aria-label={`移除 ${car.name}`}
-                  title={`移除 ${car.name}`}
-                  onClick={() => remove(car.id)}
-                >
-                  ×
-                </button>
-              </span>
-            ) : (
-              <span className="slot" key={`empty-${i}`}>
-                空位
-              </span>
-            ),
-          )}
-        </div>
+      <div className="compare-tray__label">
+        对比车型 <small>{count} / {COMPARE_LIMIT}</small>
+      </div>
+      <div className="compare-tray__items">
+        {slots.map((car) =>
+          car ? (
+            <span className="tray-chip" key={car.id}>
+              <span>{car.name.replace(/（限时）/g, "")}</span>
+              <button
+                type="button"
+                data-rm={car.id}
+                aria-label={`移除 ${car.name}`}
+                title={`移除 ${car.name}`}
+                onClick={() => remove(car.id)}
+              >
+                ×
+              </button>
+            </span>
+          ) : null,
+        )}
+      </div>
+      <div className="compare-tray__actions">
         {count > 1 ? (
-          <button type="button" className="go-compare" onClick={() => navigate("/compare")}>
-            对比台 →
+          <button type="button" className="btn btn--primary btn--sm" onClick={() => navigate("/compare")}>
+            看对比
           </button>
         ) : null}
         {count > 0 ? (
           <button
             type="button"
             data-clear
-            className="dock-clear"
+            className="btn btn--ghost btn--sm"
             onClick={() => {
               clear()
               showToast("已清空对比")
@@ -92,7 +83,15 @@ export function CompareBadge() {
  * 供任何页面直接调用的「加入对比」按钮。
  * 满 4 台时置灰（与原型一致，不静默挤掉已有车），重复加入给出 toast。
  */
-export function AddToCompareButton({ carId, name }: { carId: string; name: string }) {
+export function AddToCompareButton({
+  carId,
+  name,
+  className = "",
+}: {
+  carId: string
+  name: string
+  className?: string
+}) {
   const { add, has, full } = useCompare()
   const added = has(carId)
   const disabled = !added && full
@@ -100,8 +99,9 @@ export function AddToCompareButton({ carId, name }: { carId: string; name: strin
     <button
       type="button"
       data-compare={carId}
-      className="add-compare"
+      className={`btn btn--ghost btn--sm add-compare ${className}`.trim()}
       disabled={disabled}
+      aria-pressed={added}
       aria-label={added ? `${name} 已在对比中` : `把 ${name} 加入对比`}
       title={disabled ? "最多对比 4 台，先移除一台" : added ? "已在对比中" : `把 ${name} 加入对比`}
       onClick={() => {
