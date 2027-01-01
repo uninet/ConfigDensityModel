@@ -46,8 +46,36 @@ jobs:
         run: |
           set -euo pipefail
           python deploy/verify_artifact.py dist-artifact
-          tar --sort=name --mtime='UTC 2020-01-01' --owner=0 --group=0 --numeric-owner \
-            -C dist-artifact -cf - . | gzip -n -9 > dist-artifact.tar.gz
+          python - <<'PY'
+          import gzip, io, tarfile
+          from pathlib import Path
+
+          root = Path("dist-artifact")
+          with io.BytesIO() as buf:
+              with tarfile.open(fileobj=buf, mode="w") as tf:
+                  for path in sorted(root.rglob("*")):
+                      name = path.relative_to(root).as_posix()
+                      info = tf.gettarinfo(path, arcname=name)
+                      info.uid = info.gid = 0
+                      info.uname = info.gname = ""
+                      info.mtime = 1577836800
+                      if path.is_file():
+                          with path.open("rb") as src:
+                              tf.addfile(info, src)
+                      elif path.is_dir():
+                          tf.addfile(info)
+              with Path("dist-artifact.tar.gz").open("wb") as out, gzip.GzipFile(
+                  fileobj=out, mode="wb", compresslevel=9, mtime=0
+              ) as gz:
+                  gz.write(buf.getvalue())
+          with tarfile.open("dist-artifact.tar.gz", "r:gz") as tf:
+              for member in tf.getmembers():
+                  name = member.name
+                  if name.startswith("./"):
+                      name = name[2:]
+                  assert name and all(part not in ("", ".", "..") for part in name.split("/")), member.name
+                  assert member.isfile() or member.isdir(), member.name
+          PY
           artifact_sha="$(sha256sum dist-artifact.tar.gz | awk '{print $1}')"
           build_id="$(python -c "import json;print(json.load(open('dist-artifact/build-info.json',encoding='utf-8'))['build_id'])")"
           release_id="$(python -c "import json;print(json.load(open('dist-artifact/build-info.json',encoding='utf-8'))['release_id'])")"

@@ -232,6 +232,26 @@ class DeployContractTest(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     unpack_artifact.extract(archive, self.tmp / f"out-{name}")
 
+    def test_unpack_rejects_appledouble_dot_underscore_entries(self):
+        archive = make_tar(
+            self.tmp / "appledouble.tar.gz",
+            [("./build-info.json", "file", b"{}"), ("./._build-info.json", "file", b"AppleDouble")],
+        )
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                "import sys; sys.path.insert(0, sys.argv[1]); import unpack_artifact; "
+                "unpack_artifact.extract(sys.argv[2], sys.argv[3])",
+                str(DEPLOY),
+                str(archive),
+                str(self.tmp / "out-appledouble"),
+            ],
+            capture_output=True, text=True,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("AppleDouble", result.stderr)
+
     # ---- ③ 发布锁绑定 ----
     def test_generate_data_rejects_release_outside_lock(self):
         proc = subprocess.run(

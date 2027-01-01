@@ -36,6 +36,8 @@ def extract(
             name = clean_name(m.name)
             if not name:
                 continue
+            if name.startswith("._") or "/._" in name:
+                raise SystemExit(f"❌ 禁止 AppleDouble 元数据成员：{m.name}")
             if name.startswith("/") or "\\" in name:
                 raise SystemExit(f"❌ 制品路径非法：{m.name}")
             if any(part in ("", ".", "..") for part in name.split("/")):
