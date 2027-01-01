@@ -175,8 +175,6 @@ WantedBy=multi-user.target
 UNIT
 
 systemctl daemon-reload
-# 独立实例启用期间禁用发行版默认 nginx 自启，避免未来切到 80/443 时端口冲突
-systemctl disable nginx.service >/dev/null 2>&1 || true
 systemctl enable valuemoto-nginx.service
 systemctl start valuemoto-nginx.service || systemctl restart valuemoto-nginx.service
 systemctl is-active valuemoto-nginx.service
