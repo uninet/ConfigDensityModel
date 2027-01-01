@@ -143,3 +143,28 @@ python3.11 deploy/drill_phase2.py --artifact web/dist-artifact --nginx-bin "$(co
 - 本机 macOS Firefox headless 仍因沙箱/SWGL 限制无法启动（未伪造通过）；GitHub Actions `verify.yml` 的 `browser-e2e` job 在 `ubuntu-latest` 配置了 Chromium/WebKit/Firefox 三引擎，需 push/PR 后实跑确认。
 - 定时更新器 `.github/workflows/car-update.yml` 默认 `contents: read` 只做发现/干跑；若需定时自动建 PR，需授权后改为 `contents: write` / `pull-requests: write` 并接 `verify.yml` 门禁。
 - 下文第 5 节所列 push、GitHub production secrets、腾讯云生产配置与切换、真机/读屏器/用户测试、72h 观察窗全部仍需用户明确授权，未在本轮执行。
+
+---
+
+## 8. 2027-01-01 最新增量：真实 GitHub CI 闭环与腾讯云上线准备
+
+> 本节覆盖第 4、5、7.5 节中关于「未 push / 真实 CI 未运行 / 部署脚本未实测」的旧状态。生产环境**尚未切换流量**。
+
+### 8.1 已完成并已验证
+
+- **代码合并与主线 CI**：
+  - PR #3（`release/phase2-preflight` → `main`）已合并（合并提交 `55c2ad7`）。
+  - 合并后主线 CI（run `53122600842`）暴露两处问题：上游对比测试写死旧 `origin/main` SHA（`d46ad85`）、`/search` 移动端首屏默认展开筛选后再折叠导致 CLS `0.3293`；已通过 PR #4（`fix/main-cls-and-cmp` → `main`，合并提交 `012838770abe422c51280e8cdf2c588fe1412e8e`）修复（对比测试固定历史 commit SHA，移动端筛选初值 `false` 且仅监听媒体查询变化，CSS 保证桌面仍展开）。
+  - PR #3 CI run `53113209805` 与 PR #4 CI run `53123467166` 全绿；**PR #4 合并后 `main` CI run `53123926727` 全绿（success）**，其中门禁 6 在 `ubuntu-latest` 真实运行 **Chromium、WebKit、Firefox 三引擎**（各 32 次 `browser_check` 通过），补齐了本机 macOS Firefox headless 未闭环项（仅限 Linux CI，不冒充真机 Firefox）。
+- **腾讯云服务器准备脚本与灰度演练**：
+  - 新增 `deploy/tencent_server_bootstrap.sh`：幂等创建 `valuemoto-deploy` 非 root 账户、root 所有的 `/opt/valuemoto/deploy` 脚本、`valuemoto-forced-deploy.sh` / 可选独立 `valuemoto-forced-rollback.sh` forced-command wrapper（`restrict`）、最小 sudoers（仅放行固定 systemctl 子命令）和独立 systemd Nginx `valuemoto-nginx.service`（默认 `127.0.0.1:18080` 回环灰度，不修改现有 `/etc/nginx` 站点、不动 80/443）。
+  - 在本机真实 Docker `ubuntu:24.04`（systemd + sshd）中实测通过：bootstrap 两次幂等成功；SSH `deploy` 首发与二次发布退出码 0（候选 smoke + 回环线上 smoke 全过）；独立回滚密钥 `rollback` 切回上一版退出码 0；非 `deploy` 命令、跨密钥用途均拒绝（rc=2）。演练后容器与临时密钥已清理。
+  - 静态契约测试 `test_tencent_server_bootstrap_security_contract` 已加入 `deploy/tests/test_deploy.py`。
+  - 详细操作步骤见 [`docs/tencent-production-runbook.md`](tencent-production-runbook.md)。
+
+### 8.2 仍未闭环（需用户输入或明确授权）
+
+1. **生产机登录权限**：`43.156.130.207`（当前旧版 353 款站点）本机 `id_ed25519` 登录 root/ubuntu 均被拒；需要可用管理账号/密钥或将专用公钥写入服务器，或指定新的 CVM。
+2. **TLS 与公网证书/HSTS 方案**：切流前确认证书文件路径或 Let's Encrypt 签发方式；`release.yml` 线上 smoke 默认严格校验证书并检查 HSTS。
+3. **GitHub `production` Environment**：尚未创建，缺 required reviewers、`DEPLOY_SSH_KEY`、`ROLLBACK_SSH_KEY`、`DEPLOY_KNOWN_HOSTS` secrets 与 `DEPLOY_HOST`/`DEPLOY_USER`/`DEPLOY_PORT`/`SITE_BASE_URL` vars（未创建空壳或写入无效假值，避免误触发生产失败）。
+4. **切换窗口授权与云端资源决策**：旧站占用 80/443，切换需明确维护窗口授权；云监控/COS 备份/KMS 与 ICP 备案接入确认仍需用户凭证或控制台配合；72h 观察窗与真机/读屏器/真实用户测试尚未执行。
