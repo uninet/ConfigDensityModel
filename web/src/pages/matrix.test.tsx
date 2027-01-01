@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { renderToStaticMarkup } from "react-dom/server"
 import { MemoryRouter } from "react-router-dom"
-import MatrixPage from "@/pages/matrix"
+import MatrixPage, { MatrixEvidenceLegend } from "@/pages/matrix"
 import { CARS } from "@/lib/data"
 import { DIM_ORDER } from "@/lib/model"
 import { SITE_CATALOG } from "@/lib/site-catalog"
@@ -21,8 +21,16 @@ describe("配置矩阵 · 原型页面契约", () => {
     expect((html.match(/class="matrix-col"/g) ?? []).length).toBe(10)
     expect((html.match(/class="tab"/g) ?? []).length).toBe(DIM_ORDER.length + 1)
     expect(html).toContain("matrix-mobile")
+    expect(html).toContain('id="matrix-mobile-vehicle"')
+    expect(html).toContain("切换车型")
     expect(html).toContain("matrix-filter-details")
     expect(html).toContain("价格 / 能源 / 搜索 / 排序")
+  })
+
+  it("列头车型名不重复版本词（与搜索、榜单共用规范化短名）", () => {
+    const html = render(`/matrix?q=${encodeURIComponent("奔腾小马五门版")}`)
+    expect(html).toContain("奔腾小马五门版 222km 悦享")
+    expect(html).not.toContain("五门版 五门版")
   })
 
   it("维度 URL 状态只保留该类配置项", () => {
@@ -47,12 +55,12 @@ describe("配置矩阵 · 原型页面契约", () => {
     expect(html).toContain("不按维度比例补造")
   })
 
-  it("gate 为空的车型显示未标注，不写成缺项", () => {
+  it("矩阵不在每列重复资料门槛徽章，缺项仍只表示逐项证据缺失", () => {
     const missingGate = CARS.find((car) => car.gateLabel == null && car.trimSlug)
     expect(missingGate).toBeTruthy()
     const trim = SITE_CATALOG.trims.find((item) => item.slug === missingGate!.trimSlug)!
     const html = render(`/matrix?q=${encodeURIComponent(trim.name)}`)
-    expect(html).toContain(">未标注<")
+    expect(html).not.toContain(">未提供智驾资料<")
     expect(html).not.toContain(">缺项<")
   })
 
@@ -63,14 +71,25 @@ describe("配置矩阵 · 原型页面契约", () => {
     expect(empty).toContain("放宽一下价格档、能源类型或关键词试试")
   })
 
-  it("图例明确智驾门槛与缺项语义，不出现旧口径", () => {
+  it("图例明确智驾资料门槛与缺项语义，不出现旧口径", () => {
     const html = render("/matrix")
-    expect(html).toContain("智驾准入门槛")
-    expect(html).toContain("未标注")
+    expect(html).toContain("只评价上游智驾资料是否达到本站收录门槛")
     expect(html).toContain("「—」= 无逐项证据")
     expect(html).not.toContain("340 款")
     expect(html).not.toContain("推荐席")
     expect(html).not.toContain("数据完整度")
-    expect(html).not.toContain("证据等级")
+  })
+
+  it("证据等级图例在客户端增强后说明等级只展示、不改分", () => {
+    const legend = renderToStaticMarkup(
+      <MemoryRouter>
+        <MatrixEvidenceLegend />
+      </MemoryRouter>,
+    )
+    expect(legend).toContain("每格证据：")
+    expect(legend).toContain("强证据")
+    expect(legend).toContain("弱或未披露")
+    expect(legend).toContain("只说明依据强弱、不改分数")
+    expect(legend).toContain("/method#evidence")
   })
 })

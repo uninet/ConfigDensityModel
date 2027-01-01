@@ -2,7 +2,8 @@ import { Fragment, useEffect, useMemo, useState, type CSSProperties } from "reac
 import { Link, useSearchParams } from "react-router-dom"
 import { AddToCompareButton } from "@/components/compare-dock"
 import { CARS, CAR_COUNT } from "@/lib/data"
-import { bandStyle, gateInfo, shortCarName } from "@/lib/deck-view"
+import { bandStyle, shortCarName } from "@/lib/deck-view"
+import { evidenceGrade } from "@/lib/item-evidence"
 import { DIM_NAMES, DIM_ORDER, PRICE_BUCKETS } from "@/lib/model"
 import { ITEMS_BY_DIM, SERIES_BY_KEY, SITE_CATALOG, type SiteDimId, type SiteTrim } from "@/lib/site-catalog"
 import { carHaystack } from "@/lib/search"
@@ -90,6 +91,17 @@ function formatR(value: number | string): string {
   return Number.isFinite(parsed) ? parsed.toFixed(2) : "—"
 }
 
+export function MatrixEvidenceLegend() {
+  return (
+    <p className="matrix-ev-legend">
+      每格证据：<span className="ev-chip ev-chip--a ev-chip--mini">A</span> 强证据 ·{" "}
+      <span className="ev-chip ev-chip--b ev-chip--mini">B</span> 中等证据 ·{" "}
+      <span className="ev-chip ev-chip--d ev-chip--mini">△</span> 弱或未披露，只说明依据强弱、不改分数；
+      <Link to="/method#evidence">查看口径</Link>
+    </p>
+  )
+}
+
 export default function MatrixPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const categoryParam = searchParams.get("cat")
@@ -107,6 +119,8 @@ export default function MatrixPage() {
 
   const [filtersOpen, setFiltersOpen] = useState(true)
   const [mobileId, setMobileId] = useState<string | null>(null)
+  const [evidenceReady, setEvidenceReady] = useState(false)
+  useEffect(() => setEvidenceReady(true), [])
 
   // 移动端默认收起筛选，桌面端默认展开；断点切换时回到对应默认值。
   useEffect(() => {
@@ -155,7 +169,6 @@ export default function MatrixPage() {
   }, [bodyGroups, columns])
 
   const mobileActive = columns.find((vehicle) => vehicle.trim.slug === mobileId) ?? columns[0]
-  const mobileGate = gateInfo(mobileActive?.car?.gateLabel)
 
   function updateParam(key: string, value: string | null) {
     const next = new URLSearchParams(searchParams)
@@ -192,8 +205,8 @@ export default function MatrixPage() {
               一列<span className="paint-pill">一辆车</span>。
             </h1>
             <p className="page-lede">
-              横着看一行，是一辆车在某个维度里拿了几分；竖着看一列，是同一个配置项下谁给得高。
-              其中 {MISSING_COUNT} 款缺少逐项证据的车型保留在列中，整列只显示「—」，不按维度比例补造。
+              每辆车按配置项列出 0–5 分、权重与依据；桌面用矩阵横向比车，手机用「切换车型」下拉查看单车得分。
+              缺少逐项证据的 {MISSING_COUNT} 款显示「—」，不按维度比例补造。
             </p>
           </div>
           <div className="page-hero__art" aria-hidden="true">
@@ -212,7 +225,7 @@ export default function MatrixPage() {
             <p className="section__eyebrow section--cobalt">30 项配置 × 车型</p>
             <h2 className="section__title" id="matrix-title">逐项配置得分矩阵</h2>
             <p className="section__desc">
-              先挑一个配置维度，只留这一类的行；再用价格档、能源或关键词筛车。每列一辆车，点列头的「加入对比」就能把它放进对比栏。
+              先选配置维度，再按价格档、能源或关键词筛车；桌面点车型列头加入对比，手机用「切换车型」下拉查看逐项得分。
             </p>
           </div>
         </div>
@@ -314,7 +327,11 @@ export default function MatrixPage() {
               </button>
             ) : null}
           </div>
-          <p className="matrix-scroll-hint">表内可上下、左右滚动；首列固定显示配置项，表头固定显示车型。</p>
+          <p className="matrix-scroll-hint">
+            <span className="matrix-scroll-hint--desktop">表内可上下、左右滚动；首列固定显示配置项，表头固定显示车型。</span>
+            <span className="matrix-scroll-hint--mobile">从「切换车型」下拉选择一辆车，查看它的 30 项逐项得分。</span>
+          </p>
+          {evidenceReady ? <MatrixEvidenceLegend /> : null}
 
           <div className="table-scroll matrix-scroll">
             <table className="data-table matrix-table">
@@ -325,7 +342,6 @@ export default function MatrixPage() {
                   {columns.map((vehicle) => {
                     const { trim, car, energy: vehicleEnergy, priceBandId } = vehicle
                     const full = hasFullItems(trim)
-                    const gate = gateInfo(car?.gateLabel)
                     return (
                       <th
                         scope="col"
@@ -336,7 +352,7 @@ export default function MatrixPage() {
                       >
                         <div className="m-col">
                           <strong>
-                            <Link to={trim.detailPath ?? "/series"}>{trim.name}</Link>
+                            <Link to={trim.detailPath ?? "/series"}>{shortCarName(trim.name)}</Link>
                           </strong>
                           <span className="m-col__trim">
                             {vehicleEnergy} · {BAND_LABEL.get(priceBandId) ?? "未分档"}
@@ -346,14 +362,7 @@ export default function MatrixPage() {
                           </span>
                           {!full ? <span className="m-col__missing">无逐项证据</span> : null}
                           <span className="m-col__foot">
-                            <span
-                              className={gate.badgeClass}
-                              title={`智驾准入门槛：${gate.label}`}
-                              aria-label={`智驾准入门槛：${gate.label}`}
-                            >
-                              {gate.label}
-                            </span>
-                            {car ? <AddToCompareButton carId={car.id} name={trim.name} className="m-col__add" /> : null}
+                            {car ? <AddToCompareButton carId={car.id} name={shortCarName(trim.name)} className="m-col__add" /> : null}
                           </span>
                         </div>
                       </th>
@@ -398,6 +407,7 @@ export default function MatrixPage() {
                             }
                             const isBest = score === maxByItem.get(item.id) && score > 0 && columns.length > 1
                             const pct = Math.max(0, Math.min(100, (score / 5) * 100))
+                            const grade = evidenceGrade(trim.slug, item.id)
                             return (
                               <td
                                 className="matrix-num"
@@ -405,7 +415,10 @@ export default function MatrixPage() {
                                 title={`${item.id} ${item.name} · ${score.toFixed(1)} 分`}
                               >
                                 <div className="matrix-cell matrix-cell--score">
-                                  <span className={`matrix-cell__val${isBest ? " is-best" : ""}`}>
+                                  <span
+                                    className={`matrix-cell__val${isBest ? " is-best" : ""}`}
+                                    data-g={evidenceReady ? grade ?? undefined : undefined}
+                                  >
                                     {score.toFixed(1)}
                                   </span>
                                   <span className="matrix-cell__bar" aria-hidden="true">
@@ -432,26 +445,28 @@ export default function MatrixPage() {
               </div>
             ) : (
               <>
-                <div className="matrix-mobile__vehicles" role="group" aria-label="选择要查看的车型">
-                  {columns.map((vehicle) => (
-                    <button
-                      className="matrix-vehicle-chip"
-                      type="button"
-                      key={vehicle.trim.slug}
-                      aria-pressed={vehicle.trim.slug === mobileActive.trim.slug}
-                      onClick={() => setMobileId(vehicle.trim.slug)}
-                    >
-                      <strong>{shortCarName(vehicle.trim.name)}</strong>
-                      <span>
-                        {formatPrice(vehicle.trim.p0)} · R {formatR(vehicle.trim.r)}
-                      </span>
-                    </button>
-                  ))}
+                <div className="matrix-mobile__picker">
+                  <label htmlFor="matrix-mobile-vehicle">
+                    <span>切换车型</span>
+                    <small>共 {columns.length} 款 · 下拉选择</small>
+                  </label>
+                  <select
+                    id="matrix-mobile-vehicle"
+                    className="field__input"
+                    value={mobileActive.trim.slug}
+                    onChange={(event) => setMobileId(event.target.value)}
+                  >
+                    {columns.map((vehicle) => (
+                      <option key={vehicle.trim.slug} value={vehicle.trim.slug}>
+                        {shortCarName(vehicle.trim.name)}
+                      </option>
+                    ))}
+                  </select>
                 </div>
                 <article className="matrix-mobile__vehicle">
                   <div>
                     <div className="matrix-mobile__name">
-                      <Link to={mobileActive.trim.detailPath ?? "/series"}>{mobileActive.trim.name}</Link>
+                      <Link to={mobileActive.trim.detailPath ?? "/series"}>{shortCarName(mobileActive.trim.name)}</Link>
                     </div>
                     <div className="matrix-mobile__meta">
                       {[
@@ -464,15 +479,8 @@ export default function MatrixPage() {
                     </div>
                   </div>
                   <div className="matrix-mobile__actions">
-                    <span
-                      className={mobileGate.badgeClass}
-                      title={`智驾准入门槛：${mobileGate.label}`}
-                      aria-label={`智驾准入门槛：${mobileGate.label}`}
-                    >
-                      {mobileGate.label}
-                    </span>
                     {mobileActive.car ? (
-                      <AddToCompareButton carId={mobileActive.car.id} name={mobileActive.trim.name} />
+                      <AddToCompareButton carId={mobileActive.car.id} name={shortCarName(mobileActive.trim.name)} />
                     ) : null}
                   </div>
                 </article>
@@ -488,6 +496,7 @@ export default function MatrixPage() {
                       </h3>
                       {group.items.map((item) => {
                         const score = valueOf(mobileActive.trim, item.id)
+                        const grade = evidenceGrade(mobileActive.trim.slug, item.id)
                         return (
                           <div className="matrix-mobile-item" key={item.id}>
                             <div className="matrix-mobile-item__main">
@@ -501,7 +510,7 @@ export default function MatrixPage() {
                             ) : (
                               <>
                                 <div className="matrix-mobile-item__score">
-                                  <b className="num">{score.toFixed(1)}</b>
+                                  <b className="num" data-g={evidenceReady ? grade ?? undefined : undefined}>{score.toFixed(1)}</b>
                                 </div>
                                 <span className="matrix-cell__bar" aria-hidden="true">
                                   <span
@@ -524,8 +533,7 @@ export default function MatrixPage() {
 
           <div className="panel__body">
             <p className="chart-note" style={{ margin: 0 }}>
-              蓝字 = 这一列的最高分；横条长度 = 得分 ÷ 5（0–5 分）；「—」= 无逐项证据（快照里没有逐项分，不按维度比例补造）。
-              列头徽章 = 智驾准入门槛，发布结果未给出时标「未标注」。
+              横条长度 = 得分 ÷ 5；「—」= 无逐项证据，不按维度比例补造。桌面蓝字为同配置最高分；车型详情与方法页的门槛说明只评价上游智驾资料是否达到本站收录门槛，不代表车辆安全或合规认证。
             </p>
           </div>
         </div>

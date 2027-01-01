@@ -32,41 +32,43 @@ function renderDetail(carOrPath: Car | string): string {
 const A05 = carByName("零跑A05 405舒享")
 
 describe("车型详情 · 票根首屏", () => {
-  it("展示价格带色带、官方名次、R 档、四个核心指标和对比入口", () => {
+  it("展示价格带色带、本站榜单名次、R 档、四个核心指标和对比入口", () => {
     const html = renderDetail(A05)
     expect(html).toContain("detail-hero")
     expect(html).toContain("VM-01 / 05")
     expect(html).toContain(shortCarName(A05.name))
-    expect(html).toContain(`官方 #${A05.rank}`)
+    expect(html).toContain(`本站榜单 #${A05.rank}`)
     expect(html).toContain(A05.rBand ?? "")
     expect(html).toContain("加入对比")
-    expect(html).toContain('href="/compare"')
+    expect(html).toContain("去对比")
+    expect(html).toContain('aria-disabled="true"')
     for (const label of ["官方指导价", "配置当量", "R 指数", "同价位百分位"]) {
       expect(html).toContain(label)
     }
-    expect(html).toContain(`${A05.bandN} 款中的位置`)
+    expect(html).toContain(`同价位 ${A05.bandN} 款内`)
     expect(html).not.toContain("推荐席")
   })
 
-  it("官方名次取 car.rank，不混用同价位排序", () => {
+  it("本站榜单名次取 car.rank，不混用同价位排序", () => {
     const car = carByName("MG4 437智趣")
     expect(car.rank).not.toBe(peerRankOf(car))
     const html = renderDetail(car)
-    expect(html).toContain(`官方 #${car.rank}`)
-    expect(html).not.toContain(`官方 #${peerRankOf(car)}`)
+    expect(html).toContain(`本站榜单 #${car.rank}`)
+    expect(html).not.toContain(`本站榜单 #${peerRankOf(car)}`)
   })
 
-  it("gate 只作为中性门槛标注，❌ 与未标注都不会被写成数据完整度", () => {
+  it("gate 只作为中性智驾资料门槛标注，未提供也不会被写成数据完整度", () => {
     const failCar = findCar("c272")!
     const failHtml = renderDetail(failCar)
     expect(failHtml).toContain(gateInfo(failCar.gateLabel).label)
-    expect(failHtml).toContain("门槛未通过")
+    expect(failHtml).toContain("智驾资料未达门槛")
+    expect(failHtml).toContain("不代表安全或合规认证")
     expect(failHtml).toContain("/method#gate")
     expect(failHtml).not.toContain("推荐席")
 
     const nullCar = CARS.find((car) => car.gateLabel == null && car.detailPath)!
     const nullHtml = renderDetail(nullCar)
-    expect(nullHtml).toContain("未标注")
+    expect(nullHtml).toContain("未提供智驾资料")
     expect(nullHtml).not.toContain("缺项")
   })
 })
@@ -90,7 +92,8 @@ describe("车型详情 · 七维与逐项证据", () => {
     expect((html.match(/class="item-row--group"/g) ?? []).length).toBe(7)
     expect(html).toContain("权重")
     expect(html).toContain("0–5 分")
-    expect(html).not.toMatch(/class="[^"]*evidence-grade/)
+    expect(html).toContain('item-ev')
+    expect(html).toContain("公开口径")
   })
 
   it("没有逐项证据的车型显示空态，不按维度比例补造 30 项表", () => {
@@ -110,6 +113,15 @@ describe("车型详情 · 七维与逐项证据", () => {
     expect(html).toContain("逐项依据来源")
     expect(html).toContain("公开证据文档")
     expect(html).not.toContain("推荐席")
+  })
+
+  it("逐项依据不把内部文件名重复铺进消费者正文", () => {
+    const seal = carByName("海豹06 2027款 530KM舒享")
+    const html = renderDetail(seal)
+    expect(html).not.toContain("依据见：公开证据文档")
+    expect(html).not.toContain("依据见：dongchedi-")
+    const visible = html.replace(/ title="[^"]*"/g, "")
+    expect(visible).not.toContain("data/evidence/")
   })
 })
 

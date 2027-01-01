@@ -1,9 +1,9 @@
-import { useMemo, useState } from "react"
+import { useMemo, useRef, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
 import { AddToCompareButton } from "@/components/compare-dock"
 import { energyOf } from "@/components/filter-bar"
 import { CARS, CAR_COUNT, carDetailHref } from "@/lib/data"
-import { bandCode, bandIndex, bandStyle, formatWan, gateInfo, shortCarName } from "@/lib/deck-view"
+import { bandCode, bandIndex, bandStyle, formatWan, shortCarName } from "@/lib/deck-view"
 import { displayDensity } from "@/lib/display-density"
 import { PRICE_BUCKETS } from "@/lib/model"
 import { peerDelta } from "@/lib/peer"
@@ -63,7 +63,8 @@ export default function RankingsPage() {
   const [chartMode, setChartMode] = useState<"scatter" | "bars">("scatter")
   const [selectedId, setSelectedId] = useState("")
   const [desktopShown, setDesktopShown] = useState(30)
-  const [mobileShown, setMobileShown] = useState(10)
+  const [mobileShown, setMobileShown] = useState(8)
+  const chartDetailsRef = useRef<HTMLDetailsElement>(null)
 
   const query = (params.get("q") ?? "").trim()
   const rawPrice = params.get("price") ?? params.get("tier") ?? "all"
@@ -94,14 +95,14 @@ export default function RankingsPage() {
 
   function setSort(key: SortKey) {
     update((next) => {
-      const nextDir: "asc" | "desc" = key === sort ? (dir === "asc" ? "desc" : "asc") : key === "price" ? "asc" : "desc"
-      if (key === "r" && nextDir === "desc") {
+      const targetDir: "asc" | "desc" = key === sort ? (dir === "asc" ? "desc" : "asc") : key === "price" ? "asc" : "desc"
+      if (key === "r" && targetDir === "desc") {
         next.delete("sort")
         next.delete("dir")
       } else {
         next.set("sort", key)
-        if (nextDir === (key === "price" ? "asc" : "desc")) next.delete("dir")
-        else next.set("dir", nextDir)
+        if (targetDir === (key === "price" ? "asc" : "desc")) next.delete("dir")
+        else next.set("dir", targetDir)
       }
     })
   }
@@ -142,8 +143,28 @@ export default function RankingsPage() {
             <p className="kicker"><span className="kdots" aria-hidden="true"><i /><i /><i /><i /><i /></span>市场对比 · {CAR_COUNT} 款</p>
             <h1 className="page-title">把价格、当量和 R，放回同一张表。</h1>
             <p className="page-lede">
-              五个价格带各有自己的位置。先看图和仪表盘，再进表格逐项比较；名次只读官方 <b>rank</b>，筛选不会重排名次。
+              五个价格带各有自己的位置。先看图和仪表盘，再进表格逐项比较；名次只读本站发布结果（R 指数降序），筛选不会重排。
             </p>
+            {selected ? (
+              <div className="market-position">
+                <span className="market-position__label">当前定位</span>
+                <strong>{shortCarName(selected.name)}</strong>
+                <span>R {selected.r.toFixed(2)}</span>
+                <span>同价位 {Math.round(selected.pct ?? 0)}%</span>
+                <button
+                  type="button"
+                  className="market-position__chart"
+                  onClick={() => {
+                    const details = chartDetailsRef.current
+                    if (!details) return
+                    details.open = true
+                    details.scrollIntoView({ behavior: "smooth", block: "start" })
+                  }}
+                >
+                  看分布图
+                </button>
+              </div>
+            ) : null}
           </div>
           <div className="page-hero__art">
             <div className="tier-sheet" role="group" aria-label="五个价格带速览">
@@ -225,7 +246,7 @@ export default function RankingsPage() {
                     setMobileShown(10)
                   }}
                 />
-                只看智驾门槛通过
+                只看智驾资料符合收录门槛
               </label>
               <button type="button" className="btn btn--ghost btn--sm" disabled={!dirty} onClick={clearFilters}>清除筛选</button>
             </div>
@@ -233,16 +254,24 @@ export default function RankingsPage() {
         </div>
       </section>
 
-      <section className="chart-panel" aria-label="配置当量与价格分布">
+      <section className="chart-panel" aria-label="比同价位与官方指导价分布">
         <div className="panel market-chart-panel">
           <div className="panel__head">
             <div>
-              <h2 className="panel__title">{chartMode === "scatter" ? "配置当量 × 官方指导价" : "R 指数前 20 款"}</h2>
-              <p className="panel__sub">图上的车与下面表格共用同一组筛选。点图上的点，仪表盘换成它。</p>
+              <h2 className="panel__title">{chartMode === "scatter" ? "比同价位典型水平 × 官方指导价" : "R 指数前 20 款"}</h2>
+              <p className="panel__sub">图上的车与下面表格共用同一组筛选。纵轴 0% 是同价位典型水平；点图上的点，仪表盘换成它。</p>
             </div>
           </div>
-          <details className="chart-details">
-            <summary className="chart-details__summary">查看价格—当量分布图<span>展开后可左右滑动查看放大图表</span></summary>
+          <details className="chart-details" ref={chartDetailsRef}>
+            <summary className="chart-details__summary">
+              <span className="chart-details__icon" aria-hidden="true">
+                ▦
+              </span>
+              <span className="chart-details__copy">
+                <strong>价格—同价位表现图</strong>
+                <small>横滑 · 点图选车</small>
+              </span>
+            </summary>
             <div className="chart-toolbar chart-tools">
               <div className="segmented" role="group" aria-label="图表类型">
                 <button type="button" className="segmented__btn" aria-pressed={chartMode === "scatter"} onClick={() => setChartMode("scatter")}>散点</button>
@@ -256,7 +285,7 @@ export default function RankingsPage() {
                   disabled={!filtered.length}
                   onChange={(event) => setSelectedId(event.target.value)}
                 >
-                  {filtered.slice(0, 80).map((car) => <option key={car.id} value={car.id}>{car.name}</option>)}
+                  {filtered.slice(0, 80).map((car) => <option key={car.id} value={car.id}>{shortCarName(car.name)}</option>)}
                 </select>
               </label>
             </div>
@@ -265,15 +294,15 @@ export default function RankingsPage() {
                 {filtered.length ? (
                   <MarketChart mode={chartMode} cars={filtered} selectedId={selected?.id} onSelect={setSelectedId} />
                 ) : (
-                  <div className="table-empty"><strong>这个筛选下没有车型</strong><p>换个价格带，或取消「只看智驾门槛通过」。</p></div>
+                  <div className="table-empty"><strong>这个筛选下没有车型</strong><p>换个价格带，或取消「只看智驾资料符合收录门槛」。</p></div>
                 )}
               </div>
               <ul className="chart-legend">
                 <li><i className="legend-swatch" style={{ background: "var(--vm-cobalt)" }} />当前车型</li>
                 <li><i className="legend-swatch" style={{ background: "var(--vm-band-2)" }} />散点 = 一款车</li>
-                <li><i className="legend-swatch legend-swatch--line" style={{ background: "var(--vm-forest)" }} />0 = 同价位典型水平</li>
+                <li><i className="legend-swatch legend-swatch--line" style={{ background: "var(--vm-forest)" }} />0% = 同价位典型水平</li>
               </ul>
-              <p className="chart-note">散点横轴为官方指导价，纵轴为比同价位；柱状图按 R 指数从高到低，最多 20 根。</p>
+              <p className="chart-note">散点横轴为官方指导价，纵轴为相对同价位典型水平的百分比（0% 为典型水平）；柱状图按 R 指数从高到低，最多 20 根。</p>
             </div>
           </details>
         </div>
@@ -285,8 +314,7 @@ export default function RankingsPage() {
                 <div>
                   <div className="dashboard__title">当前车型 · #{selected.rank}</div>
                   <h2 className="dashboard__vehicle">
-                    {selected.name}{" "}
-                    <span className={gateInfo(selected.gateLabel).badgeClass}>{gateInfo(selected.gateLabel).label}</span>
+                    {shortCarName(selected.name)}
                   </h2>
                 </div>
                 <Link className="dashboard__detail" to={carDetailHref(selected)}>看详情</Link>
@@ -308,14 +336,18 @@ export default function RankingsPage() {
           <div>
             <p className="section__eyebrow section--cobalt">逐辆比较</p>
             <h2 className="section__title" id="market-table-title">挑一档，一辆一辆比。</h2>
-            <p className="section__desc">默认按 R 指数从高到低。点列头换指标，点一行就在上面仪表盘里看它。</p>
+            <p className="section__desc">
+              默认按 R 指数从高到低。点列头或手机「排序」换指标，点一行更新仪表盘。
+            </p>
           </div>
         </div>
         <div className="panel market-table-panel">
           <div className="panel__head">
-            <p className="panel__sub">已载入 <strong>{desktopRows.length}</strong> / {filtered.length} 款</p>
+            <p className="panel__sub">
+              筛出 <strong>{filtered.length}</strong> 款
+            </p>
             <p className="chart-note">
-              智驾门槛只标注，不参与打分、K 修正与排序；<Link to="/method#gate">查看口径</Link>
+              智驾资料门槛在车型详情展示，不参与打分、K 修正与排序；<Link to="/method#gate">查看口径</Link>
             </p>
           </div>
           <div className="table-scroll market-table-scroll">
@@ -327,13 +359,11 @@ export default function RankingsPage() {
                   <SortableHead label="配置当量" sort="eq" current={sort} dir={dir} onSort={setSort} />
                   <SortableHead label="R 指数" sort="r" current={sort} dir={dir} onSort={setSort} />
                   <SortableHead label="同价位百分位" sort="pct" current={sort} dir={dir} onSort={setSort} />
-                  <th scope="col">智驾门槛</th>
                   <th scope="col">操作</th>
                 </tr>
               </thead>
               <tbody>
                 {desktopRows.map((car) => {
-                  const gate = gateInfo(car.gateLabel)
                   const active = car.id === selected?.id
                   return (
                     <tr
@@ -353,14 +383,13 @@ export default function RankingsPage() {
                       <td>
                         <Link className="vehicle-cell" to={carDetailHref(car)} onClick={(event) => event.stopPropagation()}>
                           <strong className="vehicle-cell__name">{shortCarName(car.name)}</strong>
-                          <span className="vehicle-cell__tags">{car.priceBand} · 官方 #{car.rank}</span>
+                          <span className="vehicle-cell__tags">{car.priceBand} · 本站榜单 #{car.rank}</span>
                         </Link>
                       </td>
                       <td className="is-numeric">¥{car.p0.toFixed(2)} 万</td>
                       <td className="is-numeric">{formatWan(car.equivalent)}</td>
                       <td className="is-numeric">{car.r.toFixed(2)}</td>
                       <td className="is-numeric">{Math.round(car.pct ?? 0)}%</td>
-                      <td><span className={gate.badgeClass}>{gate.label}</span></td>
                       <td>
                         <div className="row-actions">
                           <AddToCompareButton carId={car.id} name={car.name} />
@@ -372,30 +401,47 @@ export default function RankingsPage() {
                 })}
               </tbody>
             </table>
-            {!filtered.length ? <div className="table-empty"><strong>这个筛选下没有车型</strong><p>换个价格带，或取消「只看智驾门槛通过」。</p></div> : null}
+            {!filtered.length ? <div className="table-empty"><strong>这个筛选下没有车型</strong><p>换个价格带，或取消「只看智驾资料符合收录门槛」。</p></div> : null}
+          </div>
+          <div className="market-mobile-tools">
+            <select
+              aria-label="排序"
+              className="field__input"
+              value={sort}
+              onChange={(event) => {
+                setSort(event.target.value as SortKey)
+              }}
+            >
+              <option value="r">R 指数</option>
+              <option value="eq">配置当量</option>
+              <option value="pct">同价位百分位</option>
+              <option value="price">指导价</option>
+            </select>
           </div>
           <div className="market-mobile-list">
             {mobileRows.map((car) => {
-              const gate = gateInfo(car.gateLabel)
               const active = car.id === selected?.id
               return (
                 <article key={car.id} className={`m-vehicle-card${active ? " is-active" : ""}`} style={bandStyle(car.priceBandId)}>
                   <div className="m-vehicle-card__top">
                     <div>
                       <div className="m-vehicle-card__name"><Link to={carDetailHref(car)}>{shortCarName(car.name)}</Link></div>
-                      <div className="m-vehicle-card__meta">{car.priceBand} · 官方 #{car.rank} · {car.rBand}</div>
+                      <div className="m-vehicle-card__meta">{car.priceBand} · 本站榜单 #{car.rank}</div>
                     </div>
                   </div>
-                  <div className="m-vehicle-card__metrics">
-                    <div><span>指导价</span><b>¥{car.p0.toFixed(2)}</b></div>
-                    <div><span>当量</span><b>{car.equivalent.toFixed(2)}</b></div>
-                    <div><span>R</span><b>{car.r.toFixed(2)}</b></div>
-                    <div><span>同价位</span><b>{Math.round(car.pct ?? 0)}%</b></div>
+                  <div className="m-vehicle-card__lead">
+                    <div><span>指导价</span><b>¥{car.p0.toFixed(2)} 万</b></div>
+                    <div><span>R 指数 · {car.rBand}</span><b>{car.r.toFixed(2)}</b></div>
                   </div>
+                  <details className="m-vehicle-card__more">
+                    <summary>当量、同价位</summary>
+                    <div className="m-vehicle-card__metrics">
+                      <div><span>当量</span><b>{car.equivalent.toFixed(2)} 万</b></div>
+                      <div><span>同价位</span><b>{Math.round(car.pct ?? 0)}%</b></div>
+                    </div>
+                  </details>
                   <div className="m-vehicle-card__foot">
-                    <span className={gate.badgeClass}>{gate.label}</span>
                     <div className="m-vehicle-card__actions">
-                      <button type="button" className="btn btn--ghost btn--sm" onClick={() => setSelectedId(car.id)}>看这款</button>
                       <AddToCompareButton carId={car.id} name={car.name} />
                       <Link className="m-vehicle-card__detail" to={carDetailHref(car)}>详情</Link>
                     </div>
@@ -404,14 +450,18 @@ export default function RankingsPage() {
               )
             })}
           </div>
-          {desktopShown < filtered.length ? (
-            <div className="panel__body">
-              <button type="button" className="btn btn--ghost" onClick={() => { setDesktopShown((n) => n + 30); setMobileShown((n) => n + 10) }}>再载入 30 款</button>
-            </div>
-          ) : null}
-          {mobileShown < filtered.length ? (
-            <div className="panel__body">
-              <button type="button" className="btn btn--ghost btn--block" onClick={() => setMobileShown((n) => n + 10)}>再载入 10 款</button>
+          {desktopShown < filtered.length || mobileShown < filtered.length ? (
+            <div className="panel__body market-loadmore">
+              <button
+                type="button"
+                className="btn btn--ghost btn--block"
+                onClick={() => {
+                  if (window.innerWidth < 721) setMobileShown((n) => n + 10)
+                  else setDesktopShown((n) => n + 30)
+                }}
+              >
+                再载入更多
+              </button>
             </div>
           ) : null}
         </div>
@@ -494,7 +544,7 @@ function MarketChart({
   const yTicks = Array.from({ length: 5 }, (_, i) => yMin + ((yMax - yMin) * i) / 4)
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`${cars.length} 款车型的指导价与比同价位散点图`}>
+    <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`${cars.length} 款车型的官方指导价与比同价位典型水平散点图`}>
       {yTicks.map((tick) => (
         <g key={`y-${tick}`}>
           <line x1={PL} y1={yOf(tick)} x2={W - PR} y2={yOf(tick)} stroke="var(--vm-chart-grid)" strokeWidth="1" />
@@ -520,7 +570,7 @@ function MarketChart({
             strokeWidth={active ? 1.8 : 0}
             role="button"
             tabIndex={0}
-            aria-label={`选择 ${car.name}，${car.p0.toFixed(2)} 万，比同价位 ${Math.round(peerDelta(car) * 100)}%`}
+            aria-label={`选择 ${car.name}，${car.p0.toFixed(2)} 万，比同价位典型水平 ${Math.round(peerDelta(car) * 100)}%`}
             onClick={() => onSelect(car.id)}
             onKeyDown={(event) => {
               if (event.key === "Enter" || event.key === " ") {
@@ -534,7 +584,7 @@ function MarketChart({
         )
       })}
       <text x={W - PR} y={H - 5} textAnchor="end" fontSize="11" fill="var(--vm-muted)">官方指导价（万元）</text>
-      <text x={PL - 6} y={PT - 8} fontSize="11" fill="var(--vm-muted)">比同价位（%）</text>
+      <text x={PL - 6} y={PT - 8} fontSize="11" fill="var(--vm-muted)">比同价位典型（%）</text>
     </svg>
   )
 }
@@ -551,7 +601,7 @@ function RCard({ car }: { car: Car }) {
       <div className="metric-card__row">
         <div>
           <div className="metric-card__value">{car.r.toFixed(2)}</div>
-          <p className="metric-card__sub">0–3 市场锚点刻度 · 官方 #{car.rank}</p>
+          <p className="metric-card__sub">0–3 市场锚点刻度 · 本站榜单 #{car.rank}</p>
         </div>
         <div className="r-dial" role="img" aria-label={`R 指数 ${car.r.toFixed(2)}，位于 0 到 3 刻度的 ${Math.round(progress * 100)}%`}>
           <svg viewBox="0 0 104 56" aria-hidden="true">

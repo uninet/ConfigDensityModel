@@ -1,4 +1,3 @@
-import { useMemo } from "react"
 import { useNavigate } from "react-router-dom"
 import { CARS } from "@/lib/data"
 import { COMPARE_LIMIT, useCompare } from "@/lib/use-compare"
@@ -17,10 +16,6 @@ const CAR_BY_ID = new Map(CARS.map((car) => [car.id, car]))
 export function CompareDock() {
   const { ids, count, remove, clear } = useCompare()
   const navigate = useNavigate()
-  const slots = useMemo(
-    () => Array.from({ length: COMPARE_LIMIT }, (_, i) => CAR_BY_ID.get(ids[i] ?? "")),
-    [ids],
-  )
 
   return (
     <aside
@@ -32,8 +27,9 @@ export function CompareDock() {
         对比车型 <small>{count} / {COMPARE_LIMIT}</small>
       </div>
       <div className="compare-tray__items">
-        {slots.map((car) =>
-          car ? (
+        {ids.map((id) => {
+          const car = CAR_BY_ID.get(id)
+          return car ? (
             <span className="tray-chip" key={car.id}>
               <span>{car.name.replace(/（限时）/g, "")}</span>
               <button
@@ -46,8 +42,8 @@ export function CompareDock() {
                 ×
               </button>
             </span>
-          ) : null,
-        )}
+          ) : null
+        })}
       </div>
       <div className="compare-tray__actions">
         {count > 1 ? (
@@ -95,6 +91,7 @@ export function AddToCompareButton({
   const { add, has, full } = useCompare()
   const added = has(carId)
   const disabled = !added && full
+  const label = added ? "已加入" : "加入对比"
   return (
     <button
       type="button"
@@ -102,8 +99,7 @@ export function AddToCompareButton({
       className={`btn btn--ghost btn--sm add-compare ${className}`.trim()}
       disabled={disabled}
       aria-pressed={added}
-      aria-label={added ? `${name} 已在对比中` : `把 ${name} 加入对比`}
-      title={disabled ? "最多对比 4 台，先移除一台" : added ? "已在对比中" : `把 ${name} 加入对比`}
+      aria-label={`${name} ${label}`}
       onClick={() => {
         const result = add(carId)
         if (result === "duplicate") showToast("已在对比中")
@@ -111,7 +107,7 @@ export function AddToCompareButton({
         else if (result === "added") showToast("已加入对比")
       }}
     >
-      {added ? "已加入" : "加入对比"}
+      {label}
     </button>
   )
 }

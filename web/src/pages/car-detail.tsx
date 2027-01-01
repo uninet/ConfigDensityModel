@@ -5,9 +5,11 @@ import { energyOf } from "@/components/filter-bar"
 import { CARS, findCarBySemanticPath } from "@/lib/data"
 import { bandCode, bandStyle, gateInfo, shortCarName } from "@/lib/deck-view"
 import { breakdownForCar } from "@/lib/car-items"
+import { ITEM_DEFINITIONS } from "@/lib/item-definitions"
 import { cleanDisplay, SERIES_BY_KEY, TRIM_BY_SLUG } from "@/lib/site-catalog"
 import { DIM_NAMES, DIM_ORDER, DIM_SHORT_NAMES } from "@/lib/model"
 import { SILHOUETTE_PATH, radarPoint, radarPolygon, silhouetteOf } from "@/lib/visuals"
+import { useCompare } from "@/lib/use-compare"
 import type { Car, DimId } from "@/lib/types"
 
 function CarShape({ bodyType }: { bodyType?: string }) {
@@ -29,6 +31,11 @@ function carNote(car: Car): string {
     .replace(/\s+/g, " ")
     .trim()
   return raw || "—"
+}
+
+function publicDocLabel(doc: string): string {
+  const label = doc.split(" · ").slice(1).join(" · ").replace(/（[^）]*）/g, "").trim()
+  return label || "公开证据文档"
 }
 
 function effectiveKLike(car: Car): number {
@@ -78,8 +85,10 @@ function DeckRadar({ car, avg }: { car: Car; avg: Record<DimId, number> }) {
 export default function CarDetailPage() {
   const { seriesSlug, trimSlug } = useParams<{ seriesSlug: string; trimSlug: string }>()
   const car = findCarBySemanticPath(seriesSlug, trimSlug)
+  const { count: compareCount } = useCompare()
   const [dimMode, setDimMode] = useState<"radar" | "bars">("radar")
   const [isMobile, setIsMobile] = useState(false)
+  const [evidenceReady, setEvidenceReady] = useState(false)
   useEffect(() => {
     const media = window.matchMedia("(max-width: 720px)")
     const sync = () => setIsMobile(media.matches)
@@ -87,6 +96,7 @@ export default function CarDetailPage() {
     media.addEventListener("change", sync)
     return () => media.removeEventListener("change", sync)
   }, [])
+  useEffect(() => setEvidenceReady(true), [])
 
   const averageDims = useMemo(() => {
     if (!car) return Object.fromEntries(DIM_ORDER.map((dim) => [dim, 0])) as Record<DimId, number>
@@ -150,17 +160,26 @@ export default function CarDetailPage() {
         </div>
         <div className="detail-hero__main">
           <div className="detail-hero__copy">
-            <p className="kicker"><span className="kdots" aria-hidden="true"><i /><i /><i /><i /><i /></span>车型详情 · 官方 #{car.rank}</p>
+            <p className="kicker"><span className="kdots" aria-hidden="true"><i /><i /><i /><i /><i /></span>车型详情 · 本站榜单 #{car.rank}</p>
             <h1 className="detail-hero__title" id="detail-title">{shortCarName(car.name)}</h1>
             <div className="detail-hero__tags">
               <span className="chip">{energy}</span>
               <span className="chip">{car.priceBand}</span>
               <span className="chip">{car.rBand}</span>
-              <span className="chip chip--soft">官方名次 #{car.rank}</span>
+              <span className="chip chip--soft">本站榜单名次 #{car.rank}</span>
             </div>
             <div className="detail-hero__actions">
               <AddToCompareButton carId={car.id} name={car.name} className="btn--primary btn--lg" />
-              <Link className="btn btn--ghost btn--lg" to="/compare">配置对比</Link>
+              <Link
+                className="btn btn--ghost btn--lg"
+                to="/compare"
+                aria-disabled={!compareCount}
+                onClick={(event) => {
+                  if (!compareCount) event.preventDefault()
+                }}
+              >
+                去对比
+              </Link>
             </div>
             <div className="detail-hero__car"><CarShape bodyType={car.bodyType} /></div>
           </div>
@@ -185,7 +204,7 @@ export default function CarDetailPage() {
             <div className="detail-metric">
               <div className="detail-metric__label">同价位百分位</div>
               <div className="detail-metric__value">{Math.round(car.pct ?? 0)}<span className="detail-metric__unit">%</span></div>
-              <div className="detail-metric__note">{car.priceBand} 内 {car.bandN ?? "—"} 款中的位置</div>
+              <div className="detail-metric__note">同价位 {car.bandN ?? "—"} 款内</div>
             </div>
           </div>
         </div>
@@ -252,6 +271,12 @@ export default function CarDetailPage() {
         </div>
         {hasItems ? (
           <>
+            {evidenceReady ? (
+              <p className="chart-note ev-legend">
+                证据等级只说明依据强弱、不改分数：<b>A 强</b>（官方配置表/工信部/权威实测）、<b>B 中</b>（单源或保守推定）、<b>△ 弱</b>（弱或未披露）·{" "}
+                <Link to="/method#evidence">查看口径</Link>
+              </p>
+            ) : null}
             <div className="panel items-table-scroll">
               <div className="table-scroll">
                 <table className="data-table item-table">
@@ -261,12 +286,12 @@ export default function CarDetailPage() {
                       <th scope="col" className="is-numeric">权重</th>
                       <th scope="col" className="is-numeric">0–5 分</th>
                       <th scope="col">得分条</th>
-                      <th scope="col">说明</th>
+                      <th scope="col">这项看什么</th>
                     </tr>
                   </thead>
                   <tbody>
                     {DIM_ORDER.map((dim) => (
-                      <ItemGroup key={dim} dim={dim} rows={breakdown.rows.filter((row) => row.dim === dim)} />
+                      <ItemGroup key={dim} dim={dim} evidenceReady={evidenceReady} rows={breakdown.rows.filter((row) => row.dim === dim)} />
                     ))}
                   </tbody>
                 </table>
@@ -280,10 +305,14 @@ export default function CarDetailPage() {
                       <span className="item-code">{row.id} · {DIM_SHORT_NAMES[row.dim]}</span>
                       <h3 className="item-mobile-card__name">{row.name}</h3>
                     </div>
-                    <div className="item-mobile-card__score"><b>{row.score.toFixed(1)}</b></div>
+                    <div className="item-mobile-card__score">
+                      <b data-g={evidenceReady ? row.evidence ?? undefined : undefined}>
+                        {row.score.toFixed(1)}
+                      </b>
+                    </div>
                   </div>
                   <span className="item-mobile-card__bar"><span style={{ width: `${(row.score / 5) * 100}%` }} /></span>
-                  <p className="item-mobile-card__meta">权重 {row.weight.toFixed(2)} · {row.basis || "公开口径"}</p>
+                  <p className="item-mobile-card__meta">权重 {row.weight.toFixed(2)} · {rowBasisText(row, evidenceReady)}</p>
                 </article>
               ))}
             </div>
@@ -307,16 +336,18 @@ export default function CarDetailPage() {
           <div className="panel__body vehicle-note">
             <p><b>公开备注：</b>{carNote(car)}</p>
             <p>
-              <b>智驾门槛：</b>{gate.label}{car.gateLabel ? `（发布标注 ${car.gateLabel}）` : "（发布结果未给出标注）"}
+              <b>智驾资料门槛：</b>{gate.label}{car.gateLabel ? `（发布标注 ${car.gateLabel}）` : "（发布结果未给出标注）"}
               {" · "}
-              <Link to="/method#gate">查看方法页门槛口径</Link>
+              <Link to="/method#gate">只评价资料是否达到收录门槛，不代表安全或合规认证 · 查看口径</Link>
             </p>
             <p><b>逐项依据来源：</b>{trim?.itemBasisSource === "car-items" ? "专项参数底稿" : trim?.itemBasisSource === "batch-yaml" ? "批次参数卡" : "未标注"}</p>
             <div>
               <b>公开证据文档：</b>
               {trim?.evidenceDocs?.length ? (
                 <ul>
-                  {trim.evidenceDocs.slice(0, 4).map((doc) => <li key={doc}>{doc}</li>)}
+                  {trim.evidenceDocs.slice(0, 4).map((doc) => (
+                    <li key={doc}>{publicDocLabel(doc)}</li>
+                  ))}
                 </ul>
               ) : <span className="muted">未收录公开证据文档</span>}
             </div>
@@ -330,27 +361,39 @@ export default function CarDetailPage() {
 function ItemGroup({
   dim,
   rows,
+  evidenceReady,
 }: {
   dim: DimId
   rows: ReturnType<typeof breakdownForCar>["rows"]
+  evidenceReady: boolean
 }) {
   return (
     <>
       <tr className="item-row--group">
         <th colSpan={5} scope="colgroup">{dim} · {DIM_NAMES[dim]}（{rows.length} 项）</th>
       </tr>
-      {rows.map((row) => (
-        <tr key={row.id}>
-          <td>
-            <span className="item-code">{row.id}</span>
-            <strong className="item-name">{row.name}</strong>
-          </td>
-          <td className="is-numeric">{row.weight.toFixed(2)}</td>
-          <td className="is-numeric">{row.score.toFixed(1)}</td>
-          <td><span className="mini-bar"><span style={{ width: `${(row.score / 5) * 100}%` }} /></span></td>
-          <td>{row.basis || "公开口径"}</td>
-        </tr>
-      ))}
+      {rows.map((row) => {
+        return (
+          <tr key={row.id}>
+            <td>
+              <span className="item-code">{row.id}</span>
+              <strong className="item-name">{row.name}</strong>
+            </td>
+            <td className="is-numeric">{row.weight.toFixed(2)}</td>
+            <td className="is-numeric item-ev" data-g={evidenceReady ? row.evidence ?? undefined : undefined}>
+              {row.score.toFixed(1)}
+            </td>
+            <td><span className="mini-bar"><span style={{ width: `${(row.score / 5) * 100}%` }} /></span></td>
+            <td>{rowBasisText(row, evidenceReady)}</td>
+          </tr>
+        )
+      })}
     </>
   )
+}
+
+function rowBasisText(row: ReturnType<typeof breakdownForCar>["rows"][number], withDefinitions: boolean): string {
+  if (!withDefinitions) return "公开口径"
+  if (row.basis && !row.basis.startsWith("依据见：")) return row.basis
+  return ITEM_DEFINITIONS[row.id] ?? row.basis ?? "公开口径"
 }

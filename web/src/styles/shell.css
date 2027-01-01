@@ -14,46 +14,6 @@
   flex: none;
 }
 
-/* 主题按钮：MOON/SUN 两套图标 + 两段文案常驻 DOM，靠 data-theme 显隐，
-   切换时 React 不改图标结构，零 SVG 重绘；首帧即反映引导脚本的主题。 */
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 36px;
-  padding: 0 13px;
-  background: transparent;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-sm);
-  color: var(--color-muted);
-  font-size: var(--text-sm);
-  font-family: inherit;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: color var(--dur-fast, 150ms) var(--ease),
-    border-color var(--dur-fast, 150ms) var(--ease),
-    background-color var(--dur-fast, 150ms) var(--ease);
-}
-.theme-toggle:hover {
-  color: var(--color-primary);
-  border-color: var(--color-primary);
-  background: var(--color-primary-soft);
-}
-.theme-toggle:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-}
-.theme-toggle svg { flex: none; display: block; }
-
-/* 默认暗态：显示太阳 +「日间」（点它切到日间）。 */
-.theme-toggle .icon-moon,
-.theme-toggle .theme-label-night { display: none; }
-/* 浅色态：显示月亮 +「夜间」（点它切回夜间）。 */
-html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
-html[data-theme="light"] .theme-toggle .theme-label-night { display: inline; }
-html[data-theme="light"] .theme-toggle .icon-sun,
-html[data-theme="light"] .theme-toggle .theme-label-day { display: none; }
-
 /* 对比台入口 + 角标 */
 .compare-link {
   height: 36px;
@@ -170,22 +130,7 @@ body:has(.compare-dock.show) { padding-bottom: 96px; }
 }
 .compare-dock .slot .slot-name:hover { color: var(--color-primary); }
 .compare-dock .slot button:focus-visible,
-.compare-dock .go-compare:focus-visible,
 .compare-dock .dock-clear:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
-.go-compare {
-  flex: none;
-  min-height: 36px;
-  padding: 0 14px;
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius-sm);
-  background: var(--color-primary);
-  color: var(--color-primary-ink);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  font-family: inherit;
-  cursor: pointer;
-}
-.go-compare:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
 .dock-clear {
   flex: none;
   min-height: 36px;
@@ -262,8 +207,6 @@ body:has(.compare-dock.show) { padding-bottom: 96px; }
   .nav-links a { justify-content: flex-start; }
 }
 @media (max-width: 680px) {
-  .theme-toggle span { display: none !important; }
-  .theme-toggle { padding: 0; width: 38px; justify-content: center; }
   .compare-link { padding: 0 10px; }
   .compare-dock-in { padding: 10px var(--content-pad); gap: 8px; }
   .compare-dock .slot { min-width: 0; flex: 1 1 calc(50% - 6px); padding: 6px 8px; font-size: var(--fs-xs); }

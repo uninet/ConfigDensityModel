@@ -1,5 +1,5 @@
 /**
- * G4② · 上游智驾门槛未通过（gate=❌）的车型 id 常量。
+ * G4② · 上游智驾资料未达收录门槛（gate=❌）的车型 id 常量。
  *
  * 【来源链条】
  *  1. 上游真源 ConfigDensityModel/scoring/inputs/site-batch-inputs.yaml 的 gate=❌
@@ -19,7 +19,7 @@
  * 否则前端恒等断言（gate-flags.test.ts）会立即失败。二者构成前后双门禁。
  *
  * 【只标注、不改分】本集合仅用于榜单行 / 详情页 / 方法页的中性展示标注，
- * 不参与打分、K 修正、排序或名次计算。文案用「智驾门槛未通过」，禁用「推荐席」。
+ * 不参与打分、K 修正、排序或名次计算。面向用户的文案用「智驾资料未达门槛」并说明不代表安全/合规认证，禁用「推荐席」。
  */
 export const GATE_FAIL_IDS: ReadonlySet<string> = new Set<string>([
   "c126", "c168", "c191", "c192", "c259", "c260", "c261", "c262", "c263",

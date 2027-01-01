@@ -33,14 +33,29 @@ export function gateInfo(label: string | null | undefined): {
   tone: GateTone
   badgeClass: string
 } {
-  if (label === "✅") return { label: "门槛通过", tone: "pos", badgeClass: "badge badge--pos" }
-  if (label === "⚠️") return { label: "需复核", tone: "warn", badgeClass: "badge badge--warn" }
-  if (label === "❌") return { label: "门槛未通过", tone: "neg", badgeClass: "badge badge--neg" }
-  return { label: "未标注", tone: "none", badgeClass: "badge" }
+  if (label === "✅") return { label: "智驾资料符合门槛", tone: "pos", badgeClass: "badge badge--pos" }
+  if (label === "⚠️") return { label: "智驾资料待复核", tone: "warn", badgeClass: "badge badge--warn" }
+  if (label === "❌") return { label: "智驾资料未达门槛", tone: "neg", badgeClass: "badge badge--neg" }
+  return { label: "未提供智驾资料", tone: "none", badgeClass: "badge" }
 }
 
 export function shortCarName(name: string): string {
-  return name.replace(/（限时）/g, "").replace(/\s+/g, " ").trim()
+  const base = name
+    .replace(/（限时）/g, "")
+    .replace(/(\S+) \1/gi, "$1")
+    .replace("五代 第五代", "五代")
+  const kept: string[] = []
+  for (const token of base.split(" ").filter(Boolean)) {
+    const prev = kept[kept.length - 1]
+    if (prev) {
+      const left = prev.toLowerCase()
+      const right = token.toLowerCase()
+      if (left === right) continue
+      if (right.length >= 2 && left.endsWith(right)) continue
+    }
+    kept.push(token)
+  }
+  return kept.join(" ")
 }
 
 export function formatWan(value: number): string {

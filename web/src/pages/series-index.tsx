@@ -7,7 +7,7 @@ import {
   trimsForSeries,
   type SiteSeries,
 } from "@/lib/site-catalog"
-import { BASELINE_VERSION, CARS, DATA_SNAPSHOT_VERSION, MODEL_VERSION } from "@/lib/data"
+import { CARS, DATA_SNAPSHOT_DATE, MODEL_VERSION } from "@/lib/data"
 import type { Car } from "@/lib/types"
 
 const CAR_BY_SLUG = new Map<string, Car>(
@@ -120,7 +120,7 @@ export default function SeriesIndexPage() {
       <section className="page-head" aria-labelledby="headline">
         <p className="kicker">
           {meta.seriesCount} 个车系 · {meta.trimCount} 个版本 · {meta.brandCount} 个品牌 · 模型{" "}
-          {MODEL_VERSION} · 基准 {BASELINE_VERSION} · 快照 {DATA_SNAPSHOT_VERSION}
+          {MODEL_VERSION} · 数据日期 {DATA_SNAPSHOT_DATE}
         </p>
         <h1 className="headline" id="headline">
           {meta.seriesCount} 个车系，按品牌翻

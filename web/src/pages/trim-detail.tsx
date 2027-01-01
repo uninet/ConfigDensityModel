@@ -151,8 +151,7 @@ export default function TrimDetailPage() {
               </h2>
               <p className="mt-2.5 max-w-[60ch] text-[0.875rem] leading-[1.7] text-muted-foreground">
                 该车系已有 {scored.length} 个版本完成评分，可作为横向参照：
-                其中修正密度最高的为{" "}
-                {displayText(scored.slice().sort((a, b) => b.density - a.density)[0]?.name)}。
+                其中修正密度最高的为 {displayText(scored.slice().sort((a, b) => b.density - a.density)[0]?.name)}。
               </p>
             </div>
             <ul className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-x-10 sm:grid-cols-2">

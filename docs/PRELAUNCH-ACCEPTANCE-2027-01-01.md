@@ -2,47 +2,60 @@
 
 ## 范围与结论
 
-- 本记录基于本地可核验结果；未 push、未部署腾讯云、未发布、未对外发送。
-- 分支：`release/phase2-preflight`（从 detached HEAD `f1cb418` 收编，已无冲突合入 `origin/main` 的 `7bc8e57`）。
-- 结论：**本地/准生产模拟门禁（含 Chromium + WebKit 26 双引擎）全绿；仅 Firefox 因本机 macOS headless 限制未实测（需 ubuntu-latest CI），生产上线与真实 GitHub Actions 仍待外部授权与配置。**
+- 本记录只包含本地可核验结果；**未 push、未部署腾讯云、未发布、未对外发送**。
+- 分支：`release/phase2-preflight`；本地提交包含本轮源码、测试与验收文档，工作区最终应为干净状态。
+- 结论：**本地门禁 1–8、Chromium 145 与 WebKit 26 双引擎检查、human-craft-ui 第 5 轮最终盲测全部通过。** 两款制品对三位最终隔离审查员均达到 **P0=0、P1=0、分数 ≥9.0**。
+- 第 5 轮完整协议、修复轨迹、最终评分与 P2 清单见 [`docs/ui-review-2027-01-01-round5-human-craft.md`](ui-review-2027-01-01-round5-human-craft.md)。
+- 仍未闭环的是本机 macOS 的 Firefox headless 限制、真实 GitHub Actions、腾讯云与 GitHub production 配置、真机/读屏器人工验收、真实用户任务测试和 72 小时观察；这些不是本地通过项。
 
-## 1. 已完成（本地验证）
+## 1. human-craft-ui 第 5 轮最终盲测
 
-1. **Git 收编与分叉清理**：`6e6bf8e` 收编 92 个文件（含 `.github/workflows/`、`deploy/`、`reports/phase2/`、deck 样式与脚本）；`a492e35` 无冲突合入 `origin/main`。
-2. **门禁 1–7（在当前合并后的工作区逐项复跑）**：
-   - 门禁 1：`scoring/tests` 68 tests OK；`publish.py --verify` 353 款 / 84 车系 / 337 逐项明细；`reconcile.py` 353 款逐车一致；`deploy/tests` 25 tests OK。
-   - 门禁 2–4：`sync_release.mjs --check`、`validate_data.mjs`、`generate_site_model.py` 重生成无 diff；`npm run lint`（仅既有 warning）、`tsc -b`、Vitest 23 文件 / 244 测试；`npm run build:site`（446 可索引页 + 1 真 404、496 文件、白名单制品 498 文件）；`verify_artifact.py` 通过。
-   - 门禁 5：`deploy/staging_check.py` 446 规范页 / 925 内链 / 1133 重定向 / 12 条 404 路径通过。
-   - 门禁 6：`deploy/browser_check.py` 真实 Nginx + Chromium，8 页 × 4 视口 = 32 次，无 console/pageerror/hydration、失败资源、外网请求、横向溢出、重复 ID；禁 JS 正文可见、键盘与 301/404 通过。
-   - 门禁 7：`deploy/quality_gate.py` axe critical/serious = 0（14 组合）、焦点/名称/reduced-motion、移动端 LCP 300–376ms / CLS 0 / TTFB 1–2.4ms、gzip 体积预算全部满足；`web/performance-budget.json` 已按当前构建冻结。
-3. **门禁 8（本地真实 Nginx 沙箱演练）**：`deploy/drill_phase2.py` D1–D7 7/7 PASS（切流、坏制品/错配置阻断、手动与自动回滚、flock 并发、keep/prune、备份恢复）；`reports/phase2/drills/results.json`。
-4. **原型第 4 轮盲测 P0/P1 修复与复验**（`docs/ui-review-2026-12-31-human-craft.md`、`docs/prototype-review-2026-12-31.md`）：
-   - `design/assets/deck.css`：390 图表默认折叠、摘要可见、SVG 文字实际渲染 22px、表格显式滚动提示、`.dot-grid` 与 `.matrix-scroll-hint` 正常显示、移动端对比托盘移除按钮 44×44px、`.m-compare-card__name` 44px 热区。
-   - 复验：`vm_review_flows.py` 47/47、`vm_review_scan.py` 28 组合 0 失败、`audit_ui_craft.py` 0 Error；390 实测可见 SVG 文字 ≥22px、可见链接/按钮 <44px 为 0、页面横向溢出为 0。
-5. **生产制品移动端视觉复验**（`app-live/web/dist-artifact/site`，390×844 真实 Chromium）：
-   - `rankings`：散点图默认折叠，展开后 328px 容器内横滚 760px，SVG 文字实际 22px，无页面溢出。
-   - `car-detail`：默认七维条形图（`.radar-mobile-bars` 显示，SVG 雷达不显示），无 5–6px 文字。
-   - `compare` / `matrix` / `items` / `market`：移动端专用重排视图生效，`matrix` 滚动提示可见，`dot-grid` 390 已隐藏（不出现塌陷空框）。
-   - 代码：`web/src/pages/car-detail.tsx`、`web/src/pages/rankings.tsx`、`web/src/styles/deck/components.css`。
-6. **浏览器门禁扩展与 WebKit 26 键盘 P1 修复**：`deploy/browser_check.py` 新增 `--engine chromium|webkit|firefox`，并移除 WebKit 专项“记录问题”豁免，恢复严格断言。`web/src/components/app-shell.tsx` 首页为 `a[href]` 显式 `tabIndex = 0`（WebKit 26 在 `<main tabindex="-1">` 前会跳过隐式可聚焦链接，导致 `#pick-input` ↔ `BODY` 循环）。实测 Chromium 145 与 WebKit 26 `browser_check` 8 页 × 4 视口 = 32 次、门禁 1–8 全通过。
-7. **旧文档口径同步**：`docs/RELEASE-CHECKLIST.md` 重写为 `web/` 唯一官网 + `dp-v3.7-freeze-r1` 353/84/337/五档 + 腾讯云 Nginx 发布 + 门禁 1–8；`docs/implementation-architecture.md:16,:66,:222,:309,:425` 已同步为“workflow 与部署脚本已落地，真实 Actions 待 push 后验证”。
-8. **CI 三引擎配置**：`.github/workflows/verify.yml` 门禁 6 已安装 `chromium webkit firefox` 并顺序执行三引擎 `browser_check`（尚未在 GitHub 实跑）。
+最终轮 R5o 使用全新、相互隔离的三位审查员，只提供匿名 A/B 静态 PNG。每人亲自查看 A 32 张、B 28 张，共 60 张；未接触仓库、旧修复、他人评分或站点。
 
-## 2. 仍未闭环（阻断上线或有条件项）
+| 审查角色 | A 分数 | A P0/P1/P2 | A 判定 | B 分数 | B P0/P1/P2 | B 判定 |
+|---|---:|---|---|---:|---|---|
+| 视觉品质与第一印象 | 9.2 | 0 / 0 / 3 | PASS | 9.1 | 0 / 0 / 3 | PASS |
+| 交互、语义与移动人体工学 | 9.1 | 0 / 0 / 4 | PASS | 9.3 | 0 / 0 / 4 | PASS |
+| 像素一致性、完成度与可读性 | 9.1 | 0 / 0 / 2 | PASS | 9.2 | 0 / 0 / 2 | PASS |
 
-1. **Firefox 本机 headless 无法启动（P1 环境限制，非代码问题）**：Playwright Firefox 146.0.1 在本机 macOS 以 100% CPU 挂起；实测 `MOZ_DISABLE_*_SANDBOX=1`、`MOZ_HEADLESS=1`、`LIBGL_ALWAYS_SOFTWARE=1`、`GALLIUM_DRIVER=llvmpipe`、`MOZ_WEBRENDER=0/1`、`firefox_user_prefs`（禁用硬件加速/软件 WebRender）及直接 `firefox --headless --screenshot` 均复现 `sandbox_extension_issue_file_to_process failed ... plugin-container.app: 1 (Operation not permitted)` 与 `RenderCompositorSWGL failed mapping default framebuffer`，启动超时。本机不能伪造 Firefox 通过；由 CI `ubuntu-latest` 执行：
-   ```bash
-   python -m playwright install --with-deps chromium webkit firefox
-   python deploy/browser_check.py --artifact web/dist-artifact --nginx-bin "$(command -v nginx)" --engine firefox
-   ```
-   （`.github/workflows/verify.yml` 门禁 6 已配置上述命令，push 后在真实 Actions 验收；亦可真机 Firefox 补测。）
-3. **human-craft-ui 第 5 轮盲测**：已修第 4 轮全部 2 P0 + 7 P1 并完成自动化复验，但尚未安排 3 位新隔离审查员复测（目标 0 P0/0 P1、综合 ≥9.0）。
-4. **真实 CI 与生产外部依赖**：未 push 到远端，`.github/workflows/verify.yml`、`release.yml`、`rollback.yml` 未在 GitHub Actions 实际运行；腾讯云生产机 SSH 强制命令/最小权限账户、TLS/HSTS 证书与自动续期、COS 备份桶/KMS、监控与 HTTPS 探针、`production` Environment secrets/vars 均未配置验证。
-5. **其他发布前补充验证**：VoiceOver/NVDA 实读、iOS/Android 真机、3–5 名目标用户任务测试、72 小时观察窗。
-6. **真实 CI 与 iOS/Android Safari/Firefox 真机差异**：WebKit 26 桌面引擎已过门禁，仍建议真机复核键盘与读屏器表现。
+最终剩余只有 P2 打磨项（例如小号辅助文字、近似车辆插画、矩阵筛选/分组、移动对比第三列提示、名称范围就近解释与 B 的散点分类色）；没有任何 P0/P1，也没有为通过而放宽严重度或分数门槛。
 
-## 3. 下一步（需授权的外部动作）
+## 2. 已完成并复验的本地门禁
 
-1. 由负责人授权后 `cd /Users/yelon/Documents/Valuemoto/app-live && git status --short --branch && git push -u origin release/phase2-preflight`，在 GitHub 开 PR 并触发 `verify.yml` 与 `release.yml` 的 `verify` job（含 Firefox `browser_check`），记录真实 CI 结果。
-2. 真机 Safari/Firefox、VoiceOver/NVDA 与 3 位隔离审查员第 5 轮视觉盲测，3–5 名目标用户任务测试及 72 小时观察窗。
-3. 配 `production` Environment（`DEPLOY_SSH_KEY`、`DEPLOY_KNOWN_HOSTS`、`DEPLOY_HOST`、`DEPLOY_USER`、`DEPLOY_PORT`、`SITE_BASE_URL`）与腾讯云 CVM/轻量 Nginx（强制命令 SSH、TLS/HSTS、COS/KMS 备份、监控与外部 HTTPS 探针），审批后触发 `release.yml` 执行门禁 8 生产发布与切换后 smoke；异常走 `rollback.yml`。
+最终生产制品：`app-live/web/dist-artifact/site`，构建 `dp-v3.7-freeze-r1-b8878d06216a-20270101035059`（497 个文件、446 个可索引页面、白名单制品 499 个文件）。
+
+1. **门禁 1**：`scoring/tests` 68 项 OK；全部 release 的 `publish.py --verify` 与 `reconcile.py --release` 通过（353 款 / 84 车系 / 337 逐项明细）；`deploy/tests` 25 项 OK。
+2. **门禁 2–4**：`sync_release.mjs --check`、`validate_data.mjs`、`generate_site_model.py` 通过；ESLint 0 error（44 项既有 warning）、`tsc -b` 通过、Vitest 24 文件 / 251 测试通过；逐项证据校验 337 款一致；`build:site` 与制品校验通过。
+3. **门禁 5**：真实 Nginx 静态爬取通过：446 规范页 / 926 内链 / 1133 重定向 / 2266 map 条目 / 12 条 404 路径。
+4. **门禁 6**：真实 Nginx + Chromium 8 页 × 4 视口 = 32 次通过；WebKit 同组 32 次也通过（严格断言、无记录豁免）：无控制台/页面错误、失败资源、外网请求、横向溢出或重复 ID；禁 JS 可见、键盘导航与 301/404 通过。
+5. **门禁 7**：axe critical/serious=0（14 个页面×视口组合）；焦点/名称/reduced-motion、移动 LCP/CLS/TTFB 与 gzip 预算全部达标；`web/performance-budget.json` 未放宽，全部页面与冻结预算为负差（最大项 −3）。
+6. **门禁 8**：`deploy/drill_phase2.py` 在隔离沙箱用真实 Nginx 跑通 D1–D7 7/7：正常切流、坏制品/错误配置阻断与恢复、手动/自动回滚、flock 并发串行、keep/prune、备份恢复。
+7. **交互补证**：生产制品 `vm_final_interaction_probe.py` 105/105；对比/矩阵在 A/B 的 390 三车、390 四车、1440 三车下页面溢出均为 0，横向滚动后固定首列/表头保持。
+8. **原型补证**：`vm_review_flows.py` 47/47；7 页 × 4 视口 = 28 组合无脚本错误、坏图、重复 ID、页面溢出，内链 0 坏链；CSP 已随原型脚本刷新。原型位于仓库外 `design/`，不随应用仓库提交，是否独立版本化仍待授权。
+
+## 3. 第 5 轮已修复的关键阻断
+
+- 桌面市场散点空白与最终标题/纵轴/图例/读屏语义不一致（A，P1）：最终统一为“比同价位典型水平”，新增回归测试。
+- 列表/榜单/矩阵重复红橙“资料门槛”告警（A，P1）：从列表移除重复告警，详情与方法页保留完整解释与主动筛选。
+- 原型四档把 20 万以上 80 款合成一个“同价位”池（B，P1）：拆分五档并按同一公式重算档内百分位/星级，方法页披露。
+- 原型维度缩写不可解、“数据完整”与 R 档词义串用（B，P1）：改中文短名并拆成独立标签。
+- 原型方法页提及 K3/K 却不给条件、系数、状态与生效范围（B，P1）：补齐 K1a–K4b/K3 卡片、当前 340 款中 8 款 K≠1 与 K3 均为 0 的说明，并让车型页显示本车 K/K3。
+- 移动端图表折叠、对比/矩阵长表、关键操作遮挡与可点击区域、重复车型串名、工程信息外露等跨轮修复见第 5 轮审查文档；每一轮修复后都重建并重新开全新隔离审查员。
+
+## 4. 仍未闭环（阻断上线或有条件项）
+
+1. **Firefox 本机未实测**：Playwright Firefox 在本机 macOS 因 `sandbox_extension_issue_file_to_process` / `RenderCompositorSWGL` 启动失败，多种环境变量与直接启动均复现。不能伪造通过；需真实 GitHub Actions `ubuntu-latest`（`.github/workflows/verify.yml` 已配置三引擎）或真机 Firefox 补测。
+2. **真实 CI 未运行**：本地无 push；`.github/workflows/verify.yml`、`release.yml`、`rollback.yml` 尚未在 GitHub Actions 实跑。
+3. **腾讯云/GitHub production 未配置**：生产机 SSH 强制命令与最小权限账户、TLS/HSTS 与续期、COS/KMS 备份、监控与外部 HTTPS 探针、`production` Environment secrets/vars 均待授权配置。
+4. **人工/真机验收未完成**：VoiceOver/NVDA 实读、iOS/Android 真机、物理 Safari/Firefox、3–5 名目标用户任务测试与 72 小时观察窗。
+5. **原型未纳入 Git**：`design/` 为仓库外文件，修改已本地可复验，但未包含在本次应用仓库提交中。
+6. **静态截图边界**：盲测只覆盖 1440/390 的已捕获状态；动态交互由自动化探针补证，两者都不能替代真机、系统缩放、读屏器和真实用户验证。
+
+## 5. 待授权的外部动作（精确清单）
+
+1. **代码托管授权**：授权后在 `/Users/yelon/Documents/Valuemoto/app-live` 执行 `git push -u origin release/phase2-preflight`，在 GitHub 开 PR，并实跑 `verify.yml`（含 Linux Firefox）与 `release.yml` 的 `verify` job。
+2. **GitHub production secrets/vars**：配置 `DEPLOY_SSH_KEY`、`DEPLOY_KNOWN_HOSTS`、`DEPLOY_HOST`、`DEPLOY_USER`、`DEPLOY_PORT`、`SITE_BASE_URL`；按最小权限审批环境。
+3. **腾讯云**：配置 CVM/轻量应用服务器上的 Nginx、强制命令 SSH 与最小权限发布账户、TLS/HSTS 及自动续期、COS 备份桶与 KMS、监控告警和外部 HTTPS 探针；由负责人确认费用与资源归属。
+4. **生产发布授权**：仅在上述配置完成且真实 CI 全绿后，审批触发 `release.yml` 生产切换与发布后 `smoke`；异常走 `rollback.yml`。本次没有执行任何生产切换。
+5. **人工体验验收**：真机 Safari/Firefox、iOS/Android、VoiceOver/NVDA，3–5 名目标用户任务测试与 72 小时观察；如发现 P0/P1 仍按修复、重建、全套复验、新隔离盲测的流程处理。
+6. **原型归属决策**：授权是否将 `design/` 纳入独立 Git 仓库或其他版本控制；当前不得把仓库外原型误认为已提交制品。

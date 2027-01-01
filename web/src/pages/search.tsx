@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
 import { AddToCompareButton } from "@/components/compare-dock"
 import { CARS, CAR_COUNT, carDetailHref } from "@/lib/data"
-import { bandStyle, gateInfo, shortCarName } from "@/lib/deck-view"
+import { bandStyle, shortCarName } from "@/lib/deck-view"
 import { displayDensity } from "@/lib/display-density"
 import { ENERGY_TYPES, PRICE_BUCKETS } from "@/lib/model"
 import { carHaystack } from "@/lib/search"
@@ -265,7 +265,7 @@ export default function SearchPage() {
               直接<span className="paint-pill">搜一辆</span>。
             </h1>
             <p className="page-lede">
-              按品牌、能源、价格或关键词筛，结果默认按 R 指数（官方名次）排；看中哪辆就加进对比栏。
+              按品牌、能源、价格或关键词筛，结果默认按 R 指数（本站榜单名次）排；看中哪辆就加进对比栏。
             </p>
             <label className="hero-search" htmlFor="hero-q">
               <span className="hero-search__icon" aria-hidden="true">
@@ -475,7 +475,6 @@ export default function SearchPage() {
               <div className="result-list">
                 {visible.map((row) => {
                   const { car, name, brand, energy, priceBand, priceBandId } = row
-                  const gate = gateInfo(car.gateLabel)
                   return (
                     <article
                       className="result-card"
@@ -492,14 +491,7 @@ export default function SearchPage() {
                             <Link to={carDetailHref(car)}>{shortCarName(name)}</Link>
                           </div>
                           <div className="vehicle-cell__trim">
-                            {brand} · 官方名次 #{car.rank} ·{" "}
-                            <span
-                              className={gate.badgeClass}
-                              title={`智驾准入门槛：${gate.label}`}
-                              aria-label={`智驾准入门槛：${gate.label}`}
-                            >
-                              {gate.label}
-                            </span>
+                            {brand} · 本站榜单名次 #{car.rank}
                           </div>
                           <div className="vehicle-cell__tags">
                             <span className="tag">{energy}</span>

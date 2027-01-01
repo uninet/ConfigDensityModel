@@ -11,7 +11,7 @@ import {
   trimsForSeries,
   type SiteTrim,
 } from "@/lib/site-catalog"
-import { BASELINE_VERSION, CARS, DATA_SNAPSHOT_VERSION, MODEL_VERSION, WEIGHT_ITEMS } from "@/lib/data"
+import { CARS, DATA_SNAPSHOT_DATE, MODEL_VERSION, WEIGHT_ITEMS } from "@/lib/data"
 import { bucketOf, effectiveDensity, effectiveK, formatDelta, kIgnored, lacksItems, peerDelta } from "@/lib/peer"
 import { specForTrim } from "@/lib/car-spec"
 import type { Car } from "@/lib/types"
@@ -174,7 +174,7 @@ export default function SeriesDetailPage() {
       <section className="detail-head" aria-labelledby="series-name">
         <div className="detail-title">
           <p className="kicker">
-            {series.brand} · {series.energy} · {rows.length} 个版本 · 模型 {MODEL_VERSION} · 基准 {BASELINE_VERSION} · 快照 {DATA_SNAPSHOT_VERSION}
+            {series.brand} · {series.energy} · {rows.length} 个版本 · 模型 {MODEL_VERSION} · 数据日期 {DATA_SNAPSHOT_DATE}
           </p>
           <h1 id="series-name">{series.name}</h1>
           <p className="detail-sub">

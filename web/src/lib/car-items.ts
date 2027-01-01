@@ -1,5 +1,6 @@
 import carItemsJson from "@/data/car-items.json"
 import { CARS, DIM_WEIGHTS, WEIGHT_ITEMS } from "./data"
+import { evidenceGrade, type EvidenceGrade } from "./item-evidence"
 import { DIM_NAMES, DIM_ORDER } from "./model"
 import { TRIM_BY_SLUG } from "./site-catalog"
 import type { Car, DimContribution, DimId, Highlight } from "./types"
@@ -57,6 +58,8 @@ export type ItemRow = {
   raw: number
   score: number
   basis: string
+  /** 逐项证据等级（展示用）：A 强 / B 中等 / △ 弱或未披露；无则 null。 */
+  evidence: EvidenceGrade | null
 }
 
 /**
@@ -142,12 +145,6 @@ function hasNumericItem(items: Record<string, number>, id: string): boolean {
  * 2. 其余有 evidenceDocs（240 款）→ 只写「依据见：<首份证据文档>」，不编造具体数值；
  * 3. 无证据 → 明确写「无公开逐项证据」，不借用他车文案。
  */
-/** 从证据路径里取一个可读标签：「data/evidence/2026-11/lingke20-unified-spec.md」→「lingke20-unified-spec」 */
-function docLabel(path: string): string {
-  const file = path.split("/").pop() ?? path
-  return file.replace(/\.md$/i, "").replace(/^\d{8}-/, "")
-}
-
 function basisFor(trimSlug: string | undefined, itemId: string, hasItems: boolean): string {
   // 先判本车系是否真有逐项分：site-catalog 里有 trims[].itemBasisSource==="car-items"
   // 但 items 为空的车系（c09/c11 及其补充版本）实际走的是等比折算，
@@ -163,7 +160,7 @@ function basisFor(trimSlug: string | undefined, itemId: string, hasItems: boolea
   const docs = site?.evidenceDocs ?? []
   // 优先车型专属证据（data/evidence/…），其次才退到通用口径文档
   const specific = docs.filter((d) => d.includes("data/evidence/"))
-  if (specific.length > 0) return `依据见：${docLabel(specific[0])}`
+  if (specific.length > 0) return "依据见：公开证据文档"
   if (docs.length > 0) {
     const label = docs[0].split(" · ")[1]?.replace(/（[^）]*）/g, "").trim()
     if (label) return `依据见：${label}`
@@ -249,6 +246,7 @@ function computeBreakdown(
       raw: round(raw, 2),
       score: round(scoresById.get(m.id) ?? raw, 2),
       basis: basisFor(trimSlug, m.id, Boolean(items)),
+      evidence: items ? evidenceGrade(trimSlug, m.id) : null,
     }
   })
   const itemTotalCount = rows.length

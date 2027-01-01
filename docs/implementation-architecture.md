@@ -423,7 +423,8 @@ sequenceDiagram
 - 平台与门禁：`deploy/tests` 25 项全绿；真实 Nginx 静态爬取（门禁 5）、Playwright 8 页 × 4 视口（门禁 6）、axe + 移动端 LCP/CLS/TTFB + gzip 预算（门禁 7）全部通过；`web/performance-budget.json` 已按真实构建冻结。
 - 发布演练：`deploy/drill_phase2.py` 在隔离沙箱用真实 Nginx 跑通 D1–D7（正常切流、坏制品阻断、错误配置阻断并恢复、手动与自动回滚、flock 并发串行、`--keep` 与孤儿资产保护、备份恢复 RTO/RPO 实测），见 `reports/phase2/drills/`。
 - CI：`.github/workflows/verify.yml` 已含门禁 1–7（门禁 6 覆盖 Chromium/WebKit/Firefox 三引擎）；`release.yml` 切换后复用与候选相同的 `deploy/smoke.py --build-dir dist-artifact`（门禁 8）；`rollback.yml` 保留。
-- 尚未执行（需生产环境 / 审批 / 额外资源）：腾讯云生产机 SSH 强制命令与最小权限账户、真实 TLS/HSTS 证书、COS 跨地域/跨账号备份桶与 KMS、腾讯云监控与外部 HTTPS 探针、GitHub Actions 真实运行、真机/读屏器与第 5 轮视觉盲测。
+- human-craft-ui 第 5 轮采用匿名 A/B、3 位隔离审查员逐轮复测；最终结果、完整修复轨迹与验证边界见 `docs/ui-review-2027-01-01-round5-human-craft.md`，验收状态与本轮本地复验结果见 `docs/PRELAUNCH-ACCEPTANCE-2027-01-01.md`。
+- 尚未执行（需生产环境 / 审批 / 额外资源）：腾讯云生产机 SSH 强制命令与最小权限账户、真实 TLS/HSTS 证书、COS 跨地域/跨账号备份桶与 KMS、腾讯云监控与外部 HTTPS 探针、GitHub Actions 真实运行、真机/读屏器人工验收。
 
 ### 阶段 3：测试分层与上线前验收
 

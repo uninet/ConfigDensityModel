@@ -6,10 +6,13 @@ import SeriesIndexPage from "@/pages/series-index"
 import {
   ANCHOR,
   DATA_AS_OF,
+  DATA_SNAPSHOT_DATE,
   DIM_WEIGHTS,
   K_CLAUSES,
   MODEL_VERSION,
   RELEASE_ID,
+  BASELINE_VERSION,
+  DATA_SNAPSHOT_VERSION,
   WEIGHT_ITEMS,
 } from "@/lib/data"
 import { DIM_NAMES, DIM_ORDER } from "@/lib/model"
@@ -54,7 +57,7 @@ describe("方法披露 · 新原型结构", () => {
     expect(methodHtml).toContain("同价位百分位（五档价格带）")
     expect(methodHtml).toContain("R 档（直接读发布结果）")
     expect(methodHtml).toContain("K3")
-    expect(methodHtml).toContain("not_landed")
+    expect(methodHtml).toContain("未落地")
     expect(methodHtml).toContain("不进入计算")
     expect(methodHtml).not.toContain("星级映射")
   })
@@ -69,22 +72,24 @@ describe("方法披露 · 新原型结构", () => {
     expect(methodHtml).toContain(`${WEIGHT_ITEMS.length} 个配置项`)
   })
 
-  it("K 条款区按数据展示 7 条 active 与 1 条 not_landed", () => {
+  it("K 条款区按数据展示 7 条生效与 1 条未落地", () => {
     const activeCount = K_CLAUSES.filter((clause) => clause.id !== "K3").length
     expect(activeCount).toBe(7)
     expect(methodHtml).toContain("生效条款 7")
-    expect(methodHtml).toContain("not_landed")
+    expect(methodHtml).toContain("未落地")
+    expect(methodHtml).not.toContain("not_landed")
     for (const clause of K_CLAUSES) expect(methodHtml).toContain(clause.id)
   })
 
-  it("智驾门槛计数与 release 一致，并说明只标注不改分", () => {
-    expect(methodHtml).toContain("只标注，不改分")
-    expect(methodHtml).toContain("不是数据完整度")
+  it("智驾资料门槛计数与 release 一致，并说明只标注不改分", () => {
+    expect(methodHtml).toContain("只评价上游智驾资料是否达到本站收录要求，不改分")
+    expect(methodHtml).toContain("也不是数据完整度")
     expect(methodHtml).toContain("不参与打分、K 修正与排序")
-    expect(methodHtml).toMatch(/✅ 通过<\/span><strong class="num">233<\/strong>/)
-    expect(methodHtml).toMatch(/⚠️ 复核<\/span><strong class="num">89<\/strong>/)
-    expect(methodHtml).toMatch(/❌ 未通过<\/span><strong class="num">18<\/strong>/)
-    expect(methodHtml).toMatch(/未标注<\/span><strong class="num">13<\/strong>/)
+    expect(methodHtml).toContain("不代表车辆通过安全、合规或智驾能力认证")
+    expect(methodHtml).toMatch(/✅ 资料符合门槛<\/span><strong class="num">233<\/strong>/)
+    expect(methodHtml).toMatch(/⚠️ 资料待复核<\/span><strong class="num">89<\/strong>/)
+    expect(methodHtml).toMatch(/❌ 资料未达门槛<\/span><strong class="num">18<\/strong>/)
+    expect(methodHtml).toMatch(/未提供资料<\/span><strong class="num">13<\/strong>/)
   })
 
   it("FAQ 为四条原生 details，第一条默认展开", () => {
@@ -93,14 +98,22 @@ describe("方法披露 · 新原型结构", () => {
     expect((faq.match(/<details/g) ?? []).length).toBe(4)
     expect(faq).toContain('<details open="">')
     expect(faq).toContain("配置当量高，说明这台车更好吗？")
-    expect(faq).toContain("智驾门槛和数据完整度是一回事吗？")
+    expect(faq).toContain("智驾资料门槛和数据完整度是一回事吗？")
   })
 
-  it("来源、发布版本与价格核对日都来自 manifest", () => {
+  it("面向用户展示易懂的数据日期，内部标识只留在开发者折叠区", () => {
     expect(methodHtml).toContain(DATA_AS_OF)
     expect(methodHtml).toContain(MODEL_VERSION)
-    expect(methodHtml).toContain(RELEASE_ID)
+    expect(methodHtml).toContain(DATA_SNAPSHOT_DATE)
     expect(methodHtml).toContain("uninet/ConfigDensityModel")
+    const visible = methodHtml.replace(/<details class="dev-note">[\s\S]*?<\/details>/, "")
+    expect(visible).not.toContain(RELEASE_ID)
+    expect(visible).not.toContain(BASELINE_VERSION)
+    expect(visible).not.toContain(DATA_SNAPSHOT_VERSION)
+    const developerNote = methodHtml.slice(methodHtml.indexOf('class="dev-note"'))
+    expect(developerNote).toContain(RELEASE_ID)
+    expect(developerNote).toContain(BASELINE_VERSION)
+    expect(developerNote).toContain(DATA_SNAPSHOT_VERSION)
   })
 
   it("末尾去全榜、返回首页与按车系浏览入口并存", () => {

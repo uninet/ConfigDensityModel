@@ -7,7 +7,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { ANCHOR, BASELINE_VERSION, DATA_AS_OF, DATA_SNAPSHOT_VERSION, DIMENSIONS, MODEL_VERSION, RELEASE_ID, WEIGHT_ITEMS } from "@/lib/data"
+import { ANCHOR, DATA_AS_OF, DATA_SNAPSHOT_DATE, DIMENSIONS, MODEL_VERSION, WEIGHT_ITEMS } from "@/lib/data"
 import { chainExpr, CHAIN_STEPS } from "@/lib/model"
 
 const DIM_ITEMS = WEIGHT_ITEMS.reduce<Record<string, typeof WEIGHT_ITEMS>>(
@@ -54,7 +54,7 @@ export default function ModelPage() {
         <p className="overline">
           评价模型 · {MODEL_VERSION} · 数据时点 {DATA_AS_OF}
           <span data-testid="release-versions" style={{ display: "block" }}>
-            基准 {BASELINE_VERSION} · 数据快照 {DATA_SNAPSHOT_VERSION} · 发布 {RELEASE_ID}
+            数据日期 {DATA_SNAPSHOT_DATE}
           </span>
         </p>
         <h1

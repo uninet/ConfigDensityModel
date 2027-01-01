@@ -121,7 +121,7 @@ function HeroSearch() {
                 onClick={() => setOpen(false)}
               >
                 <span>
-                  <strong>{car.name}</strong>
+                  <strong>{shortCarName(car.name)}</strong>
                   <small>{car.priceBand} · {car.rBand}</small>
                 </span>
                 <span className="num">¥{car.p0.toFixed(2)} 万</span>
@@ -160,7 +160,7 @@ export default function OverviewPage() {
               一档一张<span className="paint-pill">头名</span>。
             </h1>
             <p className="lede">
-              每个价格带翻出一张牌：按发布结果里的 <b>R 指数与官方名次</b>展示该档头名。牌面写着配置当量、官方指导价、同价位百分位和七维得分。
+              每个价格带翻出一张牌：按发布结果里的 <b>R 指数与本站榜单名次</b>展示该档头名。牌面写着配置当量、官方指导价、同价位百分位和七维得分。
               <span className="lede__more"> 点后面的牌翻到前面，或直接拖动色卡。</span>
             </p>
             <HeroSearch />
@@ -217,7 +217,10 @@ export default function OverviewPage() {
                       <div className="pcard__car">
                         <div>
                           <strong>{shortCarName(car.name)}</strong>
-                          <span className="pcard__sub">{tier.bucket.label} · {tier.cars.length} 款 · 官方 #{car.rank}</span>
+                          <span className="pcard__sub">
+                            <span>{tier.bucket.label} · {tier.cars.length} 款</span>
+                            <span className="pcard__rank" title="本站榜单名次，按 R 指数降序生成">本站榜单 #{car.rank}</span>
+                          </span>
                         </div>
                         <CarShape bodyType={car.bodyType} />
                       </div>
@@ -291,9 +294,9 @@ export default function OverviewPage() {
           <div className="rank-head">
             <div>
               <p className="kicker">翻开之后</p>
-              <h2 id="rank-title">{activeTier.bucket.label}，按官方名次看前 6。</h2>
+              <h2 id="rank-title">{activeTier.bucket.label}，按本站榜单名次看前 6。</h2>
               <p className="rank-desc">
-                名次只读发布产物的官方 rank（R 指数降序、同值按 id 稳定破平局）。同价位百分位只用于展示，不会反过来重排榜单。
+                名次只读发布结果的 rank，按 R 指数降序生成（同值按 id 稳定破平局），不是厂商或第三方排名。同价位百分位只用于展示，不会反过来重排榜单。
               </p>
             </div>
             <div className="rank-head__meta">
@@ -311,8 +314,8 @@ export default function OverviewPage() {
               <article className="rank-row" key={car.id}>
                 <span className={`rr-no num${index === 0 ? " rr-no--top" : ""}`}>{String(index + 1).padStart(2, "0")}</span>
                 <div className="rr-car">
-                  <Link to={carDetailHref(car)}>{car.name}</Link>
-                  <small>{car.priceBand} · 官方 #{car.rank} · {car.rBand}</small>
+                  <Link to={carDetailHref(car)}>{shortCarName(car.name)}</Link>
+                  <small>{car.priceBand} · 本站榜单 #{car.rank} · {car.rBand}</small>
                 </div>
                 <div className="rr-stats">
                   <span className="rr-cell"><span>配置当量</span><strong className="num">{car.equivalent.toFixed(2)} 万</strong></span>

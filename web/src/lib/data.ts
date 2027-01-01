@@ -1,6 +1,13 @@
 import slimJson from "@/data/cars-slim.json"
 import releaseResults from "@/data/release.results.json"
-import releaseManifest from "@/data/release.manifest.json"
+import {
+  baseline_version as MANIFEST_BASELINE_VERSION,
+  data_snapshot_version as MANIFEST_DATA_SNAPSHOT_VERSION,
+  generator_version as MANIFEST_GENERATOR_VERSION,
+  model_version as MANIFEST_MODEL_VERSION,
+  price_check_date as MANIFEST_PRICE_CHECK_DATE,
+  release_id as MANIFEST_RELEASE_ID,
+} from "@/data/release.manifest.json"
 import weightsJson from "@/data/weights.json"
 import kRulesJson from "@/data/k-rules.json"
 import type { Car, CarsFile, DimContribution, DimId, Highlight, KClause, KInUse, KProbation } from "./types"
@@ -59,18 +66,6 @@ type ReleaseRow = {
   vs_same_price: number
 }
 
-type ReleaseManifest = {
-  release_id: string
-  model_version: string
-  baseline_version: string
-  data_snapshot_version: string
-  generator_version: string
-  price_check_date: string
-  results_sha256: string
-  car_count: number
-  series_count: number
-}
-
 const SLIM = slimJson as unknown as CarsSlimDoc
 const RELEASE = releaseResults as unknown as {
   release_id: string
@@ -79,22 +74,22 @@ const RELEASE = releaseResults as unknown as {
   data_snapshot_version: string
   results: ReleaseRow[]
 }
-const MANIFEST = releaseManifest as unknown as ReleaseManifest
-
 const RELEASE_BY_ID = new Map(RELEASE.results.map((r) => [r.id, r]))
 
 const COL = Object.fromEntries(SLIM.fields.map((f, i) => [f, i])) as Record<string, number>
 const DIMS = SLIM.dims
 
 /** 版本标识全部来自发布 manifest。 */
-export const MODEL_VERSION = MANIFEST.model_version
-export const BASELINE_VERSION = MANIFEST.baseline_version
-export const DATA_SNAPSHOT_VERSION = MANIFEST.data_snapshot_version
-export const RELEASE_ID = MANIFEST.release_id
-export const GENERATOR_VERSION = MANIFEST.generator_version
-export const PRICE_CHECK_DATE = MANIFEST.price_check_date
+export const MODEL_VERSION = MANIFEST_MODEL_VERSION
+export const BASELINE_VERSION = MANIFEST_BASELINE_VERSION
+export const DATA_SNAPSHOT_VERSION = MANIFEST_DATA_SNAPSHOT_VERSION
+export const RELEASE_ID = MANIFEST_RELEASE_ID
+export const GENERATOR_VERSION = MANIFEST_GENERATOR_VERSION
+export const PRICE_CHECK_DATE = MANIFEST_PRICE_CHECK_DATE
 export const ANCHOR = SLIM.anchor
 export const DATA_AS_OF_MONTH = SLIM.dataAsOf
+export const DATA_SNAPSHOT_DATE =
+  DATA_SNAPSHOT_VERSION.match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? DATA_AS_OF_MONTH
 export const PROVENANCE = SLIM.provenance as CarsFile["provenance"]
 
 export const DIMENSIONS = weightsJson.dimensions as {

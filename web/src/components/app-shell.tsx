@@ -3,12 +3,10 @@ import { canonicalUrl, SITE_BASE_URL } from "@/lib/route-manifest.mjs"
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import {
   ANCHOR,
-  BASELINE_VERSION,
   CARS,
   DATA_AS_OF,
-  DATA_SNAPSHOT_VERSION,
+  DATA_SNAPSHOT_DATE,
   MODEL_VERSION,
-  RELEASE_ID,
   carDetailHref,
   findCar,
 } from "@/lib/data"
@@ -165,7 +163,7 @@ const STATIC_META: Record<string, { title: string; description: string }> = {
   "/search": {
     title: `搜索车型 · ${SITE_NAME}`,
     description:
-      `在 ${SITE_CATALOG.meta.carCount} 款车型中搜索品牌、车系、中文车名或英文版本名，并按能源、价格档与官方名次筛选。`,
+      `在 ${SITE_CATALOG.meta.carCount} 款车型中搜索品牌、车系、中文车名或英文版本名，并按能源、价格档与本站榜单名次筛选。`,
   },
   "/series": {
     title: `车系目录 · ${SITE_NAME}`,
@@ -677,6 +675,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, [menuOpen])
 
   const isHome = pathname === "/"
+  const isSearchPage = pathname === "/search" || pathname.startsWith("/search/")
 
   // WebKit 26 在首页的 tabindex="-1" main 前会跳过隐式可聚焦的 <a>，
   // 使键盘焦点在 #pick-input 与 BODY 之间循环；显式 tabindex="0" 可恢复顺序导航。
@@ -708,7 +707,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span className="brand__name">Valuemoto</span>
           </NavLink>
 
-          {!isHome ? <NavSearch /> : null}
+          {!isHome && !isSearchPage ? <NavSearch /> : null}
 
           <nav
             ref={navRef}
@@ -794,8 +793,8 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           </div>
           <div className="footer__bottom">
-            <span>数据 {MODEL_VERSION} · 基准 {BASELINE_VERSION} · 快照 {DATA_SNAPSHOT_VERSION}</span>
-            <span>发布 {RELEASE_ID} · 价格核对至 {DATA_AS_OF}</span>
+            <span>模型 {MODEL_VERSION} · 数据日期 {DATA_SNAPSHOT_DATE}</span>
+            <span>价格核对至 {DATA_AS_OF}</span>
           </div>
           <div className="footer__legal">
             <Disclaimer />
@@ -804,7 +803,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </footer>
 
       {/* CF-14 吸底对比条 + CF-15 toast：全站各一份，跨页持久化。 */}
-      <CompareDock />
+      {!pathname.startsWith("/compare") ? <CompareDock /> : null}
       <ToastViewport />
     </div>
   )
