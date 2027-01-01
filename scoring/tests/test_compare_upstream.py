@@ -16,7 +16,7 @@ SCRIPT = ROOT / "scoring" / "comparison" / "compare_upstream.py"
 class CompareUpstreamTest(unittest.TestCase):
     def test_compare_refs_produces_structured_metrics(self):
         proc = subprocess.run(
-            [sys.executable, str(SCRIPT), "--refs", "origin/main", "--json", "/dev/stdout"],
+            [sys.executable, str(SCRIPT), "--refs", "d46ad85d4339c742b05be4e655b2f2569e3909dc", "--json", "/dev/stdout"],
             cwd=str(ROOT), capture_output=True, text=True, timeout=120,
         )
         self.assertEqual(proc.returncode, 0, proc.stderr[-2000:])
@@ -26,7 +26,7 @@ class CompareUpstreamTest(unittest.TestCase):
         self.assertEqual(data["local"]["anchor"], 0.27)
         self.assertEqual(len(data["comparisons"]), 1)
         cmp = data["comparisons"][0]
-        self.assertEqual(cmp["ref"], "origin/main")
+        self.assertEqual(cmp["ref"], "d46ad85d4339c742b05be4e655b2f2569e3909dc")
         self.assertEqual(cmp["commit"][:12], "d46ad85d4339")
         self.assertTrue(cmp["weights_identical"])
         self.assertEqual(cmp["car_count"], 396)
