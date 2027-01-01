@@ -47,7 +47,8 @@ __TLS_DIRECTIVES__
     }
 
     location / {
-        try_files $uri $uri/ =404;
+        # 仅匹配规范目录 index.html，禁止把无 index.html 的中间目录暴露为 Nginx 403 autoindex
+        try_files $uri $uri/index.html =404;
     }
 
     error_page 404 /404.html;

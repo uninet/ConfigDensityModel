@@ -254,7 +254,12 @@ def run_smoke(base_url, build_dir, expect_hsts=False, insecure=False, timeout=10
                     )
 
     # 6) 404
-    for path in ("/api", "/api/anything", "/definitely-not-found-xyz"):
+    # 无 index.html 的中间目录（如 /cars/<series>/）也必须返回真 404，不得回退为 Nginx 403 autoindex
+    missing_checks = ["/api", "/api/anything", "/definitely-not-found-xyz"]
+    series_samples = [p.name for p in (build_dir / "site" / "cars").iterdir() if p.is_dir()][:1] if (build_dir / "site" / "cars").is_dir() else []
+    for slug in series_samples:
+        missing_checks.append(f"/cars/{slug}/")
+    for path in missing_checks:
         result = get(path)
         if not result:
             continue
