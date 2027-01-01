@@ -1,0 +1,1 @@
+document.writeln("<a href='/spec/99901.html#pvareaid=100125' id='s99901'>星际X</a>");

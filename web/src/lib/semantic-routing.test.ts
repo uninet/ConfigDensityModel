@@ -177,7 +177,7 @@ describe("semantic routing data contract", () => {
         expect(locs.length).toBeGreaterThan(0)
         const numericDetailLocs = locs.filter((loc) => /\/cars\/c\d+(?:\/|$)/.test(loc))
         expect(numericDetailLocs, "sitemap 里出现了数字 ID 详情页").toEqual([])
-        const detailLocs = locs.filter((loc) => /\/cars\//.test(loc))
+        const detailLocs = locs.filter((loc) => /\/cars\//.test(loc) && !loc.includes("/en/cars/"))
         expect(detailLocs.length, "sitemap 详情页条数应等于打分版本数").toBe(catalog.trims.length)
       }
     }

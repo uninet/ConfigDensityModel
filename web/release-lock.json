@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "release_id": "production-396-2027-01-01",
+  "release_id": "production-399-2027-01-01",
   "model_version": "v3.7",
   "baseline_version": "local-baseline-v1",
-  "data_snapshot_version": "production-396-2027-01-01",
-  "results_sha256": "d53e87400568387d1f4b212398d4f1960b286dcda5e5b377b66eda4afeecf1ed",
+  "data_snapshot_version": "production-399-2027-01-01",
+  "results_sha256": "d919b24b4501022c9db512c1ba024c9b7a0a0596df4496cd0605b69f1b91d479",
   "weights_sha256": "4c08a29d3f69fa1f3f4a5107406ca012ce6d61e5887b6797e441819039305a4b",
   "k_rules_sha256": "49c9ffb79dd67e59b4f89e5dac24c2fbe2a4e30a87b4e4bd841e0b7a217f2a7f",
-  "dataset_snapshot_sha256": "35363eb0d8895126ed48d68c1cdd25b313d64a49ebe7fd691808eee8ffecea91"
+  "dataset_snapshot_sha256": "23432d4dbcc1a6efd0f3f4d8902e279a44719d4c9ae7c53e52904c0226dd07af"
 }

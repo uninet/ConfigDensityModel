@@ -1,18 +1,18 @@
 {
-  "release_id": "production-396-2027-01-01",
+  "release_id": "production-399-2027-01-01",
   "model_version": "v3.7",
   "baseline_version": "local-baseline-v1",
-  "data_snapshot_version": "production-396-2027-01-01",
-  "model_commit": "6c3bb8dc8241905d4eb2115d5b726be84950be87",
+  "data_snapshot_version": "production-399-2027-01-01",
+  "model_commit": "38862531695ada328784a080bba5f34ad8f3648e",
   "weights_sha256": "4c08a29d3f69fa1f3f4a5107406ca012ce6d61e5887b6797e441819039305a4b",
   "k_rules_sha256": "49c9ffb79dd67e59b4f89e5dac24c2fbe2a4e30a87b4e4bd841e0b7a217f2a7f",
-  "dataset_snapshot_sha256": "35363eb0d8895126ed48d68c1cdd25b313d64a49ebe7fd691808eee8ffecea91",
-  "results_sha256": "d53e87400568387d1f4b212398d4f1960b286dcda5e5b377b66eda4afeecf1ed",
-  "car_count": 396,
-  "series_count": 93,
-  "item_detail_car_count": 380,
+  "dataset_snapshot_sha256": "23432d4dbcc1a6efd0f3f4d8902e279a44719d4c9ae7c53e52904c0226dd07af",
+  "results_sha256": "d919b24b4501022c9db512c1ba024c9b7a0a0596df4496cd0605b69f1b91d479",
+  "car_count": 399,
+  "series_count": 94,
+  "item_detail_car_count": 383,
   "price_check_date": "2027-01-01",
-  "generated_at": "2027-01-01T04:30:44+00:00",
+  "generated_at": "2027-01-01T07:51:05+00:00",
   "generator_version": "0.6.0",
   "golden_sha256": null,
   "k_effective": [
@@ -2389,6 +2389,24 @@
     {
       "id": "c443",
       "name": "银河星舰7 2026款 EV 605km 远航+",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c444",
+      "name": "ID.AURA L5 2027款 580 Plus",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c445",
+      "name": "ID.AURA L5 2027款 580 Pro",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c446",
+      "name": "ID.AURA L5 2027款 580 Max 激光雷达版",
       "k": 1.0,
       "k_clause": null
     }

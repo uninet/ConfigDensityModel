@@ -1,0 +1,350 @@
+[
+  {
+    "series_id": "66",
+    "name": "宝马3系",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "110",
+    "name": "凯美瑞",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "135",
+    "name": "思域",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "442",
+    "name": "速腾",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "448",
+    "name": "轩逸",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "496",
+    "name": "迈腾",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "526",
+    "name": "卡罗拉",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "528",
+    "name": "帕萨特",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "588",
+    "name": "奔驰C级",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "614",
+    "name": "朗逸",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "659",
+    "name": "嘉年华",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "692",
+    "name": "奥迪A4L",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "770",
+    "name": "RAV4荣放",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "871",
+    "name": "高尔夫",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "3170",
+    "name": "奥迪A3",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "4658",
+    "name": "宝马X3",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "4851",
+    "name": "奥迪Q5L",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "5346",
+    "name": "Model 3",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "5769",
+    "name": "Model Y",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "5964",
+    "name": "秦PLUS",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "6028",
+    "name": "EMIRA",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "6459",
+    "name": "岚图梦想家",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "6548",
+    "name": "宝马X5",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "6651",
+    "name": "MG4",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "6979",
+    "name": "魏牌 蓝山新能源",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "7067",
+    "name": "小鹏X9",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "7165",
+    "name": "银河M9",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "7456",
+    "name": "eπ008",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "7728",
+    "name": "岚图知音",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "7806",
+    "name": "星愿",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8171",
+    "name": "钛7",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8203",
+    "name": "红旗HS6 PHEV",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8273",
+    "name": "零跑D19",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8283",
+    "name": "华境S",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8326",
+    "name": "小米澎程N90",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8431",
+    "name": "星途EX7",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8464",
+    "name": "FOR ME",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8468",
+    "name": "星光L",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8534",
+    "name": "岚图追光S",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8537",
+    "name": "享界G9",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8563",
+    "name": "MG 07",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8584",
+    "name": "ID.AURA T6",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8586",
+    "name": "长城H10",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8589",
+    "name": "长安启源Q06",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8591",
+    "name": "乐道L80",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8596",
+    "name": "方程S",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8611",
+    "name": "捷途环游者 EV",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8651",
+    "name": "ID. ERA 5S",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8702",
+    "name": "极狐 阿尔法T7",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8708",
+    "name": "钛9",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8768",
+    "name": "星越L PLUS",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8794",
+    "name": "阿维塔T09",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8832",
+    "name": "ID.AURA L5",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "3556",
+    "name": "帝豪",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "3862",
+    "name": "奔驰GLC",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8201",
+    "name": "海豹06 DM-i旅行版",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8459",
+    "name": "日产NX8",
+    "brand": "",
+    "source": "newcar"
+  },
+  {
+    "series_id": "8723",
+    "name": "坦克300L新能源",
+    "brand": "",
+    "source": "newcar"
+  }
+]

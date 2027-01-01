@@ -253,7 +253,7 @@ describe("t11 · 用车场景判据", () => {
     ])
   })
 
-  it("三个场景在全量上的命中数与实测一致（396 款快照）", () => {
+  it("三个场景在全量上的命中数与实测一致（399 款快照）", () => {
     // 数字随车型库同步变化；这里守的是「场景判据仍在生效且未被静默放空」，
     // 同步上游后按实测更新这一行，不要改成恒真断言。
     const counts = Object.fromEntries(
@@ -261,8 +261,8 @@ describe("t11 · 用车场景判据", () => {
     )
     // family / commute 的判据（P≥3.5&S≥3.7 / A≥4.2&C≥3.3&T≥3.5）不含 F 维；
     // roadtrip 的 F≥3.5&S≥3.5 在 v3.7 下被 F3 氛围灯权重抬升击穿（详见下方长途用例）。
-    // 2027-01-01 扩库后实测：111 / 75 / 63。
-    expect(counts).toEqual({ family: 111, commute: 75, roadtrip: 63 })
+    // 2027-01-01 更新器导入 3 款 ID.AURA L5 后实测：114 / 75 / 63。
+    expect(counts).toEqual({ family: 114, commute: 75, roadtrip: 63 })
   })
 
   it("matchesScenes 空数组 = 不筛（不是筛掉全部）", () => {

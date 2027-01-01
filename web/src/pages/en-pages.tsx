@@ -2,14 +2,19 @@ import { useMemo, useState } from "react"
 import { Link, useLocation, useParams } from "react-router-dom"
 import releaseResults from "@/data/release.results.json"
 import weightsJson from "@/data/weights.json"
+import catalogJson from "@/data/site-catalog.json"
 import paramsJson from "@/data/vehicle-params.json"
 import { ANCHOR, CARS, MODEL_VERSION } from "@/lib/data"
 import {
   buildEnCatalog,
   dimLabelEn,
   priceBandLabelEn,
+  specGroupLabelEn,
+  specLabelEn,
+  specSubgroupLabelEn,
+  specValueEn,
 } from "@/lib/i18n"
-import { VehicleSpecs, type FullSpecSheet } from "@/components/vehicle-specs"
+import { VehicleSpecs, type FullSpecSheet, type SpecTranslator } from "@/components/vehicle-specs"
 import type { DimId } from "@/lib/types"
 
 type ReleaseRow = Parameters<typeof buildEnCatalog>[0][number] & {
@@ -21,18 +26,24 @@ type ReleaseRow = Parameters<typeof buildEnCatalog>[0][number] & {
 }
 
 const ROWS = (releaseResults as unknown as { results: ReleaseRow[] }).results
-const EN_CATALOG = buildEnCatalog(ROWS)
+const EN_CATALOG = buildEnCatalog(ROWS, (catalogJson as unknown as { trims: Parameters<typeof buildEnCatalog>[1] }).trims)
 const EN_BY_PATH = new Map(EN_CATALOG.map((c) => [c.detailPathEn, c]))
 const CARS_BY_ID = new Map(CARS.map((c) => [c.id, c]))
 const PARAMS = paramsJson as unknown as { params: Record<string, FullSpecSheet> }
 const DIM_WEIGHT = weightsJson.dimensions as Array<{ id: string; weight: number }>
+const SPEC_TRANSLATOR: SpecTranslator = {
+  groupLabel: specGroupLabelEn,
+  subgroupLabel: specSubgroupLabelEn,
+  itemLabel: specLabelEn,
+  itemValue: specValueEn,
+}
 
 function Crumbs({ items }: { items: Array<{ label: string; to?: string }> }) {
   return (
     <nav className="crumbs" aria-label="Breadcrumb">
       {items.map((it, i) => (
         <span key={`${it.label}-${i}`}>
-          {i > 0 ? <span className="crumbs__sep" aria-hidden="true">/</span> : null}
+          {i > 0 ? <span className="crumbs__sep" aria-hidden="true" style={{ margin: "0 8px" }}>/</span> : null}
           {it.to ? <Link to={it.to}>{it.label}</Link> : <span>{it.label}</span>}
         </span>
       ))}
@@ -90,7 +101,7 @@ export function EnOverviewPage() {
             <p className="section__eyebrow section--cobalt">Price band leaders</p>
             <h2 className="section__title" id="en-band-leaders">Best R index in each price band</h2>
           </div>
-          <Link className="btn btn--ghost btn--sm" to="/en/rankings">Full 396-model table →</Link>
+          <Link className="btn btn--ghost btn--sm" to="/en/rankings">Full {EN_CATALOG.length}-model table →</Link>
         </div>
         <div className="panel">
           <div className="panel__body" style={{ overflowX: "auto" }}>
@@ -317,7 +328,7 @@ function EnCarDetailInner({ seriesSlug, trimSlug }: { seriesSlug?: string; trimS
         </div>
       </section>
 
-      <VehicleSpecs trimSlug={entry.slug} initialSheet={fullSheet} locale="en" />
+      <VehicleSpecs trimSlug={entry.slug} initialSheet={fullSheet} locale="en" translator={SPEC_TRANSLATOR} />
     </div>
   )
 }

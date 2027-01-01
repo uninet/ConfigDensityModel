@@ -1,0 +1,150 @@
+{
+  "date": "2027-01-01",
+  "dry_run": false,
+  "discover_only": true,
+  "source_item_count": 77,
+  "directory_count": 54,
+  "matched_new_count": 6,
+  "matched_new_series": [
+    {
+      "series_id": "6028",
+      "name": "EMIRA",
+      "brand": "",
+      "evidence_count": 1
+    },
+    {
+      "series_id": "770",
+      "name": "RAV4荣放",
+      "brand": "",
+      "evidence_count": 1
+    },
+    {
+      "series_id": "110",
+      "name": "凯美瑞",
+      "brand": "",
+      "evidence_count": 1
+    },
+    {
+      "series_id": "4658",
+      "name": "宝马X3",
+      "brand": "",
+      "evidence_count": 1
+    },
+    {
+      "series_id": "6548",
+      "name": "宝马X5",
+      "brand": "",
+      "evidence_count": 1
+    },
+    {
+      "series_id": "8794",
+      "name": "阿维塔T09",
+      "brand": "",
+      "evidence_count": 1
+    }
+  ],
+  "directory_only_candidates": [
+    {
+      "series_id": "66",
+      "name": "宝马3系"
+    },
+    {
+      "series_id": "110",
+      "name": "凯美瑞"
+    },
+    {
+      "series_id": "135",
+      "name": "思域"
+    },
+    {
+      "series_id": "442",
+      "name": "速腾"
+    },
+    {
+      "series_id": "448",
+      "name": "轩逸"
+    },
+    {
+      "series_id": "496",
+      "name": "迈腾"
+    },
+    {
+      "series_id": "526",
+      "name": "卡罗拉"
+    },
+    {
+      "series_id": "528",
+      "name": "帕萨特"
+    },
+    {
+      "series_id": "588",
+      "name": "奔驰C级"
+    },
+    {
+      "series_id": "614",
+      "name": "朗逸"
+    },
+    {
+      "series_id": "659",
+      "name": "嘉年华"
+    },
+    {
+      "series_id": "692",
+      "name": "奥迪A4L"
+    },
+    {
+      "series_id": "770",
+      "name": "RAV4荣放"
+    },
+    {
+      "series_id": "871",
+      "name": "高尔夫"
+    },
+    {
+      "series_id": "3170",
+      "name": "奥迪A3"
+    },
+    {
+      "series_id": "4658",
+      "name": "宝马X3"
+    },
+    {
+      "series_id": "4851",
+      "name": "奥迪Q5L"
+    },
+    {
+      "series_id": "5179",
+      "name": "长安CS75PLUS"
+    },
+    {
+      "series_id": "6028",
+      "name": "EMIRA"
+    },
+    {
+      "series_id": "6459",
+      "name": "岚图梦想家"
+    },
+    {
+      "series_id": "6548",
+      "name": "宝马X5"
+    },
+    {
+      "series_id": "6979",
+      "name": "魏牌 蓝山新能源"
+    },
+    {
+      "series_id": "7165",
+      "name": "银河M9"
+    },
+    {
+      "series_id": "7456",
+      "name": "eπ008"
+    },
+    {
+      "series_id": "7728",
+      "name": "岚图知音"
+    }
+  ],
+  "imported": [],
+  "added_trims": 0
+}

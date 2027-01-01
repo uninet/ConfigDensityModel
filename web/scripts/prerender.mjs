@@ -174,10 +174,7 @@ async function main() {
    * 也要等入口 JS 执行完才发起请求 —— 又是一次串行 RTT。
    * 这些 chunk 每个页面都要，所以直接写进每页的 preload，让它与入口并行下载。
    */
-  const appAlwaysChunks = new Set([
-    ...closureOf("src/App.tsx"),
-    ...[...(manifest?.["index.html"]?.dynamicImports || [])].flatMap((k) => [...closureOf(k)]),
-  ])
+  const appAlwaysChunks = new Set(closureOf("src/App.tsx"))
 
   /**
    * 生成某个路由的 modulepreload 标签串。

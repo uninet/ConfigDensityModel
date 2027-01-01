@@ -20,15 +20,15 @@ describe("G4② · gate-flags 常量 ≡ cars.json 真源（前端侧 C9 恒等�
     expect(gateFailIdList()).toEqual(TRUTH_FAIL_IDS)
   })
 
-  it("真源分档仍是 ❌22 / ⚠️102 / ✅259 / null13，常量只锁 ❌22", () => {
+  it("真源分档仍是 ❌22 / ⚠️104 / ✅260 / null13，常量只锁 ❌22", () => {
     const fail = ROWS.filter((c) => c.gateLabel === "❌").length
     const warn = ROWS.filter((c) => c.gateLabel === "⚠️").length
     const pass = ROWS.filter((c) => c.gateLabel === "✅").length
     const nil = ROWS.filter((c) => !c.gateLabel).length
-    expect([fail, warn, pass, nil]).toEqual([22, 102, 259, 13])
+    expect([fail, warn, pass, nil]).toEqual([22, 104, 260, 13])
     // gate≠❌ = 374（上游终榜域），其中 13 款 research-pending 无判定
-    expect(ROWS.length - fail).toBe(374)
-    expect(warn + pass).toBe(361)
+    expect(ROWS.length - fail).toBe(377)
+    expect(warn + pass).toBe(364)
   })
 
   it("常量无重复 id、格式合法，且逐字钉死决策文档 §2.1 的 22 款", () => {

@@ -557,6 +557,12 @@
       "englishName": "Geely Galaxy Starship 7",
       "slug": "geely-galaxy-starship-7",
       "detailPath": "/series/geely-galaxy-starship-7"
+    },
+    {
+      "key": "volkswagen-id-aura-l5",
+      "englishName": "Volkswagen ID.AURA L5",
+      "slug": "volkswagen-id-aura-l5",
+      "detailPath": "/series/volkswagen-id-aura-l5"
     }
   ],
   "trims": [
@@ -3727,6 +3733,30 @@
       "englishName": "银河星舰7 2026款 EV 605km 远航+",
       "slug": "2026-ev-605km-74697",
       "detailPath": "/cars/geely-galaxy-starship-7/2026-ev-605km-74697"
+    },
+    {
+      "legacySlug": "ah-volkswagen-id-aura-l5-79506",
+      "series": "volkswagen-id-aura-l5",
+      "seriesSlug": "volkswagen-id-aura-l5",
+      "englishName": "ID.AURA L5 2027款 580 Max 激光雷达版",
+      "slug": "volkswagen-id-aura-l5-2027-580-max-79506",
+      "detailPath": "/cars/volkswagen-id-aura-l5/volkswagen-id-aura-l5-2027-580-max-79506"
+    },
+    {
+      "legacySlug": "ah-volkswagen-id-aura-l5-79878",
+      "series": "volkswagen-id-aura-l5",
+      "seriesSlug": "volkswagen-id-aura-l5",
+      "englishName": "ID.AURA L5 2027款 580 Plus",
+      "slug": "volkswagen-id-aura-l5-2027-580-plus-79878",
+      "detailPath": "/cars/volkswagen-id-aura-l5/volkswagen-id-aura-l5-2027-580-plus-79878"
+    },
+    {
+      "legacySlug": "ah-volkswagen-id-aura-l5-79879",
+      "series": "volkswagen-id-aura-l5",
+      "seriesSlug": "volkswagen-id-aura-l5",
+      "englishName": "ID.AURA L5 2027款 580 Pro",
+      "slug": "volkswagen-id-aura-l5-2027-580-pro-79879",
+      "detailPath": "/cars/volkswagen-id-aura-l5/volkswagen-id-aura-l5-2027-580-pro-79879"
     }
   ],
   "cars": [
@@ -4613,6 +4643,13 @@
       "detailPath": "/cars/leapmotor-c10/erev-smart-comfort-290"
     },
     {
+      "id": "c444",
+      "series": "volkswagen-id-aura-l5",
+      "seriesSlug": "volkswagen-id-aura-l5",
+      "trimSlug": "volkswagen-id-aura-l5-2027-580-plus-79878",
+      "detailPath": "/cars/volkswagen-id-aura-l5/volkswagen-id-aura-l5-2027-580-plus-79878"
+    },
+    {
       "id": "c21",
       "series": "firefly",
       "seriesSlug": "nio-firefly",
@@ -4919,6 +4956,13 @@
       "seriesSlug": "volkswagen-id-aura-t6",
       "trimSlug": "540-pro",
       "detailPath": "/cars/volkswagen-id-aura-t6/540-pro"
+    },
+    {
+      "id": "c445",
+      "series": "volkswagen-id-aura-l5",
+      "seriesSlug": "volkswagen-id-aura-l5",
+      "trimSlug": "volkswagen-id-aura-l5-2027-580-pro-79879",
+      "detailPath": "/cars/volkswagen-id-aura-l5/volkswagen-id-aura-l5-2027-580-pro-79879"
     },
     {
       "id": "c199",
@@ -5311,6 +5355,13 @@
       "seriesSlug": "byd-seal-06",
       "trimSlug": "seal-06-flagship-630km-2027",
       "detailPath": "/cars/byd-seal-06/seal-06-flagship-630km-2027"
+    },
+    {
+      "id": "c446",
+      "series": "volkswagen-id-aura-l5",
+      "seriesSlug": "volkswagen-id-aura-l5",
+      "trimSlug": "volkswagen-id-aura-l5-2027-580-max-79506",
+      "detailPath": "/cars/volkswagen-id-aura-l5/volkswagen-id-aura-l5-2027-580-max-79506"
     },
     {
       "id": "c430",

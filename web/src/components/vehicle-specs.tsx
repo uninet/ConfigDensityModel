@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react"
 import { specForTrim, specRows, sourceLabel } from "@/lib/car-spec"
-import {
-  specGroupLabelEn,
-  specLabelEn,
-  specSubgroupLabelEn,
-  specValueEn,
-} from "@/lib/i18n"
+export interface SpecTranslator {
+  groupLabel: (id: string, zhLabel?: string) => string
+  subgroupLabel: (zh: string) => string
+  itemLabel: (zh: string) => string
+  itemValue: (value: string) => string
+}
 
 export interface SpecItem {
   label: string
@@ -98,11 +98,13 @@ export function VehicleSpecs({
   trimSlug,
   initialSheet,
   locale = "zh",
+  translator,
 }: {
   trimSlug: string | null | undefined
   /** 测试与未来 SSR 预注入入口；正常运行时首屏不内联 1MB 全量参数。 */
   initialSheet?: FullSpecSheet
   locale?: "zh" | "en"
+  translator?: SpecTranslator
 }) {
   const [loaded, setLoaded] = useState<{ trim: string; sheet: FullSpecSheet } | null>(() =>
     initialSheet && trimSlug ? { trim: trimSlug, sheet: initialSheet } : null,
@@ -123,30 +125,19 @@ export function VehicleSpecs({
   const isEn = locale === "en"
   const rawFull = loaded && loaded.trim === trimSlug ? loaded.sheet : undefined
   const toEnItems = (items: SpecItem[]): SpecItem[] =>
-    isEn ? items.map((it) => ({ label: specLabelEn(it.label), value: specValueEn(it.value) })) : items
+    isEn && translator ? items.map((it) => ({ label: translator.itemLabel(it.label), value: translator.itemValue(it.value) })) : items
+  const mapGroup = (g: SpecGroup): SpecGroup => ({
+    ...g,
+    label: isEn && translator ? translator.groupLabel(g.id, g.label) : g.label,
+    subgroups: g.subgroups.map((sg) => ({
+      label: isEn && translator ? translator.subgroupLabel(sg.label) : sg.label,
+      items: toEnItems(sg.items),
+    })),
+  })
   const full: FullSpecSheet | undefined = rawFull
-    ? {
-        ...rawFull,
-        groups: rawFull.groups.map((g) => ({
-          ...g,
-          label: isEn ? specGroupLabelEn(g.id, g.label) : g.label,
-          subgroups: g.subgroups.map((sg) => ({
-            label: isEn ? specSubgroupLabelEn(sg.label) : sg.label,
-            items: toEnItems(sg.items),
-          })),
-        })),
-      }
+    ? { ...rawFull, groups: rawFull.groups.map(mapGroup) }
     : undefined
-  const groups: SpecGroup[] = full
-    ? full.groups
-    : legacyGroups(trimSlug).map((g) => ({
-        ...g,
-        label: isEn ? specGroupLabelEn(g.id, g.label) : g.label,
-        subgroups: g.subgroups.map((sg) => ({
-          label: isEn ? specSubgroupLabelEn(sg.label) : sg.label,
-          items: toEnItems(sg.items),
-        })),
-      }))
+  const groups: SpecGroup[] = full ? full.groups : legacyGroups(trimSlug).map(mapGroup)
   const count =
     full?.parameterCount ??
     groups.reduce(

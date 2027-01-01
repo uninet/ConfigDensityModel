@@ -1,0 +1,13 @@
+{
+  "imported_series_ids": [
+    "8832"
+  ],
+  "runs": [
+    {
+      "date": "2027-01-01",
+      "release_id": "production-399-2027-01-01",
+      "added": 3
+    }
+  ],
+  "last_release_id": "production-399-2027-01-01"
+}

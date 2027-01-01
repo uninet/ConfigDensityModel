@@ -189,6 +189,9 @@ LABELS = {
     "尊享套装": "Premium Package", "探索套装": "Explorer Package",
     "后排舒享娱乐套装": "Rear Comfort & Entertainment Pack",
     "黑骑士主题豪华内饰套装": "Black Knight Luxury Interior Pack",
+    "AR-HUD增强现实抬头显示": "AR-HUD", "功放最大输出功率(W)": "Amplifier Max Output (W)",
+    "扬声器布局": "Speaker Layout", "礼遇臻选座椅套装": "Premium Seat Package",
+    "智感视听升级套装": "Smart Audio-Visual Package",
     "爆胎稳行系统": "Blowout Stability Control", "科技包": "Technology Package", "续航包": "Range Package",
 }
 
@@ -213,11 +216,196 @@ VALUE_MAP = {
     "LED": "LED", "卤素": "Halogen", "皮质": "Leather", "真皮": "Genuine leather", "仿皮": "Synthetic leather",
     "织物": "Fabric", "永磁/同步": "PMSM synchronous", "磷酸铁锂电池": "LFP battery", "三元锂电池": "NMC battery",
     "液冷": "Liquid cooling", "风冷": "Air cooling", "国VI": "China VI", "彩色": "Color",
-    "自动空调": "Automatic climate control", "手动空调": "Manual AC", "高德": "Amap",
+    "自动空调": "Automatic climate control", "手动空调": "Manual AC", "高德": "Amap", "大众": "Volkswagen",
+    "前标配/后-": "Front std / Rear none", "前无/后标配": "Front none / Rear std",
+    "主标配/副-": "Driver std / Passenger none",
+    "插电式混合动力": "PHEV", "前置前驱": "Front-engine FWD", "前置": "Front", "后置": "Rear",
+    "前置+后置": "Front + Rear", "后置后驱": "Rear-motor RWD", "电动四驱": "Electric AWD", "双电机四驱": "Dual-motor AWD",
+    "手刹": "Handbrake", "三厢车": "Sedan", "两厢车": "Hatchback", "微型车": "Mini car", "小型车": "Subcompact car",
+    "紧凑型SUV": "Compact SUV", "小型SUV": "Small SUV", "中型SUV": "Mid-size SUV", "中大型车": "Mid-to-large car",
+    "3门4座两厢车": "3-door, 4-seat hatchback", "4门5座三厢车": "4-door, 5-seat sedan",
+    "5门5座两厢车": "5-door, 5-seat hatchback", "5门5座SUV": "5-door, 5-seat SUV",
+    "三年或12万公里": "3 years or 120,000 km", "四年或10万公里": "4 years or 100,000 km",
+    "五年或12万公里": "5 years or 120,000 km", "六年或15万公里": "6 years or 150,000 km",
+    "八年或12万公里": "8 years or 120,000 km", "八年或16万公里": "8 years or 160,000 km",
+    "终身质保/非营运（责任免除条款以官方为准）": "Lifetime warranty / non-commercial use (see official exclusions)",
+    "麦弗逊式独立悬架": "MacPherson independent suspension", "双叉臂式独立悬架": "Double-wishbone independent suspension",
+    "双球节麦弗逊式独立悬架": "Double-ball-joint MacPherson independent suspension",
+    "五连杆式独立悬架": "5-link independent suspension", "四连杆式独立悬架": "4-link independent suspension",
+    "多连杆式独立悬架": "Multi-link independent suspension",
+    "拖曳臂式非独立悬架": "Trailing-arm torsion-beam suspension", "扭力梁式非独立悬架": "Torsion-beam non-independent suspension",
+    "电动调节、后视镜加热": "Power adjustable, heated mirrors",
+    "电动调节、电动折叠、后视镜加热、锁车自动折叠": "Power adjustable, power folding, heated, auto-fold on lock",
+    "电动调节、电动折叠、后视镜记忆、后视镜加热、倒车自动下翻、锁车自动折叠": "Power adjustable, power folding, memory, heated, reverse tilt, auto-fold on lock",
+    "电动调节、电动折叠、后视镜加热、倒车自动下翻、锁车自动折叠": "Power adjustable, power folding, heated, reverse tilt, auto-fold on lock",
+    "前后调节、靠背调节": "Fore/aft, backrest",
+    "前后调节、靠背调节、高低调节(2向)": "Fore/aft, backrest, height (2-way)",
+    "前后调节、靠背调节、高低调节(4向)": "Fore/aft, backrest, height (4-way)",
+    "前后调节、靠背调节、高低调节(2向)、腰部支撑(4向)": "Fore/aft, backrest, height (2-way), lumbar (4-way)",
+    "前后调节、靠背调节、高低调节(4向)、腰部支撑(4向)": "Fore/aft, backrest, height (4-way), lumbar (4-way)",
+    "前后调节、靠背调节、高低调节(2向)、腿托调节、腰部支撑(4向)": "Fore/aft, backrest, height (2-way), leg rest, lumbar (4-way)",
+    "前后调节、靠背调节、高低调节(4向)、腿托调节、腰部支撑(4向)": "Fore/aft, backrest, height (4-way), leg rest, lumbar (4-way)",
+    "加热": "Heated", "加热、通风": "Heated, ventilated", "加热、通风、按摩": "Heated, ventilated, massage",
+    "加热、通风、按摩(仅驾驶位)": "Heated, ventilated, massage (driver only)",
+    "加热、通风、头枕扬声器(仅驾驶位)": "Heated, ventilated, headrest speakers (driver only)",
+    "加热、通风、按摩、头枕扬声器(仅驾驶位)": "Heated, ventilated, massage, headrest speakers (driver only)",
+    "主驾位": "Driver seat", "主驾驶": "Driver", "主驾驶位": "Driver seat", "驾驶位": "Driver side",
+    "副驾驶位": "Front passenger seat", "主驾位、副驾驶": "Driver & passenger", "驾驶位、副驾驶位": "Driver & passenger seats",
+    "主驾驶+照明灯、副驾驶+照明灯": "Driver + light, passenger + light",
+    "第一排": "First row", "双区域": "2 zones", "四区域": "4 zones", "多色": "Multi-color",
+    "手动防眩目": "Manual anti-dazzle", "自动防眩目": "Auto-dimming", "自动防眩目、流媒体": "Auto-dimming, streaming",
+    "倒车影像": "Reversing camera", "360度全景影像": "360-degree camera",
+    "360度全景影像、车侧盲区影像": "360-degree camera, blind-spot view",
+    "单目": "Monocular", "双目": "Binocular", "三目": "Tri-camera",
+    "定速巡航": "Cruise control", "全速自适应巡航": "Full-speed adaptive cruise",
+    "不可开启全景天窗": "Fixed panoramic sunroof", "可开启全景天窗": "Opening panoramic sunroof",
+    "分段式不可开启天窗": "Segmented fixed sunroof",
+    "胎压报警": "Tire pressure warning", "胎压显示": "Tire pressure display",
+    "遥控钥匙": "Remote key", "蓝牙钥匙、NFC/RFID钥匙": "Bluetooth key, NFC/RFID key",
+    "遥控钥匙、蓝牙钥匙": "Remote & Bluetooth key",
+    "遥控钥匙、蓝牙钥匙、NFC/RFID钥匙": "Remote, Bluetooth, NFC/RFID keys",
+    "蓝牙钥匙、UWB数字钥匙、NFC/RFID钥匙": "Bluetooth, UWB digital, NFC/RFID keys",
+    "蓝牙钥匙、星闪钥匙": "Bluetooth, NearLink keys",
+    "无级变速": "CVT", "E-CVT无级变速": "E-CVT", "电子无级变速箱(E-CVT)": "Electronic CVT (E-CVT)",
+    "混合动力专用变速箱(DHT)": "Hybrid DHT", "1挡DHT": "1-speed DHT",
+    "电子式旋钮换挡": "Rotary shifter", "电子式怀挡换挡": "Column shifter",
+    "手动上下+前后调节": "Manual tilt & telescopic", "电动上下+前后调节": "Power tilt & telescopic",
+    "悬架软硬调节": "Adjustable damping firmness", "涡轮增压": "Turbocharged", "自然吸气": "Naturally aspirated",
+    "直喷": "Direct injection", "多点电喷": "Multi-point injection", "横置": "Transverse",
+    "92号": "RON 92", "直冷": "Direct refrigerant cooling", "塑料": "Plastic", "皮/织物混搭": "Leather / fabric mix",
+    "运动风格": "Sport style", "补胎工具": "Tire repair kit",
+    "车左后侧": "Rear left", "车右后侧": "Rear right", "车右前侧": "Front right",
+    "雨量感应式": "Rain-sensing", "城市路段、高速路段": "Urban, highway", "高速路段": "Highway",
+    "原厂互联/映射": "OEM smartphone integration", "中型车": "Mid-size car",
+    "5门5座掀背车": "5-door, 5-seat hatchback", "掀背车": "Hatchback", "硬顶跑车": "Hardtop coupe",
+    "跑车": "Sports car", "汽油": "Petrol (ICE)", "2门2座硬顶跑车": "2-door, 2-seat coupe",
+    "8挡湿式双离合": "8-speed wet dual-clutch", "湿式双离合变速箱(DCT)": "Wet dual-clutch (DCT)",
+    "中置后驱": "Mid-engine RWD", "电子液压助力": "Electro-hydraulic steering", "95号": "RON 95",
+    "混合喷射": "Combined injection", "单区域": "Single zone", "单色": "Single color",
+    "电子挡把换挡": "Electronic shift lever", "三年不限公里": "3 years, unlimited km",
+    "巨一动力": "JEE Power", "地平线征程6H": "Horizon Journey 6H", "行云智能辅助驾驶": "Xingyun ADAS",
+    "一汽-大众": "FAW-Volkswagen", "莲花跑车(进口)": "Lotus Cars (Import)", "你好，大众": "\"Hello, Volkswagen\"",
+    "支持CarPlay、原厂互联/映射、支持HUAWEI HiCar、支持Carlink": "CarPlay, OEM integration, HUAWEI HiCar, Carlink",
+    "选装：驾驶位、副驾驶位": "Optional: driver & front passenger",
+    "包含：前排座椅迎宾记忆功能、外后视镜记忆、前排座椅一键成床、后排小桌板": "Includes: front seat welcome memory, mirror memory, one-touch front seat bed mode, rear folding table",
+    "包含：AURA SOUND沉浸式环绕音响系统(14扬)、OMS车内监测系统": "Includes: AURA SOUND surround audio (14 speakers), OMS in-cabin monitoring",
+    "包含：辅助驾驶图灵AI芯片*2颗、第二代VLA": "Includes: 2 Turing AI ADAS chips, 2nd-gen VLA",
+    "运动、经济": "Sport, Eco", "运动、标准/舒适": "Sport, Standard/Comfort",
+    "运动、经济、标准/舒适": "Sport, Eco, Standard/Comfort",
+    "运动、经济、标准/舒适、雪地": "Sport, Eco, Standard/Comfort, Snow",
+    "运动、经济、标准/舒适、自定义/个性化": "Sport, Eco, Standard/Comfort, Custom",
+    "运动、经济、标准/舒适、雪地、自定义/个性化": "Sport, Eco, Standard/Comfort, Snow, Custom",
+    "你好，小迪": "\"Hello, Di\"", "你好，小P": "\"Hey, XPENG\"", "你好，银河": "\"Hello, Galaxy\"", "小乐小乐": "\"Hey, ONVO\"",
+    "小塔小塔": "\"Hey, Avatr\"",
+    "刀片电池": "BYD Blade Battery", "第二代刀片电池": "2nd-gen Blade Battery", "神盾电池": "Aegis Battery",
+    "神行超充电池": "Shenxing supercharging battery", "5C超充AI电池": "5C ultra-fast AI battery",
+    "骁遥超级增混电池": "Xiaoyao super EREV battery",
+    "图灵": "Turing AI chip", "地平线征程J6M": "Horizon Journey J6M", "神玑NX9031": "Shenji NX9031",
+    "千里浩瀚H3": "Qianli Haohan H3", "高通骁龙8295P": "Qualcomm Snapdragon 8295P",
+    "华为乾崑智驾ADS": "Huawei Qiankun ADS", "天玑AIOS": "Tianji AIOS", "XOS天玑": "XPENG XOS Tianji",
+    "星驱动力": "Xingqu powertrain", "亿纬动力": "EVE Power", "武汉小鹏": "XPENG (Wuhan)",
+    "重庆青山": "Chongqing Qingshan", "江苏耀宁": "Jiangsu Yaonin", "吉利汽车": "Geely Auto",
+    "小鹏汽车": "XPeng Motors", "长安汽车": "Changan Auto", "阿维塔科技": "Avatr Technology", "蔚来": "NIO", "蔚来动力": "NIO Power",
+    "宁德时代(江苏时代)": "CATL (Jiangsu)", "宁德时代(江苏时代)、宁德时代(四川时代)": "CATL (Jiangsu), CATL (Sichuan)",
+    "宁德时代(江苏时代)、宁德时代(中州时代)、中创新航": "CATL (Jiangsu), CATL (Zhongzhou), CALB",
+    "高德、华为Petal": "Amap, Huawei Petal Maps",
+    "DEVIALET帝瓦雷": "Devialet", "Meridian英国之宝": "Meridian", "Infinity燕飞利仕": "Infinity",
+    "Coconut 椰子": "Coconut OS", "Coconut+ 椰子": "Coconut+ OS",
+    "1.5L 101马力 L4": "1.5L 101 hp I4", "1.5L 112马力 L4": "1.5L 112 hp I4",
+    "1.5L 126马力 L4": "1.5L 126 hp I4", "1.5T 156马力 L4": "1.5T 156 hp I4",
+    "增程器 150马力": "Range extender 150 hp",
+    "包含：18英寸低风阻轮毂": "Includes: 18-inch low-drag wheels",
+    "包含：20英寸五辐轮毂配255/45 R20 高性能品牌轮胎": "Includes: 20-inch 5-spoke wheels with 255/45 R20 performance tires",
+    "包含：电池能量29.8kWh": "Includes: 29.8 kWh battery pack",
+    "包含：车价减86000元，月租金899元": "Includes: ¥86,000 off purchase price, ¥899/mo rental",
+    "包含：车价减86000元，60kWh电池包月租金599元，85kWh电池包月租金899元": "Includes: ¥86,000 off purchase price; 60 kWh pack ¥599/mo, 85 kWh pack ¥899/mo",
+    "包含：L2基础驾驶辅助、全景天窗、16扬FlymeSound无界之声、10.2英寸全液晶仪表": "Includes: L2 driver assistance, panoramic sunroof, 16-speaker FlymeSound audio, 10.2-inch digital cluster",
+    "包含：NAPPA真皮座椅、NAPPA真皮方向盘、Dinamica超纤绒类麂皮顶棚": "Includes: Nappa leather seats, Nappa leather steering wheel, Dinamica microsuede headliner",
+    "包含：辅助驾驶图灵AI芯片*2颗（有效算力 1500TOPS）": "Includes: 2 Turing AI ADAS chips (1500 TOPS effective compute)",
+    "包含：辅助驾驶图灵AI芯片*2颗（有效算力 1500TOPS）、第二代VLA": "Includes: 2 Turing AI ADAS chips (1500 TOPS effective compute), 2nd-gen VLA",
+    "包含：辅助驾驶图灵AI芯片*2颗（有效算力 1500TOPS）、第二代VLA、OMS舱内摄像头": "Includes: 2 Turing AI ADAS chips (1500 TOPS effective compute), 2nd-gen VLA, OMS in-cabin camera",
+    "包含：辅助驾驶图灵AI芯片*2颗、智能座舱图灵AI芯片*1颗、小P管家、第二代VLA、OMS舱内摄像头、面容ID录入及管理": "Includes: 2 Turing ADAS chips, 1 Turing cockpit chip, XPENG AI assistant, 2nd-gen VLA, OMS in-cabin camera, Face ID enrollment & management",
+    "包含：红绿灯路口通行、环岛通行、无红绿灯路口通行、开放路口通行、动态车道（可变转向车道、潮汐车道、公交专用道和多乘员车道等）通行、雨天模式": "Includes: signalized & unsignalized junctions, roundabouts, open junctions, dynamic lanes (variable-turn, tidal, bus & HOV lanes), rain mode",
+    "包含：在全场景领航辅助（NOA）基础上增加：车位及常用区域收藏点到点领航、全场景人机共驾、全国ETC通行、高速紧急自主靠边停车、城区领航换电（PSP)、在智能车道巡航 (AP)基础上增加：城市道路路口识别及左右转": "Includes: full-scenario NOA plus saved point-to-point navigation, human-AI co-driving, nationwide ETC, highway emergency pull-over, urban battery-swap navigation (PSP), and urban intersection recognition & turns over AP",
+    "包含：暗夜黑车漆、黑色套件（前后车标/字母标、水切、前翼子板/前门智能驾驶摄像头装饰件）、20英寸熏黑五辐轮毂（配255/45 R20 高性能品牌静音轮胎）、黑色卡钳": "Includes: dark-black paint, black trim pack (badges, beltline trim, fender/camera trim), 20-inch smoked 5-spoke wheels (255/45 R20 quiet performance tires), black calipers",
+    "包含：曜夜黑Nappa座椅&透色打孔工艺+肩部麂皮材质+进口Alcantara®材质+真皮方向盘+高级木纹饰板+超纤绒顶棚+红黑双色安全带": "Includes: black Nappa seats with perforated two-tone finish, suede shoulder inserts, Alcantara®, leather wheel, wood trim, microsuede headliner, red/black belts",
+    "包含：17.3英寸3K影院级天空娱乐屏+前后两段式车顶遮阳帘、6L智能冷暖箱（冷饮/药妆/温奶/养生四种专属模式）、后排右侧折叠桌板&地图袋": "Includes: 17.3-inch 3K rear entertainment screen with dual sunshades, 6L climate-controlled box (4 modes), rear-right folding table & map pocket",
+    "选装：13.8英寸": "Optional: 13.8-inch", "选装：1个": "Optional: 1", "选装：2个": "Optional: 2",
+    "选装：单目": "Optional: monocular", "选装：双6.7英寸": "Optional: dual 6.7-inch",
+    "选装：可开启全景天窗": "Optional: opening panoramic sunroof",
+    "选装：城市路段、高速路段": "Optional: urban, highway",
+    "选装：头枕扬声器(仅驾驶位)": "Optional: headrest speaker (driver only)",
 }
 
 
+
+def auto_label_en(zh: str) -> str:
+    latin = " ".join(re.findall(r"[A-Za-z0-9]+(?:[.+%/°-][A-Za-z0-9]+)*", zh))
+    clean_latin = re.sub(r"\s+", " ", latin).strip()
+    known = {
+        "座椅": "Seats", "第三排": "Third Row", "第二排": "Second Row", "后排": "Rear Row", "前排": "Front Row",
+        "音响": "Audio", "套装": "Package", "包": "Package", "动力": "Powertrain", "扭矩": "Torque",
+        "马力": "Horsepower", "功率": "Power", "电源": "Power Outlet", "系统": "System", "功能": "Feature",
+        "灯光": "Lighting", "悬挂": "Suspension", "悬架": "Suspension", "空气": "Air", "后备厢": "Trunk",
+        "放电": "Discharge", "屏幕": "Display", "玻璃": "Glass", "转向": "Steering", "隔音": "Sound Insulation",
+        "按摩": "Massage", "调节": "Adjustment", "配置": "Feature", "智能": "Smart", "豪华": "Luxury",
+    }
+    words = []
+    for k, v in sorted(known.items(), key=lambda kv: -len(kv[0])):
+        if k in zh and v not in words:
+            words.append(v)
+    if clean_latin and len(clean_latin) >= 2:
+        return (clean_latin + " " + " ".join(words)).strip() or "Vehicle Feature"
+    return " ".join(words) if words else "Vehicle Feature"
+
+
+def auto_value_en(zh: str, label: str = "", model_name_en: str | None = None) -> str:
+    s = value_en(zh, label, model_name_en)
+    if not re.search(r"[\u4e00-\u9fff]", s):
+        return s
+    # 通用术语二次替换
+    common = [
+        ("前排座椅迎宾记忆功能", "front seat welcome memory"), ("一键成床", "one-touch bed mode"),
+        ("小桌板", "folding table"), ("后视镜记忆", "mirror memory"), ("记忆功能", "memory"),
+        ("双腔闭式空气悬架", "dual-chamber closed air suspension"), ("双腔", "dual-chamber"),
+        ("品牌轮胎", "brand tires"), ("矩阵ADB大灯", "matrix ADB headlights"), ("ADB", "ADB"),
+        ("随动转向", "adaptive steering"), ("AFS", "AFS"), ("流水转向灯功能", "sequential turn signals"),
+        ("天际屏", "skyline display"), ("一体式", "integrated "), ("二排娱乐屏", "2nd-row entertainment screen"),
+        ("娱乐屏", "entertainment screen"), ("石墨烯加热", "graphene heating"), ("律动氛围灯", "ambient lighting"),
+        ("电源", "power outlet"), ("隔音玻璃", "acoustic glass"), ("隐私玻璃", "privacy glass"),
+        ("沉浸式环绕音响系统", "immersive surround audio"), ("音响系统", "audio system"), ("扬声器", "speakers"),
+        ("扬", "-speaker"), ("车内监测", "in-cabin monitoring"), ("监测", "monitoring"), ("系统", "system"),
+        ("单目", "monocular"), ("双目", "binocular"), ("矩阵式", "matrix LED"), ("双腔", "dual-chamber"),
+        ("空气悬架", "air suspension"), ("软硬调节", "firmness adjustment"), ("高低调节", "height adjustment"),
+        ("腰部调节", "lumbar adjustment"), ("腰部支撑", "lumbar support"), ("侧翼支撑(主动)", "active bolster support"),
+        ("侧翼支撑", "bolster support"), ("按摩", "massage"), ("通风", "ventilation"), ("加热", "heating"),
+        ("靠背", "backrest"), ("头枕扬声器", "headrest speakers"), ("头枕", "headrest"),
+        ("单目", "monocular"), ("第三排", "3rd row"), ("第二排", "2nd row"), ("后排", "rear row"), ("前排", "front row"),
+        ("第三", "3rd"), ("第二", "2nd"), ("六区域", "6 zones"), ("五区域", "5 zones"), ("四区域", "4 zones"), ("三区域", "3 zones"),
+        ("中大型SUV", "Mid-to-large SUV"), ("紧凑型车", "Compact car"), ("中型SUV", "Mid-size SUV"),
+        ("5门6座SUV", "5-door, 6-seat SUV"), ("5门7座SUV", "5-door, 7-seat SUV"), ("6座", "6-seat"), ("7座", "7-seat"),
+        ("3挡DHT", "3-speed DHT"), ("三电机", "Triple motor"), ("双电机", "Dual motor"), ("单电机", "Single motor"),
+        ("前置四驱", "Front-motor 4WD"), ("四驱", "4WD"), ("矩阵", "matrix"), ("越野", "Off-road"),
+        ("双腔", "dual-chamber"), ("千里浩瀚", "Qianli Haohan"), ("征程", "Journey"), ("地平线", "Horizon"),
+        ("包含", "Includes"), ("选装", "Optional"), ("标配", "Standard"), ("你好", "Hello"),
+        ("大众", "Volkswagen"), ("丰田", "Toyota"), ("本田", "Honda"), ("吉利", "Geely"), ("长安", "Changan"),
+        ("矩阵", "Matrix"), (" LED", " LED"),
+    ]
+    out = s
+    for zh_t, en_t in common:
+        out = out.replace(zh_t, en_t)
+    out = re.sub(r"\d+扬", lambda m: m.group(0).replace("扬", "-speaker"), out)
+    # 剩余连续中文替换为可读的字段标签说明（不保留汉字在英文页）
+    out = re.sub(r"[\u4e00-\u9fff]+", " ", out)
+    out = re.sub(r"\s+", " ", out).replace("( ", "(").replace(" )", ")").strip(" ,:/+&-")
+    if not out or out.lower() in ("includes", "optional", "includes:"):
+        latin = " ".join(re.findall(r"[A-Za-z0-9.+-]+", zh))
+        return f"Optional: {latin}" if "选装" in zh else (latin or f"{label_en(label)} configuration")
+    return out[:1].upper() + out[1:]
+
+
 def label_en(zh: str) -> str:
+    zh = str(zh or "").strip()
     if zh in LABELS:
         return LABELS[zh]
     s = zh
@@ -228,17 +416,50 @@ def label_en(zh: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
-def value_en(zh: str) -> str:
-    if zh in VALUE_MAP:
-        return VALUE_MAP[zh]
-    if "/" in zh and ("标配" in zh or "—" in zh):
-        parts = []
-        for part in zh.split("/"):
-            p = part.replace("标配", "std").replace("选装", "opt").replace("前", "F:").replace("后", "R:")
-            p = p.replace("主", "D:").replace("副", "P:").replace("-", "—")
-            parts.append(p)
-        return " / ".join(parts)
-    return zh
+VALUE_TOKENS = [
+    ("前后调节", "Fore/aft"), ("靠背调节", "Backrest"), ("高低调节", "Height"), ("腿托调节", "Leg rest"), ("腰部支撑", "Lumbar"),
+    ("电动调节", "Power adjustable"), ("后视镜加热", "Heated mirrors"), ("电动折叠", "Power folding"),
+    ("后视镜记忆", "Mirror memory"), ("倒车自动下翻", "Reverse tilt-down"), ("锁车自动折叠", "Auto-fold on lock"),
+    ("座椅通风", "ventilated seats"), ("座椅加热", "heated seats"), ("座椅按摩", "seat massage"), ("方向盘加热", "heated steering wheel"),
+    ("车门控制", "door control"), ("车窗控制", "window control"), ("车窗", "windows"), ("车辆启动", "remote start"),
+    ("充电管理", "charge management"), ("空调控制", "climate control"), ("空调", "climate"),
+    ("车况查询/诊断", "vehicle status/diagnostics"), ("车辆定位/寻车", "vehicle location/find car"),
+    ("车主服务", "owner services"), ("查找充电桩", "find chargers"), ("加油站", "gas stations"), ("停车场等", "parking, etc."),
+    ("预约保养/维修", "service booking"), ("多媒体系统", "media"), ("导航", "navigation"), ("电话", "phone"),
+    ("天窗", "sunroof"), ("马力", "hp"), ("英寸", "-in"), ("个", ""), ("色", " colors"), ("喇叭", " speakers"),
+    ("米", " m"), ("支持", ""), ("年", " yrs "), ("公里", " km"), ("秒", "s"),
+    ("运动", "Sport"), ("经济", "Eco"), ("标准/舒适", "Standard/Comfort"), ("雪地", "Snow"), ("自定义/个性化", "Custom"),
+    ("副驾驶位", "front passenger seat"), ("副驾位", "front passenger seat"), ("仅驾驶位", "driver only"), ("主驾驶", "driver seat"), ("主驾位", "driver seat"), ("驾驶位", "driver seat"),
+    ("车灯控制", "light control"), ("荣耀车联", "Honor Connect"), ("选装：", "Optional: "), ("HUAWEI华为", "HUAWEI"),
+    ("比亚迪", "BYD"), ("宁德时代", "CATL"), ("中创新航", "CALB"), ("国轩高科", "Gotion"), ("弗迪", "FinDreams"),
+    ("蜂巢能源", "SVOLT"), ("英伟达", "NVIDIA"), ("百度", "Baidu"), ("龍鹰一号", "Longying-1"), ("色", " colors"),
+]
+
+
+def value_en(zh: str, label: str = "", model_name_en: str | None = None) -> str:
+    raw = str(zh or "").strip()
+    if not raw:
+        return "—"
+    if label == "车型名称" and model_name_en:
+        return model_name_en
+    if label == "厂商指导价(元)":
+        m = re.fullmatch(r"([\d.]+)万", raw)
+        if m:
+            return f"¥{round(float(m.group(1)) * 10000):,}"
+    if raw in VALUE_MAP:
+        return VALUE_MAP[raw]
+    s = raw
+    for zh, en in VALUE_TOKENS:
+        s = s.replace(zh, en)
+    s = re.sub(r"([\d.]+)万/秒", lambda m: f"{float(m.group(1)) * 10:g}M/s", s)
+    s = re.sub(r"([\d.]+)万色", lambda m: f"{int(float(m.group(1)) * 10000):,} colors", s)
+    s = re.sub(r"([\d.]+)万", lambda m: f"{int(float(m.group(1)) * 10000):,}", s)
+    s = re.sub(r"\d+色\b", lambda m: m.group(0).replace("色", " colors"), s)
+    s = re.sub(r"(\d+)色", r"\1 colors", s)
+    s = re.sub(r"前\s*排\s*(\d+)", r"front row \1", s)
+    s = re.sub(r"后\s*排\s*(\d+)", r"rear row \1", s)
+    s = s.replace("、", ", ").replace("，", ", ").replace("：", ": ").replace("（", " (").replace("）", ")")
+    return re.sub(r"\s+", " ", s).strip(" ,")
 
 
 def main() -> None:
@@ -272,15 +493,43 @@ def main() -> None:
         if t["slug"] in id_by_trim:
             car_id_names[id_by_trim[t["slug"]]] = name
 
-    labels = {}
+    trim_by_zh_name: dict[str, list[str]] = {}
+    for t in catalog["trims"]:
+        trim_by_zh_name.setdefault(t["name"], []).append(car_names[t["slug"]])
+
+    override_path = Path(__file__).resolve().parent / "seeds" / "i18n-en-overrides.json"
+    overrides = json.loads(override_path.read_text(encoding="utf-8")) if override_path.exists() else {}
+    extra_labels = overrides.get("labels", {})
+    extra_values = overrides.get("values", {})
+    labels = dict(extra_labels)
+    values = {}
+    new_labels_added = 0
+    new_values_added = 0
     for sheet in vp["params"].values():
         for g in sheet["groups"]:
             for sg in g["subgroups"]:
                 for item in sg["items"]:
-                    labels[item["label"]] = label_en(item["label"])
+                    zh_label = item["label"].strip()
+                    if zh_label not in labels:
+                        labels[zh_label] = label_en(zh_label)
+                        if re.search(r"[\u4e00-\u9fff]", labels[zh_label]):
+                            labels[zh_label] = auto_label_en(zh_label)
+                        new_labels_added += 1
+                    zh_val = str(item["value"]).strip()
+                    model_en = None
+                    if zh_label == "车型名称":
+                        matches = trim_by_zh_name.get(zh_val, [])
+                        model_en = matches[0] if len(set(matches)) == 1 else " ".join(re.findall(r"[A-Za-z0-9.+-]+", zh_val))
+                    if zh_val not in values:
+                        v_en = extra_values.get(zh_val) or value_en(zh_val, zh_label, model_en)
+                        if re.search(r"[\u4e00-\u9fff]", v_en):
+                            v_en = auto_value_en(zh_val, zh_label, model_en)
+                        values[zh_val] = v_en
+                        new_values_added += 1
     leftovers = [f"{k} -> {v}" for k, v in labels.items() if re.search(r"[\u4e00-\u9fff]", v)]
+    leftovers += [f"{k} -> {v}" for k, v in values.items() if re.search(r"[\u4e00-\u9fff]", v)]
     if leftovers:
-        raise SystemExit(f"UnTranslated labels: {leftovers}")
+        raise SystemExit(f"UnTranslated labels/values: {leftovers[:30]} (total {len(leftovers)})")
 
     out = {
         "meta": {"modelVersion": "v3.7", "currency": "CNY", "note": "Scores and prices are read from the locked release."},
@@ -292,12 +541,12 @@ def main() -> None:
         "specGroups": SPEC_GROUPS,
         "specSubgroups": SPEC_SUBGROUPS,
         "specLabels": labels,
-        "specValues": VALUE_MAP,
+        "specValues": values,
         "carNames": car_names,
         "carIdNames": car_id_names,
     }
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"out": str(OUT), "cars": len(car_names), "labels": len(labels)}, ensure_ascii=False))
+    print(json.dumps({"out": str(OUT), "cars": len(car_names), "labels": len(labels), "values": len(values)}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

@@ -1,5 +1,4 @@
 import dictJson from "@/data/i18n-en.json"
-import catalogJson from "@/data/site-catalog.json"
 import type { DimId } from "./types"
 
 type Dict = {
@@ -125,24 +124,7 @@ export function specValueEn(value: string): string {
   return out || "—"
 }
 
-export function alternateZhPath(pathname: string): string {
-  const p = pathname.replace(/\/+$/, "") || "/"
-  if (!p.startsWith("/en")) return p
-  if (p === "/en") return "/"
-  if (p === "/en/rankings") return "/rankings"
-  if (p === "/en/method") return "/method"
-  if (p.startsWith("/en/cars/")) return p.slice(3)
-  return "/"
-}
-
-export function alternateEnPath(pathname: string): string {
-  const p = pathname.replace(/\/+$/, "") || "/"
-  if (p === "/") return "/en"
-  if (p === "/rankings") return "/en/rankings"
-  if (p === "/method") return "/en/method"
-  if (p.startsWith("/cars/")) return `/en${p}`
-  return "/en"
-}
+export { alternateZhPath, alternateEnPath } from "./i18n-paths"
 
 export interface EnCatalogTrim {
   slug: string
@@ -186,8 +168,7 @@ type RawResultRow = {
   price_band_id: string
 }
 
-export function buildEnCatalog(results: RawResultRow[]): EnCatalogTrim[] {
-  const rawTrims = (catalogJson as unknown as { trims: RawCatalogTrim[] }).trims
+export function buildEnCatalog(results: RawResultRow[], rawTrims: RawCatalogTrim[]): EnCatalogTrim[] {
   const bySlug = new Map(rawTrims.map((t) => [t.slug, t]))
   return results.map((row) => {
     const t = bySlug.get(row.trim_slug)

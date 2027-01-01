@@ -26,3 +26,7 @@ __pycache__/
 node_modules/
 .idea/
 .vscode/
+
+# 更新器在线临时响应缓存（原始证据固化在 data/sources/autohome/<date>/）
+data/updater/raw-cache/
+

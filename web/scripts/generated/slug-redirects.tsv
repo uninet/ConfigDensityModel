@@ -124,6 +124,7 @@
 /cars/c160	/cars/byd-seal-06/seal-06-premium-530km-2027	301
 /cars/c143	/cars/byd-seal-06/seal-06-premium-210km-2026	301
 /cars/c28	/cars/leapmotor-c10/erev-smart-comfort-290	301
+/cars/c444	/cars/volkswagen-id-aura-l5/volkswagen-id-aura-l5-2027-580-plus-79878	301
 /cars/c21	/cars/nio-firefly/carefree-420	301
 /cars/c439	/cars/geely-galaxy-starship-7/2026-ef-130km-75157	301
 /cars/c298	/cars/icar-super-v23/super-rwd-advanced-v23-401-2027	301
@@ -168,6 +169,7 @@
 /cars/c180	/cars/xpeng-mona-l03/650-plus-2026	301
 /cars/c27	/cars/deepal-l07/smart-drive-laser-670-ai	301
 /cars/c26	/cars/volkswagen-id-aura-t6/540-pro	301
+/cars/c445	/cars/volkswagen-id-aura-l5/volkswagen-id-aura-l5-2027-580-pro-79879	301
 /cars/c199	/cars/leapmotor-b10/laser-radar-610-2027	301
 /cars/c285	/cars/wuling-xingguang-730-ev/premium-ev-500km-2026	301
 /cars/c149	/cars/byd-seal-06/seal-06-premium-320km-2027	301
@@ -224,6 +226,7 @@
 /cars/c187	/cars/xpeng-mona-l03/erev-1330-ultra-se-2026	301
 /cars/c426	/cars/byd-song-l-dmi/2026-130km-75123	301
 /cars/c163	/cars/byd-seal-06/seal-06-flagship-630km-2027	301
+/cars/c446	/cars/volkswagen-id-aura-l5/volkswagen-id-aura-l5-2027-580-max-79506	301
 /cars/c430	/cars/byd-seal-07/2027-dm-i-1-5t-330km-79725	301
 /cars/c236	/cars/byd-song-ultra/song-ultra-surpass-dm-i-310km-2026	301
 /cars/c252	/cars/leapmotor-c10/ev-laser-clearance-605-2026	301
@@ -790,6 +793,9 @@
 /trim/ah-galaxy-starship-7-77707	/cars/geely-galaxy-starship-7/2026-ev-525km-77707	301
 /trim/ah-galaxy-starship-7-78127	/cars/geely-galaxy-starship-7/2026-ev-605km-78127	301
 /trim/ah-galaxy-starship-7-74697	/cars/geely-galaxy-starship-7/2026-ev-605km-74697	301
+/trim/ah-volkswagen-id-aura-l5-79506	/cars/volkswagen-id-aura-l5/volkswagen-id-aura-l5-2027-580-max-79506	301
+/trim/ah-volkswagen-id-aura-l5-79878	/cars/volkswagen-id-aura-l5/volkswagen-id-aura-l5-2027-580-plus-79878	301
+/trim/ah-volkswagen-id-aura-l5-79879	/cars/volkswagen-id-aura-l5/volkswagen-id-aura-l5-2027-580-pro-79879	301
 /series/a05	/series/leapmotor-a05	301
 /series/a10	/series/leapmotor-a10	301
 /series/b10	/series/leapmotor-b10	301
@@ -883,6 +889,7 @@
 /series/song-l-dmi	/series/byd-song-l-dmi	301
 /series/seal-07	/series/byd-seal-07	301
 /series/galaxy-starship-7	/series/geely-galaxy-starship-7	301
+/series/volkswagen-id-aura-l5	/series/volkswagen-id-aura-l5	301
 /cars/leapmotor-a05/a05-405shuxiang	/cars/leapmotor-a05/comfort-405	301
 /cars/leapmotor-a10/a10-403yuexiang	/cars/leapmotor-a10/joy-403	301
 /cars/byd-qin-plus/qinplus-dmi-3	/cars/byd-qin-plus/gen-3-dm-i	301
@@ -1279,3 +1286,6 @@
 /cars/geely-galaxy-starship-7/ah-galaxy-starship-7-77707	/cars/geely-galaxy-starship-7/2026-ev-525km-77707	301
 /cars/geely-galaxy-starship-7/ah-galaxy-starship-7-78127	/cars/geely-galaxy-starship-7/2026-ev-605km-78127	301
 /cars/geely-galaxy-starship-7/ah-galaxy-starship-7-74697	/cars/geely-galaxy-starship-7/2026-ev-605km-74697	301
+/cars/volkswagen-id-aura-l5/ah-volkswagen-id-aura-l5-79506	/cars/volkswagen-id-aura-l5/volkswagen-id-aura-l5-2027-580-max-79506	301
+/cars/volkswagen-id-aura-l5/ah-volkswagen-id-aura-l5-79878	/cars/volkswagen-id-aura-l5/volkswagen-id-aura-l5-2027-580-plus-79878	301
+/cars/volkswagen-id-aura-l5/ah-volkswagen-id-aura-l5-79879	/cars/volkswagen-id-aura-l5/volkswagen-id-aura-l5-2027-580-pro-79879	301

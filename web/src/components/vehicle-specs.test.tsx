@@ -90,10 +90,10 @@ describe("VehicleSpecs · 完整公开参数面板", () => {
 })
 
 describe("vehicle-params.json · 数据契约", () => {
-  it("覆盖 43 款新增车型，六组齐全且逐项数量自洽", () => {
+  it("覆盖 46 款完整参数车型，六组齐全且逐项数量自洽", () => {
     const keys = Object.keys(PARAMS.params)
     expect(keys).toHaveLength(PARAMS.meta.trimCount)
-    expect(keys).toHaveLength(43)
+    expect(keys).toHaveLength(46)
     for (const key of keys) {
       const sheet = PARAMS.params[key]
       expect(sheet.groups.map((group) => group.id), key).toEqual(GROUP_IDS)

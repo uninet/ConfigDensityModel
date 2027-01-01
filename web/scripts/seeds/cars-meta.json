@@ -21394,6 +21394,48 @@
       "bodyType": "紧凑型SUV",
       "liftbackFlag": false,
       "bodyTypeConfidence": "verified"
+    },
+    "c446": {
+      "highlights": [],
+      "note": "新车定期更新器自动收录；指导价 13.99 万元；披露度 部分披露（5/8）；单源公开参数，未经双源交叉核验。",
+      "reportRank": null,
+      "series": "volkswagen-id-aura-l5",
+      "trimSlug": "ah-volkswagen-id-aura-l5-79506",
+      "englishName": "ID.AURA L5 2027款 580 Max 激光雷达版",
+      "detailPath": "/cars/volkswagen-id-aura-l5/volkswagen-id-aura-l5-2027-580-max-79506",
+      "legacyTrimSlug": "ah-volkswagen-id-aura-l5-79506",
+      "semanticSlug": "volkswagen-id-aura-l5-2027-580-max-79506",
+      "bodyType": "未分类",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "unverified"
+    },
+    "c444": {
+      "highlights": [],
+      "note": "新车定期更新器自动收录；指导价 11.49 万元；披露度 部分披露（5/8）；单源公开参数，未经双源交叉核验。",
+      "reportRank": null,
+      "series": "volkswagen-id-aura-l5",
+      "trimSlug": "ah-volkswagen-id-aura-l5-79878",
+      "englishName": "ID.AURA L5 2027款 580 Plus",
+      "detailPath": "/cars/volkswagen-id-aura-l5/volkswagen-id-aura-l5-2027-580-plus-79878",
+      "legacyTrimSlug": "ah-volkswagen-id-aura-l5-79878",
+      "semanticSlug": "volkswagen-id-aura-l5-2027-580-plus-79878",
+      "bodyType": "未分类",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "unverified"
+    },
+    "c445": {
+      "highlights": [],
+      "note": "新车定期更新器自动收录；指导价 12.49 万元；披露度 部分披露（5/8）；单源公开参数，未经双源交叉核验。",
+      "reportRank": null,
+      "series": "volkswagen-id-aura-l5",
+      "trimSlug": "ah-volkswagen-id-aura-l5-79879",
+      "englishName": "ID.AURA L5 2027款 580 Pro",
+      "detailPath": "/cars/volkswagen-id-aura-l5/volkswagen-id-aura-l5-2027-580-pro-79879",
+      "legacyTrimSlug": "ah-volkswagen-id-aura-l5-79879",
+      "semanticSlug": "volkswagen-id-aura-l5-2027-580-pro-79879",
+      "bodyType": "未分类",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "unverified"
     }
   }
 }

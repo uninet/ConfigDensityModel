@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import releaseResults from "@/data/release.results.json"
 import paramsJson from "@/data/vehicle-params.json"
+import catalogJson from "@/data/site-catalog.json"
 import {
   alternateEnPath,
   alternateZhPath,
@@ -44,11 +45,11 @@ describe("i18n English pure helpers", () => {
     expect(energyLabelEn(null)).toBe("—")
   })
 
-  it("builds a complete English catalog of 396 uniquely named models", () => {
-    const list = buildEnCatalog(ALL_RESULTS)
-    expect(list).toHaveLength(396)
-    expect(new Set(list.map((c) => c.nameEn)).size).toBe(396)
-    expect(new Set(list.map((c) => c.detailPathEn)).size).toBe(396)
+  it("builds a complete English catalog of 399 uniquely named models", () => {
+    const list = buildEnCatalog(ALL_RESULTS, (catalogJson as unknown as { trims: Parameters<typeof buildEnCatalog>[1] }).trims)
+    expect(list).toHaveLength(399)
+    expect(new Set(list.map((c) => c.nameEn)).size).toBe(399)
+    expect(new Set(list.map((c) => c.detailPathEn)).size).toBe(399)
     for (const c of list) {
       expect(c.nameEn).not.toMatch(/\{\{|\}\}/)
       expect(c.detailPathEn.startsWith("/en/cars/")).toBe(true)

@@ -1,8 +1,8 @@
 {
- "release_id": "production-396-2027-01-01",
+ "release_id": "production-399-2027-01-01",
  "model_version": "v3.7",
  "baseline_version": "local-baseline-v1",
- "data_snapshot_version": "production-396-2027-01-01",
+ "data_snapshot_version": "production-399-2027-01-01",
  "generator_version": "0.6.0",
  "primary_sort": "vs_same_price",
  "display_only": [
@@ -1334,9 +1334,9 @@
    "r_band": "优秀",
    "rank": 49,
    "pct": 100,
-   "band_n": 165,
-   "local_typical_density": 0.29017924167853343,
-   "vs_same_price": 0.11465071300119312
+   "band_n": 168,
+   "local_typical_density": 0.2899994088950109,
+   "vs_same_price": 0.11534192385965025
   },
   {
    "id": "c283",
@@ -1470,9 +1470,9 @@
    "r_band": "优秀",
    "rank": 54,
    "pct": 99,
-   "band_n": 165,
-   "local_typical_density": 0.29728218495164127,
-   "vs_same_price": 0.08389070481246952
+   "band_n": 168,
+   "local_typical_density": 0.2971827415532753,
+   "vs_same_price": 0.08425339671907395
   },
   {
    "id": "c137",
@@ -1571,10 +1571,10 @@
    "r_band_id": "excellent",
    "r_band": "优秀",
    "rank": 58,
-   "pct": 98,
-   "band_n": 165,
-   "local_typical_density": 0.291950416938445,
-   "vs_same_price": 0.09778889819391057
+   "pct": 99,
+   "band_n": 168,
+   "local_typical_density": 0.2917797005360751,
+   "vs_same_price": 0.09843119980336779
   },
   {
    "id": "c05",
@@ -1606,9 +1606,9 @@
    "r_band": "优秀",
    "rank": 59,
    "pct": 98,
-   "band_n": 165,
-   "local_typical_density": 0.2769040526748849,
-   "vs_same_price": 0.15689338931269292
+   "band_n": 168,
+   "local_typical_density": 0.27660409517516144,
+   "vs_same_price": 0.1581479580430838
   },
   {
    "id": "c14",
@@ -1640,9 +1640,9 @@
    "r_band": "优秀",
    "rank": 60,
    "pct": 97,
-   "band_n": 165,
-   "local_typical_density": 0.28259689263718246,
-   "vs_same_price": 0.12826618154161396
+   "band_n": 168,
+   "local_typical_density": 0.2823477684833427,
+   "vs_same_price": 0.12926168562968376
   },
   {
    "id": "c06",
@@ -1912,9 +1912,9 @@
    "r_band": "优秀",
    "rank": 68,
    "pct": 97,
-   "band_n": 165,
-   "local_typical_density": 0.29035355447535577,
-   "vs_same_price": 0.06374013280304092
+   "band_n": 168,
+   "local_typical_density": 0.2901745572290916,
+   "vs_same_price": 0.06439631216049602
   },
   {
    "id": "c052",
@@ -1946,9 +1946,9 @@
    "r_band": "优秀",
    "rank": 69,
    "pct": 96,
-   "band_n": 165,
-   "local_typical_density": 0.2870561765523386,
-   "vs_same_price": 0.07549271741245511
+   "band_n": 168,
+   "local_typical_density": 0.2868585790283076,
+   "vs_same_price": 0.0762335517943098
   },
   {
    "id": "c130",
@@ -2013,10 +2013,10 @@
    "r_band_id": "excellent",
    "r_band": "优秀",
    "rank": 71,
-   "pct": 95,
-   "band_n": 165,
-   "local_typical_density": 0.29017924167853343,
-   "vs_same_price": 0.058819794432859895
+   "pct": 96,
+   "band_n": 168,
+   "local_typical_density": 0.2899994088950109,
+   "vs_same_price": 0.059476383739738514
   },
   {
    "id": "c255",
@@ -2048,9 +2048,9 @@
    "r_band": "优秀",
    "rank": 72,
    "pct": 95,
-   "band_n": 165,
-   "local_typical_density": 0.2796839210870417,
-   "vs_same_price": 0.09486095263181538
+   "band_n": 168,
+   "local_typical_density": 0.2794037245845205,
+   "vs_same_price": 0.09595892013432694
   },
   {
    "id": "c151",
@@ -2116,9 +2116,9 @@
    "r_band": "优秀",
    "rank": 74,
    "pct": 94,
-   "band_n": 165,
-   "local_typical_density": 0.3022596245066842,
-   "vs_same_price": 0.009429385680205904
+   "band_n": 168,
+   "local_typical_density": 0.30224472562959376,
+   "vs_same_price": 0.009479144577792642
   },
   {
    "id": "c051",
@@ -2150,9 +2150,9 @@
    "r_band": "优秀",
    "rank": 75,
    "pct": 94,
-   "band_n": 165,
-   "local_typical_density": 0.2812974930656735,
-   "vs_same_price": 0.08038945263060904
+   "band_n": 168,
+   "local_typical_density": 0.28103322990797414,
+   "vs_same_price": 0.08140537209461951
   },
   {
    "id": "c175",
@@ -2184,9 +2184,9 @@
    "r_band": "优秀",
    "rank": 76,
    "pct": 93,
-   "band_n": 165,
-   "local_typical_density": 0.2956398197046158,
-   "vs_same_price": 0.024636633237600014
+   "band_n": 168,
+   "local_typical_density": 0.29550904936924133,
+   "vs_same_price": 0.025090061233972616
   },
   {
    "id": "c164",
@@ -2217,10 +2217,10 @@
    "r_band_id": "excellent",
    "r_band": "优秀",
    "rank": 77,
-   "pct": 92,
-   "band_n": 165,
-   "local_typical_density": 0.29374003830849327,
-   "vs_same_price": 0.031036498778831856
+   "pct": 93,
+   "band_n": 168,
+   "local_typical_density": 0.29358370320889543,
+   "vs_same_price": 0.0315855319573215
   },
   {
    "id": "c12",
@@ -2252,9 +2252,9 @@
    "r_band": "优秀",
    "rank": 78,
    "pct": 92,
-   "band_n": 165,
-   "local_typical_density": 0.2753000065634913,
-   "vs_same_price": 0.09689949691037203
+   "band_n": 168,
+   "local_typical_density": 0.2749948532993741,
+   "vs_same_price": 0.09811669227921138
   },
   {
    "id": "xingyuan-480tansuo",
@@ -2320,9 +2320,9 @@
    "r_band": "优秀",
    "rank": 80,
    "pct": 91,
-   "band_n": 165,
-   "local_typical_density": 0.26293583381288915,
-   "vs_same_price": 0.14266313033582834
+   "band_n": 168,
+   "local_typical_density": 0.26273302512668956,
+   "vs_same_price": 0.14354517403064126
   },
   {
    "id": "c11",
@@ -2354,9 +2354,9 @@
    "r_band": "优秀",
    "rank": 81,
    "pct": 91,
-   "band_n": 165,
-   "local_typical_density": 0.29035355447535577,
-   "vs_same_price": 0.024956187186634837
+   "band_n": 168,
+   "local_typical_density": 0.2901745572290916,
+   "vs_same_price": 0.02558844225682355
   },
   {
    "id": "c254",
@@ -2388,9 +2388,9 @@
    "r_band": "正常",
    "rank": 82,
    "pct": 90,
-   "band_n": 165,
-   "local_typical_density": 0.27675846630106776,
-   "vs_same_price": 0.07194573968434326
+   "band_n": 168,
+   "local_typical_density": 0.2764577944910802,
+   "vs_same_price": 0.07311157357357279
   },
   {
    "id": "c159",
@@ -2421,10 +2421,10 @@
    "r_band_id": "normal",
    "r_band": "正常",
    "rank": 83,
-   "pct": 89,
-   "band_n": 165,
-   "local_typical_density": 0.2753000065634913,
-   "vs_same_price": 0.07690508383199712
+   "pct": 90,
+   "band_n": 168,
+   "local_typical_density": 0.2749948532993741,
+   "vs_same_price": 0.0781000920204522
   },
   {
    "id": "c146",
@@ -2456,9 +2456,9 @@
    "r_band": "正常",
    "rank": 84,
    "pct": 89,
-   "band_n": 165,
-   "local_typical_density": 0.29017924167853343,
-   "vs_same_price": 0.02081024773382545
+   "band_n": 168,
+   "local_typical_density": 0.2899994088950109,
+   "vs_same_price": 0.021443266776856484
   },
   {
    "id": "c142",
@@ -2490,9 +2490,9 @@
    "r_band": "正常",
    "rank": 85,
    "pct": 88,
-   "band_n": 165,
-   "local_typical_density": 0.2956398197046158,
-   "vs_same_price": 0.0015060731744325206
+   "band_n": 168,
+   "local_typical_density": 0.29550904936924133,
+   "vs_same_price": 0.0019492653045827257
   },
   {
    "id": "c176",
@@ -2524,9 +2524,9 @@
    "r_band": "正常",
    "rank": 87,
    "pct": 88,
-   "band_n": 165,
-   "local_typical_density": 0.29035355447535577,
-   "vs_same_price": 0.01137673734253375
+   "band_n": 168,
+   "local_typical_density": 0.2901745572290916,
+   "vs_same_price": 0.012000615785387803
   },
   {
    "id": "c053",
@@ -2558,9 +2558,9 @@
    "r_band": "正常",
    "rank": 88,
    "pct": 87,
-   "band_n": 165,
-   "local_typical_density": 0.2724847042076039,
-   "vs_same_price": 0.07318391320280537
+   "band_n": 168,
+   "local_typical_density": 0.27218729413596315,
+   "vs_same_price": 0.07435654583991114
   },
   {
    "id": "c193",
@@ -2591,10 +2591,10 @@
    "r_band_id": "normal",
    "r_band": "正常",
    "rank": 89,
-   "pct": 86,
-   "band_n": 165,
-   "local_typical_density": 0.2661601118519454,
-   "vs_same_price": 0.09557711273524627
+   "pct": 87,
+   "band_n": 168,
+   "local_typical_density": 0.265932548674212,
+   "vs_same_price": 0.09651461741629763
   },
   {
    "id": "c191",
@@ -2626,9 +2626,9 @@
    "r_band": "正常",
    "rank": 90,
    "pct": 86,
-   "band_n": 165,
-   "local_typical_density": 0.2939166825059546,
-   "vs_same_price": -0.008026089554711957
+   "band_n": 168,
+   "local_typical_density": 0.2937622455313505,
+   "vs_same_price": -0.007504588061767348
   },
   {
    "id": "shenlan-l06-560ultra-laser",
@@ -2660,9 +2660,9 @@
    "r_band": "正常",
    "rank": 91,
    "pct": 85,
-   "band_n": 165,
-   "local_typical_density": 0.2597928965307075,
-   "vs_same_price": 0.11879264943199863
+   "band_n": 168,
+   "local_typical_density": 0.25959584384925993,
+   "vs_same_price": 0.11964189681703141
   },
   {
    "id": "c262",
@@ -2694,9 +2694,9 @@
    "r_band": "正常",
    "rank": 92,
    "pct": 85,
-   "band_n": 165,
-   "local_typical_density": 0.29035355447535577,
-   "vs_same_price": 0.0005989406306798895
+   "band_n": 168,
+   "local_typical_density": 0.2901745572290916,
+   "vs_same_price": 0.0012161706755813295
   },
   {
    "id": "c15",
@@ -2728,9 +2728,9 @@
    "r_band": "正常",
    "rank": 93,
    "pct": 84,
-   "band_n": 165,
-   "local_typical_density": 0.26293583381288915,
-   "vs_same_price": 0.10271561886294811
+   "band_n": 168,
+   "local_typical_density": 0.26273302512668956,
+   "vs_same_price": 0.1035668263036782
   },
   {
    "id": "c18",
@@ -2761,10 +2761,10 @@
    "r_band_id": "normal",
    "r_band": "正常",
    "rank": 94,
-   "pct": 83,
-   "band_n": 165,
-   "local_typical_density": 0.2840084646817332,
-   "vs_same_price": 0.020105460291276023
+   "pct": 84,
+   "band_n": 168,
+   "local_typical_density": 0.2837776084871457,
+   "vs_same_price": 0.020935327263149617
   },
   {
    "id": "c156",
@@ -2796,9 +2796,9 @@
    "r_band": "正常",
    "rank": 96,
    "pct": 82,
-   "band_n": 165,
-   "local_typical_density": 0.2754464224364637,
-   "vs_same_price": 0.041548778416933274
+   "band_n": 168,
+   "local_typical_density": 0.2751414693646536,
+   "vs_same_price": 0.04270317909725141
   },
   {
    "id": "c19",
@@ -2830,9 +2830,9 @@
    "r_band": "正常",
    "rank": 97,
    "pct": 82,
-   "band_n": 165,
-   "local_typical_density": 0.2769040526748849,
-   "vs_same_price": 0.035636289002192845
+   "band_n": 168,
+   "local_typical_density": 0.27660409517516144,
+   "vs_same_price": 0.036759363017692115
   },
   {
    "id": "c131",
@@ -2864,9 +2864,9 @@
    "r_band": "正常",
    "rank": 98,
    "pct": 81,
-   "band_n": 165,
-   "local_typical_density": 0.29728218495164127,
-   "vs_same_price": -0.035935998059629326
+   "band_n": 168,
+   "local_typical_density": 0.2971827415532753,
+   "vs_same_price": -0.03561340260844603
   },
   {
    "id": "c152",
@@ -2897,10 +2897,10 @@
    "r_band_id": "normal",
    "r_band": "正常",
    "rank": 99,
-   "pct": 80,
-   "band_n": 165,
-   "local_typical_density": 0.29035355447535577,
-   "vs_same_price": -0.014313881429845132
+   "pct": 81,
+   "band_n": 168,
+   "local_typical_density": 0.2901745572290916,
+   "vs_same_price": -0.013705850517039875
   },
   {
    "id": "c16",
@@ -2932,9 +2932,9 @@
    "r_band": "正常",
    "rank": 100,
    "pct": 80,
-   "band_n": 165,
-   "local_typical_density": 0.29035355447535577,
-   "vs_same_price": -0.015995801767110684
+   "band_n": 168,
+   "local_typical_density": 0.2901745572290916,
+   "vs_same_price": -0.015388808364663498
   },
   {
    "id": "c192",
@@ -2966,9 +2966,9 @@
    "r_band": "正常",
    "rank": 101,
    "pct": 79,
-   "band_n": 165,
-   "local_typical_density": 0.27836318813664873,
-   "vs_same_price": 0.0256058289540686
+   "band_n": 168,
+   "local_typical_density": 0.2780723291570769,
+   "vs_same_price": 0.026678595402124694
   },
   {
    "id": "c284",
@@ -2999,10 +2999,10 @@
    "r_band_id": "normal",
    "r_band": "正常",
    "rank": 102,
-   "pct": 78,
-   "band_n": 165,
-   "local_typical_density": 0.30384898523178827,
-   "vs_same_price": -0.061266992808041376
+   "pct": 79,
+   "band_n": 168,
+   "local_typical_density": 0.3038438950992281,
+   "vs_same_price": -0.06125126672131631
   },
   {
    "id": "c259",
@@ -3034,9 +3034,9 @@
    "r_band": "正常",
    "rank": 103,
    "pct": 78,
-   "band_n": 165,
-   "local_typical_density": 0.29035355447535577,
-   "vs_same_price": -0.017956510414136595
+   "band_n": 168,
+   "local_typical_density": 0.2901745572290916,
+   "vs_same_price": -0.01735072649556657
   },
   {
    "id": "c165",
@@ -3067,10 +3067,10 @@
    "r_band_id": "normal",
    "r_band": "正常",
    "rank": 104,
-   "pct": 77,
-   "band_n": 165,
-   "local_typical_density": 0.27821693506163,
-   "vs_same_price": 0.02448639794596219
+   "pct": 78,
+   "band_n": 168,
+   "local_typical_density": 0.277925025010283,
+   "vs_same_price": 0.02556243590626317
   },
   {
    "id": "c201",
@@ -3102,9 +3102,9 @@
    "r_band": "正常",
    "rank": 105,
    "pct": 77,
-   "band_n": 165,
-   "local_typical_density": 0.2597928965307075,
-   "vs_same_price": 0.09447626609659854
+   "band_n": 168,
+   "local_typical_density": 0.25959584384925993,
+   "vs_same_price": 0.09530705552610974
   },
   {
    "id": "c138",
@@ -3136,9 +3136,9 @@
    "r_band": "正常",
    "rank": 106,
    "pct": 76,
-   "band_n": 165,
-   "local_typical_density": 0.2548282040143266,
-   "vs_same_price": 0.11226697457617374
+   "band_n": 168,
+   "local_typical_density": 0.2546286287775227,
+   "vs_same_price": 0.11313875771346638
   },
   {
    "id": "c177",
@@ -3169,10 +3169,10 @@
    "r_band_id": "normal",
    "r_band": "正常",
    "rank": 107,
-   "pct": 75,
-   "band_n": 165,
-   "local_typical_density": 0.2597928965307075,
-   "vs_same_price": 0.0903920037097985
+   "pct": 76,
+   "band_n": 168,
+   "local_typical_density": 0.25959584384925993,
+   "vs_same_price": 0.09121969287836906
   },
   {
    "id": "c206",
@@ -3204,9 +3204,9 @@
    "r_band": "正常",
    "rank": 108,
    "pct": 75,
-   "band_n": 165,
-   "local_typical_density": 0.2753000065634913,
-   "vs_same_price": 0.027450081492271794
+   "band_n": 168,
+   "local_typical_density": 0.2749948532993741,
+   "vs_same_price": 0.028590210997690102
   },
   {
    "id": "c49",
@@ -3271,10 +3271,10 @@
    "r_band_id": "normal",
    "r_band": "正常",
    "rank": 110,
-   "pct": 74,
-   "band_n": 165,
-   "local_typical_density": 0.26940438708381254,
-   "vs_same_price": 0.04860587340486777
+   "pct": 75,
+   "band_n": 168,
+   "local_typical_density": 0.2691371209506318,
+   "vs_same_price": 0.04964718957866654
   },
   {
    "id": "yuanplus-2025-zhijia-clearance",
@@ -3306,9 +3306,9 @@
    "r_band": "正常",
    "rank": 111,
    "pct": 74,
-   "band_n": 165,
-   "local_typical_density": 0.2585475661725968,
-   "vs_same_price": 0.09163040866797045
+   "band_n": 168,
+   "local_typical_density": 0.25834885434820504,
+   "vs_same_price": 0.09247004804092285
   },
   {
    "id": "c17",
@@ -3339,10 +3339,10 @@
    "r_band_id": "normal",
    "r_band": "正常",
    "rank": 112,
-   "pct": 73,
-   "band_n": 165,
-   "local_typical_density": 0.2796839210870417,
-   "vs_same_price": 0.004211718929756358
+   "pct": 74,
+   "band_n": 168,
+   "local_typical_density": 0.2794037245845205,
+   "vs_same_price": 0.005218779991140954
   },
   {
    "id": "c20",
@@ -3373,10 +3373,10 @@
    "r_band_id": "normal",
    "r_band": "正常",
    "rank": 113,
-   "pct": 72,
-   "band_n": 165,
-   "local_typical_density": 0.24777561002036258,
-   "vs_same_price": 0.1329666140309833
+   "pct": 73,
+   "band_n": 168,
+   "local_typical_density": 0.24763257492125293,
+   "vs_same_price": 0.13362102709427837
   },
   {
    "id": "c213",
@@ -3408,9 +3408,9 @@
    "r_band": "正常",
    "rank": 114,
    "pct": 72,
-   "band_n": 165,
-   "local_typical_density": 0.2827394404499575,
-   "vs_same_price": -0.009435398404421758
+   "band_n": 168,
+   "local_typical_density": 0.28249208698734674,
+   "vs_same_price": -0.008568048147791996
   },
   {
    "id": "c166",
@@ -3441,10 +3441,10 @@
    "r_band_id": "normal",
    "r_band": "正常",
    "rank": 115,
-   "pct": 71,
-   "band_n": 165,
-   "local_typical_density": 0.27821693506163,
-   "vs_same_price": 0.0052609149226259255
+   "pct": 72,
+   "band_n": 168,
+   "local_typical_density": 0.277925025010283,
+   "vs_same_price": 0.006316759984729581
   },
   {
    "id": "c148",
@@ -3475,10 +3475,10 @@
    "r_band_id": "normal",
    "r_band": "正常",
    "rank": 118,
-   "pct": 69,
-   "band_n": 165,
-   "local_typical_density": 0.27675846630106776,
-   "vs_same_price": -0.0017055446173506184
+   "pct": 70,
+   "band_n": 168,
+   "local_typical_density": 0.2764577944910802,
+   "vs_same_price": -0.0006198128825917193
   },
   {
    "id": "c185",
@@ -3510,9 +3510,9 @@
    "r_band": "正常",
    "rank": 119,
    "pct": 69,
-   "band_n": 165,
-   "local_typical_density": 0.26940438708381254,
-   "vs_same_price": 0.024554851826799506
+   "band_n": 168,
+   "local_typical_density": 0.2691371209506318,
+   "vs_same_price": 0.025572284176941684
   },
   {
    "id": "c198",
@@ -3543,10 +3543,10 @@
    "r_band_id": "normal",
    "r_band": "正常",
    "rank": 120,
-   "pct": 68,
-   "band_n": 165,
-   "local_typical_density": 0.2812974930656735,
-   "vs_same_price": -0.020083830113979406
+   "pct": 69,
+   "band_n": 168,
+   "local_typical_density": 0.28103322990797414,
+   "vs_same_price": -0.019162388398992425
   },
   {
    "id": "xingyuan-480tansuojia",
@@ -3612,9 +3612,9 @@
    "r_band": "正常",
    "rank": 122,
    "pct": 68,
-   "band_n": 165,
-   "local_typical_density": 0.29035355447535577,
-   "vs_same_price": -0.05643387671690714
+   "band_n": 168,
+   "local_typical_density": 0.2901745572290916,
+   "vs_same_price": -0.05585182796890986
   },
   {
    "id": "c054",
@@ -3645,10 +3645,10 @@
    "r_band_id": "normal",
    "r_band": "正常",
    "rank": 123,
-   "pct": 67,
-   "band_n": 165,
-   "local_typical_density": 0.2572410233477911,
-   "vs_same_price": 0.06435315930426322
+   "pct": 68,
+   "band_n": 168,
+   "local_typical_density": 0.25703971840107964,
+   "vs_same_price": 0.06518672525021407
   },
   {
    "id": "c160",
@@ -3679,10 +3679,10 @@
    "r_band_id": "normal",
    "r_band": "正常",
    "rank": 124,
-   "pct": 66,
-   "band_n": 165,
-   "local_typical_density": 0.2597928965307075,
-   "vs_same_price": 0.05333474244701164
+   "pct": 67,
+   "band_n": 168,
+   "local_typical_density": 0.25959584384925993,
+   "vs_same_price": 0.0541343023798031
   },
   {
    "id": "c143",
@@ -3714,9 +3714,9 @@
    "r_band": "正常",
    "rank": 125,
    "pct": 66,
-   "band_n": 165,
-   "local_typical_density": 0.2798310791614171,
-   "vs_same_price": -0.023444857265400243
+   "band_n": 168,
+   "local_typical_density": 0.2795521966494679,
+   "vs_same_price": -0.022470641521339374
   },
   {
    "id": "c28",
@@ -3747,10 +3747,10 @@
    "r_band_id": "normal",
    "r_band": "正常",
    "rank": 126,
-   "pct": 65,
-   "band_n": 165,
-   "local_typical_density": 0.2661601118519454,
-   "vs_same_price": 0.025460768268755762
+   "pct": 66,
+   "band_n": 168,
+   "local_typical_density": 0.265932548674212,
+   "vs_same_price": 0.026338273155733782
   },
   {
    "id": "c21",
@@ -3780,11 +3780,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 127,
+   "rank": 128,
    "pct": 65,
-   "band_n": 165,
-   "local_typical_density": 0.2754464224364637,
-   "vs_same_price": -0.011495756792931133
+   "band_n": 168,
+   "local_typical_density": 0.2751414693646536,
+   "vs_same_price": -0.010400148027886025
   },
   {
    "id": "c298",
@@ -3814,11 +3814,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 129,
+   "rank": 130,
    "pct": 63,
-   "band_n": 165,
-   "local_typical_density": 0.29035355447535577,
-   "vs_same_price": -0.06428282783520811
+   "band_n": 168,
+   "local_typical_density": 0.2901745572290916,
+   "vs_same_price": -0.06370562079576614
   },
   {
    "id": "c132",
@@ -3848,11 +3848,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 130,
+   "rank": 131,
    "pct": 63,
-   "band_n": 165,
-   "local_typical_density": 0.2870561765523386,
-   "vs_same_price": -0.05387379411064519
+   "band_n": 168,
+   "local_typical_density": 0.2868585790283076,
+   "vs_same_price": -0.05322207159170267
   },
   {
    "id": "c147",
@@ -3882,11 +3882,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 131,
+   "rank": 132,
    "pct": 62,
-   "band_n": 165,
-   "local_typical_density": 0.2753000065634913,
-   "vs_same_price": -0.013757643905817574
+   "band_n": 168,
+   "local_typical_density": 0.2749948532993741,
+   "vs_same_price": -0.0126632413358716
   },
   {
    "id": "c194",
@@ -3916,11 +3916,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 132,
+   "rank": 133,
    "pct": 62,
-   "band_n": 165,
-   "local_typical_density": 0.25254403841184914,
-   "vs_same_price": 0.07393736879870505
+   "band_n": 168,
+   "local_typical_density": 0.25235862670049597,
+   "vs_same_price": 0.07472640687534415
   },
   {
    "id": "shenlan-l06-670max",
@@ -3950,11 +3950,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 133,
+   "rank": 134,
    "pct": 61,
-   "band_n": 165,
-   "local_typical_density": 0.2627794501506581,
-   "vs_same_price": 0.027399281567707545
+   "band_n": 168,
+   "local_typical_density": 0.2625773283296696,
+   "vs_same_price": 0.02819013359973077
   },
   {
    "id": "shenlan-l06-560ultrajia-laser",
@@ -3984,11 +3984,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 134,
+   "rank": 135,
    "pct": 60,
-   "band_n": 165,
-   "local_typical_density": 0.24777561002036258,
-   "vs_same_price": 0.08920533271111819
+   "band_n": 168,
+   "local_typical_density": 0.24763257492125293,
+   "vs_same_price": 0.08983446881231405
   },
   {
    "id": "shenlan-l06-670ultra-laser2",
@@ -4018,11 +4018,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 135,
+   "rank": 136,
    "pct": 60,
-   "band_n": 165,
-   "local_typical_density": 0.24777561002036258,
-   "vs_same_price": 0.08920533271111819
+   "band_n": 168,
+   "local_typical_density": 0.24763257492125293,
+   "vs_same_price": 0.08983446881231405
   },
   {
    "id": "c282",
@@ -4052,11 +4052,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 136,
+   "rank": 137,
    "pct": 59,
-   "band_n": 165,
-   "local_typical_density": 0.26940438708381254,
-   "vs_same_price": 0.0017014101507346613
+   "band_n": 168,
+   "local_typical_density": 0.2691371209506318,
+   "vs_same_price": 0.0026961479317848536
   },
   {
    "id": "c161",
@@ -4086,11 +4086,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 138,
+   "rank": 139,
    "pct": 58,
-   "band_n": 165,
-   "local_typical_density": 0.25588816541999293,
-   "vs_same_price": 0.04962152379741114
+   "band_n": 168,
+   "local_typical_density": 0.25568618021640604,
+   "vs_same_price": 0.05045069656300205
   },
   {
    "id": "c222",
@@ -4120,11 +4120,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 139,
+   "rank": 140,
    "pct": 57,
-   "band_n": 165,
-   "local_typical_density": 0.2661601118519454,
-   "vs_same_price": 0.007486526377936231
+   "band_n": 168,
+   "local_typical_density": 0.265932548674212,
+   "vs_same_price": 0.008348650388739332
   },
   {
    "id": "c197",
@@ -4154,11 +4154,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 140,
+   "rank": 141,
    "pct": 57,
-   "band_n": 165,
-   "local_typical_density": 0.2754464224364637,
-   "vs_same_price": -0.030380592230789816
+   "band_n": 168,
+   "local_typical_density": 0.2751414693646536,
+   "vs_same_price": -0.029305914474765937
   },
   {
    "id": "c208",
@@ -4188,11 +4188,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 141,
+   "rank": 142,
    "pct": 56,
-   "band_n": 165,
-   "local_typical_density": 0.2597928965307075,
-   "vs_same_price": 0.025142451042253766
+   "band_n": 168,
+   "local_typical_density": 0.25959584384925993,
+   "vs_same_price": 0.025920610915109332
   },
   {
    "id": "c167",
@@ -4222,11 +4222,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 142,
-   "pct": 55,
-   "band_n": 165,
-   "local_typical_density": 0.2627794501506581,
-   "vs_same_price": 0.008675773158272948
+   "rank": 143,
+   "pct": 56,
+   "band_n": 168,
+   "local_typical_density": 0.2625773283296696,
+   "vs_same_price": 0.009452212561303908
   },
   {
    "id": "c157",
@@ -4256,11 +4256,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 143,
+   "rank": 144,
    "pct": 55,
-   "band_n": 165,
-   "local_typical_density": 0.25993520757428507,
-   "vs_same_price": 0.018670590185576152
+   "band_n": 168,
+   "local_typical_density": 0.2597382290516327,
+   "vs_same_price": 0.019443122702860416
   },
   {
    "id": "c139",
@@ -4290,11 +4290,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 144,
+   "rank": 145,
    "pct": 54,
-   "band_n": 165,
-   "local_typical_density": 0.24325526702764383,
-   "vs_same_price": 0.08838782471979356
+   "band_n": 168,
+   "local_typical_density": 0.2431313720089729,
+   "vs_same_price": 0.08894244598791978
   },
   {
    "id": "c153",
@@ -4324,11 +4324,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 145,
+   "rank": 146,
    "pct": 54,
-   "band_n": 165,
-   "local_typical_density": 0.2754464224364637,
-   "vs_same_price": -0.04171693208764693
+   "band_n": 168,
+   "local_typical_density": 0.2751414693646536,
+   "vs_same_price": -0.040654818964902084
   },
   {
    "id": "c218",
@@ -4358,11 +4358,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 146,
+   "rank": 147,
    "pct": 53,
-   "band_n": 165,
-   "local_typical_density": 0.23707232464354377,
-   "vs_same_price": 0.11339695231276425
+   "band_n": 168,
+   "local_typical_density": 0.23699718288084864,
+   "vs_same_price": 0.11374996330031784
   },
   {
    "id": "c31",
@@ -4392,11 +4392,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 147,
-   "pct": 52,
-   "band_n": 165,
-   "local_typical_density": 0.2560081549710562,
-   "vs_same_price": 0.029609735418858252
+   "rank": 148,
+   "pct": 53,
+   "band_n": 168,
+   "local_typical_density": 0.25580607183044196,
+   "vs_same_price": 0.03042311239404749
   },
   {
    "id": "c249",
@@ -4426,11 +4426,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 149,
+   "rank": 150,
    "pct": 51,
-   "band_n": 165,
-   "local_typical_density": 0.27096524475995204,
-   "vs_same_price": -0.030630319752981694
+   "band_n": 168,
+   "local_typical_density": 0.2706805492360508,
+   "vs_same_price": -0.029610759205499382
   },
   {
    "id": "c202",
@@ -4460,11 +4460,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 150,
+   "rank": 151,
    "pct": 51,
-   "band_n": 165,
-   "local_typical_density": 0.23999376693361557,
-   "vs_same_price": 0.0926593340086328
+   "band_n": 168,
+   "local_typical_density": 0.2398884920462791,
+   "vs_same_price": 0.09313884674933859
   },
   {
    "id": "c256",
@@ -4494,11 +4494,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 151,
+   "rank": 152,
    "pct": 50,
-   "band_n": 165,
-   "local_typical_density": 0.2512893703250629,
-   "vs_same_price": 0.04150082375449915
+   "band_n": 168,
+   "local_typical_density": 0.25111536752093633,
+   "vs_same_price": 0.042222500271641206
   },
   {
    "id": "c29",
@@ -4528,11 +4528,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 152,
-   "pct": 49,
-   "band_n": 165,
-   "local_typical_density": 0.2692457922300901,
-   "vs_same_price": -0.029463508457129528
+   "rank": 153,
+   "pct": 50,
+   "band_n": 168,
+   "local_typical_density": 0.26898046858433644,
+   "vs_same_price": -0.02850616652955984
   },
   {
    "id": "c181",
@@ -4562,11 +4562,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 153,
+   "rank": 154,
    "pct": 49,
-   "band_n": 165,
-   "local_typical_density": 0.2536794579924566,
-   "vs_same_price": 0.029467695919735526
+   "band_n": 168,
+   "local_typical_density": 0.25348563116854667,
+   "vs_same_price": 0.030254874478528704
   },
   {
    "id": "c290",
@@ -4596,11 +4596,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 154,
-   "pct": 48,
-   "band_n": 165,
-   "local_typical_density": 0.26698150147601374,
-   "vs_same_price": -0.02336230606446743
+   "rank": 155,
+   "pct": 49,
+   "band_n": 168,
+   "local_typical_density": 0.266744511046032,
+   "vs_same_price": -0.022494607658548826
   },
   {
    "id": "c23",
@@ -4630,11 +4630,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 157,
-   "pct": 46,
-   "band_n": 165,
-   "local_typical_density": 0.2597928965307075,
-   "vs_same_price": 0.0013979792187321927
+   "rank": 158,
+   "pct": 47,
+   "band_n": 168,
+   "local_typical_density": 0.25959584384925993,
+   "vs_same_price": 0.0021581152597229813
   },
   {
    "id": "c186",
@@ -4664,11 +4664,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 159,
-   "pct": 45,
-   "band_n": 165,
-   "local_typical_density": 0.2536794579924566,
-   "vs_same_price": 0.02287742045695773
+   "rank": 160,
+   "pct": 46,
+   "band_n": 168,
+   "local_typical_density": 0.25348563116854667,
+   "vs_same_price": 0.023659559786679996
   },
   {
    "id": "c30",
@@ -4698,11 +4698,11 @@
    "price_band_id": "15to20",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 160,
+   "rank": 161,
    "pct": 99,
    "band_n": 75,
-   "local_typical_density": 0.23514940326378195,
-   "vs_same_price": 0.10319531867146492
+   "local_typical_density": 0.23509405777714476,
+   "vs_same_price": 0.10345503124074473
   },
   {
    "id": "c195",
@@ -4732,11 +4732,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 161,
+   "rank": 162,
    "pct": 45,
-   "band_n": 165,
-   "local_typical_density": 0.23910149788573637,
-   "vs_same_price": 0.08312685338515502
+   "band_n": 168,
+   "local_typical_density": 0.23900454770140014,
+   "vs_same_price": 0.0835662146822731
   },
   {
    "id": "c260",
@@ -4766,11 +4766,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 162,
+   "rank": 163,
    "pct": 44,
-   "band_n": 165,
-   "local_typical_density": 0.2661601118519454,
-   "vs_same_price": -0.028117722420541336
+   "band_n": 168,
+   "local_typical_density": 0.265932548674212,
+   "vs_same_price": -0.02728606559413438
   },
   {
    "id": "c263",
@@ -4800,11 +4800,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 163,
+   "rank": 164,
    "pct": 44,
-   "band_n": 165,
-   "local_typical_density": 0.2661601118519454,
-   "vs_same_price": -0.028117722420541336
+   "band_n": 168,
+   "local_typical_density": 0.265932548674212,
+   "vs_same_price": -0.02728606559413438
   },
   {
    "id": "c248",
@@ -4834,11 +4834,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 164,
+   "rank": 165,
    "pct": 43,
-   "band_n": 165,
-   "local_typical_density": 0.27096524475995204,
-   "vs_same_price": -0.0453675878584211
+   "band_n": 168,
+   "local_typical_density": 0.2706805492360508,
+   "vs_same_price": -0.04436352762773654
   },
   {
    "id": "c203",
@@ -4868,11 +4868,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 165,
-   "pct": 42,
-   "band_n": 165,
-   "local_typical_density": 0.23707232464354377,
-   "vs_same_price": 0.09093051390191786
+   "rank": 166,
+   "pct": 43,
+   "band_n": 168,
+   "local_typical_density": 0.23699718288084864,
+   "vs_same_price": 0.09127640173398421
   },
   {
    "id": "c178",
@@ -4902,11 +4902,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 166,
+   "rank": 167,
    "pct": 42,
-   "band_n": 165,
-   "local_typical_density": 0.24426841189776438,
-   "vs_same_price": 0.05843306329419384
+   "band_n": 168,
+   "local_typical_density": 0.2441413666889568,
+   "vs_same_price": 0.05898384602863449
   },
   {
    "id": "c212",
@@ -4936,11 +4936,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 167,
+   "rank": 168,
    "pct": 41,
-   "band_n": 165,
-   "local_typical_density": 0.2597928965307075,
-   "vs_same_price": -0.005094401394517667
+   "band_n": 168,
+   "local_typical_density": 0.25959584384925993,
+   "vs_same_price": -0.004339193556497589
   },
   {
    "id": "c180",
@@ -4970,11 +4970,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 168,
-   "pct": 40,
-   "band_n": 165,
-   "local_typical_density": 0.2548282040143266,
-   "vs_same_price": 0.013157646722819827
+   "rank": 169,
+   "pct": 41,
+   "band_n": 168,
+   "local_typical_density": 0.2546286287775227,
+   "vs_same_price": 0.013951749013026538
   },
   {
    "id": "c27",
@@ -5004,11 +5004,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 169,
+   "rank": 170,
    "pct": 40,
-   "band_n": 165,
-   "local_typical_density": 0.23707232464354377,
-   "vs_same_price": 0.08803061830665149
+   "band_n": 168,
+   "local_typical_density": 0.23699718288084864,
+   "vs_same_price": 0.0883755867047229
   },
   {
    "id": "c26",
@@ -5038,11 +5038,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 170,
-   "pct": 39,
-   "band_n": 165,
-   "local_typical_density": 0.2597928965307075,
-   "vs_same_price": -0.009779100608351632
+   "rank": 171,
+   "pct": 40,
+   "band_n": 168,
+   "local_typical_density": 0.25959584384925993,
+   "vs_same_price": -0.009027448807778837
   },
   {
    "id": "c199",
@@ -5072,11 +5072,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 171,
+   "rank": 173,
    "pct": 38,
-   "band_n": 165,
-   "local_typical_density": 0.2661601118519454,
-   "vs_same_price": -0.039988154808397125
+   "band_n": 168,
+   "local_typical_density": 0.265932548674212,
+   "vs_same_price": -0.0391666557205923
   },
   {
    "id": "c285",
@@ -5106,11 +5106,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 172,
+   "rank": 174,
    "pct": 38,
-   "band_n": 165,
-   "local_typical_density": 0.27836318813664873,
-   "vs_same_price": -0.0826295750299193
+   "band_n": 168,
+   "local_typical_density": 0.2780723291570769,
+   "vs_same_price": -0.08167002099408627
   },
   {
    "id": "c149",
@@ -5140,11 +5140,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 173,
+   "rank": 175,
    "pct": 37,
-   "band_n": 165,
-   "local_typical_density": 0.26125048520646943,
-   "vs_same_price": -0.024490718635435393
+   "band_n": 168,
+   "local_typical_density": 0.2610527890242315,
+   "vs_same_price": -0.02375196207441843
   },
   {
    "id": "c257",
@@ -5174,11 +5174,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 174,
+   "rank": 176,
    "pct": 37,
-   "band_n": 165,
-   "local_typical_density": 0.23707232464354377,
-   "vs_same_price": 0.074487407452547
+   "band_n": 168,
+   "local_typical_density": 0.23699718288084864,
+   "vs_same_price": 0.07482808187242118
   },
   {
    "id": "c140",
@@ -5208,11 +5208,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 175,
+   "rank": 177,
    "pct": 98,
    "band_n": 75,
-   "local_typical_density": 0.23328881654764783,
-   "vs_same_price": 0.08841357109081005
+   "local_typical_density": 0.23325200519522096,
+   "vs_same_price": 0.0885853422853089
   },
   {
    "id": "c133",
@@ -5242,11 +5242,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 176,
+   "rank": 178,
    "pct": 36,
-   "band_n": 165,
-   "local_typical_density": 0.2724847042076039,
-   "vs_same_price": -0.06953053463446546
+   "band_n": 168,
+   "local_typical_density": 0.27218729413596315,
+   "vs_same_price": -0.06851384136363392
   },
   {
    "id": "c235",
@@ -5276,11 +5276,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 177,
+   "rank": 179,
    "pct": 35,
-   "band_n": 165,
-   "local_typical_density": 0.24777561002036258,
-   "vs_same_price": 0.022540776873565926
+   "band_n": 168,
+   "local_typical_density": 0.24763257492125293,
+   "vs_same_price": 0.023131406847874736
   },
   {
    "id": "c223",
@@ -5310,11 +5310,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 178,
+   "rank": 180,
    "pct": 35,
-   "band_n": 165,
-   "local_typical_density": 0.255413044625564,
-   "vs_same_price": -0.009191702749738129
+   "band_n": 168,
+   "local_typical_density": 0.2552117906350798,
+   "vs_same_price": -0.00841037472750894
   },
   {
    "id": "c188",
@@ -5344,11 +5344,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 179,
+   "rank": 181,
    "pct": 34,
-   "band_n": 165,
-   "local_typical_density": 0.23707232464354377,
-   "vs_same_price": 0.06191321094741098
+   "band_n": 168,
+   "local_typical_density": 0.23699718288084864,
+   "vs_same_price": 0.062249898622470656
   },
   {
    "id": "c144",
@@ -5378,11 +5378,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 180,
+   "rank": 182,
    "pct": 34,
-   "band_n": 165,
-   "local_typical_density": 0.26452839058210326,
-   "vs_same_price": -0.04842282048891111
+   "band_n": 168,
+   "local_typical_density": 0.2643159680744048,
+   "vs_same_price": -0.047658067560009454
   },
   {
    "id": "c207",
@@ -5412,11 +5412,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 181,
+   "rank": 183,
    "pct": 33,
-   "band_n": 165,
-   "local_typical_density": 0.24777561002036258,
-   "vs_same_price": 0.015841080144932906
+   "band_n": 168,
+   "local_typical_density": 0.24763257492125293,
+   "vs_same_price": 0.01642784030612887
   },
   {
    "id": "c250",
@@ -5446,11 +5446,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 182,
+   "rank": 184,
    "pct": 32,
-   "band_n": 165,
-   "local_typical_density": 0.2560081549710562,
-   "vs_same_price": -0.01746527807342746
+   "band_n": 168,
+   "local_typical_density": 0.25580607183044196,
+   "vs_same_price": -0.0166890896860733
   },
   {
    "id": "c234",
@@ -5480,11 +5480,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 183,
+   "rank": 185,
    "pct": 32,
-   "band_n": 165,
-   "local_typical_density": 0.24777561002036258,
-   "vs_same_price": 0.013998553198920627
+   "band_n": 168,
+   "local_typical_density": 0.24763257492125293,
+   "vs_same_price": 0.014584249097773894
   },
   {
    "id": "c214",
@@ -5514,11 +5514,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 185,
+   "rank": 187,
    "pct": 31,
-   "band_n": 165,
-   "local_typical_density": 0.25993520757428507,
-   "vs_same_price": -0.03827121032941483
+   "band_n": 168,
+   "local_typical_density": 0.2597382290516327,
+   "vs_same_price": -0.037541860949952044
   },
   {
    "id": "c162",
@@ -5548,11 +5548,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 186,
+   "rank": 188,
    "pct": 30,
-   "band_n": 165,
-   "local_typical_density": 0.24426841189776438,
-   "vs_same_price": 0.022606082997663535
+   "band_n": 168,
+   "local_typical_density": 0.2441413666889568,
+   "vs_same_price": 0.02313822224593709
   },
   {
    "id": "c134",
@@ -5582,11 +5582,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 187,
+   "rank": 189,
    "pct": 29,
-   "band_n": 165,
-   "local_typical_density": 0.26940438708381254,
-   "vs_same_price": -0.07324742288446251
+   "band_n": 168,
+   "local_typical_density": 0.2691371209506318,
+   "vs_same_price": -0.0723271129070574
   },
   {
    "id": "c25",
@@ -5616,11 +5616,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 188,
+   "rank": 190,
    "pct": 29,
-   "band_n": 165,
-   "local_typical_density": 0.2512893703250629,
-   "vs_same_price": -0.009366358690977572
+   "band_n": 168,
+   "local_typical_density": 0.25111536752093633,
+   "vs_same_price": -0.008679929050483759
   },
   {
    "id": "c24",
@@ -5650,11 +5650,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 189,
+   "rank": 191,
    "pct": 28,
-   "band_n": 165,
-   "local_typical_density": 0.2754464224364637,
-   "vs_same_price": -0.09627232140230935
+   "band_n": 168,
+   "local_typical_density": 0.2751414693646536,
+   "vs_same_price": -0.09527067475011775
   },
   {
    "id": "c264",
@@ -5684,11 +5684,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 190,
+   "rank": 192,
    "pct": 28,
-   "band_n": 165,
-   "local_typical_density": 0.29035355447535577,
-   "vs_same_price": -0.14277864374934524
+   "band_n": 168,
+   "local_typical_density": 0.2901745572290916,
+   "vs_same_price": -0.1422498576845953
   },
   {
    "id": "c216",
@@ -5718,11 +5718,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 191,
+   "rank": 193,
    "pct": 27,
-   "band_n": 165,
-   "local_typical_density": 0.2560081549710562,
-   "vs_same_price": -0.029153549964707537
+   "band_n": 168,
+   "local_typical_density": 0.25580607183044196,
+   "vs_same_price": -0.028386595145091786
   },
   {
    "id": "c087",
@@ -5752,11 +5752,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 192,
+   "rank": 194,
    "pct": 26,
-   "band_n": 165,
-   "local_typical_density": 0.24100891933610052,
-   "vs_same_price": 0.030773639142597897
+   "band_n": 168,
+   "local_typical_density": 0.24089602049228245,
+   "vs_same_price": 0.031256723719335744
   },
   {
    "id": "c224",
@@ -5786,11 +5786,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 193,
+   "rank": 195,
    "pct": 26,
-   "band_n": 165,
-   "local_typical_density": 0.25254403841184914,
-   "vs_same_price": -0.016383132981615756
+   "band_n": 168,
+   "local_typical_density": 0.25235862670049597,
+   "vs_same_price": -0.015660454747809305
   },
   {
    "id": "c209",
@@ -5820,11 +5820,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 194,
+   "rank": 196,
    "pct": 25,
-   "band_n": 165,
-   "local_typical_density": 0.24777561002036258,
-   "vs_same_price": 0.00230289639601855
+   "band_n": 168,
+   "local_typical_density": 0.24763257492125293,
+   "vs_same_price": 0.0028818367643019815
   },
   {
    "id": "c229",
@@ -5854,11 +5854,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 195,
+   "rank": 197,
    "pct": 25,
-   "band_n": 165,
-   "local_typical_density": 0.24777561002036258,
-   "vs_same_price": 0.0019488960491440555
+   "band_n": 168,
+   "local_typical_density": 0.24763257492125293,
+   "vs_same_price": 0.002527631943219255
   },
   {
    "id": "c22",
@@ -5888,11 +5888,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 196,
+   "rank": 198,
    "pct": 24,
-   "band_n": 165,
-   "local_typical_density": 0.24100891933610052,
-   "vs_same_price": 0.02844037604668781
+   "band_n": 168,
+   "local_typical_density": 0.24089602049228245,
+   "vs_same_price": 0.028922367111356317
   },
   {
    "id": "c246",
@@ -5922,11 +5922,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 197,
-   "pct": 23,
-   "band_n": 165,
-   "local_typical_density": 0.25254403841184914,
-   "vs_same_price": -0.019546596466686217
+   "rank": 199,
+   "pct": 24,
+   "band_n": 168,
+   "local_typical_density": 0.25235862670049597,
+   "vs_same_price": -0.018826242477492428
   },
   {
    "id": "c219",
@@ -5956,11 +5956,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 198,
+   "rank": 200,
    "pct": 97,
    "band_n": 75,
-   "local_typical_density": 0.22702025717923113,
-   "vs_same_price": 0.08998229657076995
+   "local_typical_density": 0.22702006890742332,
+   "vs_same_price": 0.089983200512604
   },
   {
    "id": "c225",
@@ -5990,11 +5990,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 200,
+   "rank": 202,
    "pct": 22,
-   "band_n": 165,
-   "local_typical_density": 0.25140424383367305,
-   "vs_same_price": -0.019330007347337252
+   "band_n": 168,
+   "local_typical_density": 0.25122913911712563,
+   "vs_same_price": -0.018646488143739037
   },
   {
    "id": "c089",
@@ -6024,11 +6024,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 201,
+   "rank": 203,
    "pct": 22,
-   "band_n": 165,
-   "local_typical_density": 0.24100891933610052,
-   "vs_same_price": 0.02290367879985311
+   "band_n": 168,
+   "local_typical_density": 0.24089602049228245,
+   "vs_same_price": 0.023383075024156597
   },
   {
    "id": "c179",
@@ -6058,11 +6058,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 202,
+   "rank": 204,
    "pct": 21,
-   "band_n": 165,
-   "local_typical_density": 0.23707232464354377,
-   "vs_same_price": 0.03963392883912542
+   "band_n": 168,
+   "local_typical_density": 0.23699718288084864,
+   "vs_same_price": 0.03996355269802976
   },
   {
    "id": "c093",
@@ -6092,11 +6092,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 203,
+   "rank": 205,
    "pct": 95,
    "band_n": 75,
-   "local_typical_density": 0.22702025717923113,
-   "vs_same_price": 0.08552789991698195
+   "local_typical_density": 0.22702006890742332,
+   "vs_same_price": 0.08552880016470521
   },
   {
    "id": "c210",
@@ -6126,11 +6126,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 204,
-   "pct": 20,
-   "band_n": 165,
-   "local_typical_density": 0.24542107292141854,
-   "vs_same_price": 0.004076345509123724
+   "rank": 206,
+   "pct": 21,
+   "band_n": 168,
+   "local_typical_density": 0.2452902724387443,
+   "vs_same_price": 0.004611766948093399
   },
   {
    "id": "c251",
@@ -6160,11 +6160,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 205,
+   "rank": 207,
    "pct": 20,
-   "band_n": 165,
-   "local_typical_density": 0.2560081549710562,
-   "vs_same_price": -0.04090768478049145
+   "band_n": 168,
+   "local_typical_density": 0.25580607183044196,
+   "vs_same_price": -0.04015001555938302
   },
   {
    "id": "c215",
@@ -6194,11 +6194,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 206,
+   "rank": 208,
    "pct": 19,
-   "band_n": 165,
-   "local_typical_density": 0.24789405629224412,
-   "vs_same_price": -0.012023574864597597
+   "band_n": 168,
+   "local_typical_density": 0.24775019658882833,
+   "vs_same_price": -0.011449892189634214
   },
   {
    "id": "c247",
@@ -6228,11 +6228,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 207,
-   "pct": 18,
-   "band_n": 165,
-   "local_typical_density": 0.24438256204601858,
-   "vs_same_price": -0.0007681440444539112
+   "rank": 209,
+   "pct": 19,
+   "band_n": 168,
+   "local_typical_density": 0.24425517647691833,
+   "vs_same_price": -0.00024701806272464655
   },
   {
    "id": "c182",
@@ -6262,11 +6262,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 208,
+   "rank": 210,
    "pct": 18,
-   "band_n": 165,
-   "local_typical_density": 0.24216460386651664,
-   "vs_same_price": 0.00816434654435616
+   "band_n": 168,
+   "local_typical_density": 0.2420451732975434,
+   "vs_same_price": 0.008661797660137305
   },
   {
    "id": "c154",
@@ -6296,11 +6296,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 209,
-   "pct": 17,
-   "band_n": 165,
-   "local_typical_density": 0.25993520757428507,
-   "vs_same_price": -0.06276614347450438
+   "rank": 211,
+   "pct": 18,
+   "band_n": 168,
+   "local_typical_density": 0.2597382290516327,
+   "vs_same_price": -0.06205537039688602
   },
   {
    "id": "c288",
@@ -6330,11 +6330,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 210,
+   "rank": 212,
    "pct": 17,
-   "band_n": 165,
-   "local_typical_density": 0.2371681177795905,
-   "vs_same_price": 0.026018480507779218
+   "band_n": 168,
+   "local_typical_density": 0.23709195816173942,
+   "vs_same_price": 0.026348062227840252
   },
   {
    "id": "c189",
@@ -6364,11 +6364,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 211,
+   "rank": 213,
    "pct": 94,
    "band_n": 75,
-   "local_typical_density": 0.23219107369557954,
-   "vs_same_price": 0.045122942682329414
+   "local_typical_density": 0.2321647675152805,
+   "vs_same_price": 0.04524136371950527
   },
   {
    "id": "c204",
@@ -6398,11 +6398,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 212,
+   "rank": 214,
    "pct": 93,
    "band_n": 75,
-   "local_typical_density": 0.22702025717923113,
-   "vs_same_price": 0.06798832570175217
+   "local_typical_density": 0.22702006890742332,
+   "vs_same_price": 0.06798921140359249
   },
   {
    "id": "c150",
@@ -6432,11 +6432,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 213,
+   "rank": 215,
    "pct": 16,
-   "band_n": 165,
-   "local_typical_density": 0.24542107292141854,
-   "vs_same_price": -0.01431169177554914
+   "band_n": 168,
+   "local_typical_density": 0.2452902724387443,
+   "vs_same_price": -0.013786075715848667
   },
   {
    "id": "c265",
@@ -6466,11 +6466,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 214,
-   "pct": 15,
-   "band_n": 165,
-   "local_typical_density": 0.25993520757428507,
-   "vs_same_price": -0.07403960591554115
+   "rank": 216,
+   "pct": 16,
+   "band_n": 168,
+   "local_typical_density": 0.2597382290516327,
+   "vs_same_price": -0.07333738233017473
   },
   {
    "id": "c183",
@@ -6500,11 +6500,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 215,
+   "rank": 217,
    "pct": 15,
-   "band_n": 165,
-   "local_typical_density": 0.24009403253133696,
-   "vs_same_price": -0.001195489131966876
+   "band_n": 168,
+   "local_typical_density": 0.2399879174711976,
+   "vs_same_price": -0.0007538493950375313
   },
   {
    "id": "c239",
@@ -6534,11 +6534,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 216,
-   "pct": 14,
-   "band_n": 165,
-   "local_typical_density": 0.25993520757428507,
-   "vs_same_price": -0.0800469106972993
+   "rank": 218,
+   "pct": 15,
+   "band_n": 168,
+   "local_typical_density": 0.2597382290516327,
+   "vs_same_price": -0.07934924289113165
   },
   {
    "id": "c135",
@@ -6568,11 +6568,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 217,
+   "rank": 219,
    "pct": 14,
-   "band_n": 165,
-   "local_typical_density": 0.25993520757428507,
-   "vs_same_price": -0.08022968411008813
+   "band_n": 168,
+   "local_typical_density": 0.2597382290516327,
+   "vs_same_price": -0.07953215491438581
   },
   {
    "id": "c258",
@@ -6602,11 +6602,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 218,
+   "rank": 220,
    "pct": 91,
    "band_n": 75,
-   "local_typical_density": 0.22702025717923113,
-   "vs_same_price": 0.05279105829667685
+   "local_typical_density": 0.22702006890742332,
+   "vs_same_price": 0.05279193139515126
   },
   {
    "id": "c226",
@@ -6636,11 +6636,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 219,
+   "rank": 221,
    "pct": 13,
-   "band_n": 165,
-   "local_typical_density": 0.24438256204601858,
-   "vs_same_price": -0.02204747009353647
+   "band_n": 168,
+   "local_typical_density": 0.24425517647691833,
+   "vs_same_price": -0.02153744184614359
   },
   {
    "id": "c243",
@@ -6670,11 +6670,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 220,
-   "pct": 12,
-   "band_n": 165,
-   "local_typical_density": 0.24777561002036258,
-   "vs_same_price": -0.035547215339716054
+   "rank": 222,
+   "pct": 13,
+   "band_n": 168,
+   "local_typical_density": 0.24763257492125293,
+   "vs_same_price": -0.03499013758173397
   },
   {
    "id": "c217",
@@ -6704,11 +6704,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 221,
+   "rank": 223,
    "pct": 12,
-   "band_n": 165,
-   "local_typical_density": 0.24438256204601858,
-   "vs_same_price": -0.02261613009559138
+   "band_n": 168,
+   "local_typical_density": 0.24425517647691833,
+   "vs_same_price": -0.022106398419509787
   },
   {
    "id": "c33",
@@ -6738,11 +6738,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 222,
+   "rank": 224,
    "pct": 90,
    "band_n": 75,
-   "local_typical_density": 0.22702025717923113,
-   "vs_same_price": 0.05094995616390663
+   "local_typical_density": 0.22702006890742332,
+   "vs_same_price": 0.05095082773552195
   },
   {
    "id": "c141",
@@ -6772,7 +6772,7 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 223,
+   "rank": 225,
    "pct": 89,
    "band_n": 75,
    "local_typical_density": 0.22286765182562582,
@@ -6806,11 +6806,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 224,
-   "pct": 11,
-   "band_n": 165,
-   "local_typical_density": 0.24009403253133696,
-   "vs_same_price": -0.007589470105021756
+   "rank": 226,
+   "pct": 12,
+   "band_n": 168,
+   "local_typical_density": 0.2399879174711976,
+   "vs_same_price": -0.007150657584073183
   },
   {
    "id": "c163",
@@ -6840,11 +6840,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 226,
+   "rank": 228,
    "pct": 87,
    "band_n": 75,
-   "local_typical_density": 0.2311782301001633,
-   "vs_same_price": 0.027405885820110276
+   "local_typical_density": 0.23116075817621312,
+   "vs_same_price": 0.02748354068525538
   },
   {
    "id": "c236",
@@ -6874,11 +6874,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 228,
+   "rank": 231,
    "pct": 9,
-   "band_n": 165,
-   "local_typical_density": 0.23707232464354377,
-   "vs_same_price": -0.0025884035765854074
+   "band_n": 168,
+   "local_typical_density": 0.23699718288084864,
+   "vs_same_price": -0.0022721666298977095
   },
   {
    "id": "c252",
@@ -6908,11 +6908,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 229,
+   "rank": 232,
    "pct": 9,
-   "band_n": 165,
-   "local_typical_density": 0.24438256204601858,
-   "vs_same_price": -0.03272248058824834
+   "band_n": 168,
+   "local_typical_density": 0.24425517647691833,
+   "vs_same_price": -0.03221801964266924
   },
   {
    "id": "c086",
@@ -6942,11 +6942,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 230,
+   "rank": 233,
    "pct": 86,
    "band_n": 75,
-   "local_typical_density": 0.2311782301001633,
-   "vs_same_price": 0.020359377341100826
+   "local_typical_density": 0.23116075817621312,
+   "vs_same_price": 0.020436499606936165
   },
   {
    "id": "c220",
@@ -6976,7 +6976,7 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 232,
+   "rank": 235,
    "pct": 85,
    "band_n": 75,
    "local_typical_density": 0.21621870226549247,
@@ -7010,7 +7010,7 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 233,
+   "rank": 236,
    "pct": 83,
    "band_n": 75,
    "local_typical_density": 0.22057430479682721,
@@ -7044,7 +7044,7 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 234,
+   "rank": 237,
    "pct": 82,
    "band_n": 75,
    "local_typical_density": 0.22057430479682721,
@@ -7078,7 +7078,7 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 236,
+   "rank": 239,
    "pct": 79,
    "band_n": 75,
    "local_typical_density": 0.22057430479682721,
@@ -7112,7 +7112,7 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 237,
+   "rank": 240,
    "pct": 78,
    "band_n": 75,
    "local_typical_density": 0.21621870226549247,
@@ -7146,11 +7146,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 238,
-   "pct": 8,
-   "band_n": 165,
-   "local_typical_density": 0.2753000065634913,
-   "vs_same_price": -0.15483283427298966
+   "rank": 241,
+   "pct": 7,
+   "band_n": 168,
+   "local_typical_density": 0.2749948532993741,
+   "vs_same_price": -0.15389497846859213
   },
   {
    "id": "c088",
@@ -7180,11 +7180,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 239,
+   "rank": 242,
    "pct": 77,
    "band_n": 75,
-   "local_typical_density": 0.2311782301001633,
-   "vs_same_price": 0.005677331640476346
+   "local_typical_density": 0.23116075817621312,
+   "vs_same_price": 0.005753344186876896
   },
   {
    "id": "c091",
@@ -7214,11 +7214,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 240,
+   "rank": 243,
    "pct": 75,
    "band_n": 75,
-   "local_typical_density": 0.2311782301001633,
-   "vs_same_price": 0.0032811785865083376
+   "local_typical_density": 0.23116075817621312,
+   "vs_same_price": 0.0033570100234321387
   },
   {
    "id": "c211",
@@ -7248,11 +7248,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 241,
+   "rank": 244,
    "pct": 74,
    "band_n": 75,
-   "local_typical_density": 0.23514940326378195,
-   "vs_same_price": -0.016907754126625152
+   "local_typical_density": 0.23509405777714476,
+   "vs_same_price": -0.016676316040645678
   },
   {
    "id": "c090",
@@ -7282,11 +7282,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 242,
+   "rank": 245,
    "pct": 73,
    "band_n": 75,
-   "local_typical_density": 0.2311782301001633,
-   "vs_same_price": -0.002001018306648117
+   "local_typical_density": 0.23116075817621312,
+   "vs_same_price": -0.0019255861163054444
   },
   {
    "id": "c244",
@@ -7316,11 +7316,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 243,
+   "rank": 246,
    "pct": 7,
-   "band_n": 165,
-   "local_typical_density": 0.23707232464354377,
-   "vs_same_price": -0.02692274686850149
+   "band_n": 168,
+   "local_typical_density": 0.23699718288084864,
+   "vs_same_price": -0.026614225310776507
   },
   {
    "id": "c287",
@@ -7350,11 +7350,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 245,
+   "rank": 248,
    "pct": 6,
-   "band_n": 165,
-   "local_typical_density": 0.25140424383367305,
-   "vs_same_price": -0.08555233640403392
+   "band_n": 168,
+   "local_typical_density": 0.25122913911712563,
+   "vs_same_price": -0.08491497363833667
   },
   {
    "id": "c099",
@@ -7384,11 +7384,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 246,
+   "rank": 249,
    "pct": 71,
    "band_n": 75,
-   "local_typical_density": 0.22702025717923113,
-   "vs_same_price": 0.008868349749586057
+   "local_typical_density": 0.22702006890742332,
+   "vs_same_price": 0.008869186422171715
   },
   {
    "id": "c190",
@@ -7418,7 +7418,7 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 247,
+   "rank": 250,
    "pct": 70,
    "band_n": 75,
    "local_typical_density": 0.2216666356676837,
@@ -7452,11 +7452,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 248,
+   "rank": 251,
    "pct": 5,
-   "band_n": 165,
-   "local_typical_density": 0.2490758230223007,
-   "vs_same_price": -0.08526164953233517
+   "band_n": 168,
+   "local_typical_density": 0.24892266933531013,
+   "vs_same_price": -0.0846988420090996
   },
   {
    "id": "c32",
@@ -7486,11 +7486,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 250,
+   "rank": 253,
    "pct": 69,
    "band_n": 75,
-   "local_typical_density": 0.2311782301001633,
-   "vs_same_price": -0.02017053524932888
+   "local_typical_density": 0.23116075817621312,
+   "vs_same_price": -0.020096476373474004
   },
   {
    "id": "c238",
@@ -7520,11 +7520,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 251,
+   "rank": 254,
    "pct": 4,
-   "band_n": 165,
-   "local_typical_density": 0.25993520757428507,
-   "vs_same_price": -0.1288305800534988
+   "band_n": 168,
+   "local_typical_density": 0.2597382290516327,
+   "vs_same_price": -0.12816990847678267
   },
   {
    "id": "c230",
@@ -7554,11 +7554,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 252,
+   "rank": 255,
    "pct": 67,
    "band_n": 75,
-   "local_typical_density": 0.22702025717923113,
-   "vs_same_price": -0.00338171624788397
+   "local_typical_density": 0.22702006890742332,
+   "vs_same_price": -0.00338088973449735
   },
   {
    "id": "c155",
@@ -7588,11 +7588,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 253,
+   "rank": 256,
    "pct": 3,
-   "band_n": 165,
-   "local_typical_density": 0.24789405629224412,
-   "vs_same_price": -0.0875386380984079
+   "band_n": 168,
+   "local_typical_density": 0.24775019658882833,
+   "vs_same_price": -0.08700880432750124
   },
   {
    "id": "c184",
@@ -7622,11 +7622,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 254,
+   "rank": 257,
    "pct": 66,
    "band_n": 75,
-   "local_typical_density": 0.2302562031865199,
-   "vs_same_price": -0.020841127332834497
+   "local_typical_density": 0.23024552159731385,
+   "vs_same_price": -0.020795702028695073
   },
   {
    "id": "c227",
@@ -7656,11 +7656,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 255,
+   "rank": 258,
    "pct": 65,
    "band_n": 75,
-   "local_typical_density": 0.23668920623554587,
-   "vs_same_price": -0.05192181276384389
+   "local_typical_density": 0.23661809767626132,
+   "vs_same_price": -0.05163689595213106
   },
   {
    "id": "c240",
@@ -7690,11 +7690,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 256,
+   "rank": 259,
    "pct": 3,
-   "band_n": 165,
-   "local_typical_density": 0.24789405629224412,
-   "vs_same_price": -0.10009052400419027
+   "band_n": 168,
+   "local_typical_density": 0.24775019658882833,
+   "vs_same_price": -0.0995679786657796
   },
   {
    "id": "c104",
@@ -7724,7 +7724,7 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 257,
+   "rank": 260,
    "pct": 63,
    "band_n": 75,
    "local_typical_density": 0.2173045329165864,
@@ -7758,7 +7758,7 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 258,
+   "rank": 261,
    "pct": 62,
    "band_n": 75,
    "local_typical_density": 0.20494063132057766,
@@ -7792,7 +7792,7 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 259,
+   "rank": 262,
    "pct": 61,
    "band_n": 75,
    "local_typical_density": 0.21402712934202175,
@@ -7826,11 +7826,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 261,
+   "rank": 264,
    "pct": 58,
    "band_n": 75,
-   "local_typical_density": 0.22702025717923113,
-   "vs_same_price": -0.023563895843575877
+   "local_typical_density": 0.22702006890742332,
+   "vs_same_price": -0.023563086067632133
   },
   {
    "id": "c098",
@@ -7860,7 +7860,7 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 262,
+   "rank": 265,
    "pct": 57,
    "band_n": 75,
    "local_typical_density": 0.20946823545615764,
@@ -7894,11 +7894,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 263,
+   "rank": 266,
    "pct": 55,
    "band_n": 75,
-   "local_typical_density": 0.23514940326378195,
-   "vs_same_price": -0.060937694565246225
+   "local_typical_density": 0.23509405777714476,
+   "vs_same_price": -0.06071662194108751
   },
   {
    "id": "c228",
@@ -7928,11 +7928,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 264,
+   "rank": 267,
    "pct": 54,
    "band_n": 75,
-   "local_typical_density": 0.2342732518489406,
-   "vs_same_price": -0.05781642614416105
+   "local_typical_density": 0.23422669864146634,
+   "vs_same_price": -0.05762916453971134
   },
   {
    "id": "c103",
@@ -7962,7 +7962,7 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 266,
+   "rank": 269,
    "pct": 51,
    "band_n": 75,
    "local_typical_density": 0.2173045329165864,
@@ -7996,11 +7996,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 267,
+   "rank": 270,
    "pct": 2,
-   "band_n": 165,
-   "local_typical_density": 0.24553752850123486,
-   "vs_same_price": -0.10852047849292645
+   "band_n": 168,
+   "local_typical_density": 0.24540628920087454,
+   "vs_same_price": -0.10804372971411913
   },
   {
    "id": "c092",
@@ -8030,7 +8030,7 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 268,
+   "rank": 271,
    "pct": 50,
    "band_n": 75,
    "local_typical_density": 0.22057430479682721,
@@ -8064,7 +8064,7 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 269,
+   "rank": 272,
    "pct": 49,
    "band_n": 75,
    "local_typical_density": 0.21621870226549247,
@@ -8098,11 +8098,11 @@
    "price_band_id": "10to15",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 270,
-   "pct": 2,
-   "band_n": 165,
-   "local_typical_density": 0.2371681177795905,
-   "vs_same_price": -0.09442421287199565
+   "rank": 273,
+   "pct": 1,
+   "band_n": 168,
+   "local_typical_density": 0.23709195816173942,
+   "vs_same_price": -0.09413332023093945
   },
   {
    "id": "c102",
@@ -8132,7 +8132,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 271,
+   "rank": 274,
    "pct": 47,
    "band_n": 75,
    "local_typical_density": 0.2106171351090273,
@@ -8166,7 +8166,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 272,
+   "rank": 275,
    "pct": 46,
    "band_n": 75,
    "local_typical_density": 0.20382456506239632,
@@ -8200,7 +8200,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 273,
+   "rank": 276,
    "pct": 45,
    "band_n": 75,
    "local_typical_density": 0.21621870226549247,
@@ -8234,7 +8234,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 274,
+   "rank": 277,
    "pct": 43,
    "band_n": 75,
    "local_typical_density": 0.21301828504444742,
@@ -8268,7 +8268,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 275,
+   "rank": 278,
    "pct": 42,
    "band_n": 75,
    "local_typical_density": 0.20382456506239632,
@@ -8302,7 +8302,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 276,
+   "rank": 279,
    "pct": 41,
    "band_n": 75,
    "local_typical_density": 0.21621870226549247,
@@ -8336,7 +8336,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 277,
+   "rank": 280,
    "pct": 39,
    "band_n": 75,
    "local_typical_density": 0.1968256838129915,
@@ -8370,7 +8370,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 278,
+   "rank": 281,
    "pct": 39,
    "band_n": 75,
    "local_typical_density": 0.1968256838129915,
@@ -8404,7 +8404,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 280,
+   "rank": 283,
    "pct": 35,
    "band_n": 75,
    "local_typical_density": 0.1968256838129915,
@@ -8438,7 +8438,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 281,
+   "rank": 284,
    "pct": 34,
    "band_n": 75,
    "local_typical_density": 0.20494063132057766,
@@ -8472,7 +8472,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 282,
+   "rank": 285,
    "pct": 33,
    "band_n": 75,
    "local_typical_density": 0.20037170672839635,
@@ -8506,11 +8506,11 @@
    "price_band_id": "10to15",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 283,
+   "rank": 286,
    "pct": 1,
-   "band_n": 165,
-   "local_typical_density": 0.25140424383367305,
-   "vs_same_price": -0.17389977522979283
+   "band_n": 168,
+   "local_typical_density": 0.25122913911712563,
+   "vs_same_price": -0.1733239899279505
   },
   {
    "id": "c245",
@@ -8540,7 +8540,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 284,
+   "rank": 287,
    "pct": 31,
    "band_n": 75,
    "local_typical_density": 0.21948250463190178,
@@ -8574,7 +8574,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 285,
+   "rank": 288,
    "pct": 30,
    "band_n": 75,
    "local_typical_density": 0.2083237677194422,
@@ -8608,11 +8608,11 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 286,
+   "rank": 289,
    "pct": 29,
    "band_n": 75,
-   "local_typical_density": 0.23524623420684598,
-   "vs_same_price": -0.1266714485053888
+   "local_typical_density": 0.23518991170075637,
+   "vs_same_price": -0.1264623066578321
   },
   {
    "id": "c114",
@@ -8642,7 +8642,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 287,
+   "rank": 290,
    "pct": 27,
    "band_n": 75,
    "local_typical_density": 0.2050522466633521,
@@ -8676,11 +8676,11 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 288,
+   "rank": 291,
    "pct": 26,
    "band_n": 75,
-   "local_typical_density": 0.23229157943695378,
-   "vs_same_price": -0.11977908337293475
+   "local_typical_density": 0.23226434114577973,
+   "vs_same_price": -0.11967585739555786
   },
   {
    "id": "c221",
@@ -8710,7 +8710,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 289,
+   "rank": 292,
    "pct": 25,
    "band_n": 75,
    "local_typical_density": 0.18543394353027,
@@ -8744,7 +8744,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 290,
+   "rank": 293,
    "pct": 23,
    "band_n": 75,
    "local_typical_density": 0.1904526158461755,
@@ -8778,11 +8778,11 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 292,
+   "rank": 295,
    "pct": 21,
    "band_n": 75,
-   "local_typical_density": 0.22702025717923113,
-   "vs_same_price": -0.11395632745142148
+   "local_typical_density": 0.22702006890742332,
+   "vs_same_price": -0.1139555926395397
   },
   {
    "id": "c115",
@@ -8812,7 +8812,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 294,
+   "rank": 297,
    "pct": 18,
    "band_n": 75,
    "local_typical_density": 0.19558286163171126,
@@ -8846,7 +8846,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 295,
+   "rank": 298,
    "pct": 17,
    "band_n": 75,
    "local_typical_density": 0.18193159818589816,
@@ -8880,7 +8880,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 296,
+   "rank": 299,
    "pct": 15,
    "band_n": 75,
    "local_typical_density": 0.18193159818589816,
@@ -8914,11 +8914,11 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 297,
+   "rank": 300,
    "pct": 14,
    "band_n": 75,
-   "local_typical_density": 0.2271253750215973,
-   "vs_same_price": -0.13514553702277898
+   "local_typical_density": 0.22712512455885842,
+   "vs_same_price": -0.1351445833025865
   },
   {
    "id": "c296",
@@ -8948,11 +8948,11 @@
    "price_band_id": "10to15",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 298,
+   "rank": 301,
    "pct": 0,
-   "band_n": 165,
-   "local_typical_density": 0.23707232464354377,
-   "vs_same_price": -0.17191268662518944
+   "band_n": 168,
+   "local_typical_density": 0.23699718288084864,
+   "vs_same_price": -0.1716501352326535
   },
   {
    "id": "shenlan-s05-520changxiang",
@@ -8982,7 +8982,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 299,
+   "rank": 302,
    "pct": 13,
    "band_n": 75,
    "local_typical_density": 0.20494063132057766,
@@ -9016,7 +9016,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 300,
+   "rank": 303,
    "pct": 99,
    "band_n": 60,
    "local_typical_density": 0.17635198495011217,
@@ -9050,7 +9050,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 301,
+   "rank": 304,
    "pct": 11,
    "band_n": 75,
    "local_typical_density": 0.21632731924344048,
@@ -9084,7 +9084,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 302,
+   "rank": 305,
    "pct": 10,
    "band_n": 75,
    "local_typical_density": 0.18076969059962766,
@@ -9118,7 +9118,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 303,
+   "rank": 306,
    "pct": 98,
    "band_n": 60,
    "local_typical_density": 0.17420649213109862,
@@ -9152,7 +9152,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 304,
+   "rank": 307,
    "pct": 9,
    "band_n": 75,
    "local_typical_density": 0.2050522466633521,
@@ -9186,7 +9186,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 305,
+   "rank": 308,
    "pct": 7,
    "band_n": 75,
    "local_typical_density": 0.20049083199102288,
@@ -9220,7 +9220,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 306,
+   "rank": 309,
    "pct": 6,
    "band_n": 75,
    "local_typical_density": 0.22068351763789135,
@@ -9254,7 +9254,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 307,
+   "rank": 310,
    "pct": 96,
    "band_n": 60,
    "local_typical_density": 0.17044363486654313,
@@ -9288,7 +9288,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 308,
+   "rank": 311,
    "pct": 94,
    "band_n": 60,
    "local_typical_density": 0.17624679191152304,
@@ -9322,7 +9322,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 309,
+   "rank": 312,
    "pct": 5,
    "band_n": 75,
    "local_typical_density": 0.1930860314794294,
@@ -9356,7 +9356,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 310,
+   "rank": 313,
    "pct": 92,
    "band_n": 60,
    "local_typical_density": 0.17044363486654313,
@@ -9390,7 +9390,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 311,
+   "rank": 314,
    "pct": 3,
    "band_n": 75,
    "local_typical_density": 0.185557858777936,
@@ -9424,7 +9424,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 312,
+   "rank": 315,
    "pct": 91,
    "band_n": 60,
    "local_typical_density": 0.16860149319643244,
@@ -9458,7 +9458,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 313,
+   "rank": 316,
    "pct": 89,
    "band_n": 60,
    "local_typical_density": 0.17034936553326682,
@@ -9492,7 +9492,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 314,
+   "rank": 317,
    "pct": 2,
    "band_n": 75,
    "local_typical_density": 0.185557858777936,
@@ -9526,7 +9526,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 316,
+   "rank": 319,
    "pct": 86,
    "band_n": 60,
    "local_typical_density": 0.15022681662110582,
@@ -9560,7 +9560,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 317,
+   "rank": 320,
    "pct": 84,
    "band_n": 60,
    "local_typical_density": 0.1753140199807408,
@@ -9594,7 +9594,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 318,
+   "rank": 321,
    "pct": 82,
    "band_n": 60,
    "local_typical_density": 0.160791951191778,
@@ -9628,7 +9628,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 319,
+   "rank": 322,
    "pct": 1,
    "band_n": 75,
    "local_typical_density": 0.19916629676811215,
@@ -9662,7 +9662,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 320,
+   "rank": 323,
    "pct": 81,
    "band_n": 60,
    "local_typical_density": 0.14425945766879375,
@@ -9696,7 +9696,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 321,
+   "rank": 324,
    "pct": 79,
    "band_n": 60,
    "local_typical_density": 0.15938768952274893,
@@ -9730,7 +9730,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 322,
+   "rank": 325,
    "pct": 78,
    "band_n": 60,
    "local_typical_density": 0.15375769990713664,
@@ -9764,7 +9764,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 324,
+   "rank": 327,
    "pct": 74,
    "band_n": 60,
    "local_typical_density": 0.17430587865145195,
@@ -9798,7 +9798,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 326,
+   "rank": 329,
    "pct": 71,
    "band_n": 60,
    "local_typical_density": 0.15489626258626166,
@@ -9832,7 +9832,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 327,
+   "rank": 330,
    "pct": 69,
    "band_n": 60,
    "local_typical_density": 0.1502881563383097,
@@ -9866,7 +9866,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 328,
+   "rank": 331,
    "pct": 68,
    "band_n": 60,
    "local_typical_density": 0.165267726805278,
@@ -9900,7 +9900,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 330,
+   "rank": 333,
    "pct": 64,
    "band_n": 60,
    "local_typical_density": 0.15597327118781326,
@@ -9934,7 +9934,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 331,
+   "rank": 334,
    "pct": 62,
    "band_n": 60,
    "local_typical_density": 0.16214083970736748,
@@ -9968,7 +9968,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 332,
+   "rank": 335,
    "pct": 61,
    "band_n": 60,
    "local_typical_density": 0.14844980705142033,
@@ -10002,7 +10002,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 333,
+   "rank": 336,
    "pct": 59,
    "band_n": 60,
    "local_typical_density": 0.15397671875342758,
@@ -10036,7 +10036,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 335,
+   "rank": 338,
    "pct": 56,
    "band_n": 60,
    "local_typical_density": 0.15375769990713664,
@@ -10070,7 +10070,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 336,
+   "rank": 339,
    "pct": 54,
    "band_n": 60,
    "local_typical_density": 0.16295214771144967,
@@ -10104,7 +10104,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 337,
+   "rank": 340,
    "pct": 52,
    "band_n": 60,
    "local_typical_density": 0.15022681662110582,
@@ -10138,7 +10138,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 338,
+   "rank": 341,
    "pct": 51,
    "band_n": 60,
    "local_typical_density": 0.14420056164464032,
@@ -10172,7 +10172,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 339,
+   "rank": 342,
    "pct": 49,
    "band_n": 60,
    "local_typical_density": 0.1319709317534733,
@@ -10206,7 +10206,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 340,
+   "rank": 343,
    "pct": 48,
    "band_n": 60,
    "local_typical_density": 0.15597327118781326,
@@ -10240,7 +10240,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 341,
+   "rank": 344,
    "pct": 46,
    "band_n": 60,
    "local_typical_density": 0.14425945766879375,
@@ -10274,7 +10274,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 342,
+   "rank": 345,
    "pct": 44,
    "band_n": 60,
    "local_typical_density": 0.1477805527369908,
@@ -10308,7 +10308,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 345,
+   "rank": 348,
    "pct": 39,
    "band_n": 60,
    "local_typical_density": 0.1725467421127737,
@@ -10342,7 +10342,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 346,
+   "rank": 349,
    "pct": 38,
    "band_n": 60,
    "local_typical_density": 0.1319156921079385,
@@ -10376,7 +10376,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 348,
+   "rank": 351,
    "pct": 34,
    "band_n": 60,
    "local_typical_density": 0.1319709317534733,
@@ -10410,7 +10410,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 349,
+   "rank": 352,
    "pct": 32,
    "band_n": 60,
    "local_typical_density": 0.14067544161369624,
@@ -10444,7 +10444,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 350,
+   "rank": 353,
    "pct": 31,
    "band_n": 60,
    "local_typical_density": 0.14206717356482546,
@@ -10478,7 +10478,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 351,
+   "rank": 354,
    "pct": 29,
    "band_n": 60,
    "local_typical_density": 0.14420056164464032,
@@ -10512,7 +10512,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 352,
+   "rank": 355,
    "pct": 28,
    "band_n": 60,
    "local_typical_density": 0.1319156921079385,
@@ -10546,7 +10546,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 353,
+   "rank": 356,
    "pct": 26,
    "band_n": 60,
    "local_typical_density": 0.12312966172788896,
@@ -10580,7 +10580,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 354,
+   "rank": 357,
    "pct": 24,
    "band_n": 60,
    "local_typical_density": 0.1528617889979952,
@@ -10614,7 +10614,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 355,
+   "rank": 358,
    "pct": 22,
    "band_n": 60,
    "local_typical_density": 0.12741573662055572,
@@ -10648,7 +10648,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 356,
+   "rank": 359,
    "pct": 21,
    "band_n": 60,
    "local_typical_density": 0.14425945766879375,
@@ -10682,7 +10682,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 357,
+   "rank": 360,
    "pct": 19,
    "band_n": 60,
    "local_typical_density": 0.1319156921079385,
@@ -10716,7 +10716,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 358,
+   "rank": 361,
    "pct": 18,
    "band_n": 60,
    "local_typical_density": 0.12737429382946233,
@@ -10750,7 +10750,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 359,
+   "rank": 362,
    "pct": 16,
    "band_n": 60,
    "local_typical_density": 0.12741573662055572,
@@ -10784,7 +10784,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 360,
+   "rank": 363,
    "pct": 14,
    "band_n": 60,
    "local_typical_density": 0.1319709317534733,
@@ -10818,7 +10818,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 361,
+   "rank": 364,
    "pct": 98,
    "band_n": 28,
    "local_typical_density": 0.11812343427875387,
@@ -10852,7 +10852,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 362,
+   "rank": 365,
    "pct": 12,
    "band_n": 60,
    "local_typical_density": 0.1319156921079385,
@@ -10886,7 +10886,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 363,
+   "rank": 366,
    "pct": 95,
    "band_n": 28,
    "local_typical_density": 0.11427226999800395,
@@ -10920,7 +10920,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 364,
+   "rank": 367,
    "pct": 11,
    "band_n": 60,
    "local_typical_density": 0.1319709317534733,
@@ -10954,7 +10954,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 365,
+   "rank": 368,
    "pct": 9,
    "band_n": 60,
    "local_typical_density": 0.11901957472390393,
@@ -10988,7 +10988,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 366,
+   "rank": 369,
    "pct": 8,
    "band_n": 60,
    "local_typical_density": 0.1383789055002492,
@@ -11022,7 +11022,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 367,
+   "rank": 370,
    "pct": 6,
    "band_n": 60,
    "local_typical_density": 0.12741573662055572,
@@ -11056,7 +11056,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 368,
+   "rank": 371,
    "pct": 91,
    "band_n": 28,
    "local_typical_density": 0.11709919850257283,
@@ -11090,7 +11090,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 369,
+   "rank": 372,
    "pct": 88,
    "band_n": 28,
    "local_typical_density": 0.10446563443939808,
@@ -11124,7 +11124,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 370,
+   "rank": 373,
    "pct": 4,
    "band_n": 60,
    "local_typical_density": 0.13581852648372367,
@@ -11158,7 +11158,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 371,
+   "rank": 374,
    "pct": 84,
    "band_n": 28,
    "local_typical_density": 0.11431784503318432,
@@ -11192,7 +11192,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 372,
+   "rank": 375,
    "pct": 80,
    "band_n": 28,
    "local_typical_density": 0.10658591381976261,
@@ -11226,7 +11226,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 373,
+   "rank": 376,
    "pct": 77,
    "band_n": 28,
    "local_typical_density": 0.10971784325405207,
@@ -11260,7 +11260,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 374,
+   "rank": 377,
    "pct": 73,
    "band_n": 28,
    "local_typical_density": 0.10441384135845119,
@@ -11294,7 +11294,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 375,
+   "rank": 378,
    "pct": 2,
    "band_n": 60,
    "local_typical_density": 0.12502664813211478,
@@ -11328,7 +11328,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 376,
+   "rank": 379,
    "pct": 1,
    "band_n": 60,
    "local_typical_density": 0.12373220271080558,
@@ -11362,7 +11362,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 377,
+   "rank": 380,
    "pct": 70,
    "band_n": 28,
    "local_typical_density": 0.09634713172149324,
@@ -11396,7 +11396,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 378,
+   "rank": 381,
    "pct": 66,
    "band_n": 28,
    "local_typical_density": 0.09969940001976679,
@@ -11430,7 +11430,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 379,
+   "rank": 382,
    "pct": 62,
    "band_n": 28,
    "local_typical_density": 0.09375497925795491,
@@ -11464,7 +11464,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 380,
+   "rank": 383,
    "pct": 59,
    "band_n": 28,
    "local_typical_density": 0.11264867098831491,
@@ -11498,7 +11498,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 381,
+   "rank": 384,
    "pct": 55,
    "band_n": 28,
    "local_typical_density": 0.09091820276004989,
@@ -11532,7 +11532,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 382,
+   "rank": 385,
    "pct": 52,
    "band_n": 28,
    "local_typical_density": 0.09986685888721925,
@@ -11566,7 +11566,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 383,
+   "rank": 386,
    "pct": 48,
    "band_n": 28,
    "local_typical_density": 0.0885479823213746,
@@ -11600,7 +11600,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 384,
+   "rank": 387,
    "pct": 45,
    "band_n": 28,
    "local_typical_density": 0.10007911029094013,
@@ -11634,7 +11634,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 385,
+   "rank": 388,
    "pct": 41,
    "band_n": 28,
    "local_typical_density": 0.100512651758353,
@@ -11668,7 +11668,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 386,
+   "rank": 389,
    "pct": 38,
    "band_n": 28,
    "local_typical_density": 0.09004600018020106,
@@ -11702,7 +11702,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 387,
+   "rank": 390,
    "pct": 34,
    "band_n": 28,
    "local_typical_density": 0.08500599129054762,
@@ -11736,7 +11736,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 388,
+   "rank": 391,
    "pct": 30,
    "band_n": 28,
    "local_typical_density": 0.09629459708902467,
@@ -11770,7 +11770,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 389,
+   "rank": 392,
    "pct": 27,
    "band_n": 28,
    "local_typical_density": 0.08390751421156703,
@@ -11804,7 +11804,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 390,
+   "rank": 393,
    "pct": 23,
    "band_n": 28,
    "local_typical_density": 0.08388950519820768,
@@ -11838,7 +11838,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 391,
+   "rank": 394,
    "pct": 20,
    "band_n": 28,
    "local_typical_density": 0.0885479823213746,
@@ -11872,7 +11872,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 392,
+   "rank": 395,
    "pct": 16,
    "band_n": 28,
    "local_typical_density": 0.09256979719966421,
@@ -11906,7 +11906,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 393,
+   "rank": 396,
    "pct": 12,
    "band_n": 28,
    "local_typical_density": 0.08184237788150733,
@@ -11940,7 +11940,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 394,
+   "rank": 397,
    "pct": 9,
    "band_n": 28,
    "local_typical_density": 0.07583097035482299,
@@ -11974,7 +11974,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 395,
+   "rank": 398,
    "pct": 5,
    "band_n": 28,
    "local_typical_density": 0.06591412587820666,
@@ -12008,7 +12008,7 @@
    "price_band_id": "gte30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 396,
+   "rank": 399,
    "pct": 2,
    "band_n": 28,
    "local_typical_density": 0.053756873150781495,
@@ -12348,7 +12348,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 291,
+   "rank": 294,
    "pct": 22,
    "band_n": 75,
    "local_typical_density": 0.1968256838129915,
@@ -12382,7 +12382,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 279,
+   "rank": 282,
    "pct": 37,
    "band_n": 75,
    "local_typical_density": 0.20843796057652098,
@@ -12416,7 +12416,7 @@
    "price_band_id": "15to20",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 293,
+   "rank": 296,
    "pct": 19,
    "band_n": 75,
    "local_typical_density": 0.1968256838129915,
@@ -12588,9 +12588,9 @@
    "r_band": "正常",
    "rank": 95,
    "pct": 83,
-   "band_n": 165,
-   "local_typical_density": 0.29889293366467123,
-   "vs_same_price": -0.032840892702135194
+   "band_n": 168,
+   "local_typical_density": 0.2988281106691806,
+   "vs_same_price": -0.03263109265919162
   },
   {
    "id": "c418",
@@ -12620,7 +12620,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 329,
+   "rank": 332,
    "pct": 66,
    "band_n": 60,
    "local_typical_density": 0.16214083970736748,
@@ -12654,7 +12654,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 343,
+   "rank": 346,
    "pct": 42,
    "band_n": 60,
    "local_typical_density": 0.15022681662110582,
@@ -12688,7 +12688,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 323,
+   "rank": 326,
    "pct": 76,
    "band_n": 60,
    "local_typical_density": 0.15591928249776196,
@@ -12722,7 +12722,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 315,
+   "rank": 318,
    "pct": 88,
    "band_n": 60,
    "local_typical_density": 0.160791951191778,
@@ -12756,7 +12756,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 325,
+   "rank": 328,
    "pct": 72,
    "band_n": 60,
    "local_typical_density": 0.15489626258626166,
@@ -12790,7 +12790,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 334,
+   "rank": 337,
    "pct": 57,
    "band_n": 60,
    "local_typical_density": 0.1502881563383097,
@@ -12824,7 +12824,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 344,
+   "rank": 347,
    "pct": 41,
    "band_n": 60,
    "local_typical_density": 0.14307973986895978,
@@ -12858,7 +12858,7 @@
    "price_band_id": "20to30",
    "r_band_id": "floor",
    "r_band": "低配感",
-   "rank": 347,
+   "rank": 350,
    "pct": 36,
    "band_n": 60,
    "local_typical_density": 0.14128383575235276,
@@ -12892,11 +12892,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 225,
+   "rank": 227,
    "pct": 11,
-   "band_n": 165,
-   "local_typical_density": 0.24789405629224412,
-   "vs_same_price": -0.03954020423376825
+   "band_n": 168,
+   "local_typical_density": 0.24775019658882833,
+   "vs_same_price": -0.038982499484128685
   },
   {
    "id": "c427",
@@ -12926,11 +12926,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 231,
+   "rank": 234,
    "pct": 8,
-   "band_n": 165,
-   "local_typical_density": 0.24009403253133696,
-   "vs_same_price": -0.019592742900071847
+   "band_n": 168,
+   "local_typical_density": 0.2399879174711976,
+   "vs_same_price": -0.019159237846382182
   },
   {
    "id": "c428",
@@ -12960,11 +12960,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 260,
+   "rank": 263,
    "pct": 59,
    "band_n": 75,
-   "local_typical_density": 0.2302562031865199,
-   "vs_same_price": -0.0363145188786379
+   "local_typical_density": 0.23024552159731385,
+   "vs_same_price": -0.036269811418697784
   },
   {
    "id": "c429",
@@ -12994,11 +12994,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 244,
+   "rank": 247,
    "pct": 6,
-   "band_n": 165,
-   "local_typical_density": 0.24777561002036258,
-   "vs_same_price": -0.06898445354759386
+   "band_n": 168,
+   "local_typical_density": 0.24763257492125293,
+   "vs_same_price": -0.06844668947918808
   },
   {
    "id": "c430",
@@ -13028,11 +13028,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 227,
+   "rank": 230,
    "pct": 10,
-   "band_n": 165,
-   "local_typical_density": 0.23707232464354377,
-   "vs_same_price": -0.00043468504867894
+   "band_n": 168,
+   "local_typical_density": 0.23699718288084864,
+   "vs_same_price": -0.00011776524912110453
   },
   {
    "id": "c431",
@@ -13062,11 +13062,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 249,
-   "pct": 5,
-   "band_n": 165,
-   "local_typical_density": 0.23707232464354377,
-   "vs_same_price": -0.039265692359587656
+   "rank": 252,
+   "pct": 4,
+   "band_n": 168,
+   "local_typical_density": 0.23699718288084864,
+   "vs_same_price": -0.03896108422678102
   },
   {
    "id": "c432",
@@ -13096,11 +13096,11 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 235,
+   "rank": 238,
    "pct": 81,
    "band_n": 75,
-   "local_typical_density": 0.22702025717923113,
-   "vs_same_price": 0.03003707116711407
+   "local_typical_density": 0.22702006890742332,
+   "vs_same_price": 0.03003792539529937
   },
   {
    "id": "c433",
@@ -13130,7 +13130,7 @@
    "price_band_id": "15to20",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 265,
+   "rank": 268,
    "pct": 53,
    "band_n": 75,
    "local_typical_density": 0.2129052322574561,
@@ -13166,9 +13166,9 @@
    "r_band": "正常",
    "rank": 116,
    "pct": 71,
-   "band_n": 165,
-   "local_typical_density": 0.30402756549820054,
-   "vs_same_price": -0.08159540111339236
+   "band_n": 168,
+   "local_typical_density": 0.3040231660381358,
+   "vs_same_price": -0.08158211105918789
   },
   {
    "id": "c435",
@@ -13199,10 +13199,10 @@
    "r_band_id": "normal",
    "r_band": "正常",
    "rank": 117,
-   "pct": 70,
-   "band_n": 165,
-   "local_typical_density": 0.28556736395753474,
-   "vs_same_price": -0.026171137763117525
+   "pct": 71,
+   "band_n": 168,
+   "local_typical_density": 0.2853560264812588,
+   "vs_same_price": -0.025449910541784138
   },
   {
    "id": "c436",
@@ -13232,11 +13232,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 156,
+   "rank": 157,
    "pct": 47,
-   "band_n": 165,
-   "local_typical_density": 0.2724847042076039,
-   "vs_same_price": -0.04515903963542267
+   "band_n": 168,
+   "local_typical_density": 0.27218729413596315,
+   "vs_same_price": -0.04411571643648715
   },
   {
    "id": "c437",
@@ -13266,11 +13266,11 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 184,
+   "rank": 186,
    "pct": 31,
-   "band_n": 165,
-   "local_typical_density": 0.25993520757428507,
-   "vs_same_price": -0.03724084807372108
+   "band_n": 168,
+   "local_typical_density": 0.2597382290516327,
+   "vs_same_price": -0.03651071729509481
   },
   {
    "id": "c438",
@@ -13300,11 +13300,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 137,
-   "pct": 58,
-   "band_n": 165,
-   "local_typical_density": 0.29728218495164127,
-   "vs_same_price": -0.09626679862421017
+   "rank": 138,
+   "pct": 59,
+   "band_n": 168,
+   "local_typical_density": 0.2971827415532753,
+   "vs_same_price": -0.09596439108771848
   },
   {
    "id": "c439",
@@ -13334,11 +13334,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 128,
+   "rank": 129,
    "pct": 64,
-   "band_n": 165,
-   "local_typical_density": 0.29889293366467123,
-   "vs_same_price": -0.0906304530292874
+   "band_n": 168,
+   "local_typical_density": 0.2988281106691806,
+   "vs_same_price": -0.09043318893016827
   },
   {
    "id": "c440",
@@ -13368,11 +13368,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 148,
+   "rank": 149,
    "pct": 52,
-   "band_n": 165,
-   "local_typical_density": 0.29035355447535577,
-   "vs_same_price": -0.09468267299118793
+   "band_n": 168,
+   "local_typical_density": 0.2901745572290916,
+   "vs_same_price": -0.09412421841792262
   },
   {
    "id": "c441",
@@ -13402,11 +13402,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 155,
+   "rank": 156,
    "pct": 48,
-   "band_n": 165,
-   "local_typical_density": 0.2754464224364637,
-   "vs_same_price": -0.05358005376167696
+   "band_n": 168,
+   "local_typical_density": 0.2751414693646536,
+   "vs_same_price": -0.05253108913088467
   },
   {
    "id": "c442",
@@ -13436,11 +13436,11 @@
    "price_band_id": "10to15",
    "r_band_id": "normal",
    "r_band": "正常",
-   "rank": 158,
+   "rank": 159,
    "pct": 46,
-   "band_n": 165,
-   "local_typical_density": 0.2754464224364637,
-   "vs_same_price": -0.05769803114131222
+   "band_n": 168,
+   "local_typical_density": 0.2751414693646536,
+   "vs_same_price": -0.0566536306711114
   },
   {
    "id": "c443",
@@ -13470,11 +13470,113 @@
    "price_band_id": "10to15",
    "r_band_id": "low",
    "r_band": "偏低",
-   "rank": 199,
+   "rank": 201,
    "pct": 23,
-   "band_n": 165,
-   "local_typical_density": 0.25993520757428507,
-   "vs_same_price": -0.05101579319852001
+   "band_n": 168,
+   "local_typical_density": 0.2597382290516327,
+   "vs_same_price": -0.05029610896967651
+  },
+  {
+   "id": "c444",
+   "trim_slug": "ah-volkswagen-id-aura-l5-79878",
+   "series_slug": "volkswagen-id-aura-l5",
+   "name": "ID.AURA L5 2027款 580 Plus",
+   "p0": 11.49,
+   "k": 1.0,
+   "k3": 0.0,
+   "gate": "⚠️",
+   "k_clause": null,
+   "k_effective": 1.0,
+   "dims": {
+    "S": 3.8421479710772486,
+    "D": 2.9806821619441357,
+    "A": 2.8346188945203368,
+    "C": 2.805730185933964,
+    "T": 3.2720878286314194,
+    "P": 3.6003394832689337,
+    "F": 2.5794051234913273
+   },
+   "equivalent": 3.1294763,
+   "paper_density": 0.2723652132288947,
+   "density": 0.2723652132288947,
+   "r": 1.008760048995906,
+   "price_band": "10 – 15 万",
+   "price_band_id": "10to15",
+   "r_band_id": "normal",
+   "r_band": "正常",
+   "rank": 127,
+   "pct": 65,
+   "band_n": 168,
+   "local_typical_density": 0.2823477684833427,
+   "vs_same_price": -0.03535553090456589
+  },
+  {
+   "id": "c445",
+   "trim_slug": "ah-volkswagen-id-aura-l5-79879",
+   "series_slug": "volkswagen-id-aura-l5",
+   "name": "ID.AURA L5 2027款 580 Pro",
+   "p0": 12.49,
+   "k": 1.0,
+   "k3": 0.0,
+   "gate": "⚠️",
+   "k_clause": null,
+   "k_effective": 1.0,
+   "dims": {
+    "S": 3.8421479710772486,
+    "D": 2.9806821619441357,
+    "A": 2.8346188945203368,
+    "C": 2.805730185933964,
+    "T": 3.2720878286314194,
+    "P": 3.6003394832689337,
+    "F": 3.3420899608344654
+   },
+   "equivalent": 3.2058119,
+   "paper_density": 0.25667028823058446,
+   "density": 0.25667028823058446,
+   "r": 0.9506306971503128,
+   "price_band": "10 – 15 万",
+   "price_band_id": "10to15",
+   "r_band_id": "normal",
+   "r_band": "正常",
+   "rank": 172,
+   "pct": 39,
+   "band_n": 168,
+   "local_typical_density": 0.2673906263283613,
+   "vs_same_price": -0.040092423002936695
+  },
+  {
+   "id": "c446",
+   "trim_slug": "ah-volkswagen-id-aura-l5-79506",
+   "series_slug": "volkswagen-id-aura-l5",
+   "name": "ID.AURA L5 2027款 580 Max 激光雷达版",
+   "p0": 13.99,
+   "k": 1.0,
+   "k3": 0.0,
+   "gate": "✅",
+   "k_clause": null,
+   "k_effective": 1.0,
+   "dims": {
+    "S": 3.8421479710772486,
+    "D": 2.9806821619441357,
+    "A": 4.447459530795906,
+    "C": 2.805730185933964,
+    "T": 3.2720878286314194,
+    "P": 3.6003394832689337,
+    "F": 3.3420899608344654
+   },
+   "equivalent": 3.3206897,
+   "paper_density": 0.23736166547533952,
+   "density": 0.23736166547533952,
+   "r": 0.8791172795382944,
+   "price_band": "10 – 15 万",
+   "price_band_id": "10to15",
+   "r_band_id": "low",
+   "r_band": "偏低",
+   "rank": 229,
+   "pct": 10,
+   "band_n": 168,
+   "local_typical_density": 0.24763257492125293,
+   "vs_same_price": -0.041476406927398624
   }
  ]
 }

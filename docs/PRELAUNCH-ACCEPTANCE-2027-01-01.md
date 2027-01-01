@@ -105,3 +105,41 @@ python3.11 deploy/drill_phase2.py --artifact web/dist-artifact --nginx-bin "$(co
 ### 6.5 本地部署边界
 
 - 容器名为 `valuemoto-local`，只绑定 `127.0.0.1:8099 -> 80`，只读挂载最终制品到 `/srv/valuemoto`，并使用仓库模板渲染的本地 Nginx 配置；没有 push、腾讯云生产部署、发布、对外发送或生产 secrets 变更。
+
+
+---
+
+## 7. 2027-01-01 后续增量：算法对比、英文版、新车更新器与全量门禁复验
+
+> 本节记录 `ab48749` 之后的增量成果；第 1–6 节保留为扩库前/扩库当批的历史记录，凡计数冲突以本节为准。所有动作均在本地完成：**未 push、未部署腾讯云、未对外发布**。
+
+### 7.1 GitHub 上游算法同输入对比（US-2）
+- 对比报告：[`docs/algorithm-comparison-github-2027-01-01.md`](algorithm-comparison-github-2027-01-01.md)，机器可读结果 `reports/algorithm-comparison-2027-01-01.json`，复现脚本 `scoring/comparison/compare_upstream.py`。
+- `origin/main`（`d46ad85`）：与本机 `v3.7.yaml` 解析后权重完全一致，同样 K3=`not_landed`/`k3=0`、密度公式 `density=(equivalent+k3)/p0*k`；逐车 R 相同、Top10/Top50 100% 重合；但远端用四档五星/百分位名次，本机用五档按 R 名次，段内名次平均位移 4.24 位、最大 60 位。
+- `origin/merge/v3.8-main-verify`（`5d7276b`，未合入 main）：默认 `v3.8.yaml` `anchor=0.30`、K3 入分子、strict K 须等于 active 条款乘积（strict 拒绝 8 款），兼容模式最大 `|ΔR|=0.2174`、段内名次最大位移 136 位。本机生产公式未改动。
+
+### 7.2 英文版网站 `/en`（US-4）
+- 路由：`/en/`、`/en/rankings/`、`/en/method/` 及 399 个 `/en/cars/<seriesSlug>/<trimSlug>/` 英文详情页；中文页顶栏/详情提供 `中文 / EN` 切换与 `<link rel="hreflang">` 互链，`<html lang>` 与 canonical 按语言隔离。
+- 数值直接读取锁定 `release.results.json`（同分同源，不二次计算）；价格明确以人民币 CNY 展示（如 `¥139,900`）；参数标签 351 项、参数值 874 项在 `i18n-en.json` 中 **100% 无中文残留**（生成器强制校验），7 维、30 项、R 档、价位档全部英译。
+- 构建性能修复：将 `alternateEnPath`/`alternateZhPath` 拆到零依赖 `i18n-paths.ts`，并将 `VehicleSpecs` 的英文翻译改为注入 `translator`、移除 `i18n.ts` 对 `site-catalog.json` 的静态 import，避免英文词典混入中文首屏 `App`/`vehicle-specs` chunk；最大单 JS chunk gzip 由 163984 字节降至 **121146 字节**。
+
+### 7.3 新车定期更新器（US-3）
+- 脚本 `scoring/updater/car_updater.py`，单测 `scoring/tests/test_car_updater.py`（7 项 OK，含隔离临时仓库真实发布 + reconcile 对账 + 幂等二次运行），说明文档 [`docs/car-updater-guide.md`](car-updater-guide.md)，GitHub Actions 只读发现模板 `.github/workflows/car-update.yml`。
+- 数据源：Bing/Google 公开新闻 RSS + 汽车之家新车频道 `__NEXT_DATA__` + 品牌车系目录 + 公开 `getParamConf` 参数接口；不绕过登录/验证码。
+- 真实导入结果：本轮从公开网络导入 **一汽-大众 ID.AURA L5**（series_id 8832）3 个纯电版本，生成不可变发布 `production-399-2027-01-01`（399 款 / 94 车系 / 383 款 30 项明细）；原路特斯 EMIRA、凯美瑞等纯燃油车系及未上市版本自动跳过并记入报告 `skipped_series`。第二次运行幂等返回 `no_new_models`。
+- 边界：新增 3 款为汽车之家单源公开参数（未经第二源交叉核验），由既有 `autofill.score_items` 规则自动打分；非 353 golden 快照按 `reconcile.py` 非 golden 分支做全字段重算与基线/权重哈希冻结校验（US-1 已加固）。
+
+### 7.4 全量门禁 1–8 与双引擎复验（基于最终制品）
+- 最终快照：`production-399-2027-01-01`；`build:site` 生成 **904 个可索引页面 + 1 个真实 404**（中文 502 + 英文 402），白名单制品 960 个文件，`deploy/verify_artifact.py` 与 `sync_release.mjs --check` 通过。
+- **门禁 1**：`scoring/tests` 86 项 OK；全部 3 个 release（`dp-v3.7-freeze-r1`、`production-396-2027-01-01`、`production-399-2027-01-01`）`publish.py --verify` 与 `reconcile.py` 全部通过；`deploy/tests` 25 项 OK。
+- **门禁 2–4**：`lint` 0 error（仅既有 warning）、`tsc -b` 通过、Vitest 26 文件 / **264 测试**全部通过、`validate:data` 通过、`generate_site_model.py` 与 `build_i18n_en.py` 重生成无 diff。
+- **门禁 5**：`staging_check.py` 通过：904 规范页 / 1845 内链 / 1277 重定向 / 2554 map 条目 / 12 条 404 路径。
+- **门禁 6**：Chromium 与 WebKit `browser_check` 各 8 页 × 4 视口 = 32 次全部通过（0 pageerror/hydration、键盘导航与 301/404 正常、禁 JS 正文可见、无横向溢出）。
+- **门禁 7**：`quality_gate.py` 通过：axe critical/serious = 0（14 个页面×视口组合）、焦点/名称/reduced-motion 正常、移动 LCP/CLS/TTFB 达标、gzip 预算满足（预算文件仅按顶栏切换链接与动态模型数更新实测值，最大 chunk 上限由 163984 收紧到 121146，未放宽任何 WCAG/性能阈值）。
+- **门禁 8**：`drill_phase2.py` 真实 Nginx D1–D7 **7/7 PASS**。
+- **本地预览与截图目检**：`valuemoto-local`（<http://127.0.0.1:8099/>）已更新至最新制品并通过 `smoke.py`；英文首页、排行榜、新增 ID.AURA L5 英文详情页及中文详情页在 1440px 与 390px 视口下均 `200`、`scrollWidth == 视口宽度`、`html lang` 正确、`0 pageerror`；截图存于 `reports/en-visual-2027-01-01/`。
+
+### 7.5 外部动作与 CI 环境边界（保持未闭环）
+- 本机 macOS Firefox headless 仍因沙箱/SWGL 限制无法启动（未伪造通过）；GitHub Actions `verify.yml` 的 `browser-e2e` job 在 `ubuntu-latest` 配置了 Chromium/WebKit/Firefox 三引擎，需 push/PR 后实跑确认。
+- 定时更新器 `.github/workflows/car-update.yml` 默认 `contents: read` 只做发现/干跑；若需定时自动建 PR，需授权后改为 `contents: write` / `pull-requests: write` 并接 `verify.yml` 门禁。
+- 下文第 5 节所列 push、GitHub production secrets、腾讯云生产配置与切换、真机/读屏器/用户测试、72h 观察窗全部仍需用户明确授权，未在本轮执行。

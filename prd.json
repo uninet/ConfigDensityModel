@@ -37,13 +37,13 @@
       "id": "US-3",
       "title": "多源新车定期更新器 CLI、TDD、定时模板与文档",
       "priority": 5,
-      "passes": false
+      "passes": true
     },
     {
       "id": "QA",
       "title": "全量门禁 1-8、双引擎检查、视觉截图与本地提交",
       "priority": 6,
-      "passes": false
+      "passes": true
     }
   ]
 }

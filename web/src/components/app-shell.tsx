@@ -20,7 +20,7 @@ import {
   type PendingTrim,
 } from "@/lib/site-catalog"
 import { specForTrim } from "@/lib/car-spec"
-import { alternateEnPath, alternateZhPath } from "@/lib/i18n"
+import { alternateEnPath, alternateZhPath } from "@/lib/i18n-paths"
 import { Disclaimer } from "@/components/disclaimer"
 import { LinkPrefetch } from "@/components/link-prefetch"
 import { carHaystack } from "@/lib/search"
