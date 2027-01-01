@@ -49,7 +49,17 @@ if command -v apt-get >/dev/null 2>&1; then
   apt-get update -y
   apt-get install -y --no-install-recommends nginx python3 sudo ca-certificates openssh-client openssh-server
 elif command -v yum >/dev/null 2>&1; then
-  yum install -y nginx python3 sudo ca-certificates
+  MISSING=""
+  for bin_pkg in "nginx:nginx" "python3:python3" "sudo:sudo" "update-ca-trust:ca-certificates" "sshd:openssh-server" "ssh:openssh-clients"; do
+    b="${bin_pkg%%:*}"
+    p="${bin_pkg##*:}"
+    if ! command -v "$b" >/dev/null 2>&1; then
+      MISSING="$MISSING $p"
+    fi
+  done
+  if [ -n "$MISSING" ]; then
+    yum install -y $MISSING
+  fi
 fi
 
 id valuemoto-deploy >/dev/null 2>&1 || useradd -m -s /bin/bash valuemoto-deploy
