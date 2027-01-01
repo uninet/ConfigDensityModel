@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react"
 import { specForTrim, specRows, sourceLabel } from "@/lib/car-spec"
+import {
+  specGroupLabelEn,
+  specLabelEn,
+  specSubgroupLabelEn,
+  specValueEn,
+} from "@/lib/i18n"
 
 export interface SpecItem {
   label: string
@@ -91,10 +97,12 @@ function openTarget(id: string) {
 export function VehicleSpecs({
   trimSlug,
   initialSheet,
+  locale = "zh",
 }: {
   trimSlug: string | null | undefined
   /** 测试与未来 SSR 预注入入口；正常运行时首屏不内联 1MB 全量参数。 */
   initialSheet?: FullSpecSheet
+  locale?: "zh" | "en"
 }) {
   const [loaded, setLoaded] = useState<{ trim: string; sheet: FullSpecSheet } | null>(() =>
     initialSheet && trimSlug ? { trim: trimSlug, sheet: initialSheet } : null,
@@ -112,8 +120,33 @@ export function VehicleSpecs({
     }
   }, [trimSlug])
 
-  const full = loaded && loaded.trim === trimSlug ? loaded.sheet : undefined
-  const groups = full?.groups ?? legacyGroups(trimSlug)
+  const isEn = locale === "en"
+  const rawFull = loaded && loaded.trim === trimSlug ? loaded.sheet : undefined
+  const toEnItems = (items: SpecItem[]): SpecItem[] =>
+    isEn ? items.map((it) => ({ label: specLabelEn(it.label), value: specValueEn(it.value) })) : items
+  const full: FullSpecSheet | undefined = rawFull
+    ? {
+        ...rawFull,
+        groups: rawFull.groups.map((g) => ({
+          ...g,
+          label: isEn ? specGroupLabelEn(g.id, g.label) : g.label,
+          subgroups: g.subgroups.map((sg) => ({
+            label: isEn ? specSubgroupLabelEn(sg.label) : sg.label,
+            items: toEnItems(sg.items),
+          })),
+        })),
+      }
+    : undefined
+  const groups: SpecGroup[] = full
+    ? full.groups
+    : legacyGroups(trimSlug).map((g) => ({
+        ...g,
+        label: isEn ? specGroupLabelEn(g.id, g.label) : g.label,
+        subgroups: g.subgroups.map((sg) => ({
+          label: isEn ? specSubgroupLabelEn(sg.label) : sg.label,
+          items: toEnItems(sg.items),
+        })),
+      }))
   const count =
     full?.parameterCount ??
     groups.reduce(
@@ -133,9 +166,11 @@ export function VehicleSpecs({
     <section className="section vehicle-specs" id="vehicle-specs" aria-labelledby="vehicle-specs-title">
       <div className="section__head">
         <div>
-          <p className="section__eyebrow section--cobalt">车辆参数</p>
-          <h2 className="section__title" id="vehicle-specs-title">参数表</h2>
-          <p className="section__desc">按用途分组，支持展开与跳转。</p>
+          <p className="section__eyebrow section--cobalt">{isEn ? "Specifications" : "车辆参数"}</p>
+          <h2 className="section__title" id="vehicle-specs-title">{isEn ? "Vehicle specifications" : "参数表"}</h2>
+          <p className="section__desc">
+            {isEn ? "Grouped public specifications; missing values are never estimated." : "按用途分组，支持展开与跳转。"}
+          </p>
         </div>
       </div>
 
@@ -143,18 +178,20 @@ export function VehicleSpecs({
         <div className="vm-card vehicle-specs__shell">
           <div className="vehicle-specs__meta muted mono">
             <span>
-              {full ? "完整公开配置表" : "已收录核心参数"} · {count} 项
+              {full
+                ? (isEn ? "Full public spec sheet" : "完整公开配置表")
+                : (isEn ? "Core published specs" : "已收录核心参数")} · {count} {isEn ? "items" : "项"}
             </span>
             {full ? (
               <a href={full.source} target="_blank" rel="noreferrer">
-                {full.sourceLabel}
+                {isEn ? "Autohome public configuration" : full.sourceLabel}
               </a>
             ) : (
-              <span>{sourceLabel(fallbackSpec?.source) ?? "来源未标注"}</span>
+              <span>{isEn ? "Published spec card" : (sourceLabel(fallbackSpec?.source) ?? "来源未标注")}</span>
             )}
           </div>
           <div className="vehicle-specs__toolbar">
-            <nav aria-label="车辆参数分组">
+            <nav aria-label={isEn ? "Specification groups" : "车辆参数分组"}>
               <ul className="vehicle-specs__jump">
                 {groups.map((group) => (
                   <li key={group.id}>
@@ -170,7 +207,7 @@ export function VehicleSpecs({
               </ul>
             </nav>
             <button type="button" className="btn btn--ghost btn--sm" onClick={expandAll}>
-              展开全部
+              {isEn ? "Expand all" : "展开全部"}
             </button>
           </div>
           <div className="vehicle-specs__groups">
@@ -188,7 +225,7 @@ export function VehicleSpecs({
                 >
                   <summary>
                     <span>{group.label}</span>
-                    <span className="vehicle-specs__count">{groupCount} 项</span>
+                    <span className="vehicle-specs__count">{groupCount} {isEn ? "items" : "项"}</span>
                   </summary>
                   <div className="vehicle-specs__group-body">
                     {group.subgroups.map((subgroup) => (
@@ -212,8 +249,12 @@ export function VehicleSpecs({
         </div>
       ) : (
         <div className="panel table-empty" role="status">
-          <strong>这辆车暂未收录可核验参数</strong>
-          <p>我们只展示有公开来源的字段，不用车系均值或猜测补齐。</p>
+          <strong>{isEn ? "No verified specifications available" : "这辆车暂未收录可核验参数"}</strong>
+          <p>
+            {isEn
+              ? "We only display fields with a public source and never fill gaps with series averages."
+              : "我们只展示有公开来源的字段，不用车系均值或猜测补齐。"}
+          </p>
         </div>
       )}
     </section>

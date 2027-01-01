@@ -20,6 +20,7 @@ import {
   type PendingTrim,
 } from "@/lib/site-catalog"
 import { specForTrim } from "@/lib/car-spec"
+import { alternateEnPath, alternateZhPath } from "@/lib/i18n"
 import { Disclaimer } from "@/components/disclaimer"
 import { LinkPrefetch } from "@/components/link-prefetch"
 import { carHaystack } from "@/lib/search"
@@ -194,6 +195,16 @@ const STATIC_META: Record<string, { title: string; description: string }> = {
 
 export function resolveRoute(pathname: string): RouteInfo {
   const p = normalizePath(pathname)
+  if (p === "/en" || p === "/en/rankings" || p === "/en/method") {
+    return { kind: "static", path: p, key: p }
+  }
+  if (p.startsWith("/en/cars/")) {
+    const trim = TRIM_BY_PATH.get(p.slice(3))
+    if (trim) {
+      return { kind: "en-trim", path: p, trim, series: SERIES_BY_SLUG.get(trim.seriesSlug) } as unknown as RouteInfo
+    }
+    return { kind: "missing", path: p }
+  }
 
   // ① 新语义详情：/cars/{seriesSlug}/{trimSlug}
   const trim = TRIM_BY_PATH.get(p)
@@ -389,6 +400,50 @@ export function metaFor(info: RouteInfo, introText?: string): {
   robots?: string
 } {
   const canonical = canonicalUrl(info.path)
+  if (info.path === "/en" || info.path === "/en/rankings" || info.path === "/en/method") {
+    const EN_STATIC: Record<string, { title: string; description: string }> = {
+      "/en": {
+        title: `Valuemoto · Car Configuration Value Rankings in China (${SITE_CATALOG.meta.carCount} Models)`,
+        description: `Compare ${SITE_CATALOG.meta.carCount} on-sale car versions in China by equipment density and R index. Transparent 7-dimension, 30-item methodology with RMB official prices.`,
+      },
+      "/en/rankings": {
+        title: `Car Value Rankings in China (English) · ${SITE_NAME}`,
+        description: `Rankings of ${SITE_CATALOG.meta.carCount} car versions sold in China by R index and configuration density across five RMB price bands.`,
+      },
+      "/en/method": {
+        title: `Methodology & Formula Disclosure (English) · ${SITE_NAME}`,
+        description: `How Valuemoto calculates equipment-equivalent value, adjusted density, K correction and the R index against the ${ANCHOR} market anchor.`,
+      },
+    }
+    const m = EN_STATIC[info.path]
+    return {
+      title: m.title,
+      description: m.description,
+      canonical,
+      jsonld: { "@context": "https://schema.org", "@type": "WebPage", name: m.title, description: m.description, url: canonical, inLanguage: "en" },
+    }
+  }
+  if ((info as unknown as { kind: string }).kind === "en-trim") {
+    const et = (info as unknown as { trim: CatalogTrim }).trim
+    const label = `${et.seriesEnglishName} ${englishTrimLabel(et)}`
+    const priceCny = Math.round(et.p0 * 10000).toLocaleString("en-US")
+    const desc = `${label} (Chinese: ${et.name}) — official MSRP ¥${priceCny} CNY, configuration density ${et.density.toFixed(3)}, R index ${et.r.toFixed(2)}. Based on the locked ${MODEL_VERSION} release.`
+    return {
+      title: `${label} · Configuration Density & Price · ${SITE_NAME}`,
+      description: desc,
+      canonical,
+      jsonld: {
+        "@context": "https://schema.org",
+        "@type": "Vehicle",
+        name: label,
+        alternateName: et.name,
+        model: et.seriesEnglishName,
+        inLanguage: "en",
+        url: canonical,
+        offers: { "@type": "Offer", price: Math.round(et.p0 * 10000), priceCurrency: "CNY" },
+      },
+    }
+  }
   const org = { "@type": "Organization", name: SITE_NAME, url: BASE_URL }
   const breadcrumb = (items: Array<{ name: string; path: string }>) => ({
     "@type": "BreadcrumbList",
@@ -594,6 +649,7 @@ function applySeoMetadata(pathname: string): void {
   const m = metaFor(info)
 
   document.title = m.title
+  document.documentElement.lang = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "zh-CN"
   // T09：逐路由写 robots，防止从 404 导航回正常页时不复原（SPA 不复位 head）
   upsertMeta("name", "robots", m.robots ?? "index,follow")
   upsertMeta("name", "description", m.description)
@@ -604,13 +660,16 @@ function applySeoMetadata(pathname: string): void {
   if (m.canonical) {
     upsertMeta("property", "og:url", m.canonical)
     upsertLink("canonical", m.canonical)
-    // H12：单语站点做自指 hreflang + x-default，避免多语歧义
-    upsertLink("alternate", m.canonical, "zh-CN")
-    upsertLink("alternate", m.canonical, "x-default")
+    const isEn = pathname === "/en" || pathname.startsWith("/en/")
+    upsertLink("alternate", canonicalUrl(alternateZhPath(pathname)), "zh-CN")
+    upsertLink("alternate", canonicalUrl(alternateEnPath(pathname)), "en")
+    upsertLink("alternate", canonicalUrl(alternateZhPath(pathname)), "x-default")
+    void isEn
   } else {
     removeMeta("property", "og:url")
     removeLink("canonical")
     removeLink("alternate", "zh-CN")
+    removeLink("alternate", "en")
     removeLink("alternate", "x-default")
   }
 
@@ -674,6 +733,11 @@ export function AppShell({ children }: { children: ReactNode }) {
     }
   }, [menuOpen])
 
+  const isEn = pathname === "/en" || pathname.startsWith("/en/")
+  const langSwitchTarget = isEn ? alternateZhPath(pathname) : alternateEnPath(pathname)
+  const navItems = isEn
+    ? [{ to: "/en/rankings", label: "Rankings", end: false }, { to: "/en/method", label: "Method", end: false }]
+    : NAV
   const isHome = pathname === "/"
   const isSearchPage = pathname === "/search" || pathname.startsWith("/search/")
 
@@ -693,12 +757,12 @@ export function AppShell({ children }: { children: ReactNode }) {
       <LinkPrefetch />
 
       <a href="#main" className="skip-link">
-        跳到主内容
+        {isEn ? "Skip to main content" : "跳到主内容"}
       </a>
 
       <header className="topbar">
         <div className="topbar__inner">
-          <NavLink className="brand" to="/">
+          <NavLink className="brand" to={isEn ? "/en" : "/"}>
             <svg className="brand__mark" viewBox="0 0 28 28" aria-hidden="true" fill="none">
               <rect x="2" y="2" width="24" height="24" rx="5" fill="var(--vm-ink)" />
               <path d="M7 18.8 11.5 9l3.2 6.1L16.4 9 21 18.8" stroke="var(--vm-cream)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -707,15 +771,15 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span className="brand__name">Valuemoto</span>
           </NavLink>
 
-          {!isHome && !isSearchPage ? <NavSearch /> : null}
+          {!isHome && !isSearchPage && !isEn ? <NavSearch /> : null}
 
           <nav
             ref={navRef}
             id="site-nav"
             className={menuOpen ? "nav is-open" : "nav"}
-            aria-label="主导航"
+            aria-label={isEn ? "Primary navigation" : "主导航"}
           >
-            {NAV.map((item) => (
+            {navItems.map((item) => (
               <NavLink key={item.to} to={item.to} end={item.end} className="nav__link">
                 {item.label}
               </NavLink>
@@ -723,9 +787,14 @@ export function AppShell({ children }: { children: ReactNode }) {
           </nav>
 
           <div className="topbar__tools">
+            <Link className="compare-link" to={langSwitchTarget} hrefLang={isEn ? "zh-CN" : "en"} lang={isEn ? "zh-CN" : "en"}>
+              {isEn ? "中文" : "EN"}
+            </Link>
+            {!isEn ? (
             <Link className="compare-link" data-compare-link to="/compare">
               配置对比 <CompareBadge />
             </Link>
+            ) : null}
             <button
               ref={menuBtnRef}
               type="button"
@@ -751,7 +820,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="container container--wide">
           <div className="footer__grid">
             <div>
-              <NavLink className="brand" to="/">
+              <NavLink className="brand" to={isEn ? "/en" : "/"}>
                 <svg className="brand__mark" viewBox="0 0 28 28" aria-hidden="true" fill="none">
                   <rect x="2" y="2" width="24" height="24" rx="5" fill="var(--vm-ink)" />
                   <path d="M7 18.8 11.5 9l3.2 6.1L16.4 9 21 18.8" stroke="var(--vm-cream)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />

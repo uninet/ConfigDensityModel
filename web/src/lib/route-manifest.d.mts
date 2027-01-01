@@ -7,6 +7,9 @@ export type LegacyRedirectEntry = {
   to: string
   status: number
 }
+export const EN_DETAIL_PATH_RE: RegExp
+export const EN_STATIC_ENTRY_PATHS: string[]
+export const EN_DETAIL_PATTERN: string
 export const LEGACY_REDIRECTS: LegacyRedirectEntry[]
 export type RouteEntry = {
   key: string

@@ -31,7 +31,7 @@
       "id": "US-4b",
       "title": "英文页面、/en 路由、hreflang、预渲染与门禁适配",
       "priority": 4,
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-3",

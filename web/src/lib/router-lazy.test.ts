@@ -7,6 +7,7 @@ import {
   loadMatrix,
   loadSearch,
   loadCarDetail,
+  loadEnPages,
   loadCompare,
   loadModel,
   loadKRules,
@@ -40,18 +41,18 @@ afterEach(() => {
 describe("路由懒加载单例 loader（t6 / P2）", () => {
   const loaders = [
     loadOverview, loadRankings, loadMatrix, loadSearch, loadCarDetail, loadCompare, loadModel, loadKRules,
-    loadMethod, loadSeriesIndex, loadSeriesDetail, loadTrimDetail,
+    loadMethod, loadSeriesIndex, loadSeriesDetail, loadTrimDetail, loadEnPages,
   ]
 
   it("导出 12 个具名 lazy loader，均为可调用函数", () => {
-    expect(loaders).toHaveLength(12)
+    expect(loaders).toHaveLength(13)
     for (const l of loaders) expect(typeof l).toBe("function")
   })
 
-  it("App.tsx 的 12 个 lazy 全部引用 router.ts 的 loadXxx（非内联 import，共用单例）", () => {
+  it("App.tsx 的全部 lazy 引用 router.ts 的 loadXxx（非内联 import，共用单例）", () => {
     const app = readFileSync(resolve(__dirname, "..", "App.tsx"), "utf8")
-    const lazyLines = app.split("\n").filter((l) => /const \w+Page = lazy\(/.test(l))
-    expect(lazyLines).toHaveLength(12)
+    const lazyLines = app.split("\n").filter((l) => /const \w+ = lazy\(/.test(l))
+    expect(lazyLines).toHaveLength(13)
     for (const l of lazyLines) {
       expect(l).toMatch(/lazy\(load\w+\)/) // 引用具名 loader
       expect(l).not.toMatch(/lazy\(\(\)\s*=>\s*import/) // 不含内联 import

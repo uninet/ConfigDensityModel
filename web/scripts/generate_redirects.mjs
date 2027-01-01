@@ -14,6 +14,7 @@ import { fileURLToPath } from "node:url"
 import {
   LEGACY_REDIRECTS,
   STATIC_ENTRY_PATHS,
+  EN_STATIC_ENTRY_PATHS,
   canonPath,
 } from "../src/lib/route-manifest.mjs"
 
@@ -25,7 +26,10 @@ const args = process.argv.slice(2)
 const outIndex = args.indexOf("--out")
 const OUT = path.resolve(ROOT, outIndex >= 0 ? args[outIndex + 1] : "generated")
 
-const canonicalPath = new Set(STATIC_ENTRY_PATHS.map(canonPath))
+const canonicalPath = new Set([...STATIC_ENTRY_PATHS, ...EN_STATIC_ENTRY_PATHS].map(canonPath))
+for (const trim of CATALOG.trims) {
+  if (trim.detailPath) canonicalPath.add(canonPath(`/en${trim.detailPath}`))
+}
 for (const series of CATALOG.series) {
   if (series.slug) canonicalPath.add(canonPath(`/series/${series.slug}`))
 }

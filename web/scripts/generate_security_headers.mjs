@@ -12,6 +12,7 @@ import crypto from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { EN_STATIC_ENTRY_PATHS } from "../src/lib/route-manifest.mjs"
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const args = process.argv.slice(2)
@@ -53,9 +54,10 @@ function inlineExecutableScripts(html, file) {
 }
 
 const htmlFiles = walk(DIST).filter((file) => file.endsWith(".html"))
-const expectedHtml = catalog.meta.pageCount + 1
+const enPages = EN_STATIC_ENTRY_PATHS.length + catalog.trims.length
+const expectedHtml = catalog.meta.pageCount + enPages + 1
 if (htmlFiles.length !== expectedHtml) {
-  fail(`HTML 文件应为 ${catalog.meta.pageCount} 可索引页 + 404.html = ${expectedHtml}，实际 ${htmlFiles.length}`)
+  fail(`HTML 文件应为 ${catalog.meta.pageCount + enPages} 可索引页（含英文） + 404.html = ${expectedHtml}，实际 ${htmlFiles.length}`)
 }
 
 const allHashes = new Set()

@@ -17,6 +17,7 @@ import { AppShell } from "@/components/app-shell"
 import NotFoundPage from "@/pages/not-found"
 import {
   loadCarDetail,
+  loadEnPages,
   loadCompare,
   loadKRules,
   loadMatrix,
@@ -44,6 +45,8 @@ const MethodPage = lazy(loadMethod)
 const SeriesIndexPage = lazy(loadSeriesIndex)
 const SeriesDetailPage = lazy(loadSeriesDetail)
 const TrimDetailPage = lazy(loadTrimDetail)
+const EnRouteView = lazy(loadEnPages)
+
 
 /**
  * T1：页面组件表。
@@ -71,6 +74,10 @@ export type PageModules = Record<
   | "seriesIndex"
   | "seriesDetail"
   | "trimDetail"
+  | "enOverview"
+  | "enRankings"
+  | "enCarDetail"
+  | "enMethod"
   | "notFound",
   ComponentType
 >
@@ -88,6 +95,10 @@ const lazyPages: PageModules = {
   seriesIndex: SeriesIndexPage,
   seriesDetail: SeriesDetailPage,
   trimDetail: TrimDetailPage,
+  enOverview: EnRouteView,
+  enRankings: EnRouteView,
+  enCarDetail: EnRouteView,
+  enMethod: EnRouteView,
   notFound: NotFoundPage,
 }
 
@@ -229,8 +240,13 @@ export function AppTree({ pages }: { pages?: PageModules }) {
     seriesIndex: SeriesIndex,
     seriesDetail: SeriesDetail,
     notFound: NotFound,
+    enOverview: EnOverview,
+    enRankings: EnRankings,
+    enCarDetail: EnCarDetail,
+    enMethod: EnMethod,
   } = p
-
+  const enModules = pages ?? lazyPages
+  void enModules
   return (
     <PageModulesContext.Provider value={p}>
       <TooltipProvider>
@@ -252,6 +268,10 @@ export function AppTree({ pages }: { pages?: PageModules }) {
                 <Route path="/series" element={<SeriesIndex />} />
                 <Route path="/series/:key" element={<SeriesDetail />} />
                 <Route path="/trim/:id" element={<LegacyTrimRedirect />} />
+                <Route path="/en" element={<EnOverview />} />
+                <Route path="/en/rankings" element={<EnRankings />} />
+                <Route path="/en/method" element={<EnMethod />} />
+                <Route path="/en/cars/:seriesSlug/:trimSlug" element={<EnCarDetail />} />
                 <Route path="/cars/:id" element={<LegacyCarRedirect />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>

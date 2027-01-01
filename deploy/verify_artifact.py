@@ -120,9 +120,10 @@ def verify(artifact: Path) -> list:
             int(info.get("static_entries", 0))
             + int(info.get("series_count", 0))
             + int(info.get("trim_count", 0))
+            + (int(info["en_route_count"]) if "en_route_count" in info else 0)
         ):
             errors.append(
-                "build-info.route_count 与 static_entries + series_count + trim_count 不一致："
+                "build-info.route_count 与 static_entries + series_count + trim_count (+ en_route_count) 不一致："
                 f"{route_count} != {info.get('static_entries')} + {info.get('series_count')} + {info.get('trim_count')}"
             )
         if info.get("not_found_count") != 1:

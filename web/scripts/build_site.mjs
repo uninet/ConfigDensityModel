@@ -3,6 +3,7 @@ import crypto from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
 import { spawnSync } from "node:child_process"
+import { EN_STATIC_ENTRY_PATHS } from "../src/lib/route-manifest.mjs"
 import { fileURLToPath } from "node:url"
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
@@ -89,7 +90,8 @@ const buildId = process.env.GITHUB_RUN_ID
 const STATIC_ENTRIES = 9
 const seriesCount = catalog.series.length
 const trimCount = catalog.trims.length
-const routeCount = STATIC_ENTRIES + seriesCount + trimCount
+const enRouteCount = EN_STATIC_ENTRY_PATHS.length + trimCount
+const routeCount = STATIC_ENTRIES + seriesCount + trimCount + enRouteCount
 
 // 白名单打包：只允许站点页面、哈希资源、公开静态文件、Nginx 片段与构建元数据进入制品。
 const SITE_FILES_EXACT = new Set([
@@ -146,7 +148,7 @@ for (const file of walk(DIST).sort()) {
   files[`site/${rel}`] = { sha256: sha256(file), bytes: stat.size }
 }
 if (htmlIndexCount !== routeCount) {
-  throw new Error(`可索引页面数 ${htmlIndexCount} 与 route_count ${routeCount}（9 静态入口 + ${seriesCount} 车系 + ${trimCount} 车型）不一致`)
+  throw new Error(`可索引页面数 ${htmlIndexCount} 与 route_count ${routeCount}（中文 9 + ${seriesCount} 车系 + ${trimCount} 车型 + 英文 ${enRouteCount}）不一致`)
 }
 if (!fs.existsSync(path.join(ARTIFACT, "site", "404.html"))) {
   throw new Error("制品缺少 site/404.html")
@@ -171,6 +173,8 @@ const buildInfo = {
   route_count: routeCount,
   not_found_count: 1,
   static_entries: STATIC_ENTRIES,
+  en_route_count: enRouteCount,
+  en_static_entries: EN_STATIC_ENTRY_PATHS.length,
   series_count: seriesCount,
   trim_count: trimCount,
   file_count: Object.keys(files).length,

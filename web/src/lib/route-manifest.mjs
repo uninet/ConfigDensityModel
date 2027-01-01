@@ -42,6 +42,10 @@ export const STATIC_ENTRY_PATHS = [
  * 固定 301 路由。它们不是可索引页面，不进入 sitemap。
  * 服务端 301 由构建脚本生成；App 内同样保留客户端兜底跳转。
  */
+export const EN_DETAIL_PATH_RE = /^\/en\/cars\/(?!c\d+(?:\/|$))[^/]+\/[^/]+$/
+export const EN_STATIC_ENTRY_PATHS = ["/en", "/en/rankings", "/en/method"]
+export const EN_DETAIL_PATTERN = "/en/cars/:seriesSlug/:trimSlug"
+
 export const LEGACY_REDIRECTS = [
   { from: "/market", to: "/rankings", status: 301 },
 ]
@@ -66,6 +70,10 @@ export const ROUTE_MANIFEST = [
   { key: "seriesIndex",  pattern: "/series",                    chunk: "src/pages/series-index.tsx",  match: (p) => p === "/series" || p === "/series/" },
   { key: "seriesDetail", pattern: "/series/:key",               chunk: "src/pages/series-detail.tsx", match: (p) => p.startsWith("/series/") },
   { key: "trimDetail",   pattern: "/trim/:id",                  chunk: "src/pages/trim-detail.tsx",   match: (p) => p.startsWith("/trim/") },
+  { key: "enOverview",   pattern: "/en",                         chunk: "src/pages/en-pages.tsx",       match: (p) => p === "/en" || p === "/en/" },
+  { key: "enRankings",   pattern: "/en/rankings",                chunk: "src/pages/en-pages.tsx",       match: (p) => p === "/en/rankings" || p === "/en/rankings/" },
+  { key: "enCarDetail",  pattern: "/en/cars/:seriesSlug/:trimSlug", chunk: "src/pages/en-pages.tsx",    match: (p) => EN_DETAIL_PATH_RE.test(p) },
+  { key: "enMethod",     pattern: "/en/method",                  chunk: "src/pages/en-pages.tsx",       match: (p) => p === "/en/method" || p === "/en/method/" },
 ]
 
 /** URL → route key；null = 404 / 无需额外预取。 */

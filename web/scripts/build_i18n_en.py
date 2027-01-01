@@ -250,7 +250,15 @@ def main() -> None:
     base_names = {}
     counts: dict[str, int] = {}
     for t in catalog["trims"]:
-        name = f"{t['seriesEnglishName']} {t.get('titleEn') or t['semanticSlug'].replace('-', ' ').title()}"
+        se = t["seriesEnglishName"]
+        te = t.get("titleEn") or t["semanticSlug"].replace("-", " ").title()
+        model_part = se.split(" ", 1)[1] if " " in se else se
+        # 去除 titleEn 开头重复的品牌/车系后缀（如 "Seal 06 Seal 06 ..."），品牌英文名统一取 seriesEnglishName
+        for prefix in (se + " ", model_part + " "):
+            if te.startswith(prefix):
+                te = te[len(prefix):]
+                break
+        name = f"{se} {te}"
         base_names[t["slug"]] = name
         counts[name] = counts.get(name, 0) + 1
 

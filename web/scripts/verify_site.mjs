@@ -6,6 +6,7 @@ import {
   LEGACY_REDIRECTS,
   SITE_BASE_URL,
   STATIC_ENTRY_PATHS,
+  EN_STATIC_ENTRY_PATHS,
   canonPath,
 } from "../src/lib/route-manifest.mjs"
 
@@ -38,7 +39,11 @@ for (const series of catalog.series) {
 for (const trim of catalog.trims) {
   if (trim.detailPath) expectedPaths.add(canonPath(trim.detailPath))
 }
-const expectedPageCount = STATIC_ENTRY_PATHS.length + catalog.series.length + catalog.trims.length
+for (const route of EN_STATIC_ENTRY_PATHS) expectedPaths.add(canonPath(route))
+for (const trim of catalog.trims) {
+  if (trim.detailPath) expectedPaths.add(canonPath(`/en${trim.detailPath}`))
+}
+const expectedPageCount = STATIC_ENTRY_PATHS.length + catalog.series.length + catalog.trims.length + EN_STATIC_ENTRY_PATHS.length + catalog.trims.length
 
 if (expectedPaths.size !== expectedPageCount) {
   fail(`路由期望应为 ${expectedPageCount}（${STATIC_ENTRY_PATHS.length} 静态入口 + ${catalog.series.length} 车系 + ${catalog.trims.length} 车型），实际 ${expectedPaths.size}`)
@@ -78,6 +83,12 @@ for (const route of expectedPaths) {
     fail(`${file} canonical 不一致：${canonical ?? "缺失"} ≠ ${expectedCanonical}`)
   }
   if (canonicalSet.has(canonical)) fail(`重复 canonical：${canonical}`)
+  const isEn = route === "/en" || route.startsWith("/en/")
+  if (!html.includes(`<html lang="${isEn ? "en" : "zh-CN"}">`)) fail(`${file} <html lang> 不正确`)
+  if (isEn) {
+    if (!html.includes('hreflang="zh-CN"') || !html.includes('hreflang="en"')) fail(`${file} 缺少中英 hreflang 互链`)
+    if (/\{\{[^}]+\}\}/.test(html)) fail(`${file} 残留模板占位符`)
+  }
   canonicalSet.add(canonical)
   if (/<meta name="robots" content="[^"]*noindex/i.test(html)) fail(`${file} 可索引页面被标成 noindex`)
   if (!/<title>[^<]+<\/title>/i.test(html)) fail(`${file} 缺少 title`)

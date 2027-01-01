@@ -48,6 +48,7 @@ export const loadMethod = once(() => import("@/pages/method"))
 export const loadSeriesIndex = once(() => import("@/pages/series-index"))
 export const loadSeriesDetail = once(() => import("@/pages/series-detail"))
 export const loadTrimDetail = once(() => import("@/pages/trim-detail"))
+export const loadEnPages = once(() => import("@/pages/en-pages"))
 
 function saveDataEnabled(): boolean {
   if (typeof navigator === "undefined") return false
@@ -287,6 +288,10 @@ const LOADER_BY_KEY: Partial<Record<string, RouteLoader>> = {
   model: loadModel,
   "k-rules": loadKRules,
   method: loadMethod,
+  enOverview: loadEnPages,
+  enRankings: loadEnPages,
+  enCarDetail: loadEnPages,
+  enMethod: loadEnPages,
 }
 /** manifest key → 预取去重 key（历史沿用 kebab-case，与 manifest 的 camelCase 不同）。 */
 const PREFETCH_KEY: Record<string, string> = {
@@ -294,6 +299,7 @@ const PREFETCH_KEY: Record<string, string> = {
   matrix: "matrix", search: "search",
   compare: "compare", model: "model", kRules: "k-rules", method: "method",
   seriesIndex: "series-index", seriesDetail: "series-detail", trimDetail: "trim-detail",
+  enOverview: "en-pages", enRankings: "en-pages", enCarDetail: "en-pages", enMethod: "en-pages",
 }
 
 function loaderForPath(pathname: string): { key: string; loader: RouteLoader } | null {

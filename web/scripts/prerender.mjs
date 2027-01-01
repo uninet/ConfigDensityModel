@@ -37,6 +37,8 @@ import {
   canonPath, chunkKeyForRoute, routeKeyForPath,
   DETAIL_PATH_RE, LEGACY_ID_PATH_RE, SITE_BASE_URL as BASE,
   STATIC_ENTRY_PATHS,
+  EN_STATIC_ENTRY_PATHS,
+  EN_DETAIL_PATH_RE,
 } from "../src/lib/route-manifest.mjs"
 const OUT = path.join(ROOT, "dist-prerender")
 const DIST_INDEX = path.join(ROOT, "dist", "index.html")
@@ -66,7 +68,7 @@ function esc(s) {
  * headFor 现在只做「把 metaFor 结果序列化成 HTML 标签」的纯渲染，不再生成任何
  * meta 内容。meta.canonical 已是绝对 URL（metaFor 产出），无需再拼 BASE。
  */
-function headFor({ title, description, canonical, ogImage, jsonld, robots, noCanonical }) {
+function headFor({ title, description, canonical, ogImage, jsonld, robots, noCanonical, alternateZh, alternateEn }) {
   const canonicalUrl = canonical || BASE + canonPath("/")
   const og = ogImage || `${BASE}/og-generic.png`
   return [
@@ -75,6 +77,9 @@ function headFor({ title, description, canonical, ogImage, jsonld, robots, noCan
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}" />`,
     noCanonical ? "" : `<link rel="canonical" href="${esc(canonicalUrl)}" />`,
+    !noCanonical && alternateZh ? `<link rel="alternate" hreflang="zh-CN" href="${esc(alternateZh)}" />` : "",
+    !noCanonical && alternateEn ? `<link rel="alternate" hreflang="en" href="${esc(alternateEn)}" />` : "",
+    !noCanonical && alternateZh ? `<link rel="alternate" hreflang="x-default" href="${esc(alternateZh)}" />` : "",
     robots ? `<meta name="robots" content="${esc(robots)}" />` : "",
     '<meta property="og:type" content="website" />',
     noCanonical ? "" : `<meta property="og:url" content="${esc(canonicalUrl)}" />`,
@@ -246,6 +251,10 @@ async function main() {
       seriesIndex: (await vite.ssrLoadModule("/src/pages/series-index.tsx")).default,
       seriesDetail: (await vite.ssrLoadModule("/src/pages/series-detail.tsx")).default,
       trimDetail: (await vite.ssrLoadModule("/src/pages/trim-detail.tsx")).default,
+      enOverview: (await vite.ssrLoadModule("/src/pages/en-pages.tsx")).default,
+      enRankings: (await vite.ssrLoadModule("/src/pages/en-pages.tsx")).default,
+      enCarDetail: (await vite.ssrLoadModule("/src/pages/en-pages.tsx")).default,
+      enMethod: (await vite.ssrLoadModule("/src/pages/en-pages.tsx")).default,
       notFound: (await vite.ssrLoadModule("/src/pages/not-found.tsx")).default,
     }
     // 得分介绍：与前端 ScoreIntroSection 同源的只读消费层 + 原始 JSON。
@@ -264,6 +273,24 @@ async function main() {
    * 保持「可见正文 = 结构化数据」不变量。title/description/canonical/robots 全部
    * 来自 metaFor 单一真源，本脚本不再自行生成任何 meta 内容。
    */
+  const alternateZhOf = (u) => {
+    const p = u.replace(/\/+$/, "") || "/"
+    if (!p.startsWith("/en")) return p
+    if (p === "/en") return "/"
+    if (p === "/en/rankings") return "/rankings"
+    if (p === "/en/method") return "/method"
+    if (p.startsWith("/en/cars/")) return p.slice(3)
+    return "/"
+  }
+  const alternateEnOf = (u) => {
+    const p = u.replace(/\/+$/, "") || "/"
+    if (p === "/") return "/en"
+    if (p === "/rankings") return "/en/rankings"
+    if (p === "/method") return "/en/method"
+    if (p.startsWith("/cars/")) return "/en" + p
+    return "/en"
+  }
+
   const metaForPath = (urlPath, introSlug) => {
     const intro = introSlug ? introForTrimSlug(introSlug) : undefined
     const m = metaFor(resolveRoute(urlPath), intro?.text)
@@ -273,6 +300,8 @@ async function main() {
       canonical: m.canonical,
       robots: m.robots,
       jsonld: m.jsonld,
+      alternateZh: m.canonical ? BASE + canonPath(alternateZhOf(urlPath)) : undefined,
+      alternateEn: m.canonical ? BASE + canonPath(alternateEnOf(urlPath)) : undefined,
     }
   }
 
@@ -289,7 +318,7 @@ async function main() {
    * 真实路由匹配由 AppTree 内部的 Routes 完成。
    */
   const pagesFor = (overrides = {}) => ({ ...pages, ...overrides })
-  const write = async (urlPath, overrides, meta, inSitemap = true) => {
+  const write = async (urlPath, overrides, meta, inSitemap = true, lang = "zh-CN") => {
     // 与 app/src/main.tsx 的客户端树逐层对齐：
     //   StaticRouter ≈ BrowserRouter，外面同样包一层 Suspense(fallback=null)。
     // 客户端把 App 走分包引进来，水合期会停在这条边界上；服务端产物必须带
@@ -304,7 +333,7 @@ async function main() {
     // 路由级 modulepreload 必须在入口 script 之前出现：浏览器解析到就发起预取，
     // 与入口 chunk 并行下载，而不是等入口执行完才在 JS 里发现要 import 它。
     const preload = routePreload(routeKeyForPath(urlPath))
-    const doc = `<!doctype html>\n<html lang="zh-CN">\n  <head>\n    ${headFor(meta)}\n    ${assets}\n    ${preload}\n    ${inlineScripts}\n  </head>\n  <body><div id="root">${body}</div></body>\n</html>\n`
+    const doc = `<!doctype html>\n<html lang="${lang}">\n  <head>\n    ${headFor(meta)}\n    ${assets}\n    ${preload}\n    ${inlineScripts}\n  </head>\n  <body><div id="root">${body}</div></body>\n</html>\n`
     const rel = urlPath === "/" ? "index.html" : urlPath.replace(/^\//, "") + "/index.html"
     const dest = path.join(OUT, rel)
     await fs.mkdir(path.dirname(dest), { recursive: true })
@@ -359,6 +388,17 @@ async function main() {
   // P0：不再预渲染 /cars/:id 数字 ID 详情（仅由 301 兼容），规范正文已在
   // ④ 中按 /cars/{seriesSlug}/{trimSlug} 生成，确保一条 URL 只有一份正文。
 
+  // ⑤b 英文版本页面（/en、/en/rankings、/en/method + 全部英文车型页）
+  for (const p of EN_STATIC_ENTRY_PATHS) {
+    await write(p, table, metaForPath(p), true, "en")
+  }
+  for (const t of catalog.trims) {
+    if (!t.detailPath) continue
+    const ep = `/en${t.detailPath}`
+    if (!EN_DETAIL_PATH_RE.test(ep)) throw new Error(`英文详情路径不合法: ${ep}`)
+    await write(ep, table, metaForPath(ep), true, "en")
+  }
+
   // ⑥ 真 404 页（PRD-v4 §3.2）：Nginx `error_page 404 /404.html` 用它。
   // 必须写入**不带尾斜杠**的 404.html，否则 try_files 会先命中 404.html/index.html。
   // 该页不进 sitemap、不带 canonical（错误地址不该声明规范 URL），
@@ -387,10 +427,10 @@ async function main() {
   if (uniqueIndexed.length !== indexed.length) {
     throw new Error(`预渲染出现重复 canonical：${indexed.length} 条中仅 ${uniqueIndexed.length} 条唯一`)
   }
-  const expectedIndexed = STATIC_ENTRY_PATHS.length + catalog.series.length + catalog.trims.length
+  const expectedIndexed = STATIC_ENTRY_PATHS.length + catalog.series.length + catalog.trims.length + EN_STATIC_ENTRY_PATHS.length + catalog.trims.length
   if (indexed.length !== expectedIndexed) {
     throw new Error(
-      `可索引页面应为 ${expectedIndexed}（${STATIC_ENTRY_PATHS.length} 静态入口 + ${catalog.series.length} 车系 + ${catalog.trims.length} 车型），实际 ${indexed.length}`,
+      `可索引页面应为 ${expectedIndexed}（中文静态 ${STATIC_ENTRY_PATHS.length} + 车系 ${catalog.series.length} + 车型 ${catalog.trims.length} + 英文静态 ${EN_STATIC_ENTRY_PATHS.length} + 英文车型 ${catalog.trims.length}），实际 ${indexed.length}`,
     )
   }
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed.map((u) => `  <url><loc>${BASE}${u}</loc></url>`).join("\n")}\n</urlset>\n`
