@@ -1,0 +1,1 @@
+document.writeln("<a href='javascript:void(0);' id='b999' >星际汽车</a>");

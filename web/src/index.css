@@ -1,0 +1,312 @@
+/* 青石 Slate 落地用户实际访问的 React SPA（t5 / ADR-3 / P3.1）。
+   两份 CSS 从 dsh-design-studio 缓存逐字节复制到 styles/slate/，sha256：
+   tokens.css    = 2bc54a54bb342f9cf71b934af6543b2aa9e381214eac0d02a9d5380108de910e
+   components.css= a3963a3a7b1e8981e8bdf904856c19fe3b266c5b4ad533c21ba33fcd8fbb3b16
+   @import 必须位于文件最顶部；tokens 先于 components，二者先于 Tailwind/shadcn。
+   Slate 规则未分层（unlayered），按 CSS 级联层规则优先于 Tailwind 的 @layer，
+   因此 token 与组件类不会被 Tailwind 工具类覆盖。 */
+@import "./styles/slate/tokens.css";
+@import "./styles/slate/components.css";
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "./styles/slate/design.css";
+@import "./styles/shell.css";
+@import "./styles/deck/tokens.css";
+@import "./styles/deck/components.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* B09：Geist 有意覆盖为唯一 sans 族；两处 font-sans 定义统一到 tokens.css 的
+   --font-sans（含系统回落），此处只做别名转发，不再写死第二份字体栈。 */
+@theme inline {
+    /* 标题族统一到宋体（原型 .headline/.figure-title/.section-head h2 均用 --serif）；
+       正文与 UI 控件仍走 --font-sans。 */
+    --font-heading: var(--serif);
+    --font-sans: var(--font-family-sans);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    /* R-T1/E03：shadcn ring 颜色桥接走 --ring-shadcn（颜色值），
+       不再占用 Slate 的 --ring（shadow 列表），避免同名覆盖致 box-shadow:var(--ring)→none。 */
+    --color-ring: var(--ring-shadcn);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* t5 / ADR-3 C1：shadcn 基变量桥接到青石 Slate token（单一取值来源）。
+   Tailwind v4 的 @theme inline 把 --color-* 编译为 var(--<base>)，
+   .bg-primary 等工具类与 shadcn Button/Card 均消费这些基变量；
+   Slate 的 tokens.css 提供 --color-* 实值，components.css 的 .btn/.badge 等
+   组件类直接消费它。两色系经过同一组 Slate 值串联，TSX 无需改动。 */
+:root {
+    --background: var(--color-bg);
+    --foreground: var(--color-text);
+    --card: var(--color-surface);
+    --card-foreground: var(--color-text);
+    --popover: var(--color-surface);
+    --popover-foreground: var(--color-text);
+    --primary: var(--color-primary);
+    --primary-foreground: var(--color-primary-ink);
+    --secondary: var(--color-surface-2);
+    --secondary-foreground: var(--color-text);
+    --muted: var(--color-surface-2);
+    --muted-foreground: var(--color-muted);
+    --accent: var(--color-primary-soft);
+    --accent-foreground: var(--color-primary);
+    --destructive: var(--color-danger);
+    --border: var(--color-line);
+    --input: var(--color-line-strong);
+    /* R-T1/E03：shadcn 基变量原用 --ring 桥接 --color-focus（颜色值），
+       与 tokens.css 的 --ring（shadow 列表）同名；index.css 在 tokens.css 之后 import、
+       同为 :root 特异性 → 覆盖后者，致 components.css 的 box-shadow:var(--ring) 解析为 none。
+       现改名 --ring-shadcn 保留 shadcn 内部颜色语义；Slate 焦点面继续消费 tokens.css 的 --ring。 */
+    --ring-shadcn: var(--color-focus);
+    /* A14/F07：图表色 --chart-1..12 由 tokens.css 的 Ant 分类色板提供，
+       此处不再重复定义（浅色 :root / 深色 [data-theme]&.dark 自动切换）。 */
+    --radius: var(--radius-md); /* Slate 小圆角 6px（tokens.css --radius-md） */
+    /* sticky 顶栏锚点偏移见 @layer base 中的三档定义（T05）。
+       此处不可再声明：本 :root 无 @layer，优先级高于任何 @layer 内声明，
+       会把下面的媒体查询整段压成死代码（原 140px vs 88px 的 bug 即由此产生）。 */
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+}
+
+/* F06：统一深色机制——.dark 与 [data-theme="dark"] 共用 tokens.css 的同一组 Slate
+   派生 token；此处只重复 :root 的桥接引用（不再另写一套 oklch 实值），
+   因此无论用哪种切换方式，shadcn 基变量都取到同一深色语义值。 */
+.dark {
+    --background: var(--color-bg);
+    --foreground: var(--color-text);
+    --card: var(--color-surface);
+    --card-foreground: var(--color-text);
+    --popover: var(--color-surface);
+    --popover-foreground: var(--color-text);
+    --primary: var(--color-primary);
+    --primary-foreground: var(--color-primary-ink);
+    --secondary: var(--color-surface-2);
+    --secondary-foreground: var(--color-text);
+    --muted: var(--color-surface-2);
+    --muted-foreground: var(--color-muted);
+    --accent: var(--color-primary-soft);
+    --accent-foreground: var(--color-primary);
+    --destructive: var(--color-danger);
+    --border: var(--color-line);
+    --input: var(--color-line-strong);
+    /* R-T1/E03：深色态同样改名 --ring-shadcn，避免覆盖 tokens.css 深色 --ring shadow。 */
+    --ring-shadcn: var(--color-focus);
+    /* 图表色 --chart-1..12 已在 tokens.css 的 [data-theme]/.dark 派生，此处不重复定义。 */
+    --sidebar: var(--color-surface);
+    --sidebar-foreground: var(--color-text);
+    --sidebar-primary: var(--color-primary);
+    --sidebar-primary-foreground: var(--color-primary-ink);
+    --sidebar-accent: var(--color-surface-2);
+    --sidebar-accent-foreground: var(--color-text);
+    --sidebar-border: var(--color-line);
+    --sidebar-ring: var(--color-focus);
+}
+
+/* ---- 密度选车 DensityPick · 语义色板 ----------------------------------------
+   R 五档分色与门槛状态色单独成 token，避免在组件里写死色值。
+   ------------------------------------------------------------------ */
+@theme inline {
+    --color-band-super: var(--band-super);
+    --color-band-excellent: var(--band-excellent);
+    --color-band-normal: var(--band-normal);
+    --color-band-low: var(--band-low);
+    --color-band-floor: var(--band-floor);
+    --color-gate-pass: var(--gate-pass);
+    --color-gate-pending: var(--gate-pending);
+    --color-gate-fail: var(--gate-fail);
+    /* 徽章/图标文字用深色变体：底色走 --band-*/--gate-*，文字走 --band-*-text/--gate-*-text，
+       保证浅色模式下 12px/500 文字对 /12~14 底色达到 WCAG AA 4.5:1。 */
+    --color-band-super-text: var(--band-super-text);
+    --color-band-excellent-text: var(--band-excellent-text);
+    --color-band-normal-text: var(--band-normal-text);
+    --color-band-low-text: var(--band-low-text);
+    --color-band-floor-text: var(--band-floor-text);
+    --color-gate-pass-text: var(--gate-pass-text);
+    --color-gate-pending-text: var(--gate-pending-text);
+    --color-gate-fail-text: var(--gate-fail-text);
+}
+
+:root {
+    --band-super: oklch(0.62 0.16 152);
+    --band-excellent: oklch(0.66 0.14 195);
+    --band-normal: oklch(0.62 0.02 265);
+    --band-low: oklch(0.72 0.13 75);
+    --band-floor: oklch(0.58 0.19 22);
+    --gate-pass: oklch(0.58 0.13 152);
+    --gate-pending: oklch(0.72 0.15 78);
+    --gate-fail: oklch(0.55 0.21 25);
+    --band-super-text: oklch(0.46 0.16 152);
+    --band-excellent-text: oklch(0.47 0.14 195);
+    --band-normal-text: oklch(0.5 0.02 265);
+    --band-low-text: oklch(0.47 0.12 75);
+    --band-floor-text: oklch(0.44 0.19 22);
+    --gate-pass-text: oklch(0.46 0.13 152);
+    --gate-pending-text: oklch(0.47 0.13 78);
+    --gate-fail-text: oklch(0.45 0.2 25);
+}
+
+.dark {
+    --band-super: oklch(0.74 0.15 152);
+    --band-excellent: oklch(0.76 0.12 195);
+    --band-normal: oklch(0.72 0.02 265);
+    --band-low: oklch(0.8 0.12 75);
+    --band-floor: oklch(0.68 0.17 22);
+    --gate-pass: oklch(0.74 0.15 152);
+    --gate-pending: oklch(0.8 0.13 78);
+    --gate-fail: oklch(0.68 0.18 25);
+    /* 深色模式底色变亮，文字改用亮色变体以保持对比 */
+    --band-super-text: oklch(0.85 0.13 152);
+    --band-excellent-text: oklch(0.86 0.1 195);
+    --band-normal-text: oklch(0.83 0.02 265);
+    --band-low-text: oklch(0.89 0.1 75);
+    --band-floor-text: oklch(0.78 0.15 22);
+    --gate-pass-text: oklch(0.85 0.13 152);
+    --gate-pending-text: oklch(0.89 0.11 78);
+    --gate-fail-text: oklch(0.78 0.16 25);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  /* T05：sticky 顶栏锚点偏移（V-M4 / PD-P2-07）。三档取值全部来自实测 header 高度
+     + 12px 视觉余量，不再用估算值（实测见 /tmp/hdr.mjs 全断点扫描）：
+       < 22.5rem(360px)   顶栏三行（品牌行 + 导航 2 行换行）= 175px → 187px
+       360–1023px         顶栏两行（品牌行 + 导航 1 行）      = 129px → 141px
+       ≥ 64rem(1024px)    顶栏单行                            =  69px →  81px
+     360px 起导航能单行放下（13px + px-1.5 后 5 项合计 313.7px < 343px 可用），
+     故断点取 22.5rem 而非 24.375rem。
+     必须留在 @layer base 内并靠源码顺序覆盖：改写 header 结构后要回到这里复算。 */
+  :root {
+    --header-offset: 187px;
+    }
+  @media (min-width: 22.5rem) {
+    :root {
+      --header-offset: 141px;
+      }
+    }
+  @media (min-width: 64rem) {
+    :root {
+      --header-offset: 81px;
+      }
+    }
+  html {
+    @apply font-sans;
+    scroll-padding-top: var(--header-offset);
+    }
+  /* 数字列统一等宽，避免跳动 */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    }
+}
+
+@layer components {
+  /* 跳转到主内容的键盘可达链接 */
+  .skip-link {
+    position: fixed;
+    top: -4rem;
+    left: 0.75rem;
+    z-index: 60;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 0 1rem;
+    /* 底色是金（--color-primary 即 --gold），文字必须用随主题翻转的 --gold-ink：
+       浅色主题金深→字白，深色主题金浅→字近黑。用 --color-inverse-ink 会在深色
+       主题下变成浅字配浅金（对比度 1.97）。 */
+    background: var(--gold);
+    color: var(--gold-ink);
+    font: var(--weight-medium) 0.875rem/1 var(--font-sans);
+    border-radius: var(--radius-md);
+    transition: top var(--dur) var(--ease);
+    }
+  .skip-link:focus-visible {
+    top: 0.75rem;
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    }
+}
+
+/* ---- c4 桥接：新间距 / 行宽 / 字阶 / 缓动 token → Tailwind 工具类 -------------
+   tokens.css 是唯一取值源（下方 --ui-* 仅做别名，不复制任何数值）；@theme inline
+   只生成工具类、不再声明同名 :root 变量，故不存在自引用或与 tokens.css 重复定义。
+     text-display/h1/h2/h3/body/body-sm/caption → font-size 工具类
+     p-/m-/gap-section(-sm) 等                   → --spacing-* 命名空间
+     max-w-measure                               → --container-* 命名空间（正文 65ch）
+     ease-spring                                 → --ease-* 命名空间
+   不触碰四红线 band/gate 的 32 个 oklch 值（c2 锁定区 L161-178 / L180-198）。 */
+:root {
+    --ui-space-section: var(--space-section);
+    --ui-space-section-sm: var(--space-section-sm);
+    --ui-space-section-tight: var(--space-section-tight);
+    --ui-measure: var(--measure);
+    --ui-fs-display: var(--fs-display);
+    --ui-fs-h1: var(--fs-h1);
+    --ui-fs-h2: var(--fs-h2);
+    --ui-fs-h3: var(--fs-h3);
+    --ui-fs-body: var(--fs-body);
+    --ui-fs-body-sm: var(--fs-body-sm);
+    --ui-fs-caption: var(--fs-caption);
+    --ui-ease-spring: var(--ease-spring);
+}
+
+@theme inline {
+    --text-display: var(--ui-fs-display);
+    --text-h1: var(--ui-fs-h1);
+    --text-h2: var(--ui-fs-h2);
+    --text-h3: var(--ui-fs-h3);
+    --text-body: var(--ui-fs-body);
+    --text-body-sm: var(--ui-fs-body-sm);
+    --text-caption: var(--ui-fs-caption);
+    --spacing-section: var(--ui-space-section);
+    --spacing-section-sm: var(--ui-space-section-sm);
+    --spacing-section-tight: var(--ui-space-section-tight);
+    --container-measure: var(--ui-measure);
+    --ease-spring: var(--ui-ease-spring);
+}

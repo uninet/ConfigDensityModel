@@ -518,6 +518,7 @@ cars:
 - name: MG4 437智趣
   p0: 8.98
   k: 0.949056856187291
+  k_clause: K1b
   gate: ✅
   items:
     A1: 2.5
@@ -1046,6 +1047,7 @@ cars:
 - name: A06 630舒享
   p0: 11.69
   k: 0.8997015706806283
+  k_clause: K1a
   gate: ⚠️
   items:
     A1: 3.5
@@ -1118,6 +1120,7 @@ cars:
 - name: 深蓝S05 520智行权益
   p0: 11.39
   k: 0.9486195965417867
+  k_clause: K1b
   gate: ✅
   items:
     A1: 5.0
@@ -1336,6 +1339,7 @@ cars:
 - name: 萤火虫420自在
   p0: 11.98
   k: 0.9785988372093024
+  k_clause: K2c
   gate: ✅
   items:
     A1: 5.0
@@ -1626,6 +1630,7 @@ cars:
 - name: A06 630激光耀享
   p0: 13.69
   k: 0.9006578947368422
+  k_clause: K1a
   gate: ✅
   items:
     A1: 5.0
@@ -1918,6 +1923,7 @@ cars:
 - name: MG07 610激光限时
   p0: 12.39
   k: 0.8995000000000001
+  k_clause: K1a
   gate: ✅
   items:
     A1: 5.0
@@ -2135,6 +2141,7 @@ cars:
 - name: 深蓝S07 600智行AI激光限时（指导）
   p0: 15.59
   k: 0.9196763285024157
+  k_clause: K2b
   gate: ✅
   items:
     A1: 5.0
@@ -3300,6 +3307,7 @@ cars:
 - name: 银河E8 两驱龙腾（先享）
   p0: 16.58
   k: 0.9526920634920635
+  k_clause: K1b
   gate: ❌
   dims:
     S: 3.43

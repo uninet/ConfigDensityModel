@@ -1,0 +1,150 @@
+{
+  "snapshot": "production-396-2027-01-01.yaml",
+  "local_commit": "8cf9fab73ba874b422a22c82e60d33d0e72bee8a",
+  "local": {
+    "ref": "HEAD (Valuemoto local)",
+    "commit": "8cf9fab73ba874b422a22c82e60d33d0e72bee8a",
+    "model_version": "v3.7",
+    "anchor": 0.27,
+    "k3_rule": "K3 status=not_landed，不扣减当量、不入密度链；快照强制 k3=0",
+    "k_rule": "k∈[0.5,1.2]，k≠1 必须绑定 status=active 的 k_clause",
+    "gate_rule": "gate（✅/⚠️/❌/None）只标注，不改分、不改排序、不剔除出百分位",
+    "price_bands": [
+      "10 万以下",
+      "10 – 15 万",
+      "15 – 20 万",
+      "20 – 30 万",
+      "30 万以上"
+    ],
+    "tier_rule": "R 档：超值区≥1.25 / 优秀≥1.10 / 正常≥0.95 / 偏低≥0.80 / 低配感<0.80",
+    "primary_sort": "vs_same_price（比同价位）与全榜 R 降序；pct/band_n 纯展示",
+    "weights_sha256": "4c08a29d3f69fa1f3f4a5107406ca012ce6d61e5887b6797e441819039305a4b"
+  },
+  "comparisons": [
+    {
+      "ref": "origin/main",
+      "commit": "d46ad85d4339c742b05be4e655b2f2569e3909dc",
+      "weights_path": "scoring/config/weights/v3.7.yaml",
+      "model_version": "v3.7",
+      "anchor": 0.27,
+      "weights_identical": true,
+      "car_count": 396,
+      "scored_rows": 396,
+      "input_rejected_rows": 0,
+      "input_rejected_sample": [],
+      "strict_k_errors": null,
+      "k3_rule": "K3 入分子：(equivalent + k3) / p0 × k，|k3|≤0.5",
+      "gate_rule": "❌ 不计推荐席（gate 标注）；百分位按四档批内计算",
+      "price_bands": "10万以下(<10) / 10-15万 / 15-20万 / 20万+(≥20)",
+      "tier_rule": "同价位百分位 → 五星制（≥90 超值 / ≥75 优秀 / ≥50 良好 / ≥25 偏低 / <25 落后）",
+      "primary_sort": "总榜按 R 降序；段榜展示四档内百分位与五星制",
+      "upstream_csv": {
+        "row_count": 340,
+        "sample_names": [
+          "零跑A05 405舒享（舒享）",
+          "零跑A10 403悦享（悦享）",
+          "秦PLUS DM-i 三代（限时）"
+        ]
+      },
+      "top10_overlap": 10,
+      "top50_overlap": 50,
+      "spearman_r_rank": 1.0,
+      "max_rank_move": 0,
+      "max_rank_move_car": "",
+      "max_abs_r_diff": 0.0,
+      "price_band_transition": {
+        "10 万以下": {
+          "10万以下": 68
+        },
+        "10 – 15 万": {
+          "10-15万": 165
+        },
+        "15 – 20 万": {
+          "15-20万": 75
+        },
+        "20 – 30 万": {
+          "20万+": 60
+        },
+        "30 万以上": {
+          "20万+": 28
+        }
+      },
+      "spearman_local_r_vs_primary": 0.346137,
+      "max_band_rank_move": 60,
+      "mean_band_rank_move": 4.24,
+      "tier_label_missing_count": 396,
+      "tier_systems_differ": true
+    },
+    {
+      "ref": "origin/merge/v3.8-main-verify",
+      "commit": "5d7276b6a53803847f0f29a588a71199a1cac911",
+      "weights_path": "scoring/config/weights/v3.8.yaml",
+      "model_version": "v3.8",
+      "anchor": 0.3,
+      "weights_identical": false,
+      "car_count": 396,
+      "scored_rows": 396,
+      "input_rejected_rows": 0,
+      "input_rejected_sample": [],
+      "strict_k_errors": {
+        "count": 8,
+        "sample": [
+          {
+            "name": "MG4 437智趣",
+            "error": "MG4 437智趣：K=0.949056856187291 ≠ 已登记条款乘积 0.950000（条款 ['K1b']）"
+          },
+          {
+            "name": "深蓝S05 520智行权益",
+            "error": "深蓝S05 520智行权益：K=0.9486195965417867 ≠ 已登记条款乘积 0.900000（条款 ['K1a']）"
+          },
+          {
+            "name": "A06 630舒享",
+            "error": "A06 630舒享：K=0.8997015706806283 ≠ 已登记条款乘积 0.900000（条款 ['K1a']）"
+          }
+        ]
+      },
+      "k3_rule": "K3 入分子且仅限 0/-0.05/-0.15 并绑定 k3_clause=K3；K≤1 且必须等于登记条款乘积（strict）或开 --legacy-k",
+      "gate_rule": "❌ 门槛外不参与百分位与星级（显示「— 门槛外」）",
+      "price_bands": "10万以下(<10.15) / 10-15万 / 15-20万 / 20万+(≥20.15)",
+      "tier_rule": "同价位百分位 → 五星制（≥90 超值 / ≥75 优秀 / ≥50 良好 / ≥25 偏低 / <25 落后）",
+      "primary_sort": "总榜按 R 降序；段榜展示四档内百分位与五星制",
+      "upstream_csv": {
+        "row_count": 340,
+        "sample_names": [
+          "零跑A05 405舒享（舒享）",
+          "零跑A10 403悦享（悦享）",
+          "秦PLUS DM-i 三代（限时）"
+        ]
+      },
+      "top10_overlap": 10,
+      "top50_overlap": 50,
+      "spearman_r_rank": 1.0,
+      "max_rank_move": 0,
+      "max_rank_move_car": "",
+      "max_abs_r_diff": 0.217383,
+      "price_band_transition": {
+        "10 万以下": {
+          "10万以下": 68
+        },
+        "10 – 15 万": {
+          "10-15万": 165
+        },
+        "15 – 20 万": {
+          "15-20万": 74,
+          "10-15万": 1
+        },
+        "20 – 30 万": {
+          "20万+": 60
+        },
+        "30 万以上": {
+          "20万+": 28
+        }
+      },
+      "spearman_local_r_vs_primary": 0.196198,
+      "max_band_rank_move": 136,
+      "mean_band_rank_move": 11.41,
+      "tier_label_missing_count": 396,
+      "tier_systems_differ": true
+    }
+  ]
+}

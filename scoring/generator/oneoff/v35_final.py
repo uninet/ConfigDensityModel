@@ -43,7 +43,7 @@ def main():
         for k, v in mod.SERIES.items():
             all_series[k] = v
     pool = yaml.safe_load((REPO / "scoring/verification/v3.4-top50-inputs.yaml").read_text(encoding="utf-8"))["cars"]
-    batch = yaml.safe_load((REPO / "scoring/inputs/site-batch-inputs.yaml").read_text(encoding="utf-8"))
+    batch = yaml.safe_load((REPO / "archive/v3.7-340/site-batch-inputs.yaml").read_text(encoding="utf-8"))
     line_cars = [c for c in batch["cars"] if not c.get("rank")]
     batch_by_slug = {c.get("trim_slug"): c for c in batch["cars"]}
     line_by_slug = {c.get("trim_slug"): c for c in line_cars}

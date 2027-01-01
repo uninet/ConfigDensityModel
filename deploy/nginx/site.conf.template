@@ -1,0 +1,54 @@
+# Versioned site config rendered by deploy scripts. Do not edit in place.
+map $request_uri $vm_canonical_index {
+    default "";
+    ~^(?<idx_prefix>.*?)/?index\.html(?:\?.*)?$ $idx_prefix/;
+}
+
+include __BUILD_DIR__/nginx/redirects.map.conf;
+__EXTRA_SERVERS__
+
+server {
+    __LISTEN__
+__TLS_DIRECTIVES__
+    server_name __SERVER_NAME__;
+    root __SITE_ROOT__;
+    index index.html;
+
+    include __BUILD_DIR__/nginx/redirects-server.conf;
+    include __BUILD_DIR__/nginx/security-headers.conf;
+    __HSTS_INCLUDE__
+    add_header Cache-Control "no-cache" always;
+
+    # 首期无业务 API：显式 404，禁止误配代理或 SPA fallback 返回 200
+    location = /api { return 404; }
+    location ^~ /api/ { return 404; }
+
+    location = /404.html {
+        internal;
+        include __BUILD_DIR__/nginx/security-headers.conf;
+        __HSTS_INCLUDE__
+        add_header Cache-Control "no-store" always;
+    }
+
+    # /index.html 与 /x/index.html 统一 301 到规范目录 URL（只对显式请求生效）
+    location ~ ^/.*\.html$ {
+        if ($vm_canonical_index != "") {
+            return 301 $vm_canonical_index$is_args$args;
+        }
+        try_files $uri =404;
+    }
+
+    # 内容哈希资产从共享 content-addressed 根服务
+    location ^~ /assets/ {
+        alias __ASSETS_ROOT__/;
+        include __BUILD_DIR__/nginx/security-headers.conf;
+        __HSTS_INCLUDE__
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    error_page 404 /404.html;
+}

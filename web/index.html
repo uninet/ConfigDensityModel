@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Valuemoto：用配置当量、R 指数与同价位百分位比较在售车型，七维 30 项公开口径，五档头名与逐项证据均可复核。"
+    />
+    <!-- 首页默认 canonical；进入应用后由路由层按当前路径改写为唯一规范 URL。 -->
+    <link rel="canonical" href="https://cdm.lessgo.top/" />
+    <meta name="robots" content="index,follow" />
+    <!-- T7 / O2：社交分享与外壳识别 meta -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cdm.lessgo.top/" />
+    <meta property="og:site_name" content="Valuemoto" />
+    <meta property="og:title" content="Valuemoto · 把配置放回价格里" />
+    <meta
+      property="og:description"
+      content="五个价格带各有头名，七维 30 项公开口径，逐项证据与数据版本随构建固定。"
+    />
+    <!-- S10 / H-03：分享图改用 1200×630 PNG（X/Meta/LinkedIn 均不支持 SVG 作为 og:image）。
+         素材来源 runs/2026-12-02/seo-audit/assets/og-home.png（ui-designer t16 产出），
+         已复制为 app/public/og-home.png，构建后落在站点 /og-home.png。 -->
+    <meta property="og:image" content="https://cdm.lessgo.top/og-home.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Valuemoto · 配置价值对比图" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://cdm.lessgo.top/og-home.png" />
+    <meta name="twitter:image:alt" content="Valuemoto · 配置价值对比图" />
+    <meta name="theme-color" content="#f0e7d7" />
+    <title>Valuemoto · 把配置放回价格里</title>
+    <!-- T1-B：死区点击守卫。
+         预渲染全文在 HTML 解析时就已可见，但入口 chunk 还没下载执行，
+         此时站内 <a> 上没有任何 React 处理器，点击会退化成整页重载（用户感受＝点一下等几秒）。
+         这段内联脚本随解析立即生效：捕获阶段拦下站内链接点击、preventDefault、
+         把目标路径入队；main.tsx 水合后置 __t1RouterLive 并派发 t1:router-live，
+         由 router 用 navigate 接管成客户端跳转。
+         必须内联（不能放入口 chunk），且必须放在 <head>：
+         它若留在 <body> 末尾，h1 已解析并绘出、守卫却还没执行，死区前段的点击照样整页重载
+         （实测：painted 时 __t1NavQueue 仍是 undefined）。 -->
+    <script>
+      (function () {
+        var w = window
+        var queue = []
+        w.__t1NavQueue = queue
+
+        // T31-B：非链接控件的回放队列。
+        // 死区里 <button>/<input>/<select> 上没有 React 处理器，点击会被浏览器
+        // 直接丢弃（实测：排行榜「下一页」、排序「密度」、「已验证」勾选框点下去
+        // URL 与内容都不变，且无报错）。这里把节点入队，等它挂上处理器后重新
+        // 派发一次 —— hydrateRoot 就地接管，节点不会被替换，引用依然有效。
+        var ctlQueue = []
+        w.__t1CtlQueue = ctlQueue
+
+        // 可安全回放的控件类型：点击本身不携带「值」的语义。
+        // input[type=text]/textarea 等不回放（回放会丢掉用户已输入的字符），
+        // 只在报告里列为已知缺口。
+        var SAFE_CTL = "button,[role=button],[role=tab],[role=switch],[role=checkbox]"
+
+        // 逐个元素判断是否已经有 React 处理器。
+        //
+        // 为什么不能用「全局开关」放行：水合是分片的。实测 /rankings 在
+        // 1396ms 时页头 11 个链接已挂上处理器，但正文 52 个链接要等到 1952ms
+        // —— 全局放行会在 1396–1952ms 之间把正文链接的点击重新交还给浏览器，
+        // 又退化成整页重载。按元素判断才能覆盖「部分就绪」这段。
+        function hasReactHandler(el) {
+          if (!el) return false
+          for (var k in el) {
+            if (k.indexOf("__reactProps$") === 0 || k.indexOf("__reactFiber$") === 0) return true
+          }
+          return false
+        }
+
+        function notify() {
+          w.dispatchEvent(new Event("t1:queued"))
+        }
+
+        function onClick(event) {
+          if (event.defaultPrevented) return
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+          var node = event.target
+          if (!node || typeof node.closest !== "function") return
+
+          var anchor = node.closest("a[href]")
+          if (anchor) {
+            if (anchor.hasAttribute("download")) return
+            if (anchor.target && anchor.target !== "_self") return
+            var raw = anchor.getAttribute("href")
+            if (!raw || raw.charAt(0) === "#") return
+            var url
+            try {
+              url = new URL(raw, w.location.origin)
+            } catch (e) {
+              return
+            }
+            if (url.origin !== w.location.origin) return
+            // 只换 hash 的同路径锚点滚动仍交给浏览器
+            if (url.pathname === w.location.pathname && url.hash) return
+            // 这个链接已经能被 React Router 处理 —— 不拦，让它原生走客户端跳转
+            if (hasReactHandler(anchor)) return
+            event.preventDefault()
+            // 存元素而不是路径：回放时可以直接对同一个节点 click()，
+            // 让 React Router 走它自己的 onClick（保留它的 replace/state 语义）。
+            // 同时存一份路径，节点万一被替换时还能兜底 navigate。
+            queue.push({ el: anchor, path: url.pathname + url.search })
+            notify()
+            return
+          }
+
+          // T31-B：非链接控件
+          var ctl = node.closest(SAFE_CTL)
+          if (!ctl) return
+          if (ctl.disabled || ctl.getAttribute("aria-disabled") === "true") return
+          if (hasReactHandler(ctl)) return
+          event.preventDefault()
+          ctlQueue.push(ctl)
+          notify()
+        }
+
+        document.addEventListener("click", onClick, true)
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

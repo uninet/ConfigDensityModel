@@ -1,0 +1,189 @@
+/* ==========================================================================
+   Valuemoto Deck tokens — 奶油纸面 · 车漆色卡
+   --------------------------------------------------------------------------
+   唯一作用域：[data-ui="deck"]。
+   取值源：design/assets/deck.css 中 body.deck 的覆盖层（奶油纸面浅色主题），
+   不使用 design/assets/tokens.css 的 v5 朱红体系。
+   变量统一 --vm- 前缀，避免与 slate / antd / Tailwind 冲突。
+   ========================================================================== */
+
+[data-ui="deck"] {
+  color-scheme: light;
+
+  /* ── 表面：奶油墙 / 纸面 / 凹槽 ─────────────────────────────────────── */
+  --vm-wall: #f0e7d7;
+  --vm-wall-2: #e7dcc8;
+  --vm-wall-translucent: rgba(240, 231, 215, 0.9);
+  --vm-paper: #fbf7ec;
+  --vm-paper-soft: #f7f1e3;
+  --vm-paper-translucent: rgba(251, 247, 236, 0.6);
+  --vm-sunk: #ebe1cf;
+  --vm-cream: #f7f1e3;
+  --vm-on-brand: #f7f1e3;
+
+  /* ── 墨色 ──────────────────────────────────────────────────────────── */
+  --vm-ink: #17150f;
+  --vm-ink-2: #3c3629;
+  --vm-ink-3: #575046;
+  --vm-muted: #6e6555;
+  --vm-placeholder: #877d6b;
+
+  /* ── 分隔线 ────────────────────────────────────────────────────────── */
+  --vm-line: rgba(23, 21, 15, 0.16);
+  --vm-line-2: rgba(23, 21, 15, 0.09);
+  --vm-line-strong: rgba(23, 21, 15, 0.34);
+
+  /* ── 钴蓝主色 ──────────────────────────────────────────────────────── */
+  --vm-cobalt: #2447e0;
+  --vm-brand: #2447e0;
+  --vm-brand-hover: #1b38b8;
+  --vm-brand-press: #162f9e;
+  --vm-brand-ink: #2447e0;
+  --vm-brand-soft: #e6e9fb;
+  --vm-brand-soft-2: #d6dcfa;
+  --vm-brand-ring: rgba(36, 71, 224, 0.28);
+  --vm-brand-wash: rgba(36, 71, 224, 0.09);
+  --vm-focus-ring: 0 0 0 3px rgba(36, 71, 224, 0.14);
+
+  /* ── 车漆色 ────────────────────────────────────────────────────────── */
+  --vm-yellow: #f0c330;
+  --vm-forest: #17493a;
+  --vm-coral: #f0562e;
+  --vm-oxide: #a2310f;
+
+  /* ── 语义色 ────────────────────────────────────────────────────────── */
+  --vm-green: #17493a;
+  --vm-green-soft: #dcebe3;
+  --vm-green-line: #a9c8b8;
+  --vm-red: #a82a1f;
+  --vm-red-soft: #f7e1da;
+  --vm-red-line: #e6bdb2;
+  --vm-amber: #7d5a00;
+  --vm-amber-soft: #f8ecd0;
+  --vm-amber-line: #e6cf9a;
+  --vm-amber-ink: #4f3503;
+
+  /* ── 图表 ──────────────────────────────────────────────────────────── */
+  --vm-chart-grid: #e4dac6;
+  --vm-chart-axis: #b9ab92;
+  --vm-chart-ink: #575046;
+  --vm-chart-line: #b3a68f;
+  --vm-chart-dot: #b9ab92;
+  --vm-chart-dot-active: #2447e0;
+  --vm-chart-bar-pos: #17493a;
+  --vm-chart-bar-low: #cbbda1;
+  --vm-chart-band-line: #aebafa;
+
+  /* ── 字体 ──────────────────────────────────────────────────────────── */
+  --vm-font-sans: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont,
+    "Inter", "Segoe UI", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  --vm-font-num: "Avenir Next", "SF Pro Display", "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --vm-font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  --vm-font-brand: "Avenir Next", "SF Pro Display", var(--vm-font-sans);
+
+  /* ── 字号 ──────────────────────────────────────────────────────────── */
+  --vm-text-xs: 12px;
+  --vm-text-sm: 13px;
+  --vm-text-base: 14px;
+  --vm-text-md: 15px;
+  --vm-text-lg: 17px;
+  --vm-text-title-page: clamp(30px, 3.2vw, 44px);
+  --vm-text-title-section: clamp(21px, 2.1vw, 28px);
+
+  /* ── 布局 / 间距 / 圆角 ────────────────────────────────────────────── */
+  --vm-container: 1376px;
+  --vm-topbar-h: 64px;
+  --vm-page-gutter: 32px;
+
+  --vm-space-1: 4px;
+  --vm-space-2: 8px;
+  --vm-space-3: 12px;
+  --vm-space-4: 16px;
+  --vm-space-5: 20px;
+  --vm-space-6: 24px;
+  --vm-space-7: 32px;
+  --vm-space-8: 40px;
+
+  --vm-radius-xs: 5px;
+  --vm-radius-sm: 8px;
+  --vm-radius-md: 10px;
+  --vm-radius-lg: 14px;
+  --vm-radius-xl: 18px;
+  --vm-radius-2xl: 22px;
+  --vm-radius-pill: 999px;
+
+  /* ── 阴影 ──────────────────────────────────────────────────────────── */
+  --vm-shadow-xs: 0 1px 2px rgba(23, 21, 15, 0.06);
+  --vm-shadow-card: 0 16px 30px -26px rgba(23, 21, 15, 0.4);
+  --vm-shadow-panel: 0 26px 48px -36px rgba(23, 21, 15, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --vm-shadow-pop: 0 26px 54px -24px rgba(23, 21, 15, 0.45);
+  --vm-shadow-strip: 0 24px 44px -34px rgba(23, 21, 15, 0.45);
+  --vm-shadow-tray: 0 30px 60px -24px rgba(23, 21, 15, 0.62);
+  --vm-shadow-hero: 0 34px 64px -34px rgba(23, 21, 15, 0.55);
+  --vm-shadow-forest: 0 30px 54px -34px rgba(8, 32, 25, 0.8);
+
+  /* ── 动效 ──────────────────────────────────────────────────────────── */
+  --vm-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --vm-ease-spring: cubic-bezier(0.22, 1.12, 0.36, 1);
+  --vm-dur-fast: 140ms;
+  --vm-dur: 160ms;
+  --vm-dur-slow: 280ms;
+
+  /* ── 层级 ──────────────────────────────────────────────────────────── */
+  --vm-z-sticky: 40;
+  --vm-z-tray: 60;
+  --vm-z-toast: 80;
+  --vm-z-pop: 100;
+
+  /* ── 价格带：冻结数据 5 档 ───────────────────────────────────────────
+     1 10 万以下（黄） / 2 10–15 万（森林绿） / 3 15–20 万（钴蓝）
+     4 20–30 万（珊瑚橙） / 5 30 万以上（深墨棕）
+     --on 为色块上的字色，--ink 为纸面上的同色可读文字。 */
+  --vm-band-1: #f0c330;
+  --vm-band-1-on: #17150f;
+  --vm-band-1-ink: #7d5a00;
+  --vm-band-2: #17493a;
+  --vm-band-2-on: #f7f1e3;
+  --vm-band-2-ink: #17493a;
+  --vm-band-3: #2447e0;
+  --vm-band-3-on: #f7f1e3;
+  --vm-band-3-ink: #2447e0;
+  --vm-band-4: #f0562e;
+  --vm-band-4-on: #17150f;
+  --vm-band-4-ink: #a2310f;
+  --vm-band-5: #2b271d;
+  --vm-band-5-on: #f7f1e3;
+  --vm-band-5-ink: #2b271d;
+
+  /* ── Tailwind / shadcn 共享语义色桥接 ──────────────────────────────────
+     slate/design.css 用 html:root（0,1,1）声明深色香槟金主题，优先级高于
+     index.css 的 :root 桥接；deck 页面在奶油纸面上若继续消费深色值，
+     text-foreground（#F2EFE9）与 text-muted-foreground（#A19C93）的
+     对比度只有 1.06 / 2.22，WCAG AA 不达标。此处按 deck 浅色主题重绑。
+     muted 统一用 --vm-ink-3（#575046），在 wall/paper/sunk 任一表面均 ≥6:1。 */
+  --background: var(--vm-wall);
+  --foreground: var(--vm-ink);
+  --card: var(--vm-paper);
+  --card-foreground: var(--vm-ink);
+  --popover: var(--vm-paper);
+  --popover-foreground: var(--vm-ink);
+  --primary: var(--vm-cobalt);
+  --primary-foreground: var(--vm-on-brand);
+  --secondary: var(--vm-paper-soft);
+  --secondary-foreground: var(--vm-ink);
+  --muted: var(--vm-sunk);
+  --muted-foreground: var(--vm-ink-3);
+  --accent: var(--vm-brand-soft);
+  --accent-foreground: var(--vm-brand-ink);
+  --destructive: var(--vm-red);
+  --border: var(--vm-line);
+  --input: var(--vm-line-strong);
+  --ring-shadcn: var(--vm-brand-ring);
+  /* slate 版式类（.overline / .caption / .hint / .lede / .h2 等）
+     直接消费 --color-text / --color-muted，同样按奶油纸面重绑。 */
+  --color-text: var(--vm-ink);
+  --color-text-rgb: 23 21 15;
+  --color-muted: var(--vm-ink-3);
+  --color-text-tertiary: var(--vm-ink-3);
+}

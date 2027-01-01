@@ -1,0 +1,38 @@
+# 新车发现与定期更新工作流（本地模板，启用需用户授权 push 到远端后生效）
+# 安全边界：定时运行只做发现与离线演练；真实导入 release 必须在 pull_request / 手动批准后合并。
+name: Car Update (Discovery & Draft)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "discover-only 或 import-draft"
+        required: true
+        default: "discover-only"
+  schedule:
+    - cron: "17 2 * * 1"  # 每周一 10:17 (UTC+8) 做一次公开信息发现
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install scoring dependencies
+        run: pip install pyyaml
+      - name: Run updater discovery (online, read-only)
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "discover-only" ]; then
+            python3.11 scoring/updater/car_updater.py --discover-only
+          else
+            python3.11 scoring/updater/car_updater.py --dry-run --limit 2
+          fi
+        shell: bash

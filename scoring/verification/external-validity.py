@@ -32,9 +32,9 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scoring" / "engine"))
-from bands import price_band
+from bands import price_band, PRICE_BANDS
 from derivation import derive
-INPUT = ROOT / "scoring/inputs/site-batch-inputs.yaml"
+INPUT = ROOT / "archive/v3.7-340/site-batch-inputs.yaml"
 WEIGHTS = ROOT / "scoring/config/weights/v3.5.yaml"
 OUT_JSON = ROOT / "scoring/verification/validity.json"
 
@@ -120,7 +120,7 @@ def main() -> int:
     rho_max, p_max = stats.spearmanr(dens_max_v, sales_v)
 
     strat = {}
-    for b in ["10万以下", "10-15万", "15-20万", "20万+"]:
+    for b in PRICE_BANDS:
         idx = [i for i, m in enumerate(matched) if m["band"] == b]
         if len(idx) >= 4:
             r_b, p_b = stats.spearmanr(dens_v[idx], sales_v[idx])

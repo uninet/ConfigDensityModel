@@ -1,0 +1,207 @@
+name: verify
+
+# 附录 D 门禁 1–7 与部署契约测试；PR、push main 与 release.yml 复验共用。
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  scoring:
+    name: 门禁 1 · 算法与 release 不可变性
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: PR 禁止改动旧 release
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "$BASE_REF"
+          changed="$(git diff --name-status "origin/$BASE_REF...HEAD" -- releases/ | awk '$1 != "A" {print}')"
+          if [ -n "$changed" ]; then
+            echo "❌ PR 修改/删除了已有 release 文件：" >&2
+            echo "$changed" >&2
+            exit 1
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 安装 Python 依赖
+        run: python -m pip install --disable-pip-version-check -r scoring/requirements.txt
+      - name: 算法单测
+        run: python -m unittest discover -s scoring/tests -p 'test_*.py' -v
+      - name: 遍历全部 release 校验与 golden 对账
+        run: |
+          set -euo pipefail
+          count=0
+          for dir in releases/*/; do
+            [ -d "$dir" ] || continue
+            count=$((count + 1))
+            python scoring/release/publish.py --verify "${dir%/}"
+            python scoring/release/reconcile.py --release "${dir%/}"
+          done
+          if [ "$count" -eq 0 ]; then
+            echo "❌ releases/ 下没有可校验的 release" >&2
+            exit 1
+          fi
+
+  web:
+    name: 门禁 2–4 · 数据契约 / 静态质量 / 完整构建
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 安装 Python 依赖
+        run: python -m pip install --disable-pip-version-check -r scoring/requirements.txt
+      - name: 安装 Node 依赖
+        working-directory: web
+        run: npm ci
+      - name: 发布锁与数据绑定校验
+        working-directory: web
+        run: |
+          set -euo pipefail
+          release_id="$(node -p "require('./release-lock.json').release_id")"
+          node scripts/sync_release.mjs --check --release "../releases/${release_id}"
+      - name: 静态质量（lint / tsc / vitest）
+        working-directory: web
+        run: |
+          set -euo pipefail
+          npm run lint
+          npx tsc -b --pretty false
+          npm test
+      - name: 数据契约校验
+        working-directory: web
+        run: npm run validate:data
+      - name: 数据重生成无 diff
+        working-directory: web
+        run: |
+          set -euo pipefail
+          python scripts/generate_site_model.py
+          changed="$(git -C .. status --porcelain -- web/src/data web/scripts/generated)"
+          if [ -n "$changed" ]; then
+            echo "❌ 数据重生成后与仓库不一致：" >&2
+            echo "$changed" >&2
+            exit 1
+          fi
+      - name: 完整构建与白名单制品校验
+        working-directory: web
+        run: |
+          set -euo pipefail
+          npm run build:site
+          python ../deploy/verify_artifact.py dist-artifact
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-artifact
+          path: web/dist-artifact
+          if-no-files-found: error
+          retention-days: 14
+
+  deploy-contract:
+    name: 部署契约测试
+    runs-on: ubuntu-latest
+    needs: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist-artifact
+          path: web/dist-artifact
+      - name: 安装 Python 依赖
+        run: python -m pip install --disable-pip-version-check -r scoring/requirements.txt
+      - name: 运行部署契约测试
+        run: python -m unittest discover -s deploy/tests -p 'test_*.py' -v
+
+  nginx-staging:
+    name: 门禁 5 · 真实 Nginx 静态爬取
+    runs-on: ubuntu-latest
+    needs: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist-artifact
+          path: web/dist-artifact
+      - name: 安装 Nginx
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends nginx
+      - name: 全站爬取、重定向对账与 404 断言
+        run: python deploy/staging_check.py --artifact web/dist-artifact --nginx-bin "$(command -v nginx)"
+
+  browser-e2e:
+    name: 门禁 6 · 真实 Nginx + Playwright 浏览器验收
+    runs-on: ubuntu-latest
+    needs: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist-artifact
+          path: web/dist-artifact
+      - name: 安装 Nginx 与 Playwright Chromium/WebKit/Firefox
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends nginx
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium webkit firefox
+      - name: 七类页 × 四视口、禁 JS、键盘与 301/404 验收（Chromium / WebKit / Firefox）
+        run: |
+          python deploy/browser_check.py --artifact web/dist-artifact --nginx-bin "$(command -v nginx)"
+          python deploy/browser_check.py --artifact web/dist-artifact --nginx-bin "$(command -v nginx)" --engine webkit
+          python deploy/browser_check.py --artifact web/dist-artifact --nginx-bin "$(command -v nginx)" --engine firefox
+
+  quality-gate:
+    name: 门禁 7 · 无障碍（axe WCAG 2.1 AA）与移动端性能/体积预算
+    runs-on: ubuntu-latest
+    needs: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist-artifact
+          path: web/dist-artifact
+      - name: 安装 Nginx 与 Playwright Chromium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends nginx
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: axe 零严重违规 + 键盘焦点/名称 + 移动端 LCP/CLS + gzip 体积预算
+        run: |
+          python deploy/quality_gate.py \
+            --artifact web/dist-artifact \
+            --nginx-bin "$(command -v nginx)" \
+            --budget web/performance-budget.json

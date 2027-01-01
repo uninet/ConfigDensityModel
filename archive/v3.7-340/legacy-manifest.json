@@ -1,0 +1,38 @@
+{
+  "archive_id": "v3.7-340-legacy",
+  "archived_at": "2026-12-17",
+  "source_path_before_archive": "scoring/inputs/site-batch-inputs.yaml",
+  "snapshot_sha256": "3ca0da74f70dc999c1a1b0d384b95695bf8ad107f3741c619491a1ea07c825ef",
+  "legacy_caliber": {
+    "car_count": 340,
+    "series_count": 83,
+    "item_detail_car_count": 337,
+    "price_bands": [
+      "10万以下",
+      "10-15万",
+      "15-20万",
+      "20万+"
+    ],
+    "price_band_rule": "p0<10 / p0<15 / p0<20 / else",
+    "stars": "同价位百分位五星（stars_from_pct；已退役）",
+    "gate_counts": {
+      "✅": 233,
+      "⚠️": 89,
+      "❌": 18
+    },
+    "k_effective_count": 8
+  },
+  "replaced_by": {
+    "production_snapshot": "scoring/inputs/production-353.yaml",
+    "snapshot_id": "production-353-2026-12-05",
+    "production_caliber": {
+      "car_count": 353,
+      "series_count": 84,
+      "item_detail_car_count": 337,
+      "price_bands": 5,
+      "primary_sort": "vs_same_price",
+      "rank_sort": "(-r, id) 字典序破平局"
+    }
+  },
+  "read_only_policy": "只读归档；新版本发布不改写本目录任何字节；不参与生产计算与默认发布输入。"
+}

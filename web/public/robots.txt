@@ -1,0 +1,7 @@
+# Valuemoto robots
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+Sitemap: https://cdm.lessgo.top/sitemap.xml

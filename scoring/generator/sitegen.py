@@ -15,7 +15,7 @@
   - CNAME 自动写入 cdm.lessgo.top；
   - 待补占位：site-trims-pending.yaml 中登记的未打分版本，自动生成占位页并在车系页挂「⏳」；
   - 数据同源：分数一律由 score.py 公式链复算；备注/档位/价格展示优先取自打分输入 YAML
-    （site-batch-inputs.yaml 等），--report 指定的报告 HTML 为可选补充（报告原件已归档至
+    （production-353.yaml 等），--report 指定的报告 HTML 为可选补充（报告原件已归档至
     Git Tag / Release 资产，缺失时自动跳过、不影响从事实库重建）。
 
 用法（在仓库根目录执行）：
@@ -634,11 +634,11 @@ def render_trim_page(ctx: dict) -> str:
     elif t.get("gate") == "❌":
         # 门槛硬判优先：定版门槛外参考行（银河E8龙腾/海豚420活力/星愿410中配等 rank=None 行）
         # 与分线 ❌ 行统一按「门槛外参考行」标注，不再误挂「新增版本」徽标；新增标识由 🆕 前缀保留
-        rank_badge = "门槛外参考行（❌ 不计推荐席）"
+        rank_badge = "智驾门槛未通过（❌ 只标注 · 仍占全榜名次）"
     elif t.get("is_new_trim"):
         rank_badge = '官网版本库新增版本（不占 v3.5 定版推荐席名次，全量重排待下一版定版）'
     else:
-        rank_badge = "门槛外参考行（❌ 不计推荐席）"
+        rank_badge = "智驾门槛未通过（❌ 只标注 · 仍占全榜名次）"
     newtag = "🆕 " if t.get("is_new_trim") else ""
     dens_w = min(100.0, t["density"] / 0.489 * 100)
 
@@ -744,7 +744,7 @@ def render_trim_page(ctx: dict) -> str:
       <div class="stat"><div class="t">同价位百分位</div><div class="v">{t['pct']}%</div><div class="d">超过{t['price_band']}段 {t['band_n']} 款中的 {t['pct']}%（按 R，星级映射源）</div></div>
       <div class="stat"><div class="t">信息披露度</div><div class="v">{disc_label_html}</div><div class="d">{disc_detail}</div></div>
     </div>
-    <p class="lead">门槛 {gate_badge(t['gate'])}：✅ 达标（高速 ACC＋并线辅助标配）／⚠️ 半达标（一项未证实，核实前不进前排推荐席）／❌ 不达标（不计推荐席，仅参考行）。</p>
+    <p class="lead">门槛 {gate_badge(t['gate'])}：✅ 达标（高速 ACC＋并线辅助标配）／⚠️ 半达标（一项未证实）／❌ 不达标。门槛只标注：不改分、不改排序、不改名次，✅/⚠️/❌ 都按同一套公式链与名次排序。</p>
     {kline}
   </div>
 
@@ -921,7 +921,7 @@ def render_series_page(ctx: dict) -> str:
 
   <div class="card">
     <h2><span class="no">TRIMS · 全版本</span>该系全部已打分版本 · 分数列表</h2>
-    <p class="lead">点击车款名进入版本详情页（七维分 + 全项参数卡 + 备注与证据）；「参」＝门槛外参考行（❌ 不占推荐席位次）；「＋」＝分线检索新增在售版本（官网版本库，全量重排待下一版定版）。</p>
+    <p class="lead">点击车款名进入版本详情页（七维分 + 全项参数卡 + 备注与证据）；门槛 ❌ 只作标注、仍占全榜名次；「＋」＝分线检索新增在售版本（官网版本库，全量重排待下一版定版）。</p>
     <div class="tbl-wrap" style="max-height:none">
       <table class="rank">
         <tr><th>#</th><th class="lft">车款 / 版本 / P0</th><th>S</th><th>D</th><th>A</th><th>C</th><th>T</th><th>P</th><th>F</th>
@@ -1083,7 +1083,7 @@ def render_home(ctx: dict) -> str:
     <ul style="margin:10px 0 0 20px;font-size:13.5px">
       <li><b>7 维 30 项权重体系</b>：安全 / 驾控底盘 / 智驾 / 三电 / 座舱 / 空间 / 舒适，权重源自消费者调研 × 权威评测体系 × 用户画像三源交叉；</li>
       <li><b>K 系数条款化修正</b>：宣传兑现、质量口碑、技术代差、持有结构四类折扣，每个折扣有条款号、可查询、可申诉、可解除；</li>
-      <li><b>硬门槛前置过滤</b>：高速 ACC＋并线辅助为推荐席准入线，密度再高门槛不过不进榜；</li>
+      <li><b>智驾门槛只标注</b>：高速 ACC＋并线辅助为门槛标注——只展示、不改分、不改排序，❌ 车仍占全榜名次；</li>
       <li><b>证据分级纪律</b>：官方实锤 &gt; 车主口碑 &gt; 推定（标 △），缺证据不赋分。</li>
     </ul>
     <blockquote><b>一句话结论：</b>低价位买密度（每万元含金量），高价位买体验（绝对配置当量）——扩池 50 款口径下继续成立。</blockquote>
@@ -1113,7 +1113,7 @@ def render_home(ctx: dict) -> str:
 
   <div class="card">
     <h2><span class="no">RANKING · 50</span>v3.5 定版总榜 · {len(rows)} 款（点车款名进版本详情页）</h2>
-    <p class="lead">七维分（S安全/D驾控/A智驾/C三电/T座舱/P空间/F舒适）→ 当量 → ×K → 修正密度 → R指数。「参」＝门槛外参考行（❌），不占推荐席位次。</p>
+    <p class="lead">七维分（S安全/D驾控/A智驾/C三电/T座舱/P空间/F舒适）→ 当量 → ×K → 修正密度 → R指数。门槛 ❌ 只作标注、不改分不改排序、仍占全榜名次。</p>
     <div class="legend" style="display:flex;gap:14px;font-size:12px;color:var(--muted);margin:6px 0 10px;flex-wrap:wrap">
       <b>门槛：</b><span class="ok">✅</span>达标　<span class="warn">⚠️</span>半达标　<span class="no">❌</span>不达标
       <span>R分色（绝对水平参考列）：≥1.25高｜1.10~1.25偏高｜0.95~1.10正常｜0.80~0.95偏低｜&lt;0.80垫底；星级按同价位百分位另列</span>
@@ -1333,8 +1333,8 @@ python scoring/generator/sitegen.py --check-only   # 只校验站内链接完整
 # ─────────────────────────────────── 主流程 ───────────────────────────────────
 def main() -> int:
     ap = argparse.ArgumentParser(description="配置密度模型 · 静态官网生成器")
-    ap.add_argument("--input", default=str(REPO / "scoring/inputs/site-batch-inputs.yaml"),
-                    help="打分输入 YAML（默认 autofill 全量产物 site-batch-inputs.yaml；v3.5-pool-inputs.yaml 为定版50款口径）")
+    ap.add_argument("--input", default=str(REPO / "scoring/inputs/production-353.yaml"),
+                    help="打分输入 YAML（默认现行生产快照 production-353.yaml；旧 340 款快照归档于 archive/v3.7-340/）")
     ap.add_argument("--weights", default=str(REPO / "scoring/config/weights/v3.7.yaml"))
     ap.add_argument("--report", default="",
                     help="可选：报告 HTML 路径（展示信息补充源；默认空＝纯事实库重建，历史报告见 Tag/Release）")
@@ -1378,22 +1378,23 @@ def main() -> int:
         res = score_car(car, weights)
         key = car.get("rank") if car.get("rank") is not None else norm_name(car["name"])
         meta = TRIMS.get(key)
+        series_key = car.get("series") or car.get("series_slug")
         if meta is None:
-            # 分线新增版本：输入自带 series + trim_slug 即接受（slug/energy 来自输入行）
-            if car.get("series") and car.get("trim_slug"):
-                if car["series"] not in SERIES:
-                    print(f"  ⚠️ 未登记车系，跳过站点页：{car['name']}（series={car['series']}）", file=sys.stderr)
+            # 生产快照（production-353）自带 series_slug + trim_slug；历史分线输入自带 series + trim_slug
+            if series_key and car.get("trim_slug"):
+                if series_key not in SERIES:
+                    print(f"  ⚠️ 未登记车系，跳过站点页：{car['name']}（series={series_key}）", file=sys.stderr)
                     n_skip += 1
                     continue
-                slug, series_slug, energy = car["trim_slug"], car["series"], (car.get("energy") or "纯电")
+                slug, series_slug, energy = car["trim_slug"], series_key, (car.get("energy") or "纯电")
             else:
                 print(f"  ⚠️ 未登记版本元数据，跳过站点页：{car['name']}（key={key}）", file=sys.stderr)
                 n_skip += 1
                 continue
         else:
             slug, series_slug, energy = meta
-            if car.get("series"):
-                series_slug = car["series"]
+            if series_key:
+                series_slug = series_key
             if car.get("trim_slug"):
                 slug = car["trim_slug"]
         rep = report.get(key) or {}

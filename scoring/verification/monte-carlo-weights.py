@@ -24,7 +24,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scoring" / "engine"))
 from bands import price_band, stars_from_pct_level
-INPUT = ROOT / "scoring/inputs/site-batch-inputs.yaml"
+INPUT = ROOT / "archive/v3.7-340/site-batch-inputs.yaml"
 WEIGHTS = ROOT / "scoring/config/weights/v3.5.yaml"
 OUT_JSON = ROOT / "scoring/verification/mc-weights.json"
 

@@ -1,0 +1,2138 @@
+{
+  "release_id": "dp-v3.7-freeze-r1",
+  "model_version": "v3.7",
+  "baseline_version": "local-baseline-v1",
+  "data_snapshot_version": "production-353-2026-12-05",
+  "model_commit": "f6a2047bd0043525a90561c52b9948f44f97c242",
+  "weights_sha256": "4c08a29d3f69fa1f3f4a5107406ca012ce6d61e5887b6797e441819039305a4b",
+  "k_rules_sha256": "49c9ffb79dd67e59b4f89e5dac24c2fbe2a4e30a87b4e4bd841e0b7a217f2a7f",
+  "dataset_snapshot_sha256": "2525e60f46b1a06bbf629c9e024dc4e9fd3f170206dbd963b10f4f3d49e06308",
+  "results_sha256": "aeb24f670957b798a838b9dce9a1d239ea41c3b34cd1fdf3434614a808dffc8e",
+  "car_count": 353,
+  "series_count": 84,
+  "item_detail_car_count": 337,
+  "price_check_date": "2026-12-05",
+  "generated_at": "2026-12-16T23:00:18+00:00",
+  "generator_version": "0.6.0",
+  "golden_sha256": "a183c80600810aa99ec6a35adc8a7e38c42597b19047a3cee1784ff77dcd5f99",
+  "k_effective": [
+    {
+      "id": "c272",
+      "name": "奔腾小马五门版 五门版 222km 悦享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c267",
+      "name": "宏光MINIEV五代 205km 臻享款",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c276",
+      "name": "零跑T03 200 轻享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c269",
+      "name": "奇瑞QQ3 EV 2026款 310 热爱版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c273",
+      "name": "奔腾小马五门版 五门版 328km 悦享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c268",
+      "name": "宏光MINIEV五代 第五代 301km 臻享款",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c292",
+      "name": "东风纳米01 2026款 330 智趣版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c274",
+      "name": "缤果Pro 330 尊享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c01",
+      "name": "零跑A05 405舒享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c02",
+      "name": "零跑A10 403悦享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c122",
+      "name": "零跑A05 2026款 405悦享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c50",
+      "name": "星愿410中配 △",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "xingyuan-310xiangwang",
+      "name": "星愿 310向往",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c126",
+      "name": "零跑A10 2026款 403舒享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c03",
+      "name": "秦PLUS DM-i 三代（限时）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c127",
+      "name": "零跑A10 2026款 505悦享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c168",
+      "name": "MG4 2026款改款 437随心",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c169",
+      "name": "MG4 2026款改款 437从容",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c123",
+      "name": "零跑A05 2026款 510悦享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c270",
+      "name": "奇瑞QQ3 EV 2026款 420 热爱版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c271",
+      "name": "奇瑞QQ3 EV 2026款 420 摩登版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "mg4-2026-clearance-batch",
+      "name": "MG4 2026款清库批次",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "xingyuan-310chengfeng",
+      "name": "星愿 310乘风",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "xingyuan-410xiangwang",
+      "name": "星愿 410向往",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c170",
+      "name": "MG4 2026款改款 437自由",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c275",
+      "name": "缤果Pro 403 旗舰",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c124",
+      "name": "零跑A05 2026款 510激光雷达版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c171",
+      "name": "MG4 2026款改款 530周年限量版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c128",
+      "name": "零跑A10 2026款 505激光雷达版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c277",
+      "name": "零跑T03 2026款 403 智驾版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c136",
+      "name": "秦PLUS 三代 220KM超越型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c291",
+      "name": "极狐贝塔S3 αS3 560 MAX 充电版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c129",
+      "name": "零跑A10 2026款 505S",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c08",
+      "name": "海狮05 DM-i 220启航",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c04",
+      "name": "Lafa5 515Max（2027款已上市）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c293",
+      "name": "东风纳米01 2026款 430 Ultra",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c125",
+      "name": "零跑A05 2026款 510S",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c172",
+      "name": "MG4 2026款改款 530智趣",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c158",
+      "name": "海豹06 2027款 530KM舒享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c283",
+      "name": "启源Q05 2027款 506 入门",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c174",
+      "name": "MG4X 2026款 510半固态自由",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c279",
+      "name": "AION UT Super UT Super 2026款 标准版 420",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c050",
+      "name": "零跑Lafa5 2027款 560Pro",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c137",
+      "name": "秦PLUS 三代 220KM卓越型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c281",
+      "name": "AION RT 2026款焕新 550 智享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c253",
+      "name": "MG07 2026款 混动245舒享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c05",
+      "name": "领克20 545Pro",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c14",
+      "name": "深蓝L06 560Max权益",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c06",
+      "name": "海豹06 DM-i 入门",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c196",
+      "name": "零跑B10 2027款 540舒享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c261",
+      "name": "海豚 2025款 420自由（清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c145",
+      "name": "海豹06 2027款 230KM舒享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c10",
+      "name": "宋Pro DM-i 133进取限时",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c280",
+      "name": "AION UT Super UT Super 2026款 sport版 420",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c09",
+      "name": "MG4 437智趣",
+      "k": 0.949056856187291,
+      "k_clause": "K1b"
+    },
+    {
+      "id": "c07",
+      "name": "海豹06EV 470尊荣",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c052",
+      "name": "零跑Lafa5 2027款 640Pro",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c130",
+      "name": "零跑Lafa5 2026款 515Plus（清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c205",
+      "name": "启源A06 2026款 510Pro+（清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c255",
+      "name": "MG07 2026款 纯电650舒享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c151",
+      "name": "海豹06 2025款 80KM豪华（清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c173",
+      "name": "MG4 2026款改款 半固态安芯版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c051",
+      "name": "零跑Lafa5 2027款 560Max",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c175",
+      "name": "MG4X 2026款 610自由",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c164",
+      "name": "海狮05 2026款 220KM领航",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c12",
+      "name": "元PLUS三代 540领先",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "xingyuan-480tansuo",
+      "name": "星愿 480探索",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "galaxy-e5-2026-clearance",
+      "name": "银河E5 2026款（多代同堂）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c11",
+      "name": "MG4X 610智享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c254",
+      "name": "MG07 2026款 混动245激光雷达版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c159",
+      "name": "海豹06 2027款 530KM智享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c146",
+      "name": "海豹06 2027款 230KM智享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c142",
+      "name": "海豹06 2026款 128KM智享型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c176",
+      "name": "MG4X 2026款 510半固态智享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c053",
+      "name": "零跑Lafa5 2027款 640Max",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c193",
+      "name": "银河E5 2027款智充 550智充探索",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c191",
+      "name": "银河E5 2027款智充 530全球经典",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "shenlan-l06-560ultra-laser",
+      "name": "深蓝L06 560Ultra激光",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c262",
+      "name": "海豚 2025款 410时尚（清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c15",
+      "name": "银河E5 550激光先享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c18",
+      "name": "深蓝S05 520智行权益",
+      "k": 0.9486195965417867,
+      "k_clause": "K1b"
+    },
+    {
+      "id": "c156",
+      "name": "海豹06 2025款 545KM尊享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c19",
+      "name": "AION i60 520宁德激光",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c131",
+      "name": "零跑Lafa5 2026款 515Pro（清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c152",
+      "name": "海豹06 2025款 80KM尊贵（清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c16",
+      "name": "零跑B10 540悦享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c192",
+      "name": "银河E5 2027款智充 550智充启航",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c284",
+      "name": "启源Q05 2027款 506 顶配",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c259",
+      "name": "海豚 2026款 420自由",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c165",
+      "name": "海狮05 2026款 220KM智航",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c201",
+      "name": "启源A06 2027款 630尊享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c138",
+      "name": "领克20 2026款 545长续航Max",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c177",
+      "name": "元PLUS 2026款三代 540KM超越",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c206",
+      "name": "启源A06 2026款 630Pro+（清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c49",
+      "name": "海豚420活力",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c13",
+      "name": "MONA L03 550Plus",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "yuanplus-2025-zhijia-clearance",
+      "name": "元PLUS 2025款智驾版清库5款",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c17",
+      "name": "A06 630舒享",
+      "k": 0.8997015706806283,
+      "k_clause": "K1a"
+    },
+    {
+      "id": "c20",
+      "name": "银河TT 640尊享先享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c213",
+      "name": "AION i60 2027款 520宁德版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c166",
+      "name": "海狮05 2026款 305KM领航",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c148",
+      "name": "海豹06 2027款 320KM智享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c185",
+      "name": "MONA L03 2026款 1380Plus（增程）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c198",
+      "name": "零跑B10 2027款 610悦享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "xingyuan-480tansuojia",
+      "name": "星愿 480探索+",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c286",
+      "name": "五菱星光730 EV EV 2026款 500km 豪华型（2025款）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c054",
+      "name": "零跑Lafa5 2027款 630Ultra",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c160",
+      "name": "海豹06 2027款 530KM尊享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c143",
+      "name": "海豹06 2026款 210KM尊享型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c28",
+      "name": "零跑C10增程 290智享（激光版）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c21",
+      "name": "萤火虫420自在",
+      "k": 0.9785988372093024,
+      "k_clause": "K2c"
+    },
+    {
+      "id": "c298",
+      "name": "iCAR超级V23 超级V23 2027款 401 两驱进阶",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c132",
+      "name": "零跑Lafa5 2026款 605Pro（清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c147",
+      "name": "海豹06 2027款 230KM尊享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c194",
+      "name": "银河E5 2027款智充 635智充探索+",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "shenlan-l06-670max",
+      "name": "深蓝L06 670Max",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "shenlan-l06-560ultrajia-laser",
+      "name": "深蓝L06 560Ultra+激光",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "shenlan-l06-670ultra-laser2",
+      "name": "深蓝L06 670Ultra激光",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c282",
+      "name": "AION RT 2026款焕新 710 智尊（激光雷达）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c161",
+      "name": "海豹06 2027款 630KM智享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c222",
+      "name": "萤火虫 2026款 420发光",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c197",
+      "name": "零跑B10 2027款 540激光雷达版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c208",
+      "name": "深蓝S05 2027款纯电+2026款增程 520智臻",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c167",
+      "name": "海狮05 2026款 305KM智航",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c157",
+      "name": "海豹06 2025款 545KM旗舰",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c139",
+      "name": "领克20 2026款 630超长续航Max",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c153",
+      "name": "海豹06 2025款 120KM尊荣（清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c218",
+      "name": "银河TT 2026款 640后驱尊贵",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c31",
+      "name": "零跑C10 660智享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c249",
+      "name": "零跑C10 2026款 增程210悦享（清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c202",
+      "name": "启源A06 2027款 630激光智享（电商专供）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c256",
+      "name": "MG07 2026款 纯电610旗舰",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c29",
+      "name": "MG07 610激光限时",
+      "k": 0.8995000000000001,
+      "k_clause": "K1a"
+    },
+    {
+      "id": "c181",
+      "name": "MONA L03 2026款 525Max",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c290",
+      "name": "极狐贝塔S3 αS3 535 ULTRA 激光换电版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c23",
+      "name": "宋Ultra DM-i 入门△",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c186",
+      "name": "MONA L03 2026款 1330Max（增程）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c30",
+      "name": "宋Ultra EV 605领先",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c195",
+      "name": "银河E5 2027款智充 635智充激光",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c260",
+      "name": "海豚 2026款 520骑士",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c263",
+      "name": "海豚 2025款 520骑士（清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c248",
+      "name": "零跑C10 2026款 530舒享（清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c203",
+      "name": "启源A06 2027款 800激光远航",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c178",
+      "name": "元PLUS 2026款三代 630KM超越",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c212",
+      "name": "深蓝S05 2026款 增程215Max",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c180",
+      "name": "MONA L03 2026款 650Plus",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c27",
+      "name": "深蓝L07 670智行AI激光限时（指导）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c26",
+      "name": "ID.AURA T6 540Pro",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c199",
+      "name": "零跑B10 2027款 610激光雷达版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c285",
+      "name": "五菱星光730 EV EV 2026款 500km 尊享型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c149",
+      "name": "海豹06 2027款 320KM尊享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c257",
+      "name": "MG07 2026款 纯电845激光雷达版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c140",
+      "name": "领克20 2026款 630超长续航Ultra",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c133",
+      "name": "零跑Lafa5 2026款 605Max（清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c235",
+      "name": "宋Ultra 2026款DM-i 310KM领先",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c223",
+      "name": "萤火虫 2026款 420栖息地",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c188",
+      "name": "深蓝L06 2027款 670Ultra+激光",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c144",
+      "name": "海豹06 2026款 210KM旗舰型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c207",
+      "name": "启源A06 2026款 240激光Ultra+（清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c250",
+      "name": "零跑C10 2026款 增程210激光（清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c234",
+      "name": "宋Ultra 205KM超越",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c214",
+      "name": "AION i60 2027款 700长续航版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c162",
+      "name": "海豹06 2027款 630KM尊享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c134",
+      "name": "零跑Lafa5 2026款 500Ultra（清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c25",
+      "name": "A06 630激光耀享",
+      "k": 0.9006578947368422,
+      "k_clause": "K1a"
+    },
+    {
+      "id": "c24",
+      "name": "MONA M03 540Plus",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c264",
+      "name": "铂智3X 2026款 430 Air",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c216",
+      "name": "AION i60 2027款 1738超级增程版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c087",
+      "name": "深蓝L07 增程240Max（ADS SE）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c224",
+      "name": "萤火虫 2026款 420片刻流金特别版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c209",
+      "name": "深蓝S05 2027款纯电+2026款增程 620智臻",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c229",
+      "name": "启源Q06 2026款 纯电602越享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c22",
+      "name": "Q06 602智享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c246",
+      "name": "零跑C10 2027款+2026款清库 增程290激光雷达（2027款）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c219",
+      "name": "银河TT 2026款 640后驱旗舰",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c225",
+      "name": "萤火虫 2026款 560自在",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c089",
+      "name": "深蓝L07 纯电550Max（ADS SE）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c179",
+      "name": "元PLUS 2026款三代 630KM卓越",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c093",
+      "name": "宋Ultra EV 605KM超越型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c210",
+      "name": "深蓝S05 2027款纯电+2026款增程 520智臻激光",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c251",
+      "name": "零跑C10 2026款 纯电605悦享（清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c215",
+      "name": "AION i60 2027款 700激光雷达版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c247",
+      "name": "零跑C10 2027款+2026款清库 纯电660激光雷达（2027款）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c182",
+      "name": "MONA L03 2026款 625Max",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c154",
+      "name": "海豹06 2025款 120KM尊享（清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c288",
+      "name": "极狐阿尔法T7 715 MAX",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c189",
+      "name": "深蓝L06 2027款 530追风版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c204",
+      "name": "启源A06 2027款 800激光旗舰",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c150",
+      "name": "海豹06 2027款 320KM旗舰",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c265",
+      "name": "铂智3X 2026款 520 Pro 激光雷达版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c183",
+      "name": "MONA L03 2026款 525Ultra SE",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c239",
+      "name": "MONA M03 2026款 510长续航Max",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c135",
+      "name": "零跑Lafa5 2026款 600Ultra（清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c258",
+      "name": "MG07 2026款 纯电845旗舰",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c226",
+      "name": "萤火虫 2026款 560发光",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c243",
+      "name": "ID.AURA T6 2026款 660Pro",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c217",
+      "name": "AION i60 2027款 1738激光雷达版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c33",
+      "name": "海狮06EV 605领航",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c141",
+      "name": "领克20 2026款 飞驰版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c187",
+      "name": "MONA L03 2026款 1330Ultra SE（增程）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c163",
+      "name": "海豹06 2027款 630KM旗舰",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c236",
+      "name": "宋Ultra 2026款DM-i 310KM超越",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c252",
+      "name": "零跑C10 2026款 纯电605激光（清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c086",
+      "name": "深蓝L07 240智臻AI激光（增程）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c220",
+      "name": "银河TT 2026款 725后驱旗舰",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c085",
+      "name": "深蓝L07 670智臻AI激光",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c096",
+      "name": "深蓝S07 600智臻AI激光",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c097",
+      "name": "深蓝S07 725智行AI激光",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c094",
+      "name": "宋Ultra EV 710KM超越型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c294",
+      "name": "大众ID.ERA 5X Pro 415",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c088",
+      "name": "深蓝L07 增程240Ultra（ADS SE）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c091",
+      "name": "深蓝L07 纯电660Max（ADS SE）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c211",
+      "name": "深蓝S05 2027款纯电+2026款增程 620智臻激光",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c090",
+      "name": "深蓝L07 纯电550Ultra（ADS SE）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c244",
+      "name": "ID.AURA T6 2026款 660Max激光雷达版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c287",
+      "name": "极狐阿尔法T7 650 PLUS",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c099",
+      "name": "深蓝S07 增程230Max+（乾崑激光）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c190",
+      "name": "深蓝L06 2027款 635追风版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c299",
+      "name": "iCAR超级V23 超级V23 2027款 550 两驱超级运动",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c32",
+      "name": "深蓝S07 600智行AI激光限时（指导）",
+      "k": 0.9196763285024157,
+      "k_clause": "K2b"
+    },
+    {
+      "id": "c238",
+      "name": "MONA M03 2026款 640超长续航Plus",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c230",
+      "name": "启源Q06 2026款 纯电700智享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c155",
+      "name": "海豹06 2025款 120KM旗舰（清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c184",
+      "name": "MONA L03 2026款 625Ultra SE",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c227",
+      "name": "萤火虫 2026款 560栖息地",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c240",
+      "name": "MONA M03 2026款 610超长续航Max",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c104",
+      "name": "海狮06EV 605旗舰版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c095",
+      "name": "宋Ultra EV 710KM卓越型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c106",
+      "name": "海狮06EV 605领航版（天神之眼B）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c237",
+      "name": "宋Ultra 2026款DM-i 310KM卓越",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c098",
+      "name": "深蓝S07 725智臻AI激光",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c233",
+      "name": "启源Q06 2026款 增程1600双电机智享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c228",
+      "name": "萤火虫 2026款 560片刻流金特别版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c103",
+      "name": "海狮06EV 710远航版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c241",
+      "name": "MONA M03 2026款 510长续航Ultra SE",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c092",
+      "name": "深蓝L07 纯电660Ultra（ADS SE）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c100",
+      "name": "深蓝S07 增程230Ultra（乾崑激光）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c200",
+      "name": "零跑B10 2027款 540行政版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c102",
+      "name": "深蓝S07 630Ultra 华为乾崑激光（纯电）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c107",
+      "name": "海狮06EV 605旗舰版（天神之眼B）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c232",
+      "name": "启源Q06 2026款 纯电700智尊",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c289",
+      "name": "极狐阿尔法T7 715 ULTRA 乾崑版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c108",
+      "name": "海狮06EV 710远航版（天神之眼B）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c231",
+      "name": "启源Q06 2026款 纯电670双电机智享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c112",
+      "name": "小鹏P7+ 2026款 纯电615 Max旗舰版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c34",
+      "name": "小鹏P7+ 长续航Max",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c110",
+      "name": "小鹏P7+ 2026款 增程1550 Max科技版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c105",
+      "name": "海狮06EV 710远航旗舰版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c301",
+      "name": "领克10 701 Max",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c278",
+      "name": "AION Y Plus 2026款 510 智享版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c245",
+      "name": "ID.AURA T6 2026款 660Ultra激光雷达版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c101",
+      "name": "深蓝S07 增程300Ultra（乾崑激光）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c242",
+      "name": "MONA M03 2026款 610超长续航Ultra SE",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c114",
+      "name": "汉EV 705KM闪充尊贵型（2026款）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c300",
+      "name": "iCAR超级V23 超级V23 2027款 501 四驱巅峰",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c221",
+      "name": "银河TT 2026款 Ultra 四驱",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c109",
+      "name": "海狮06EV 710远航旗舰版（天神之眼B）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c295",
+      "name": "大众ID.ERA 5X Ultra 520 行云智驾",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c115",
+      "name": "汉EV 705KM闪充尊荣型（2026款）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c113",
+      "name": "小鹏P7+ 2026款 纯电725 Max旗舰版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c111",
+      "name": "小鹏P7+ 2026款 增程1550 Max旗舰版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c266",
+      "name": "铂智3X 2026款 610 Max",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c296",
+      "name": "大众ID.4 CROZZ 2026款 纯享版 448",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "shenlan-s05-520changxiang",
+      "name": "深蓝S05 2026款 纯电520畅享",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c309",
+      "name": "小鹏P7 2026款 702 Max",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c317",
+      "name": "铂智7 600 Pro",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c36",
+      "name": "钛7EV 675后驱",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c302",
+      "name": "领克10 816 Ultra",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c37",
+      "name": "汉EV 506尊贵",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c117",
+      "name": "汉EV 635KM旗舰版（2025款清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c48",
+      "name": "银河E8 两驱龙腾（先享）",
+      "k": 0.9526920634920635,
+      "k_clause": "K1b"
+    },
+    {
+      "id": "c059",
+      "name": "钛7EV 2026款 755km后驱闪充版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c35",
+      "name": "极氪007 75后驱（权益）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c118",
+      "name": "汉EV 605KM尊荣型（2025款清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c38",
+      "name": "长城H10 五座Max限时",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c119",
+      "name": "汉EV 635KM激光雷达旗舰型（2025款清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c061",
+      "name": "长城H10 2026款 Pro 六座",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c39",
+      "name": "小米澎程N70 Pro（Max ）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c311",
+      "name": "小鹏G7 2026款 纯电 602 Max",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c42",
+      "name": "大唐EV 800尊荣",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c116",
+      "name": "汉EV 635KM领航版（2026款）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c062",
+      "name": "长城H10 2026款 Max 六座",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c327",
+      "name": "日产NX8 纯电 650 Max",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c43",
+      "name": "理想i6 2026款后驱（权益）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c056",
+      "name": "极氪007 2026款 后驱Max 103kWh",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c303",
+      "name": "领克10+ 10+ 四驱运动版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c312",
+      "name": "小鹏G7 2026款 纯电 702 Max",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c063",
+      "name": "长城H10 2026款 Ultra 六座",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c060",
+      "name": "钛7EV 2026款 675km四驱闪充版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c120",
+      "name": "汉EV 705KM激光雷达旗舰型（2025款清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c318",
+      "name": "铂智7 710 Ultra 激光雷达",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c40",
+      "name": "小米SU7 标准版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c334",
+      "name": "乐道L80 Pro",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c41",
+      "name": "小米YU7 标准版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c057",
+      "name": "极氪007 2026款 四驱Max 75kWh",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c121",
+      "name": "汉EV 605KM领航版（2025款清库）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c064",
+      "name": "小米澎程N70 2026款 Max 四驱",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c304",
+      "name": "领克10+ 10+ 竞速版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c076",
+      "name": "理想i6 2026款 四驱（+2万选装）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c315",
+      "name": "极氪7X 2027款 后驱 Max（85kWh）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c44",
+      "name": "理想L6 Ultra单版本",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c058",
+      "name": "极氪007 2026款 四驱Ultra 103kWh",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c297",
+      "name": "大众ID.4 CROZZ 2026款 暗黑骑士PRO 601",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c073",
+      "name": "大唐EV 2026款 950KM后驱激光旗舰型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c313",
+      "name": "极氪001 焕新版 后驱 710（95kWh金砖）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c323",
+      "name": "腾势Z9S 纯电版 闪充尊荣型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c069",
+      "name": "小米YU7 2025款 长续航版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c065",
+      "name": "小米SU7 2026款 Pro",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c46",
+      "name": "小米澎程N90 Max（探索版）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c074",
+      "name": "大唐EV 2026款 850KM四驱激光旗舰型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c45",
+      "name": "Model 3 后驱",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c335",
+      "name": "乐道L80 Ultra+",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c325",
+      "name": "智己LS8 NEO LS8 NEO 纯电 93kWh 版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c328",
+      "name": "奔驰纯电GLC L 纯电GLC L 300 L 皓雅版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c070",
+      "name": "小米YU7 2025款 Pro 四驱",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c339",
+      "name": "东风奕境X9纯电 二代纯电版 后驱 Max+",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c316",
+      "name": "极氪7X 2027款 四驱 Ultra（103kWh麒麟）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c310",
+      "name": "小鹏P7 2026款 750 四驱鹏翼 Ultra",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c307",
+      "name": "宝马新世代iX3 新世代 30L",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c075",
+      "name": "大唐EV 2026款 大唐盛世版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c326",
+      "name": "智己LS8 NEO LS8 NEO 纯电 103kWh 版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c080",
+      "name": "小米澎程N90 2026款 Max 探索版（5座升顶露营）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c077",
+      "name": "Model 3 2026款 长续航后驱",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c319",
+      "name": "奥迪Q6L e-tron 长续航版（95kWh）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c066",
+      "name": "小米SU7 2026款 Max 四驱",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c314",
+      "name": "极氪001 焕新版 四驱 810（103kWh麒麟）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c47",
+      "name": "Model Y 后驱",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c321",
+      "name": "奥迪A6L e-tron 长续航版（95kWh）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c324",
+      "name": "腾势Z9S 纯电版 易三方性能型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c340",
+      "name": "东风奕境X9纯电 二代纯电版 四驱 Ultra+",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c071",
+      "name": "小米YU7 2025款 Max 四驱",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c078",
+      "name": "Model 3 2026款 长续航全驱",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c081",
+      "name": "Model Y 2026款 改款长续航后驱",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c336",
+      "name": "享界V8纯电 纯电版 纯电 Max",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c308",
+      "name": "宝马新世代iX3 新世代 50L xDrive",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c329",
+      "name": "奔驰纯电GLC L 纯电GLC L 400 L 星铂版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c082",
+      "name": "Model Y 2026款 长续航全驱",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c332",
+      "name": "蔚来ES8 第三代2026款 行政豪华 5座",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c079",
+      "name": "Model 3 2026款 高性能全驱",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c305",
+      "name": "问界新M8纯电 新M8纯电 Max+ 五座（100kWh）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c083",
+      "name": "Model Y 2026款 Model Y L（6座）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c330",
+      "name": "蔚来ES6 2026款 100kWh 版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c072",
+      "name": "小米YU7 2026款 GT",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c333",
+      "name": "蔚来ES8 第三代2026款 签名版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c331",
+      "name": "蔚来ES6 2026款 自然奇境版 630",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c337",
+      "name": "享界V8纯电 纯电版 纯电 Ultra+",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c338",
+      "name": "岚图泰山 2027款纯电 旗舰版（单一配置）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c320",
+      "name": "奥迪Q6L e-tron quattro 乾崑智驾版（107kWh）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c084",
+      "name": "Model Y 2026款 高性能全驱",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c322",
+      "name": "奥迪A6L e-tron quattro 乾崑版（107kWh）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c306",
+      "name": "问界新M8纯电 新M8纯电 Ultra 六座（120kWh）",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c067",
+      "name": "小米SU7 2026款 Ultra",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c068",
+      "name": "小米SU7 2026款 Ultra 竞速套装",
+      "k": 1.0,
+      "k_clause": null
+    }
+  ]
+}

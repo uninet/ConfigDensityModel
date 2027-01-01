@@ -27,7 +27,7 @@ ITEMS_ALL = ["S1","S2","S3","A1","A2","A3","D1","D2","D3","D4","D5","D6","C1","C
 def load(p):
     return yaml.safe_load((REPO / p).read_text(encoding="utf-8"))
 
-sb = load("scoring/inputs/site-batch-inputs.yaml")
+sb = load("archive/v3.7-340/site-batch-inputs.yaml")
 pool = load("scoring/inputs/v3.5-pool-inputs.yaml")
 cars = sb["cars"]
 
@@ -183,7 +183,7 @@ tier_cnt = collections.Counter(r["tier"] for r in car_rows)
 disc_cnt = collections.Counter(r["disclosure"] for r in car_rows)   # v3.6 信息披露度分布
 result = {
     "generated": "2026-12-10",
-    "scope": "scoring/inputs/site-batch-inputs.yaml 全量 340 款（2026-12-10 v3.6 条款治理后口径）",
+    "scope": "archive/v3.7-340/site-batch-inputs.yaml 全量 340 款（2026-12-10 v3.6 条款治理后口径）",
     "model_version": "v3.6",
     "definitions": {
         "covered": "有证据赋分（证据级 A=官方/多源一致 或 B=单源/口碑），非中性档",

@@ -5,7 +5,7 @@
 ====================================================================
 流程：scoring/facts/line_*.py（事实库，仅事实不含分数）
   → 本脚本按 docs/model-spec.md §3 锚点规则逐项落分（每项带证据级 A/B/△）
-  → 生成 scoring/inputs/site-batch-inputs.yaml（30项逐项分+证据级+P0价格+时间戳+优缺点备注）
+  → 生成 scoring/inputs/site-batch-inputs.yaml（历史 340 款批口径产物；该文件已归档至 archive/v3.7-340/，现行生产快照为 scoring/inputs/production-353.yaml，本脚本为历史落分工具，不参与生产发布）
   → scoring/generator/sitegen.py 消费生成全站页面。
 
 落分纪律（与 docs/guides/evidence-grading.md 一致）：
@@ -534,8 +534,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="官网全量落分引擎（分线灌入）")
     ap.add_argument("--line", default="A", choices=["A", "B", "ALL"],
                     help="A=仅A线（第1批）；B=追加B线（第2批）；ALL=三线全量收官（第3批，追加C线）")
+    ap.add_argument("--legacy-output", metavar="PATH",
+                    help="显式输出路径。autofill 是历史 340 款批口径落分工具，不再写回已归档/现行生产路径；不传则拒绝运行。")
     args = ap.parse_args()
     line = args.line
+    if not args.legacy_output:
+        ap.error("autofill 是历史 340 款批口径工具，不参与现行生产发布（现行生产快照 scoring/inputs/production-353.yaml）；"
+                 "如需运行请显式指定 --legacy-output <PATH>，切勿指向 archive/ 或 scoring/inputs/ 下的生产/归档文件")
 
     weights = yaml.safe_load((REPO / "scoring/config/weights/v3.4.yaml").read_text(encoding="utf-8"))
     cars, pendings = [], []
@@ -703,7 +708,8 @@ def main() -> int:
                    ("B/C 线数据留待下批灌入" if line == "A" else "C 线数据留待下批灌入"),
             cars=cars, pending=pendings,
         )
-    op = REPO / "scoring/inputs/site-batch-inputs.yaml"
+    # 历史 340 款批口径落分工具：只写调用方显式给出的路径，绝不写回存档/生产快照
+    op = Path(args.legacy_output)
     op.write_text(yaml.safe_dump(out, allow_unicode=True, sort_keys=False, width=120), encoding="utf-8")
     print(f"✔ line={line} 落分 {n} 款（池内基座 {len(pool_keep)} 款＋分线 {len(line_cars)} 款）→ {op.name}"
           f"（另 {len(pendings)} 款待补占位）")

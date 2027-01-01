@@ -1,0 +1,120 @@
+name: release
+
+# 生产发布（附录 D 门禁 1–8）：先完整复用 verify.yml，再在 production Environment 人工批准后，
+# 由 GitHub-hosted runner 打包不可变白名单制品，经固定主机指纹 SSH 强制命令（stdin tar.gz）发布。
+# 生产机不拉源码、不执行 npm install / 评分脚本；发布串行由 concurrency group 与主机 flock 双重约束。
+on:
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "发布原因 / 变更单（写入发布记录）"
+        required: false
+        default: ""
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: valuemoto-production
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: 发布前门禁 1–7 与部署契约
+    uses: ./.github/workflows/verify.yml
+
+  deploy:
+    name: 门禁 8 · 生产部署（需 production 审批）
+    needs: verify
+    if: github.ref_type == 'tag' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist-artifact
+          path: dist-artifact
+      - name: 复验制品并打包不可变 tar.gz
+        id: pack
+        run: |
+          set -euo pipefail
+          python deploy/verify_artifact.py dist-artifact
+          tar --sort=name --mtime='UTC 2020-01-01' --owner=0 --group=0 --numeric-owner \
+            -C dist-artifact -cf - . | gzip -n -9 > dist-artifact.tar.gz
+          artifact_sha="$(sha256sum dist-artifact.tar.gz | awk '{print $1}')"
+          build_id="$(python -c "import json;print(json.load(open('dist-artifact/build-info.json',encoding='utf-8'))['build_id'])")"
+          release_id="$(python -c "import json;print(json.load(open('dist-artifact/build-info.json',encoding='utf-8'))['release_id'])")"
+          echo "artifact_sha=$artifact_sha" >> "$GITHUB_OUTPUT"
+          echo "build_id=$build_id" >> "$GITHUB_OUTPUT"
+          echo "release_id=$release_id" >> "$GITHUB_OUTPUT"
+          sha256sum dist-artifact.tar.gz
+      - name: 配置固定指纹 SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          if [ -z "$DEPLOY_SSH_KEY" ] || [ -z "$DEPLOY_KNOWN_HOSTS" ]; then
+            echo "❌ 缺少 production Environment secrets：DEPLOY_SSH_KEY / DEPLOY_KNOWN_HOSTS" >&2
+            exit 1
+          fi
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$HOME/.ssh/valuemoto_deploy"
+          chmod 600 "$HOME/.ssh/valuemoto_deploy"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$HOME/.ssh/valuemoto_known_hosts"
+          chmod 644 "$HOME/.ssh/valuemoto_known_hosts"
+      - name: 强制命令部署（stdin tar.gz）
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT }}
+          DEPLOY_REASON: ${{ inputs.reason }}
+        run: |
+          set -euo pipefail
+          if [ -z "$DEPLOY_HOST" ] || [ -z "$DEPLOY_USER" ]; then
+            echo "❌ 缺少 production Environment vars：DEPLOY_HOST / DEPLOY_USER" >&2
+            exit 1
+          fi
+          export GITHUB_ACTOR="${GITHUB_ACTOR:-github-actions}"
+          ssh -i "$HOME/.ssh/valuemoto_deploy" -p "${DEPLOY_PORT:-22}" \
+            -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15 \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/valuemoto_known_hosts" \
+            "${DEPLOY_USER}@${DEPLOY_HOST}" deploy < dist-artifact.tar.gz
+      - name: 门禁 8 · 发布后 smoke（与候选同一脚本）
+        env:
+          SITE_BASE_URL: ${{ vars.SITE_BASE_URL }}
+        run: |
+          set -euo pipefail
+          base="${SITE_BASE_URL:-https://cdm.lessgo.top}"
+          # 版本标识、代表页、sitemap/robots、301/尾斜杠、真实 404、/api 404、
+          # HTML 与 assets 缓存头、安全头/CSP、gzip、共享 assets 全量复验。
+          python deploy/smoke.py --base-url "$base" --build-dir dist-artifact --expect-hsts
+      - name: 发布记录
+        if: always()
+        env:
+          RESULT: ${{ job.status }}
+          BUILD_ID: ${{ steps.pack.outputs.build_id }}
+          RELEASE_ID: ${{ steps.pack.outputs.release_id }}
+          ARTIFACT_SHA: ${{ steps.pack.outputs.artifact_sha }}
+          REASON: ${{ inputs.reason }}
+        run: |
+          {
+            echo "### Valuemoto 发布"
+            echo ""
+            echo "- 结果：$RESULT"
+            echo "- build_id：\`$BUILD_ID\`"
+            echo "- release_id：\`$RELEASE_ID\`"
+            echo "- 制品 tar.gz SHA-256：\`$ARTIFACT_SHA\`"
+            echo "- commit：\`$GITHUB_SHA\`"
+            echo "- 触发：\`$GITHUB_EVENT_NAME\` / \`$GITHUB_REF\`"
+            echo "- 操作者：\`$GITHUB_ACTOR\`"
+            echo "- 原因：$REASON"
+            echo "- run：$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } >> "$GITHUB_STEP_SUMMARY"

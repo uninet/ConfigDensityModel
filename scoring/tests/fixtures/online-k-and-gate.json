@@ -1,0 +1,111 @@
+{
+ "source": "https://cdm.lessgo.top/ (app/src/data/cars.json + site-catalog.json; kClause 来自 site-catalog.json trims)",
+ "captured_at": "2026-12-16",
+ "model_version": "v3.7",
+ "note": "官网 353 款现行输出中 8 台小数 k 生效值、对应条款与未舍入修正后密度；用于实施票 04 对账。分辨率：density/r 为线上未舍入值，k 为线上生效值。",
+ "k_cars": [
+  {
+   "name": "MG4 437智趣",
+   "trim_slug": "mg4-437zhiqu",
+   "clause": "K1b",
+   "k": 0.949056856187291,
+   "p0": 8.98,
+   "density": 0.3092525545150501,
+   "r": 1.1453798315372226,
+   "gate_label": "✅",
+   "online_rank": 55,
+   "snapshot_name": "MG4 437智趣"
+  },
+  {
+   "name": "A06 630舒享",
+   "trim_slug": "a06-630shuxiang",
+   "clause": "K1a",
+   "k": 0.8997015706806283,
+   "p0": 11.69,
+   "density": 0.2808618711518325,
+   "r": 1.0402291524141942,
+   "gate_label": "⚠️",
+   "online_rank": 98,
+   "snapshot_name": "A06 630舒享"
+  },
+  {
+   "name": "深蓝S05 520智行权益",
+   "trim_slug": "shenlan-s05-520zhixing",
+   "clause": "K1b",
+   "k": 0.9486195965417867,
+   "p0": 11.39,
+   "density": 0.28971858559077807,
+   "r": 1.0730317984843631,
+   "gate_label": "✅",
+   "online_rank": 81,
+   "snapshot_name": "深蓝S05 520智行权益"
+  },
+  {
+   "name": "萤火虫420自在",
+   "trim_slug": "firefly-420zizai",
+   "clause": "K2c",
+   "k": 0.9785988372093024,
+   "p0": 11.98,
+   "density": 0.27227995735465116,
+   "r": 1.008444286498708,
+   "gate_label": "✅",
+   "online_rank": 111,
+   "snapshot_name": "萤火虫420自在"
+  },
+  {
+   "name": "A06 630激光耀享",
+   "trim_slug": "a06-630jiguang",
+   "clause": "K1a",
+   "k": 0.9006578947368422,
+   "p0": 13.69,
+   "density": 0.24893570394736844,
+   "r": 0.9219840886939571,
+   "gate_label": "✅",
+   "online_rank": 165,
+   "snapshot_name": "A06 630激光耀享"
+  },
+  {
+   "name": "MG07 610激光限时",
+   "trim_slug": "mg07-610jiguang",
+   "clause": "K1a",
+   "k": 0.8995000000000001,
+   "p0": 12.39,
+   "density": 0.2613128665536723,
+   "r": 0.9678254316802677,
+   "gate_label": "✅",
+   "online_rank": 133,
+   "snapshot_name": "MG07 610激光限时"
+  },
+  {
+   "name": "深蓝S07 600智行AI激光限时（指导）",
+   "trim_slug": "shenlan-s07-600jiguang",
+   "clause": "K2b",
+   "k": 0.9196763285024157,
+   "p0": 15.59,
+   "density": 0.22651524146105056,
+   "r": 0.8389453387446316,
+   "gate_label": "✅",
+   "online_rank": 220,
+   "snapshot_name": "深蓝S07 600智行AI激光限时（指导）"
+  },
+  {
+   "name": "银河E8 两驱龙腾（先享）",
+   "trim_slug": "galaxy-e8-2wd-longteng",
+   "clause": "K1b",
+   "k": 0.9526920634920635,
+   "p0": 16.58,
+   "density": 0.18055710736507938,
+   "r": 0.6687300272780717,
+   "gate_label": "❌",
+   "online_rank": 271,
+   "snapshot_name": "银河E8 两驱龙腾（先享）"
+  }
+ ],
+ "gate_counts": {
+  "✅": 233,
+  "⚠️": 89,
+  "❌": 18
+ },
+ "gate_unlabelled_count": 13,
+ "online_car_count": 353
+}
