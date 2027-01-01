@@ -25,7 +25,7 @@
       "id": "US-4a",
       "title": "英文翻译字典生成器与 i18n 纯函数模块",
       "priority": 3,
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-4b",
