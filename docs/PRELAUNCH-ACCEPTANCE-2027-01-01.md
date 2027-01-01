@@ -148,7 +148,9 @@ python3.11 deploy/drill_phase2.py --artifact web/dist-artifact --nginx-bin "$(co
 
 ## 8. 2027-01-01 最新增量：真实 GitHub CI 闭环与腾讯云上线准备
 
-> 本节覆盖第 4、5、7.5 节中关于「未 push / 真实 CI 未运行 / 部署脚本未实测」的旧状态。生产环境**尚未切换流量**。
+> 本节覆盖第 4、5、7.5 节中关于「未 push / 真实 CI 未运行 / 部署脚本未实测」的旧状态。
+
+> **2027-01-01 20:47 CST 更新（覆盖本节旧口径）**：用户已授权切流上线；`cdm.lessgo.top` 已切到 `production-399-2027-01-01-15df949d60fb-run999999999`（399 款 / 904 页）。外层反代已修正（`server_tokens off;`、`proxy_hide_header Server;`、移除三条错误 `proxy_hide_header`），内层活动站点补 `error_page 403 =404 /404.html;`，`python3.11 deploy/smoke.py --base-url https://cdm.lessgo.top --build-dir web/dist-artifact --expect-hsts` 全项通过；共享站点 `kxqd.lessgo.top`、`rss.lessgo.top` 保持 200，临时管理账户 `vmadmin` 与 `/tmp/vm-*`、`/tmp/valuemoto-*`、`/tmp/cdm.lessgo.top.conf.*` 已清理。详见第 9 节与 `docs/tencent-production-runbook.md:101`。
 
 ### 8.1 已完成并已验证
 
@@ -162,9 +164,24 @@ python3.11 deploy/drill_phase2.py --artifact web/dist-artifact --nginx-bin "$(co
   - 静态契约测试 `test_tencent_server_bootstrap_security_contract` 已加入 `deploy/tests/test_deploy.py`。
   - 详细操作步骤见 [`docs/tencent-production-runbook.md`](tencent-production-runbook.md)。
 
-### 8.2 仍未闭环（需用户输入或明确授权）
+### 8.2 当前仍未闭环
 
-1. **生产机登录权限**：`43.156.130.207`（当前旧版 353 款站点）本机 `id_ed25519` 登录 root/ubuntu 均被拒；需要可用管理账号/密钥或将专用公钥写入服务器，或指定新的 CVM。
-2. **TLS 与公网证书/HSTS 方案**：切流前确认证书文件路径或 Let's Encrypt 签发方式；`release.yml` 线上 smoke 默认严格校验证书并检查 HSTS。
-3. **GitHub `production` Environment**：尚未创建，缺 required reviewers、`DEPLOY_SSH_KEY`、`ROLLBACK_SSH_KEY`、`DEPLOY_KNOWN_HOSTS` secrets 与 `DEPLOY_HOST`/`DEPLOY_USER`/`DEPLOY_PORT`/`SITE_BASE_URL` vars（未创建空壳或写入无效假值，避免误触发生产失败）。
-4. **切换窗口授权与云端资源决策**：旧站占用 80/443，切换需明确维护窗口授权；云监控/COS 备份/KMS 与 ICP 备案接入确认仍需用户凭证或控制台配合；72h 观察窗与真机/读屏器/真实用户测试尚未执行。
+1. **正式 `release.yml` 发布**：目前已切流并全量 smoke 通过的是手工灰度制品 `production-399-2027-01-01-15df949d60fb-run999999999`（与本地 `web/dist-artifact` 一致）；需由 `main` 触发正式 `release.yml`（经 `production` Environment 审批）以完整演练门禁 8 发布链路与发布记录。
+2. **云端周边与人工验收**：云监控/COS 备份/KMS 与 ICP 备案接入仍需用户凭证或控制台配合；72h 观察窗与真机/读屏器/真实用户测试尚未执行（Linux CI 三引擎 ≠ 真机验收）。
+
+---
+
+## 9. 2027-01-01 切流上线与线上验收（已授权）
+
+- **上线范围**：用户授权切流；腾讯云轻量 `43.156.130.207`（`lhins-ftq0k78p`，OpenCloudOS 9.6，新加坡）共享主机上的 `https://cdm.lessgo.top` 已从旧 353 款站点切到新版 399 款 / 94 车系 / 904 页（`production-399-2027-01-01-15df949d60fb-run999999999`，与本地 `web/dist-artifact/build-info.json` 一致）。
+- **共享主机保护**：系统 Nginx 与 `kxqd.lessgo.top`、`rss.lessgo.top` 未受影响（公网复验均 200）；未修改 `/etc/nginx/nginx.conf`，只改 `cdm.lessgo.top` 单站点外层配置，原配置保留 `/etc/valuemoto/backup/cdm.lessgo.top.conf`。
+- **线上修正**：
+  1. 外层 `absolute_redirect off;` 修复 301 回环端口导致的 502：`/market?x=1` → `301 /rankings/?x=1`，`/rankings` → `301 /rankings/`，`/index.html?y=2` → `301 /?y=2`。
+  2. 外层移除误配的三条 `proxy_hide_header X-Content-Type-Options/X-Frame-Options/Referrer-Policy`，改由内层 `security-headers.conf` 透传；443 server 块加 `server_tokens off;` 与 `proxy_hide_header Server;`（`server: nginx` 无版本号）。
+  3. 内层活动版本化站点补 `error_page 403 =404 /404.html;`，使 `/cars/<series>/` 等无 `index.html` 中间目录返回真 404（带 `noindex`、`Cache-Control: no-store` 与安全头）。
+- **验收证据**：
+  - `python3.11 deploy/smoke.py --base-url https://cdm.lessgo.top --build-dir web/dist-artifact --expect-hsts` → `✅ smoke 通过`（版本标识、代表页、`/en/`、sitemap/robots、301/尾斜杠、真 404、`/api` 404、缓存头、安全头/CSP/HSTS、gzip、共享 assets）。
+  - 公网复核：`/`、`/rankings/`、`/en/`、`/en/rankings/`、`/cars/volkswagen-id-aura-t6/540-pro/` 均 200；`/cars/avatr-07/` 404；`/api` 404；`kxqd.lessgo.top` 与 `rss.lessgo.top` 200。
+  - `main` 最新 `cb3352d` 的 `verify` CI `53136324186` 全绿（门禁 1–7 与部署契约测试；门禁 6 在 `ubuntu-latest` 跑 Chromium/WebKit/Firefox 三引擎）。
+- **清理**：临时账户 `vmadmin` 已 `userdel -r`；服务器 `/tmp/vm-*`、`/tmp/valuemoto-*`、`/tmp/cdm.lessgo.top.conf.*` 与 `/tmp/cdm-fix-headers.py` 已清理；`/etc/valuemoto/backup/cdm.lessgo.top.conf` 与 `valuemoto-deploy` 部署账户保留。
+- **仍待闭环**：正式 `release.yml` 发布（当前线上为与本地制品一致的已验收手工灰度制品）、72h 观察窗、云监控/COS 备份/KMS/ICP 备案确认、真机与读屏器及真实用户测试。

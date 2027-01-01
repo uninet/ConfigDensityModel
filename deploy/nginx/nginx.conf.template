@@ -13,6 +13,8 @@ http {
     tcp_nopush on;
     keepalive_timeout 65;
     server_tokens off;
+    # 反代接入时避免 return 301 绝对 URL 拼出内部回环端口（如 http://cdm.lessgo.top:18080/...）
+    absolute_redirect off;
     map_hash_max_size 8192;
     map_hash_bucket_size 128;
 
