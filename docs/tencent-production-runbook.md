@@ -83,58 +83,31 @@ sudo bash /tmp/vm-pkg/deploy/tencent_server_bootstrap.sh \
   --listen 127.0.0.1:18080
 ```
 
-### 4.3 先配置 GitHub `production` 环境（灰度 Secrets/Vars 已可写入）
+### 4.3 已完成的 GitHub `production` 环境（2027-01-01 实测配置）
 
-在 GitHub 仓库 Settings → Environments → 新建 `production`，勾选 **Required reviewers**（设置负责人审批），然后配置：
+- Environment：`production` 已创建，`required_reviewers` = `uninet`（ID 16642055），自定义分支策略仅允许 `main`。
+- Secrets 已写入（不公开明文）：`DEPLOY_SSH_KEY`、`ROLLBACK_SSH_KEY`、`DEPLOY_KNOWN_HOSTS`。
+- Variables 已写入：`DEPLOY_HOST=43.156.130.207`、`DEPLOY_USER=valuemoto-deploy`、`DEPLOY_PORT=22`、`SITE_BASE_URL=https://cdm.lessgo.top`。
+- 若在本机重建密钥，写入命令注意 `gh secret set` 用 stdin（`< file`），不支持 `--body-file`：
+  `gh secret set DEPLOY_SSH_KEY --env production < deploy_ed25519`。
 
-```bash
-# 在 GitHub 网页勾选审批保护后，用 gh 写入变量与密钥（production 环境）
-gh variable set DEPLOY_HOST --repo uninet/ConfigDensityModel --env production --body "43.156.130.207"
-gh variable set DEPLOY_USER --repo uninet/ConfigDensityModel --env production --body "valuemoto-deploy"
-gh variable set DEPLOY_PORT --repo uninet/ConfigDensityModel --env production --body "22"
-gh variable set SITE_BASE_URL --repo uninet/ConfigDensityModel --env production --body "https://cdm.lessgo.top"
+### 4.4 目标机真实勘察与外层反代架构（重要：共享主机，严禁停系统 Nginx）
 
-# 固定已知主机指纹（务必先与服务器控制台/管理通道指纹核对，不要盲信公网首次 keyscan）
-ssh-keyscan -p 22 43.156.130.207 > /tmp/vm_known_hosts
-gh secret set DEPLOY_KNOWN_HOSTS --repo uninet/ConfigDensityModel --env production --body-file /tmp/vm_known_hosts
-gh secret set DEPLOY_SSH_KEY --repo uninet/ConfigDensityModel --env production \
-  --body-file /Users/yelon/Documents/Valuemoto/.secrets/deploy_ed25519
-gh secret set ROLLBACK_SSH_KEY --repo uninet/ConfigDensityModel --env production \
-  --body-file /Users/yelon/Documents/Valuemoto/.secrets/rollback_ed25519
-```
+`43.156.130.207`（腾讯云轻量 `lhins-ftq0k78p`，OpenCloudOS 9.6）是**多站点共享主机**：同一套系统 Nginx（`/etc/nginx`）同时承载 `kxqd.lessgo.top`（Next 服务，3000/3100）、`rss.lessgo.top` 与 `cdm.lessgo.top`。因此：
 
-### 4.4 维护窗口：灰度验收 → 切 80/443 + TLS → 触发 `release.yml`
-
-> 注意：不要在旧站仍占用 80/443 时给 bootstrap 传 `--tls-cert`（wrapper 会渲染 `listen 443 ssl;`，端口冲突导致 Nginx reload 失败）。
-
-1. **灰度验证**（在服务器上执行，确认 18080 站点完整可用）：
-   ```bash
-   # 本地手动经灰度密钥推一个测试制品（build_id 与 CI 制品不同，正式 CI 发布不会冲突）
-   curl -fsS http://127.0.0.1:18080/ | head -5   # 首发前为 placeholder，发布 CI 后才渲染站点；也可在窗口内直接由 CI 首发
-   ```
-2. **切换独立 Nginx 到 443（并托管 80 → HTTPS 跳转）**：
-   - 备份并停掉旧站占用 80/443 的配置（例如备份 `/etc/nginx` 后 `sudo systemctl stop nginx`）。
-   - 重跑 bootstrap 改写 wrapper（务必同时传两个公钥文件，否则会覆盖回滚公钥）：
+1. **严禁 `systemctl stop nginx` 或修改 `/etc/nginx/nginx.conf` 全局配置**；`tencent_server_bootstrap.sh` 已移除对系统 Nginx 自启的修改，且 `yum` 分支只安装缺失包、不升级系统 Nginx/Python。
+2. **外层 TLS 终结不变**：80/443 与 Let's Encrypt 证书（`/etc/letsencrypt/live/cdm.lessgo.top/fullchain.pem`，有效期至 **2027-02-28**）继续由系统 Nginx 持有；crontab 每周一 03:00 跑 `certbot renew`（`webroot_path=/var/www/cdm-web`），外层 `cdm.lessgo.top.conf` 保留 `/.well-known/acme-challenge/` 指向 `/var/www/cdm-web`。
+3. **只改一个文件**：`/etc/nginx/conf.d/cdm.lessgo.top.conf`（原配置已备份到 `/etc/valuemoto/backup/cdm.lessgo.top.conf`）改为 `proxy_pass http://127.0.0.1:18080;`，删掉旧的 `/assets/` 静态拦截与旧 `include /etc/nginx/snippets/cdm-*.conf`（新版 2554 条 map 已 **100% 覆盖旧 1680 条精确 301 且目标一致**）。
+4. **HSTS**：外层 TLS server 加 `add_header Strict-Transport-Security "max-age=31536000" always;`；内层回环 HTTP 响应不带 HSTS，`proxy_hide_header` 隐藏外层已有的 `X-Content-Type-Options`/`X-Frame-Options`/`Referrer-Policy` 避免双头，CSP/缓存头由内层透传。
+5. **切流步骤**（先执行正式发布 `release.yml` 或确认灰度实例已就绪 → 替换 `cdm.lessgo.top.conf` → `nginx -t` → `systemctl reload nginx` → 跑 `smoke.py --expect-hsts`）：
+   - 若先切反代再跑 `release.yml`，在替换配置前 `127.0.0.1:18080` 已经部署了灰度制品（本流程已在切流前手动部署），不会出现 502 空窗；`release.yml` 发布的新 build_id 会原子切换并在线上做 `smoke.py --expect-hsts` 验收。
+   - 手动紧急回滚外层反代（恢复旧静态站，**不重新构建、秒级生效**）：
      ```bash
-     sudo bash /tmp/vm-pkg/deploy/tencent_server_bootstrap.sh \
-       --pubkey-file /tmp/deploy_ed25519.pub \
-       --rollback-pubkey-file /tmp/rollback_ed25519.pub \
-       --repo-dir /tmp/vm-pkg \
-       --domain cdm.lessgo.top \
-       --tls-cert <证书fullchain路径> \
-       --tls-key <证书私钥路径> \
-       --http-port 80
+     sudo cp -a /etc/valuemoto/backup/cdm.lessgo.top.conf /etc/nginx/conf.d/cdm.lessgo.top.conf
+     sudo nginx -t && sudo systemctl reload nginx
      ```
-   - 校验：`curl -kI https://127.0.0.1`（Host 头为 `cdm.lessgo.top`）与 `systemctl status valuemoto-nginx.service`。
-3. **触发正式发布（需 `production` 环境审批）**：
-   ```bash
-   gh workflow run release.yml --repo uninet/ConfigDensityModel --ref main -f reason="生产首发 production-399-2027-01-01"
-   gh run watch --repo uninet/ConfigDensityModel
-   ```
-   - `release.yml` 会先跑 `verify.yml` 门禁 1–7 与部署契约，再由 `production` 审批后发布；线上 `smoke.py --expect-hsts` 严格验证公网 HTTPS/HSTS。
-   - 若首发或线上 smoke 失败，`install_build.py` 会自动回退 `active.conf` 并 reload；也可手动用 `rollback.yml` 回滚。
 
-### 4.5 生产回滚命令
+### 4.5 生产回滚命令（版本级）
 
 ```bash
 # 回滚到上一版本（服务器 previous 记录）
@@ -142,6 +115,7 @@ gh workflow run rollback.yml --repo uninet/ConfigDensityModel --ref main -f reas
 # 或指定 build_id：
 gh workflow run rollback.yml --repo uninet/ConfigDensityModel --ref main -f build_id="<目标 build_id>" -f reason="回滚到指定版本"
 ```
+注意：`rollback.yml` 只回退内层 `valuemoto-nginx` 的制品版本；若外层反代本身需要退回旧静态站，用上文 4.4 第 5 点的外层备份恢复命令。
 
 ## 5. 上线后观察与未闭环项
 

@@ -51,4 +51,6 @@ __TLS_DIRECTIVES__
     }
 
     error_page 404 /404.html;
+    # 无 index.html 的中间目录（如 /cars/<slug>/）由 Nginx 返回 403，统一转为真 404
+    error_page 403 =404 /404.html;
 }
