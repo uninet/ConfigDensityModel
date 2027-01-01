@@ -8654,3 +8654,125 @@
   z-index: 1;
   background: var(--vm-paper-soft);
 }
+
+[data-ui="deck"] .vehicle-spec-link {
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+[data-ui="deck"] .vehicle-specs__shell {
+  overflow: hidden;
+}
+
+[data-ui="deck"] .vehicle-specs__meta,
+[data-ui="deck"] .vehicle-specs__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--vm-line);
+}
+
+[data-ui="deck"] .vehicle-specs__meta {
+  justify-content: space-between;
+  background: var(--vm-paper-soft);
+}
+
+[data-ui="deck"] .vehicle-specs__toolbar {
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+[data-ui="deck"] .vehicle-specs__jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-ui="deck"] .vehicle-specs__group {
+  scroll-margin-top: 96px;
+  border-top: 1px solid var(--vm-line);
+}
+
+[data-ui="deck"] .vehicle-specs__group > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 16px;
+  cursor: pointer;
+  color: var(--vm-ink);
+  font-weight: 700;
+  list-style: none;
+}
+
+[data-ui="deck"] .vehicle-specs__group > summary::-webkit-details-marker {
+  display: none;
+}
+
+[data-ui="deck"] .vehicle-specs__group > summary::before {
+  content: "+";
+  flex: none;
+  width: 18px;
+  color: var(--vm-cobalt);
+  font: 700 18px var(--vm-font-mono);
+}
+
+[data-ui="deck"] .vehicle-specs__group[open] > summary::before {
+  content: "−";
+}
+
+[data-ui="deck"] .vehicle-specs__count {
+  margin-left: auto;
+  color: var(--vm-muted);
+  font: 500 12px var(--vm-font-mono);
+}
+
+[data-ui="deck"] .vehicle-specs__group-body {
+  padding: 2px 16px 16px;
+}
+
+[data-ui="deck"] .vehicle-specs__subgroup + .vehicle-specs__subgroup {
+  margin-top: 18px;
+}
+
+[data-ui="deck"] .vehicle-specs__subgroup h3 {
+  margin: 0 0 8px;
+}
+
+[data-ui="deck"] .vehicle-specs__subgroup dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--vm-line);
+  border-radius: 12px;
+  background: var(--vm-line);
+}
+
+[data-ui="deck"] .vehicle-specs__subgroup dl > div {
+  display: grid;
+  grid-template-columns: minmax(86px, 0.8fr) minmax(0, 1.2fr);
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--vm-cream);
+}
+
+[data-ui="deck"] .vehicle-specs__subgroup dt {
+  color: var(--vm-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+[data-ui="deck"] .vehicle-specs__subgroup dd {
+  margin: 0;
+  color: var(--vm-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}

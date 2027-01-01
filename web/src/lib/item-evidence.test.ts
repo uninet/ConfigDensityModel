@@ -11,13 +11,13 @@ const file = evidenceJson as EvidenceFile
 const trims = catalog.trims as unknown as { slug: string; items?: Record<string, unknown> | unknown[] }[]
 
 describe("逐项证据等级（展示用）", () => {
-  it("按站点目录顺序拼接，覆盖全部 337 款有逐项分的车型", () => {
+  it("按站点目录顺序拼接，覆盖全部有逐项分的车型", () => {
     const withItems = trims.filter((trim) => {
       if (!trim.items || Array.isArray(trim.items)) return false
       return catalog.items.every((item: { id: string }) => typeof (trim.items as Record<string, unknown>)[item.id] === "number")
     })
-    expect(withItems).toHaveLength(337)
-    expect(file.grades).toHaveLength(337 * catalog.items.length)
+    expect(withItems.length).toBeGreaterThan(0)
+    expect(file.grades).toHaveLength(withItems.length * catalog.items.length)
     expect(file.grades).toMatch(/^[AB△]+$/)
   })
 

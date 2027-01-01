@@ -17,7 +17,6 @@
  * 唯一化名若命中 0 或多个候选，一律返回 undefined，绝不猜测（LG-14 口径）。
  */
 import scoreIntrosJson from "@/data/score-intros.runtime.json"
-import carsJson from "@/data/cars.json"
 import { findSiteTrim, TRIM_BY_SLUG } from "@/lib/site-catalog"
 
 /**
@@ -41,10 +40,7 @@ type IntroDoc = {
   count: number
   intros: ScoreIntro[]
 }
-type CarLink = { id: string; trimSlug?: string | null }
-
 const doc = scoreIntrosJson as unknown as IntroDoc
-const cars = (carsJson as unknown as { cars: CarLink[] }).cars
 
 export const SCORE_INTROS: ScoreIntro[] = doc.intros
 export const SCORE_INTRO_ANCHOR = doc.anchor
@@ -52,9 +48,6 @@ export const SCORE_INTRO_ANCHOR = doc.anchor
 const BY_ID = new Map(SCORE_INTROS.map((i) => [i.id, i]))
 const BY_SLUG = new Map(
   SCORE_INTROS.filter((i): i is ScoreIntro & { slug: string } => !!i.slug).map((i) => [i.slug, i]),
-)
-const CAR_BY_TRIM_SLUG = new Map(
-  cars.filter((c) => !!c.trimSlug).map((c) => [c.trimSlug as string, c]),
 )
 
 /** 与 site-catalog.cleanDisplay 同口径，另去括号备注与促销尾缀，仅用于关联键。 */
@@ -99,11 +92,10 @@ export function introForTrimSlug(slug: string | undefined): ScoreIntro | undefin
   // Semantic slugs supersede legacy scoring slugs; resolve back through the
   // car's preserved legacyTrimSlug so pre-existing score-intro JSON still links.
   const legacy = findSiteTrim(slug)?.legacySlug
-  const car = CAR_BY_TRIM_SLUG.get(slug) ?? (legacy ? CAR_BY_TRIM_SLUG.get(legacy) : undefined)
-  if (car) {
-    const viaCar = BY_ID.get(car.id)
-    if (viaCar) return viaCar
-  }
+  // intro.slug 与发布结果的 trim_slug（即 legacySlug）一一对应，无需再加载
+  // 全量 cars.json；那会把 165KB gzip 的车型库拖进每个版本详情页。
+  const viaLegacy = legacy ? BY_SLUG.get(legacy) : undefined
+  if (viaLegacy) return viaLegacy
 
   const trim = TRIM_BY_SLUG.get(slug)
   if (trim) {

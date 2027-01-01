@@ -14,6 +14,7 @@ import {
   BASELINE_VERSION,
   DATA_SNAPSHOT_VERSION,
   WEIGHT_ITEMS,
+  CARS,
 } from "@/lib/data"
 import { DIM_NAMES, DIM_ORDER } from "@/lib/model"
 import { SITE_CATALOG } from "@/lib/site-catalog"
@@ -86,10 +87,20 @@ describe("方法披露 · 新原型结构", () => {
     expect(methodHtml).toContain("也不是数据完整度")
     expect(methodHtml).toContain("不参与打分、K 修正与排序")
     expect(methodHtml).toContain("不代表车辆通过安全、合规或智驾能力认证")
-    expect(methodHtml).toMatch(/✅ 资料符合门槛<\/span><strong class="num">233<\/strong>/)
-    expect(methodHtml).toMatch(/⚠️ 资料待复核<\/span><strong class="num">89<\/strong>/)
-    expect(methodHtml).toMatch(/❌ 资料未达门槛<\/span><strong class="num">18<\/strong>/)
-    expect(methodHtml).toMatch(/未提供资料<\/span><strong class="num">13<\/strong>/)
+    const gateCount = (label: string | null) =>
+      CARS.filter((car) => (car.gateLabel ?? null) === label).length
+    expect(methodHtml).toMatch(
+      new RegExp(`✅ 资料符合门槛</span><strong class="num">${gateCount("✅")}</strong>`),
+    )
+    expect(methodHtml).toMatch(
+      new RegExp(`⚠️ 资料待复核</span><strong class="num">${gateCount("⚠️")}</strong>`),
+    )
+    expect(methodHtml).toMatch(
+      new RegExp(`❌ 资料未达门槛</span><strong class="num">${gateCount("❌")}</strong>`),
+    )
+    expect(methodHtml).toMatch(
+      new RegExp(`未提供资料</span><strong class="num">${gateCount(null)}</strong>`),
+    )
   })
 
   it("FAQ 为四条原生 details，第一条默认展开", () => {

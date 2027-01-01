@@ -54,4 +54,11 @@ describe("CF-08 · 原型 05 车系详情的可见结构", () => {
     expect(miss).toContain("404 · 未收录")
     expect(miss).not.toContain('data-statbar="series"')
   })
+
+  it("新增车系的每个版本都提供参数入口，直达详情页参数面板", () => {
+    const html = renderSeries("lumin")
+    expect(html).toContain('href="/cars/changan-lumin/2026-205km-76406#vehicle-specs"')
+    expect((html.match(/vehicle-spec-link/g) ?? []).length).toBe(4)
+    expect(html).toContain("查看 长安Lumin 2026款 宝藏版 205km 纯爱米 国轩 的车辆参数")
+  })
 })

@@ -68,7 +68,7 @@ run("校验发布数据", node, ["scripts/validate_data.mjs"])
 run("生成 Ant 静态样式", node, ["scripts/gen-antd-css.mjs"])
 run("TypeScript 检查", bin("tsc"), ["-b", "--pretty", "false"])
 run("Vite 构建", bin("vite"), ["build"])
-run("预渲染 446 页面", node, ["scripts/prerender.mjs"])
+run("预渲染规范页面", node, ["scripts/prerender.mjs"])
 
 console.log("\n[build:site] 合并构建产物（冲突即失败）")
 mergeTrees(PRERENDER, DIST)

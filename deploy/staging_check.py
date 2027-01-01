@@ -3,7 +3,7 @@
 """真实 Nginx staging 静态爬取门禁（附录 D 门禁 5，仅依赖标准库）。
 
 在真实 Nginx（本地候选实例或已部署的 staging/production URL）上执行：
-  1. 446 个规范页全量 200：canonical/title/h1/#root/noindex；
+  1. build-info.route_count 个规范页全量 200：canonical/title/h1/#root/noindex；
   2. 爬全站内部链接（所有预渲染页 href/src）：最终必须 200，最多单跳重定向；
   3. slug-redirects.tsv 全量对账：自环剔除、链压平，与 redirects.map.conf 完全一致；
      每个源（含尾斜杠变体）单跳 301 到规范目标、保留 query、目标直接 200；
@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import os
 import re
 import shutil
@@ -46,7 +47,6 @@ WEB = REPO / "web"
 DEFAULT_ARTIFACT = WEB / "dist-artifact"
 DEFAULT_TSV = WEB / "scripts" / "generated" / "slug-redirects.tsv"
 DEFAULT_ROUTE_MANIFEST = WEB / "src" / "lib" / "route-manifest.mjs"
-EXPECTED_PAGES = 446
 REDIRECT_STATUSES = (301, 302, 303, 307, 308)
 
 
@@ -226,8 +226,17 @@ def load_canonical(artifact: Path):
         if parts.path in mapping:
             errors.append(f"sitemap 重复路径：{parts.path}")
         mapping[parts.path] = loc
-    if len(mapping) != EXPECTED_PAGES:
-        errors.append(f"sitemap 规范页应为 {EXPECTED_PAGES}，实际 {len(mapping)}")
+    info_path = artifact / "build-info.json"
+    expected_pages = None
+    if info_path.is_file():
+        try:
+            expected_pages = json.loads(info_path.read_text(encoding="utf-8")).get("route_count")
+        except ValueError as exc:
+            errors.append(f"build-info.json 无法解析：{exc}")
+    if not isinstance(expected_pages, int) or expected_pages <= 0:
+        errors.append(f"build-info.route_count 非法：{expected_pages!r}")
+    elif len(mapping) != expected_pages:
+        errors.append(f"sitemap 规范页应为 {expected_pages}，实际 {len(mapping)}")
     return mapping, origin, errors
 
 

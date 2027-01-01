@@ -32,6 +32,7 @@ MODULES = ("line_a", "line_b", "line_c1", "line_c2", "line_d")
 
 CARS_JSON = ROOT / "src" / "data" / "cars.json"
 OUT_JSON = ROOT / "src" / "data" / "specs.json"
+AUTOHOME_SPECS = ROOT / "src" / "data" / "specs-autohome.json"
 
 # 直接取值的车系级公共字段 → 输出键名
 COMMON_FIELDS = {
@@ -142,7 +143,16 @@ def main() -> int:
     for slug in sorted(car_slugs & facts.keys()):
         specs[slug] = build_spec(*facts[slug])
 
-    missing = sorted(car_slugs - facts.keys())
+    external_meta = {"seriesCount": 0, "trimCount": 0, "fetchedAt": None}
+    if AUTOHOME_SPECS.is_file():
+        external = json.loads(AUTOHOME_SPECS.read_text(encoding="utf-8"))
+        external_specs = external.get("specs") or {}
+        for slug, spec in external_specs.items():
+            if slug in car_slugs and slug not in specs:
+                specs[slug] = spec
+        external_meta = external.get("meta") or external_meta
+
+    missing = sorted(car_slugs - specs.keys())
 
     # 统计每个字段的覆盖数，供文档与断言使用
     keys = [k for k in COMMON_FIELDS.values()] + [k for k in TRIM_FIELDS.values()]
@@ -154,7 +164,8 @@ def main() -> int:
     doc = {
         "meta": {
             "generatedBy": "scripts/generate_specs.py",
-            "sourceModules": list(MODULES),
+            "sourceModules": list(MODULES) + ["autohome-2027-01-01"],
+            "externalSource": external_meta,
             "carCount": len(car_slugs),
             "covered": len(specs),
             "uncovered": len(missing),

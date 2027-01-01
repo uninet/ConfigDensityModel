@@ -112,8 +112,19 @@ def verify(artifact: Path) -> list:
                 errors.append(f"build-info 缺字段：{field}")
         if not BUILD_ID_RE.match(str(info.get("build_id", ""))):
             errors.append(f"build-info.build_id 非法：{info.get('build_id')!r}")
-        if info.get("route_count") != 446:
-            errors.append(f"build-info.route_count 应为 446：{info.get('route_count')!r}")
+        route_count = info.get("route_count")
+        if not isinstance(route_count, int) or route_count <= 0:
+            errors.append(f"build-info.route_count 非法：{route_count!r}")
+            route_count = 0
+        elif route_count != (
+            int(info.get("static_entries", 0))
+            + int(info.get("series_count", 0))
+            + int(info.get("trim_count", 0))
+        ):
+            errors.append(
+                "build-info.route_count 与 static_entries + series_count + trim_count 不一致："
+                f"{route_count} != {info.get('static_entries')} + {info.get('series_count')} + {info.get('trim_count')}"
+            )
         if info.get("not_found_count") != 1:
             errors.append(f"build-info.not_found_count 应为 1：{info.get('not_found_count')!r}")
         files = info.get("files")
@@ -133,10 +144,10 @@ def verify(artifact: Path) -> list:
                 errors.append("build-info.files 不应包含 build-info.json 自身")
         html_files = [rel for rel in listed if rel.endswith(".html")]
         indexed = [rel for rel in html_files if rel != "site/404.html"]
-        if len(indexed) != 446:
-            errors.append(f"可索引 HTML 应为 446：{len(indexed)}")
-        if len(html_files) != 447:
-            errors.append(f"HTML 总数应为 447（446 + 404）：{len(html_files)}")
+        if len(indexed) != route_count:
+            errors.append(f"可索引 HTML 应为 {route_count}：{len(indexed)}")
+        if len(html_files) != route_count + 1:
+            errors.append(f"HTML 总数应为 {route_count + 1}（{route_count} + 404）：{len(html_files)}")
         file_count = info.get("file_count")
         if isinstance(file_count, int) and len(listed) != file_count + 2:
             errors.append(f"manifest 条目数 {len(listed)} ≠ file_count+2（{file_count}）")

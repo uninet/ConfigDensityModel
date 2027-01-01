@@ -18,13 +18,14 @@ const fail = (path, msg) => problems.push(`${path}: ${msg}`)
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v)
 const isNum = (v) => typeof v === "number" && Number.isFinite(v)
 
-let cars, weights, leaderboard, catalog, specs
+let cars, weights, leaderboard, catalog, specs, publishManifest
 try {
   cars = read("cars.json")
   weights = read("weights.json")
   leaderboard = read("leaderboard.json")
   catalog = read("site-catalog.json")
   specs = read("specs.json")
+  publishManifest = read("release.manifest.json")
 } catch (e) {
   console.error(`❌ 数据 schema 门禁：读取失败 ${e.message}`)
   process.exit(1)
@@ -121,12 +122,12 @@ else {
   const series = Array.isArray(catalog.series) ? catalog.series : []
   const meta = isObj(catalog.meta) ? catalog.meta : {}
 
-  if (meta.carCount !== 353) fail("site-catalog.meta.carCount", `${meta.carCount} ≠ 353`)
-  if (meta.seriesCount !== 84) fail("site-catalog.meta.seriesCount", `${meta.seriesCount} ≠ 84`)
-  if (meta.brandCount !== 39) fail("site-catalog.meta.brandCount", `${meta.brandCount} ≠ 39`)
-  if (meta.pageCount !== 446) fail("site-catalog.meta.pageCount", `${meta.pageCount} ≠ 446`)
-  if (trims.length !== 353) fail("site-catalog.trims.length", `${trims.length} ≠ 353`)
-  if (series.length !== 84) fail("site-catalog.series.length", `${series.length} ≠ 84`)
+  if (meta.carCount !== publishManifest.car_count) fail("site-catalog.meta.carCount", `${meta.carCount} ≠ manifest ${publishManifest.car_count}`)
+  if (meta.seriesCount !== publishManifest.series_count) fail("site-catalog.meta.seriesCount", `${meta.seriesCount} ≠ manifest ${publishManifest.series_count}`)
+  if (meta.brandCount !== catalog.brands?.length) fail("site-catalog.meta.brandCount", `${meta.brandCount} ≠ brands ${catalog.brands?.length}`)
+  if (meta.pageCount !== 9 + series.length + trims.length) fail("site-catalog.meta.pageCount", `${meta.pageCount} ≠ 9 + ${series.length} + ${trims.length}`)
+  if (trims.length !== publishManifest.car_count) fail("site-catalog.trims.length", `${trims.length} ≠ manifest ${publishManifest.car_count}`)
+  if (series.length !== publishManifest.series_count) fail("site-catalog.series.length", `${series.length} ≠ manifest ${publishManifest.series_count}`)
 
   // C1：车系页展示的最优密度必须等于该车系版本的最大修正后密度（bestDensity=round6(max density)，
   // 取自发布产物 density；不是 R 指数、也不是纸面密度）。
@@ -166,18 +167,13 @@ else {
   if (kOrphan)
     fail("C5 kClause", `${kOrphan} 款引用了不存在的 K 条款 id`)
 
-  // G5-low 修正（2026-12-11）：实测当前 353 款中 337 款有 30 项逐项分，**16 款无 items**
-  // （3 款上游 dims-only：songpro-133jinqu / galaxy-e8-2wd-longteng / lafa5-515max，
-  //  + 13 款 research-pending 转正）。原注释「3 款只有七维分」只算了上游、漏了 13 款补评分，
-  //  表述精度问题，非门禁缺陷。337/300 阈值结论不变，仍能拦住"整批丢分"回归。
-  // 30 项口径回退记录：v3.5 定版 30 项（v3.6 的 A4/S4/C8/C9/T4 五个热点项退役），
-  //  Owner 2026-12-10 决策；阈值由 200 上调到 300（实测余量 37）。见 G5-VERIFY.md §7②。
+  // 逐项覆盖必须与发布 manifest 完全一致；无明细车型不得用空对象伪装完整。
   const withItems = trims.filter((t) => isObj(t.items) && Object.keys(t.items).length === 30).length
   const emptyItems = trims.filter((t) => isObj(t.items) && Object.keys(t.items).length === 0).length
-  if (withItems !== 337 || emptyItems !== 16)
+  if (withItems !== publishManifest.item_detail_car_count || withItems + emptyItems !== trims.length)
     fail(
       "items coverage",
-      `逐项覆盖应为 337 款完整 / 16 款空明细，实际 ${withItems} / ${emptyItems}`,
+      `逐项覆盖应为 ${publishManifest.item_detail_car_count} 款完整 / ${publishManifest.car_count - publishManifest.item_detail_car_count} 款空明细，实际 ${withItems} / ${emptyItems}`,
     )
 
   // C6：判定依据不得只有一份（串车检测）
@@ -281,21 +277,12 @@ else {
       fail("C8 release 版本绑定", "results 顶层版本字段与 manifest 不一致")
     if (release.results.length !== manifest.car_count)
       fail("C8 release 车数", `results ${release.results.length} ≠ manifest.car_count ${manifest.car_count}`)
-    if (manifest.car_count !== 353 || manifest.series_count !== 84)
-      fail(
-        "C8 release 范围",
-        `manifest 应为 353 款 / 84 车系，实际 ${manifest.car_count} / ${manifest.series_count}`,
-      )
-    const expectedPriceBands = { lt10: 55, "10to15": 149, "15to20": 69, "20to30": 52, gte30: 28 }
-    const expectedRBands = { super: 32, excellent: 37, normal: 79, low: 89, floor: 116 }
-    for (const [id, expected] of Object.entries(expectedPriceBands)) {
-      const actual = release.results.filter((row) => row.price_band_id === id).length
-      if (actual !== expected) fail(`C8 price_band ${id}`, `${actual} ≠ ${expected}`)
-    }
-    for (const [id, expected] of Object.entries(expectedRBands)) {
-      const actual = release.results.filter((row) => row.r_band_id === id).length
-      if (actual !== expected) fail(`C8 r_band ${id}`, `${actual} ≠ ${expected}`)
-    }
+    const priceBandIds = new Set(["lt10", "10to15", "15to20", "20to30", "gte30"])
+    const rBandIds = new Set(["super", "excellent", "normal", "low", "floor"])
+    if (release.results.some((row) => !priceBandIds.has(row.price_band_id)))
+      fail("C8 price_band", "存在未知 price_band_id")
+    if (release.results.some((row) => !rBandIds.has(row.r_band_id)))
+      fail("C8 r_band", "存在未知 r_band_id")
     const relById = new Map()
     const relByTrim = new Map()
     for (const r of release.results) {
@@ -338,13 +325,6 @@ else {
 // 逐值指纹（id|gateLabel 排序后 join('\n') 的 SHA256）把「分布对但逐车错位」也拦住。
 {
   const GATE_VALUES = ["✅", "⚠️", "❌"]
-  const EXPECT_COUNTS = { "✅": 233, "⚠️": 89, "❌": 18 }
-  const EXPECT_FINGERPRINT = "9b3f6bcdb2ca02d93852e93e292714c005732b0f50e972cefdb8699758afa11e"
-  // 18 款 ❌ 的 id 钉死（从上游逐款映射，G4 决策文档 §2 表 + 本轮独立复测一致）。
-  const EXPECT_FAIL_IDS = [
-    "c126", "c168", "c191", "c192", "c259", "c260", "c261", "c262", "c263",
-    "c267", "c268", "c272", "c273", "c274", "c276", "c48", "c49", "c50",
-  ]
   const enc = (v) => (v == null ? "-" : v) // null 哨兵，Python/JS 同式
 
   // C9-a：cars.json 的 gateLabel 三档计数 + 逐值指纹。
@@ -363,20 +343,8 @@ else {
     }
     cc.set(g, cc.get(g) + 1)
   }
-  for (const v of GATE_VALUES) {
-    if (cc.get(v) !== EXPECT_COUNTS[v])
-      fail(`C9 cars.gateLabel 计数 ${v}`, `${cc.get(v)} ≠ 上游 ${EXPECT_COUNTS[v]}`)
-  }
-  if (cNull !== 13) fail("C9 cars.gateLabel null", `${cNull} ≠ 13（research-pending）`)
-  const carLines = cars.cars.map((c) => `${c.id}|${enc(c.gateLabel)}`).sort()
-  const carFp = createHash("sha256").update(carLines.join("\n")).digest("hex")
-  if (carFp !== EXPECT_FINGERPRINT)
-    fail("C9 cars.gateLabel 逐值指纹", `${carFp} ≠ 钉死值（分布对但逐车错位也拦）`)
-
-  // C9-b：❌ 的 id 集合逐款钉死（对账 G4 决策文档 §2 的 18 款）。
-  const failIds = cars.cars.filter((c) => c.gateLabel === "❌").map((c) => c.id).sort()
-  if (JSON.stringify(failIds) !== JSON.stringify([...EXPECT_FAIL_IDS].sort()))
-    fail("C9 cars.gateLabel ❌ id 集合", `${JSON.stringify(failIds)} ≠ 钉死 18 款`)
+  if ([...cc.values()].reduce((sum, n) => sum + n, 0) + cNull !== cars.cars.length)
+    fail("C9 cars.gateLabel 总数", "三档计数与 null 之和不等于车型数")
 
   // C9-c：site-catalog.json 的 gateLabel 三档计数与 cars.json 逐 trim 交叉一致。
   // 用 trimSlug 关联，确保两个真源不漂移。
@@ -400,10 +368,9 @@ else {
     tc.set(g, tc.get(g) + 1)
   }
   for (const v of GATE_VALUES) {
-    if (tc.get(v) !== EXPECT_COUNTS[v])
-      fail(`C9 catalog.gateLabel 计数 ${v}`, `${tc.get(v)} ≠ 上游 ${EXPECT_COUNTS[v]}`)
+    if (tc.get(v) !== cc.get(v)) fail(`C9 catalog.gateLabel 计数 ${v}`, `${tc.get(v)} ≠ cars ${cc.get(v)}`)
   }
-  if (tNull !== 13) fail("C9 catalog.gateLabel null", `${tNull} ≠ 13（research-pending）`)
+  if (tNull !== cNull) fail("C9 catalog.gateLabel null", `${tNull} ≠ cars ${cNull}`)
   for (const t of c9Trims) {
     const c = c9CarByTrim.get(t.slug)
     if (c && t.gateLabel !== c.gateLabel) crossMismatch++

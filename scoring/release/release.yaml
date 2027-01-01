@@ -1,10 +1,10 @@
 # 发布配置（实施票 02）：版本化发布绑定。任一字段缺失 → 发布失败。
 # release_id 同时是发布目录名 releases/<release_id>/；已存在则拒绝覆盖。
-release_id: dp-v3.7-freeze-r1
+release_id: production-396-2027-01-01
 # 模型版本取权重表 model_version（v3.7）；基准版本取自局部基准参考模块（scoring/baseline/local_baseline_v1.py），此处与之不一致则发布失败。
 baseline_version: local-baseline-v1
-# 数据快照版本：当前生产输入 scoring/inputs/production-353.yaml（353 款 / 84 车系 / 五档价位 / 逐项明细 337 款，data_point 2026-11-10 ~ 12-05，price_check_date 2026-12-05）。
-# 340 款 / 83 车系 / 四段价位的旧快照只读归档于 archive/v3.7-340/，不参与生产计算。
-data_snapshot_version: production-353-2026-12-05
-# 价格核对日期：与官网现行价格核对日期一致（一手核实 2026-12-05）。
-price_check_date: "2026-12-05"
+# 数据快照版本：当前输入 scoring/inputs/production-396-2027-01-01.yaml（396 款 / 93 车系 / 五档价位 / 逐项明细 380 款）。
+# 在 production-353 基础上追加 9 个公开车系 43 个在售版本；旧发布目录保持只读归档。
+data_snapshot_version: production-396-2027-01-01
+# 价格核对日期：新增 43 款按 2027-01-01 汽车之家公开配置页指导价核对。
+price_check_date: "2027-01-01"

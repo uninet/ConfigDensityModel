@@ -151,7 +151,7 @@ class ProductionCaliberTest(unittest.TestCase):
     def test_legacy_340_archive_is_read_only_not_used_by_production(self):
         # 默认生产输入为 353 快照，旧 340 快照不在 scoring/inputs 下、不被默认发布读取
         self.assertEqual(yaml.safe_load(RELEASE_YAML.read_text(encoding="utf-8"))["data_snapshot_version"],
-                         "production-353-2026-12-05")
+                         "production-396-2027-01-01")
         self.assertTrue(LEGACY_ARCHIVE.is_file())
         self.assertFalse((ROOT / "scoring" / "inputs" / "site-batch-inputs.yaml").exists())
         arc = yaml.safe_load(LEGACY_ARCHIVE.read_text(encoding="utf-8"))

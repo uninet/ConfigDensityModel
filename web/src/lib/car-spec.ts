@@ -82,6 +82,7 @@ const SUPPLIER_LABEL: Record<string, string> = {
  */
 const SOURCE_LABEL: Record<string, string> = {
   "autohome-2026-12-04": "汽车之家配置页（B 级）",
+  "autohome-2027-01-01": "汽车之家公开配置页（2027-01-01）",
 }
 
 export function sourceLabel(source: string | null | undefined): string | null {

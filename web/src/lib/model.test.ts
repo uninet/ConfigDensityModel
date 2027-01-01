@@ -253,7 +253,7 @@ describe("t11 · 用车场景判据", () => {
     ])
   })
 
-  it("三个场景在全量上的命中数与实测一致（v3.7 353 款）", () => {
+  it("三个场景在全量上的命中数与实测一致（396 款快照）", () => {
     // 数字随车型库同步变化；这里守的是「场景判据仍在生效且未被静默放空」，
     // 同步上游后按实测更新这一行，不要改成恒真断言。
     const counts = Object.fromEntries(
@@ -261,8 +261,8 @@ describe("t11 · 用车场景判据", () => {
     )
     // family / commute 的判据（P≥3.5&S≥3.7 / A≥4.2&C≥3.3&T≥3.5）不含 F 维；
     // roadtrip 的 F≥3.5&S≥3.5 在 v3.7 下被 F3 氛围灯权重抬升击穿（详见下方长途用例）。
-    // 三项均为 v3.7 实测：96 / 72 / 45。
-    expect(counts).toEqual({ family: 96, commute: 72, roadtrip: 45 })
+    // 2027-01-01 扩库后实测：111 / 75 / 63。
+    expect(counts).toEqual({ family: 111, commute: 75, roadtrip: 63 })
   })
 
   it("matchesScenes 空数组 = 不筛（不是筛掉全部）", () => {
@@ -317,7 +317,7 @@ describe("t11 · 场景判据不得结构性排除某种动力形式（回归）
     }
   })
 
-  it("长途场景实测：45 款，其中插混 1 / 增程 7（v3.7 权重下）", () => {
+  it("长途场景实测：63 款，其中插混 4 / 增程 10（396 款快照）", () => {
     /* v3.7 数据变化（非实现缺陷）：F3 氛围灯 item 权重 1.0 → 2.2123（+121%），
      * 大批车型 F 维被同一台阶从 3.672 拉到 3.4105，距长途阈值 F≥3.5 只差 0.0895。
      * 插混受影响最重：v3.5 的 9 款里 8 款跌破阈值，只剩长城H10 Ultra 六座 1 款。
@@ -326,8 +326,8 @@ describe("t11 · 场景判据不得结构性排除某种动力形式（回归）
      * 若将来要恢复插混覆盖，应调判据（需产品裁决），不得回头改这里的实测数字。 */
     const roadtrip = SCENES.find((s) => s.id === "roadtrip")!
     const hits = CARS.filter((c) => matchesScene(c, roadtrip))
-    expect(hits.length).toBe(45)
-    expect(hits.filter((c) => energyOf(c.id) === "插混").length).toBe(1)
-    expect(hits.filter((c) => energyOf(c.id) === "增程").length).toBe(7)
+    expect(hits.length).toBe(63)
+    expect(hits.filter((c) => energyOf(c.id) === "插混").length).toBe(4)
+    expect(hits.filter((c) => energyOf(c.id) === "增程").length).toBe(10)
   })
 })

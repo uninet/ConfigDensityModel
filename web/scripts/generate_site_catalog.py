@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent
@@ -30,10 +31,6 @@ import generate_data as gd  # noqa: E402
 
 WEB = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = WEB / "src" / "data"
-EXPECTED_SERIES_COUNT = 84
-EXPECTED_TRIM_COUNT = 353
-EXPECTED_BRAND_COUNT = 39
-EXPECTED_GATE_COUNTS = {"✅": 233, "⚠️": 89, "❌": 18}
 GATE_LABELS = ("✅", "⚠️", "❌")
 
 
@@ -147,8 +144,8 @@ def build_catalog(release: dict, seeds: dict) -> dict:
             trim["v35Frozen"] = st["v35Frozen"]
         trims.append(trim)
 
-    if len(trims) != EXPECTED_TRIM_COUNT:
-        raise SystemExit(f"trim 数 {len(trims)} != {EXPECTED_TRIM_COUNT}")
+    if len(trims) != manifest["car_count"]:
+        raise SystemExit(f"trim 数 {len(trims)} != manifest.car_count {manifest['car_count']}")
 
     # 车系：身份字段（bestSlug/英文名/slug/顺序）来自 seed；bestDensity 取发布 density 的最大值
     by_series: dict[str, list[dict]] = {}
@@ -178,19 +175,23 @@ def build_catalog(release: dict, seeds: dict) -> dict:
             "bestSemanticSlug": s.get("bestSemanticSlug"),
             "trimSemanticSlugs": [t["semanticSlug"] for t in own],
         })
-    if len(series_out) != EXPECTED_SERIES_COUNT:
-        raise SystemExit(f"车系数 {len(series_out)} != {EXPECTED_SERIES_COUNT}")
+    if len(series_out) != manifest["series_count"]:
+        raise SystemExit(f"车系数 {len(series_out)} != manifest.series_count {manifest['series_count']}")
 
     gate_counts = {"✅": 0, "⚠️": 0, "❌": 0}
     for t in trims:
         if t["gateLabel"] in gate_counts:
             gate_counts[t["gateLabel"]] += 1
-    if gate_counts != EXPECTED_GATE_COUNTS:
-        raise SystemExit(f"gate 标注计数 {gate_counts} != 线上 {EXPECTED_GATE_COUNTS}")
+    snapshot_gate_counts = Counter(
+        car.get("gate") for car in release["snapshot"]["cars"] if car.get("gate") in GATE_LABELS
+    )
+    expected_gate_counts = {label: snapshot_gate_counts.get(label, 0) for label in GATE_LABELS}
+    if gate_counts != expected_gate_counts:
+        raise SystemExit(f"gate 标注计数 {gate_counts} != 快照 {expected_gate_counts}")
 
     brands = list(seed_meta["brands"])
-    if len(brands) != EXPECTED_BRAND_COUNT:
-        raise SystemExit(f"brand 数 {len(brands)} != {EXPECTED_BRAND_COUNT}")
+    if not brands or len(brands) != len(set(brands)):
+        raise SystemExit(f"brand 清单为空或重复：{len(brands)} / {len(set(brands))}")
 
     meta = dict(seed_meta.get("meta") or {})
     meta.update({

@@ -8,6 +8,7 @@ import {
   ValueAxis,
 } from "./visuals"
 import { DIM_NAMES } from "@/lib/model"
+import { CARS } from "@/lib/data"
 import type { DimId } from "@/lib/types"
 import { PeerScatter, type ScatterPoint, type ScatterBest } from "./peer-scatter"
 import { RadarChart } from "./radar-chart"
@@ -109,9 +110,9 @@ describe("CF-03 全量散点图组件", () => {
     expect(html).toContain("查看 A 车 详情")
   })
 
-  it("缺省 props 时由数据层重建全量 353 点", () => {
+  it("缺省 props 时由数据层重建全量散点", () => {
     const html = renderToStaticMarkup(<PeerScatter />)
-    expect((html.match(/class="pt"/g) || []).length).toBe(353)
+    expect((html.match(/class="pt"/g) || []).length).toBe(CARS.length)
   })
 
   it("水合门禁：百分比文本无 %% 且不含原始浮点末位（prerender 与 CSR 一致）", () => {

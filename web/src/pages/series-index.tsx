@@ -140,7 +140,7 @@ export default function SeriesIndexPage() {
         </label>
         <input
           id="q-mobile"
-          className="mobile-search w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-text)]"
+          className="mobile-search w-full"
           type="search"
           placeholder="如：MG4、银河、理想"
           aria-label="搜索车系（移动端）"
@@ -154,12 +154,12 @@ export default function SeriesIndexPage() {
         role="search"
       >
         <div className="field">
-          <label className="mb-1.5 block text-xs text-[var(--color-muted)]" htmlFor="q">
+          <label htmlFor="q">
             车系搜索
           </label>
           <input
             id="q"
-            className="search w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-text)]"
+            className="search w-full"
             type="search"
             placeholder="如：MG4、银河、理想"
             aria-label="搜索车系"
@@ -168,12 +168,12 @@ export default function SeriesIndexPage() {
           />
         </div>
         <div className="field">
-          <label className="mb-1.5 block text-xs text-[var(--color-muted)]" htmlFor="f-brand">
+          <label htmlFor="f-brand">
             品牌
           </label>
           <select
             id="f-brand"
-            className="w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-text)]"
+            className="w-full"
             aria-label="按品牌筛选车系"
             value={brand}
             onChange={(e) => setBrand(e.target.value)}
@@ -187,12 +187,12 @@ export default function SeriesIndexPage() {
           </select>
         </div>
         <div className="field">
-          <label className="mb-1.5 block text-xs text-[var(--color-muted)]" htmlFor="f-body">
+          <label htmlFor="f-body">
             车身
           </label>
           <select
             id="f-body"
-            className="w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-text)]"
+            className="w-full"
             aria-label="按车身筛选车系"
             value={body}
             onChange={(e) => setBody(e.target.value)}
@@ -216,23 +216,24 @@ export default function SeriesIndexPage() {
           visible.map((s) => (
             <Link
               key={s.key}
-              className="series-card block rounded-[var(--radius)] border border-[var(--color-line)] bg-[var(--color-surface)] p-5 transition duration-150 hover:-translate-y-0.5 hover:border-[var(--gold)]"
+              className="series-card vm-card vm-card--interactive p-5"
               to={s.href}
+              discover="none"
             >
-              <div className="brand-tag text-[length:var(--fs-xs)] tracking-[0.08em] text-[var(--gold)]">
+              <div className="brand-tag">
                 {s.brand} · {s.body}
               </div>
-              <h2 className="series-title my-2.5 font-[family-name:var(--serif)] text-[length:var(--fs-h3)] text-[var(--color-cream)]">
+              <h2 className="series-title">
                 {s.name}
               </h2>
-              <div className="price font-mono text-[length:var(--fs-lg)] text-[var(--color-cream)]">
+              <div className="price font-mono">
                 {s.lo.toFixed(2)} – {s.hi.toFixed(2)} 万
               </div>
-              <div className="meta mt-2.5 flex flex-wrap gap-3 text-[length:var(--fs-sm)] text-[var(--color-muted)]">
+              <div className="meta flex flex-wrap gap-3">
                 <span>{s.count} 款在榜</span>
                 <span>最高 R {s.maxR.toFixed(2)}</span>
               </div>
-              <div className="trims mt-3 border-t border-[var(--color-line)] pt-3 text-xs leading-[1.7] text-[var(--color-muted)]">
+              <div className="trims mt-3 border-t border-[var(--color-line)] pt-3">
                 {s.topTrims.join(" · ")}
                 {s.count > 3 ? " …" : ""}
               </div>

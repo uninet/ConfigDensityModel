@@ -321,13 +321,13 @@ async function main() {
     ogImage: `${BASE}/og-home.png`,
   })
   await write("/series", table, metaForPath("/series"))
-  // ② 84 车系——规范路径 /series/{seriesSlug}（英文品牌/车系名，非拼音 key）
+  // ② 车系——规范路径 /series/{seriesSlug}（英文品牌/车系名，非拼音 key）
   for (const s of catalog.series) {
     const p = `/series/${s.slug}`
     // 车系页展示最优版本的得分介绍（与 series-detail.tsx 同源）。
     await write(p, table, metaForPath(p, s.bestSlug))
   }
-  // ③ 353 打分版本——规范路径 /cars/{seriesSlug}/{semanticSlug}。
+  // ③ 打分版本——规范路径 /cars/{seriesSlug}/{semanticSlug}。
   // 语义路由的唯一真源在 App.tsx（path="/cars/:seriesSlug/:trimSlug"）；
   // 这里保留同名模式并逐条校验产出 URL 的形态，防止 detailPath 数据回归成
   // 数字 ID（例如 /cars/c171）却仍被预渲染成正文。
@@ -387,9 +387,10 @@ async function main() {
   if (uniqueIndexed.length !== indexed.length) {
     throw new Error(`预渲染出现重复 canonical：${indexed.length} 条中仅 ${uniqueIndexed.length} 条唯一`)
   }
-  if (indexed.length !== 446) {
+  const expectedIndexed = STATIC_ENTRY_PATHS.length + catalog.series.length + catalog.trims.length
+  if (indexed.length !== expectedIndexed) {
     throw new Error(
-      `可索引页面应为 446（9 静态入口 + 84 车系 + 353 车型），实际 ${indexed.length}`,
+      `可索引页面应为 ${expectedIndexed}（${STATIC_ENTRY_PATHS.length} 静态入口 + ${catalog.series.length} 车系 + ${catalog.trims.length} 车型），实际 ${indexed.length}`,
     )
   }
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed.map((u) => `  <url><loc>${BASE}${u}</loc></url>`).join("\n")}\n</urlset>\n`

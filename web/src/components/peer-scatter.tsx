@@ -286,7 +286,6 @@ export function PeerScatter({
               }
             }}
           >
-            <title>{`${d.label} · ${d.price}万 · ${pctLabel(d.deltaPct)}`}</title>
           </circle>
         ))}
 
@@ -305,9 +304,7 @@ export function PeerScatter({
                 fill="none"
                 stroke={color}
                 strokeWidth="2.2"
-              >
-                <title>{`${b.label} · ${pctLabel(b.deltaPct)}（档内最优）`}</title>
-              </circle>
+              />
               <text
                 className="best-num"
                 x={(cx + 11).toFixed(1)}

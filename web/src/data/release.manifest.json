@@ -1,20 +1,20 @@
 {
-  "release_id": "dp-v3.7-freeze-r1",
+  "release_id": "production-396-2027-01-01",
   "model_version": "v3.7",
   "baseline_version": "local-baseline-v1",
-  "data_snapshot_version": "production-353-2026-12-05",
-  "model_commit": "f6a2047bd0043525a90561c52b9948f44f97c242",
+  "data_snapshot_version": "production-396-2027-01-01",
+  "model_commit": "6c3bb8dc8241905d4eb2115d5b726be84950be87",
   "weights_sha256": "4c08a29d3f69fa1f3f4a5107406ca012ce6d61e5887b6797e441819039305a4b",
   "k_rules_sha256": "49c9ffb79dd67e59b4f89e5dac24c2fbe2a4e30a87b4e4bd841e0b7a217f2a7f",
-  "dataset_snapshot_sha256": "2525e60f46b1a06bbf629c9e024dc4e9fd3f170206dbd963b10f4f3d49e06308",
-  "results_sha256": "aeb24f670957b798a838b9dce9a1d239ea41c3b34cd1fdf3434614a808dffc8e",
-  "car_count": 353,
-  "series_count": 84,
-  "item_detail_car_count": 337,
-  "price_check_date": "2026-12-05",
-  "generated_at": "2026-12-16T23:00:18+00:00",
+  "dataset_snapshot_sha256": "35363eb0d8895126ed48d68c1cdd25b313d64a49ebe7fd691808eee8ffecea91",
+  "results_sha256": "d53e87400568387d1f4b212398d4f1960b286dcda5e5b377b66eda4afeecf1ed",
+  "car_count": 396,
+  "series_count": 93,
+  "item_detail_car_count": 380,
+  "price_check_date": "2027-01-01",
+  "generated_at": "2027-01-01T04:30:44+00:00",
   "generator_version": "0.6.0",
-  "golden_sha256": "a183c80600810aa99ec6a35adc8a7e38c42597b19047a3cee1784ff77dcd5f99",
+  "golden_sha256": null,
   "k_effective": [
     {
       "id": "c272",
@@ -2131,6 +2131,264 @@
     {
       "id": "c068",
       "name": "小米SU7 2026款 Ultra 竞速套装",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c401",
+      "name": "长安Lumin 2026款 宝藏版 205km 纯爱米 国轩",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c402",
+      "name": "长安Lumin 2026款 宝藏版 205km 心爱米 国轩",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c403",
+      "name": "长安Lumin 2026款 宝藏版 205km 酷爱米 宁德",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c404",
+      "name": "长安Lumin 2026款 宝藏版 301km 臻爱米 宁德",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c405",
+      "name": "海鸥 2027款 320KM 活力版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c406",
+      "name": "海鸥 2027款 320KM 自由版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c407",
+      "name": "海鸥 2027款 420KM 自在版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c408",
+      "name": "海鸥 2027款 420KM 飞翔版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c409",
+      "name": "海鸥 2027款 420KM 智趣版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c410",
+      "name": "小鹏G6 2026款 增程 1704 Max",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c411",
+      "name": "小鹏G6 2026款 625 Max 科技版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c412",
+      "name": "小鹏G6 2026款 625 Max 旗舰版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c413",
+      "name": "元UP 2027款 飞驰版 301KM 领航型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c414",
+      "name": "元UP 2027款 飞驰版 401KM 领航型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c415",
+      "name": "元UP 2027款 飞驰版 401KM 活力型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c416",
+      "name": "元UP 2027款 飞驰版 501KM 超越型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c417",
+      "name": "元UP 2027款 飞驰版 501KM 卓越型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c418",
+      "name": "阿维塔07 2026款 Elite 增程版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c419",
+      "name": "阿维塔07 2026款 Elite 增程版 52.01kWh",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c420",
+      "name": "阿维塔07 2026款 Elite 纯电版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c421",
+      "name": "乐道L60 2026款 85kWh Pro",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c422",
+      "name": "乐道L60 2026款 85kWh Max+",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c423",
+      "name": "乐道L60 2026款 85kWh Max+黑骑士版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c424",
+      "name": "乐道L60 2026款 85kWh Ultra+",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c425",
+      "name": "乐道L60 2026款 85kWh Ultra+黑骑士版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c426",
+      "name": "宋L DM-i 2026款 130KM超越型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c427",
+      "name": "宋L DM-i 2026款 200KM超越型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c428",
+      "name": "宋L DM-i 2026款 200KM卓越型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c429",
+      "name": "海豹07 2027款 DM-i 1.5T 330KM尊享型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c430",
+      "name": "海豹07 2027款 DM-i 1.5T 330KM尊贵型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c431",
+      "name": "海豹07 2027款 EV 775KM尊享型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c432",
+      "name": "海豹07 2027款 EV 775KM尊贵型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c433",
+      "name": "海豹07 2027款 EV 775KM旗舰型",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c434",
+      "name": "银河星舰7 2026款 EM 130km 启航版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c435",
+      "name": "银河星舰7 2026款 EM 135km 智航版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c436",
+      "name": "银河星舰7 2026款 EM 135km 领航版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c437",
+      "name": "银河星舰7 2026款 EM 135km 星舰版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c438",
+      "name": "银河星舰7 2026款 EM 130km 优行版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c439",
+      "name": "银河星舰7 2026款 EF 130km 醇净版",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c440",
+      "name": "银河星舰7 2026款 EV 525km 远航",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c441",
+      "name": "银河星舰7 2026款 EV 525km 远航+",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c442",
+      "name": "银河星舰7 2026款 EV 605km 远航",
+      "k": 1.0,
+      "k_clause": null
+    },
+    {
+      "id": "c443",
+      "name": "银河星舰7 2026款 EV 605km 远航+",
       "k": 1.0,
       "k_clause": null
     }

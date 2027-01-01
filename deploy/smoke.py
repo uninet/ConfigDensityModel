@@ -103,7 +103,10 @@ def run_smoke(base_url, build_dir, expect_hsts=False, insecure=False, timeout=10
     build_id = info["build_id"]
     release_id = info["release_id"]
     model_version = info["model_version"]
-    route_count = int(info.get("route_count", 446))
+    route_count = info.get("route_count")
+    if not isinstance(route_count, int) or route_count <= 0:
+        errors.append(f"build-info.route_count 非法：{route_count!r}")
+        route_count = 0
 
     def get(path, headers=None):
         try:

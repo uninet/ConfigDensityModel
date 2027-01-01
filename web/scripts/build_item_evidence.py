@@ -25,10 +25,10 @@ WEB = Path(__file__).resolve().parent.parent
 REPO = WEB.parent
 PRODUCTION = REPO / "scoring" / "inputs" / "production-353.yaml"
 ARCHIVE = REPO / "archive" / "v3.7-340" / "site-batch-inputs.yaml"
+LOCK = WEB / "release-lock.json"
 OUT = WEB / "src" / "data" / "item-evidence.json"
 CATALOG = WEB / "src" / "data" / "site-catalog.json"
 
-EXPECTED_WITH_ITEMS = 337
 VALID_GRADES = ("A", "B", "△")
 
 
@@ -45,7 +45,9 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="只比对已生成文件，不写入")
     args = parser.parse_args()
 
-    production = yaml.safe_load(PRODUCTION.read_text(encoding="utf-8"))
+    release_id = json.loads(LOCK.read_text(encoding="utf-8"))["release_id"]
+    release_snapshot = REPO / "releases" / release_id / "snapshot.yaml"
+    production = yaml.safe_load(release_snapshot.read_text(encoding="utf-8"))
     archive = yaml.safe_load(ARCHIVE.read_text(encoding="utf-8"))
 
     by_name: dict[str, list[dict]] = {}
@@ -57,6 +59,14 @@ def main() -> int:
     for car in production["cars"]:
         items = car.get("items")
         if not items:
+            continue
+        direct_ev = car.get("ev")
+        if isinstance(direct_ev, dict) and set(direct_ev) == set(items):
+            bad = sorted({value for value in direct_ev.values() if value not in VALID_GRADES})
+            if bad:
+                raise SystemExit(f"快照证据等级非法 {bad}：{car['trim_slug']}")
+            grades[car["trim_slug"]] = direct_ev
+            matched += 1
             continue
         candidates = [
             candidate
@@ -76,8 +86,11 @@ def main() -> int:
         grades[car["trim_slug"]] = ev
         matched += 1
 
-    if matched != EXPECTED_WITH_ITEMS:
-        raise SystemExit(f"带逐项分的车型数 {matched} != {EXPECTED_WITH_ITEMS}")
+    expected_with_items = sum(
+        1 for car in production["cars"] if isinstance(car.get("items"), dict) and car["items"]
+    )
+    if matched != expected_with_items:
+        raise SystemExit(f"带逐项分的车型数 {matched} != {expected_with_items}")
 
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     item_order = [item["id"] for item in catalog["items"]]

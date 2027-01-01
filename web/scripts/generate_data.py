@@ -72,11 +72,7 @@ DISCLAIMER_SHA256 = "56edcb9a3ee7e458f120a9d22c60af118f761b51d0e42bf550b4957bca3
 
 CAR_FIELDS = [
     "id",
-    "rank",
     "name",
-    "p0",
-    "k",
-    "dims",
     "note",
     "reportRank",
     "series",
@@ -401,11 +397,7 @@ def build_cars_slim(cars_doc: dict, data_point: str) -> dict:
             ])
         rows.append([
             car["id"],
-            car["rank"],
             car["name"],
-            car["p0"],
-            car["k"],
-            [car["dims"][d] for d in DIMS],
             car.get("note", ""),
             car.get("reportRank"),
             car.get("series"),

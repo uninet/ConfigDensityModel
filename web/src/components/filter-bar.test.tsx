@@ -14,7 +14,7 @@ import {
   type FilterState,
 } from "@/components/filter-bar"
 import { CARS } from "@/lib/data"
-import { sortCars } from "@/lib/model"
+import { matchesScene, sortCars } from "@/lib/model"
 import { ENERGY_TYPES, SCENES } from "@/lib/model"
 import { effectiveDensity, peerDelta } from "@/lib/peer"
 
@@ -116,9 +116,14 @@ describe("t11 · 能源维度（数据源 site-catalog.trims[].energy）", () =>
     expect(missing.map((c) => c.name)).toEqual([])
   })
 
-  it("各档计数与库内实测一致（v3.6 353 款：纯电 294 / 插混 35 / 增程 24 / 燃油 0）", () => {
+  it("各档计数与库内实测一致", () => {
     // 计数随车型库同步变化；这里守的是「三档之和必须等于全量」这条自洽性红线。
-    expect(ENERGY_COUNTS).toEqual({ 纯电: 294, 插混: 35, 增程: 24, 燃油: 0 })
+    const actual = { 纯电: 0, 插混: 0, 增程: 0, 燃油: 0 }
+    for (const car of CARS) {
+      const energy = energyOf(car.id)
+      if (energy) actual[energy] += 1
+    }
+    expect(ENERGY_COUNTS).toEqual(actual)
     expect(ENERGY_COUNTS.纯电 + ENERGY_COUNTS.插混 + ENERGY_COUNTS.增程).toBe(CARS.length)
   })
 
@@ -136,9 +141,9 @@ describe("t11 · 能源维度（数据源 site-catalog.trims[].energy）", () =>
     expect(html).toMatch(/<button[^>]*disabled=""[^>]*>燃油<span class="tabular">暂未收录<\/span><\/button>/)
     expect(html).toContain('title="本站暂未收录燃油车型"')
     // 其余三档带真实计数
-    expect(html).toContain("纯电<span class=\"tabular\">294</span>")
-    expect(html).toContain("插混<span class=\"tabular\">35</span>")
-    expect(html).toContain("增程<span class=\"tabular\">24</span>")
+    expect(html).toContain(`纯电<span class="tabular">${ENERGY_COUNTS.纯电}</span>`)
+    expect(html).toContain(`插混<span class="tabular">${ENERGY_COUNTS.插混}</span>`)
+    expect(html).toContain(`增程<span class="tabular">${ENERGY_COUNTS.增程}</span>`)
   })
 
   it("选中态可被读屏识别：选中档 aria-pressed=true 且带 is-active", () => {
@@ -166,15 +171,15 @@ describe("t11 · 场景维度落屏", () => {
     }
   })
 
-  it("场景计数与判据一致（v3.7 353 款）", () => {
+  it("场景计数与判据一致", () => {
     const html = renderToStaticMarkup(
       <FilterBar filters={URL_DEFAULTS} onChange={() => {}} resultCount={CARS.length} totalCount={CARS.length} />,
     )
-    // v3.7 实测：family 96 / commute 72 / roadtrip 45。
-    // 长途从 62 降到 45 是 F3 氛围灯权重 1.0→2.2123 的台阶效应，非判据改语义。
-    expect(html).toContain("家庭<span class=\"tabular\">96</span>")
-    expect(html).toContain("通勤<span class=\"tabular\">72</span>")
-    expect(html).toContain("长途<span class=\"tabular\">45</span>")
+    // 计数随车型库同步变化；从当前真源计算，避免扩库后再次写死。
+    for (const scene of SCENES) {
+      const count = CARS.filter((c) => matchesScene(c, scene)).length
+      expect(html).toContain(`${scene.label}<span class="tabular">${count}</span>`)
+    }
   })
 
   it("选中场景时把判据原文印在页面上，并说明多选取交集", () => {

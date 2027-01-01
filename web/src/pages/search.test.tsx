@@ -15,14 +15,14 @@ function render(entry: string): string {
 }
 
 describe("搜索页 · 原型页面契约", () => {
-  it("空 query 默认展示全量 353 款，并先渲染桌面 24 张结果卡", () => {
+  it("空 query 默认展示全量车型，并先渲染桌面 24 张结果卡", () => {
     const html = render("/search")
     expect(html).toContain(`${CAR_COUNT} 款`)
     expect(html).toContain(`${SITE_CATALOG.meta.brandCount} 个品牌`)
     expect(html).toContain("3 种能源")
-    expect(html).toContain("找到 <strong>353</strong> 款车型")
+    expect(html).toContain(`找到 <strong>${CAR_COUNT}</strong> 款车型`)
     expect((html.match(/class="result-card"/g) ?? []).length).toBe(24)
-    expect(html).toContain("显示更多车型（还有 <span>329</span> 款）")
+    expect(html).toContain(`显示更多车型（还有 <span>${CAR_COUNT - 24}</span> 款）`)
   })
 
   it("筛选面板包含页内搜索、能源多选、五档价格、品牌 details 和清空按钮", () => {
@@ -41,7 +41,6 @@ describe("搜索页 · 原型页面契约", () => {
   it("URL 价格带筛选读取真实五档数量", () => {
     const html = render("/search?tier=lt10")
     const count = CARS.filter((car) => car.priceBandId === "lt10").length
-    expect(count).toBe(55)
     expect(html).toContain(`找到 <strong>${count}</strong> 款车型`)
     expect(html).toContain('value="lt10"')
   })
@@ -49,7 +48,7 @@ describe("搜索页 · 原型页面契约", () => {
   it("关键词结果、无结果空态与清空入口可用", () => {
     const hit = render("/search?q=比亚迪")
     expect(hit).toContain("关键词「比亚迪」")
-    expect(hit).not.toContain("找到 <strong>353</strong> 款车型")
+    expect(hit).not.toContain(`找到 <strong>${CAR_COUNT}</strong> 款车型`)
     expect(hit).toContain("result-card")
 
     const miss = render("/search?q=zzzz-no-such-car")

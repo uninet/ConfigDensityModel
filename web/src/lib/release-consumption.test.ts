@@ -44,6 +44,7 @@ const manifest = JSON.parse(text("../data/release.manifest.json")) as {
   baseline_version: string
   data_snapshot_version: string
   generator_version: string
+  price_check_date: string
   results_sha256: string
   car_count: number
   k_effective: Array<{ id: string; name: string; k: number; k_clause: string | null }>
@@ -87,7 +88,7 @@ describe("票 07 · 发布产物消费契约", () => {
       expect(k, `${row.id} 不在 k_effective`).toBeDefined()
       expect(k!.k).toBe(row.k_effective)
     }
-    // 官方口径：五档、五档 R 档、门槛只标注不改排序（18 款 ❌ 仍占名次）
+    // 官方口径：五档、五档 R 档、门槛只标注不改排序（❌ 仍占名次）
     expect(new Set(release.results.map((r) => r.price_band_id))).toEqual(
       new Set(["lt10", "10to15", "15to20", "20to30", "gte30"]),
     )
@@ -95,7 +96,8 @@ describe("票 07 · 发布产物消费契约", () => {
       new Set(["super", "excellent", "normal", "low", "floor"]),
     )
     const failRows = release.results.filter((r) => r.gate === "❌")
-    expect(failRows).toHaveLength(18)
+    const sourceCars = JSON.parse(text("../data/cars.json")).cars as Array<{ gateLabel: string | null }>
+    expect(failRows).toHaveLength(sourceCars.filter((c) => c.gateLabel === "❌").length)
     for (const r of failRows) expect(r.rank).toBeGreaterThan(0)
     // 全榜名次按 R 降序（并列按 id 破平局）
     const order = [...release.results].sort((a, b) => b.r - a.r || a.id.localeCompare(b.id))
@@ -140,7 +142,7 @@ describe("票 07 · 发布产物消费契约", () => {
     expect(data.MODEL_VERSION).toBe(manifest.model_version)
     expect(data.BASELINE_VERSION).toBe(manifest.baseline_version)
     expect(data.DATA_SNAPSHOT_VERSION).toBe(manifest.data_snapshot_version)
-    expect(data.DATA_SNAPSHOT_DATE).toBe("2026-12-05")
+    expect(data.DATA_SNAPSHOT_DATE).toBe(manifest.price_check_date)
     expect(data.RELEASE_ID).toBe(manifest.release_id)
     expect(data.GENERATOR_VERSION).toBe(manifest.generator_version)
     // 面向用户只展示模型与数据日期；内部标识仅用于开发者说明

@@ -82,7 +82,9 @@ describe("30 项明细展开（car-items.ts，v3.5 定版内核）", () => {
   it("系列版本复用基准车报告值，避免四舍五入漂移", () => {
     const plus = findTrim("lafa5-515plus")!
     // 票 07：补充版本也按 trim_slug 在发布产物里查得到，名次/四步公式字段全部取发布行（不再自算、不再归零）
-    expect(plus.rank).toBe(58)
+    const releaseRow = CARS.find((c) => c.trimSlug === plus.trimSlug)!
+    expect(releaseRow).toBeDefined()
+    expect(plus.rank).toBe(releaseRow.rank)
     expect(Number.isFinite(plus.r)).toBe(true)
     expect(plus.p0).toBeGreaterThan(0)
     expect(plus.p0).toBe(9.78)

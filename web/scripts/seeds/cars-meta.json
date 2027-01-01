@@ -1,6 +1,6 @@
 {
-  "note": "车级展示元数据（亮点/备注/英文名/车身类别/URL 字段）。数值字段一律来自 releases/<id>/results.json，不在此处。",
-  "dataAsOf": "2026-11",
+  "note": "车级展示元数据（亮点/备注/英文名/车身类别/URL 字段）。数值字段一律来自发布结果；新增 43 款展示元数据来自汽车之家公开配置页（2027-01-01）。",
+  "dataAsOf": "2027-01",
   "redlines": {
     "dimensionWeights": {
       "S": 16.8587,
@@ -20173,6 +20173,1225 @@
       "legacyTrimSlug": "xiaomi-su7-ultra-race",
       "semanticSlug": "su7-race-package-ultra-2026",
       "bodyType": "三厢车",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c401": {
+      "highlights": [],
+      "note": "公开配置页逐款转录；指导价 4.69 万元；披露度 未披露（4/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "lumin",
+      "trimSlug": "ah-lumin-76406",
+      "englishName": "长安Lumin 2026款 宝藏版 205km 纯爱米 国轩",
+      "detailPath": "/cars/changan-lumin/2026-205km-76406",
+      "legacyTrimSlug": "ah-lumin-76406",
+      "semanticSlug": "2026-205km-76406",
+      "bodyType": "微型车",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c402": {
+      "highlights": [],
+      "note": "公开配置页逐款转录；指导价 4.99 万元；披露度 未披露（4/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "lumin",
+      "trimSlug": "ah-lumin-75496",
+      "englishName": "长安Lumin 2026款 宝藏版 205km 心爱米 国轩",
+      "detailPath": "/cars/changan-lumin/2026-205km-75496",
+      "legacyTrimSlug": "ah-lumin-75496",
+      "semanticSlug": "2026-205km-75496",
+      "bodyType": "微型车",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c403": {
+      "highlights": [
+        {
+          "dimension": "宁德电池",
+          "value": "宁德时代电芯",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/6674.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 5.19 万元；披露度 未披露（4/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "lumin",
+      "trimSlug": "ah-lumin-75364",
+      "englishName": "长安Lumin 2026款 宝藏版 205km 酷爱米 宁德",
+      "detailPath": "/cars/changan-lumin/2026-205km-75364",
+      "legacyTrimSlug": "ah-lumin-75364",
+      "semanticSlug": "2026-205km-75364",
+      "bodyType": "微型车",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c404": {
+      "highlights": [
+        {
+          "dimension": "宁德电池",
+          "value": "宁德时代电芯",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/6674.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 5.89 万元；披露度 未披露（4/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "lumin",
+      "trimSlug": "ah-lumin-75369",
+      "englishName": "长安Lumin 2026款 宝藏版 301km 臻爱米 宁德",
+      "detailPath": "/cars/changan-lumin/2026-301km-75369",
+      "legacyTrimSlug": "ah-lumin-75369",
+      "semanticSlug": "2026-301km-75369",
+      "bodyType": "微型车",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c405": {
+      "highlights": [
+        {
+          "dimension": "前备箱",
+          "value": "94L 前备箱",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/6762.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 6.59 万元；披露度 部分披露（5/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "seagull",
+      "trimSlug": "ah-seagull-79549",
+      "englishName": "海鸥 2027款 320KM 活力版",
+      "detailPath": "/cars/byd-seagull/2027-320km-79549",
+      "legacyTrimSlug": "ah-seagull-79549",
+      "semanticSlug": "2027-320km-79549",
+      "bodyType": "小型车",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c406": {
+      "highlights": [
+        {
+          "dimension": "前备箱",
+          "value": "94L 前备箱",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/6762.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 7.29 万元；披露度 部分披露（5/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "seagull",
+      "trimSlug": "ah-seagull-79550",
+      "englishName": "海鸥 2027款 320KM 自由版",
+      "detailPath": "/cars/byd-seagull/2027-320km-79550",
+      "legacyTrimSlug": "ah-seagull-79550",
+      "semanticSlug": "2027-320km-79550",
+      "bodyType": "小型车",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c407": {
+      "highlights": [
+        {
+          "dimension": "前备箱",
+          "value": "94L 前备箱",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/6762.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 7.59 万元；披露度 部分披露（5/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "seagull",
+      "trimSlug": "ah-seagull-78508",
+      "englishName": "海鸥 2027款 420KM 自在版",
+      "detailPath": "/cars/byd-seagull/2027-420km-78508",
+      "legacyTrimSlug": "ah-seagull-78508",
+      "semanticSlug": "2027-420km-78508",
+      "bodyType": "小型车",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c408": {
+      "highlights": [
+        {
+          "dimension": "前备箱",
+          "value": "94L 前备箱",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/6762.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 8.29 万元；披露度 部分披露（5/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "seagull",
+      "trimSlug": "ah-seagull-79267",
+      "englishName": "海鸥 2027款 420KM 飞翔版",
+      "detailPath": "/cars/byd-seagull/2027-420km-79267",
+      "legacyTrimSlug": "ah-seagull-79267",
+      "semanticSlug": "2027-420km-79267",
+      "bodyType": "小型车",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c409": {
+      "highlights": [
+        {
+          "dimension": "前备箱",
+          "value": "94L 前备箱",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/6762.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "激光雷达",
+          "value": "1 颗激光雷达",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/6762.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "城市NOA",
+          "value": "城市导航辅助驾驶",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/6762.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 9.99 万元；披露度 部分披露（5/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "seagull",
+      "trimSlug": "ah-seagull-79268",
+      "englishName": "海鸥 2027款 420KM 智趣版",
+      "detailPath": "/cars/byd-seagull/2027-420km-79268",
+      "legacyTrimSlug": "ah-seagull-79268",
+      "semanticSlug": "2027-420km-79268",
+      "bodyType": "小型车",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c410": {
+      "highlights": [
+        {
+          "dimension": "800V",
+          "value": "800V 高压平台",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7162.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "五连杆",
+          "value": "五连杆后悬架",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7162.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "热泵",
+          "value": "热泵空调",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7162.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "城市NOA",
+          "value": "城市导航辅助驾驶",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7162.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 18.68 万元；披露度 部分披露（7/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "xpeng-g6",
+      "trimSlug": "ah-xpeng-g6-75160",
+      "englishName": "小鹏G6 2026款 增程 1704 Max",
+      "detailPath": "/cars/xpeng-g6/2026-1704-max-75160",
+      "legacyTrimSlug": "ah-xpeng-g6-75160",
+      "semanticSlug": "2026-1704-max-75160",
+      "bodyType": "中型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c411": {
+      "highlights": [
+        {
+          "dimension": "800V",
+          "value": "800V 高压平台",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7162.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "五连杆",
+          "value": "五连杆后悬架",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7162.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "热泵",
+          "value": "热泵空调",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7162.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "城市NOA",
+          "value": "城市导航辅助驾驶",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7162.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 17.68 万元；披露度 部分披露（7/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "xpeng-g6",
+      "trimSlug": "ah-xpeng-g6-76186",
+      "englishName": "小鹏G6 2026款 625 Max 科技版",
+      "detailPath": "/cars/xpeng-g6/2026-625-max-76186",
+      "legacyTrimSlug": "ah-xpeng-g6-76186",
+      "semanticSlug": "2026-625-max-76186",
+      "bodyType": "中型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c412": {
+      "highlights": [
+        {
+          "dimension": "800V",
+          "value": "800V 高压平台",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7162.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "五连杆",
+          "value": "五连杆后悬架",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7162.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "热泵",
+          "value": "热泵空调",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7162.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "城市NOA",
+          "value": "城市导航辅助驾驶",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7162.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 18.68 万元；披露度 部分披露（7/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "xpeng-g6",
+      "trimSlug": "ah-xpeng-g6-76162",
+      "englishName": "小鹏G6 2026款 625 Max 旗舰版",
+      "detailPath": "/cars/xpeng-g6/2026-625-max-76162",
+      "legacyTrimSlug": "ah-xpeng-g6-76162",
+      "semanticSlug": "2026-625-max-76162",
+      "bodyType": "中型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c413": {
+      "highlights": [
+        {
+          "dimension": "热泵",
+          "value": "热泵空调",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7538.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 7.48 万元；披露度 部分披露（5/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "yuan-up",
+      "trimSlug": "ah-yuan-up-79231",
+      "englishName": "元UP 2027款 飞驰版 301KM 领航型",
+      "detailPath": "/cars/byd-yuan-up/2027-301km-79231",
+      "legacyTrimSlug": "ah-yuan-up-79231",
+      "semanticSlug": "2027-301km-79231",
+      "bodyType": "小型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c414": {
+      "highlights": [
+        {
+          "dimension": "热泵",
+          "value": "热泵空调",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7538.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 8.18 万元；披露度 部分披露（5/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "yuan-up",
+      "trimSlug": "ah-yuan-up-79175",
+      "englishName": "元UP 2027款 飞驰版 401KM 领航型",
+      "detailPath": "/cars/byd-yuan-up/2027-401km-79175",
+      "legacyTrimSlug": "ah-yuan-up-79175",
+      "semanticSlug": "2027-401km-79175",
+      "bodyType": "小型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c415": {
+      "highlights": [
+        {
+          "dimension": "热泵",
+          "value": "热泵空调",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7538.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 8.98 万元；披露度 部分披露（5/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "yuan-up",
+      "trimSlug": "ah-yuan-up-79188",
+      "englishName": "元UP 2027款 飞驰版 401KM 活力型",
+      "detailPath": "/cars/byd-yuan-up/2027-401km-79188",
+      "legacyTrimSlug": "ah-yuan-up-79188",
+      "semanticSlug": "2027-401km-79188",
+      "bodyType": "小型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c416": {
+      "highlights": [
+        {
+          "dimension": "热泵",
+          "value": "热泵空调",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7538.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 9.48 万元；披露度 部分披露（5/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "yuan-up",
+      "trimSlug": "ah-yuan-up-77044",
+      "englishName": "元UP 2027款 飞驰版 501KM 超越型",
+      "detailPath": "/cars/byd-yuan-up/2027-501km-77044",
+      "legacyTrimSlug": "ah-yuan-up-77044",
+      "semanticSlug": "2027-501km-77044",
+      "bodyType": "小型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c417": {
+      "highlights": [
+        {
+          "dimension": "热泵",
+          "value": "热泵空调",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7538.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 10.48 万元；披露度 部分披露（5/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "yuan-up",
+      "trimSlug": "ah-yuan-up-77045",
+      "englishName": "元UP 2027款 飞驰版 501KM 卓越型",
+      "detailPath": "/cars/byd-yuan-up/2027-501km-77045",
+      "legacyTrimSlug": "ah-yuan-up-77045",
+      "semanticSlug": "2027-501km-77045",
+      "bodyType": "小型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c418": {
+      "highlights": [
+        {
+          "dimension": "宁德电池",
+          "value": "宁德时代电芯",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7652.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "激光雷达",
+          "value": "1 颗激光雷达",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7652.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 21.99 万元；披露度 部分披露（5/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "avatr-07",
+      "trimSlug": "ah-avatr-07-74558",
+      "englishName": "阿维塔07 2026款 Elite 增程版",
+      "detailPath": "/cars/avatr-07/2026-elite-74558",
+      "legacyTrimSlug": "ah-avatr-07-74558",
+      "semanticSlug": "2026-elite-74558",
+      "bodyType": "中型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c419": {
+      "highlights": [
+        {
+          "dimension": "宁德电池",
+          "value": "宁德时代电芯",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7652.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "激光雷达",
+          "value": "1 颗激光雷达",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7652.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 23.99 万元；披露度 部分披露（5/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "avatr-07",
+      "trimSlug": "ah-avatr-07-74885",
+      "englishName": "阿维塔07 2026款 Elite 增程版 52.01kWh",
+      "detailPath": "/cars/avatr-07/2026-elite-52-01kwh-74885",
+      "legacyTrimSlug": "ah-avatr-07-74885",
+      "semanticSlug": "2026-elite-52-01kwh-74885",
+      "bodyType": "中型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c420": {
+      "highlights": [
+        {
+          "dimension": "800V",
+          "value": "800V 高压平台",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7652.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "宁德电池",
+          "value": "宁德时代电芯",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7652.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "热泵",
+          "value": "热泵空调",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7652.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "前备箱",
+          "value": "90L 前备箱",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7652.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "激光雷达",
+          "value": "1 颗激光雷达",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7652.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 22.99 万元；披露度 部分披露（6/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "avatr-07",
+      "trimSlug": "ah-avatr-07-74560",
+      "englishName": "阿维塔07 2026款 Elite 纯电版",
+      "detailPath": "/cars/avatr-07/2026-elite-74560",
+      "legacyTrimSlug": "ah-avatr-07-74560",
+      "semanticSlug": "2026-elite-74560",
+      "bodyType": "中型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c421": {
+      "highlights": [
+        {
+          "dimension": "800V",
+          "value": "900V 高压平台",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "五连杆",
+          "value": "五连杆后悬架",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "宁德电池",
+          "value": "宁德时代电芯",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "热泵",
+          "value": "热泵空调",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "8295",
+          "value": "高通骁龙8295P",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 22.18 万元；披露度 部分披露（7/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "onvo-l60",
+      "trimSlug": "ah-onvo-l60-78171",
+      "englishName": "乐道L60 2026款 85kWh Pro",
+      "detailPath": "/cars/onvo-l60/2026-85kwh-pro-78171",
+      "legacyTrimSlug": "ah-onvo-l60-78171",
+      "semanticSlug": "2026-85kwh-pro-78171",
+      "bodyType": "中型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c422": {
+      "highlights": [
+        {
+          "dimension": "800V",
+          "value": "900V 高压平台",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "五连杆",
+          "value": "五连杆后悬架",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "宁德电池",
+          "value": "宁德时代电芯",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "热泵",
+          "value": "热泵空调",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "激光雷达",
+          "value": "1 颗激光雷达",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "8295",
+          "value": "高通骁龙8295P",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 23.18 万元；披露度 部分披露（7/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "onvo-l60",
+      "trimSlug": "ah-onvo-l60-77967",
+      "englishName": "乐道L60 2026款 85kWh Max+",
+      "detailPath": "/cars/onvo-l60/2026-85kwh-max-77967",
+      "legacyTrimSlug": "ah-onvo-l60-77967",
+      "semanticSlug": "2026-85kwh-max-77967",
+      "bodyType": "中型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c423": {
+      "highlights": [
+        {
+          "dimension": "800V",
+          "value": "900V 高压平台",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "五连杆",
+          "value": "五连杆后悬架",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "宁德电池",
+          "value": "宁德时代电芯",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "热泵",
+          "value": "热泵空调",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "激光雷达",
+          "value": "1 颗激光雷达",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "8295",
+          "value": "高通骁龙8295P",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 23.98 万元；披露度 部分披露（7/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "onvo-l60",
+      "trimSlug": "ah-onvo-l60-80039",
+      "englishName": "乐道L60 2026款 85kWh Max+黑骑士版",
+      "detailPath": "/cars/onvo-l60/2026-85kwh-max-80039",
+      "legacyTrimSlug": "ah-onvo-l60-80039",
+      "semanticSlug": "2026-85kwh-max-80039",
+      "bodyType": "中型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c424": {
+      "highlights": [
+        {
+          "dimension": "800V",
+          "value": "900V 高压平台",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "五连杆",
+          "value": "五连杆后悬架",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "宁德电池",
+          "value": "宁德时代电芯",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "热泵",
+          "value": "热泵空调",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "激光雷达",
+          "value": "1 颗激光雷达",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "8295",
+          "value": "高通骁龙8295P",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 25.18 万元；披露度 部分披露（7/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "onvo-l60",
+      "trimSlug": "ah-onvo-l60-77966",
+      "englishName": "乐道L60 2026款 85kWh Ultra+",
+      "detailPath": "/cars/onvo-l60/2026-85kwh-ultra-77966",
+      "legacyTrimSlug": "ah-onvo-l60-77966",
+      "semanticSlug": "2026-85kwh-ultra-77966",
+      "bodyType": "中型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c425": {
+      "highlights": [
+        {
+          "dimension": "800V",
+          "value": "900V 高压平台",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "五连杆",
+          "value": "五连杆后悬架",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "宁德电池",
+          "value": "宁德时代电芯",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "热泵",
+          "value": "热泵空调",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "激光雷达",
+          "value": "1 颗激光雷达",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "8295",
+          "value": "高通骁龙8295P",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7687.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 25.48 万元；披露度 部分披露（7/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "onvo-l60",
+      "trimSlug": "ah-onvo-l60-80041",
+      "englishName": "乐道L60 2026款 85kWh Ultra+黑骑士版",
+      "detailPath": "/cars/onvo-l60/2026-85kwh-ultra-80041",
+      "legacyTrimSlug": "ah-onvo-l60-80041",
+      "semanticSlug": "2026-85kwh-ultra-80041",
+      "bodyType": "中型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c426": {
+      "highlights": [],
+      "note": "公开配置页逐款转录；指导价 13.98 万元；披露度 部分披露（6/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "song-l-dmi",
+      "trimSlug": "ah-song-l-dmi-75123",
+      "englishName": "宋L DM-i 2026款 130KM超越型",
+      "detailPath": "/cars/byd-song-l-dmi/2026-130km-75123",
+      "legacyTrimSlug": "ah-song-l-dmi-75123",
+      "semanticSlug": "2026-130km-75123",
+      "bodyType": "中型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c427": {
+      "highlights": [],
+      "note": "公开配置页逐款转录；指导价 14.68 万元；披露度 部分披露（6/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "song-l-dmi",
+      "trimSlug": "ah-song-l-dmi-75404",
+      "englishName": "宋L DM-i 2026款 200KM超越型",
+      "detailPath": "/cars/byd-song-l-dmi/2026-200km-75404",
+      "legacyTrimSlug": "ah-song-l-dmi-75404",
+      "semanticSlug": "2026-200km-75404",
+      "bodyType": "中型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c428": {
+      "highlights": [],
+      "note": "公开配置页逐款转录；指导价 15.68 万元；披露度 部分披露（6/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "song-l-dmi",
+      "trimSlug": "ah-song-l-dmi-75416",
+      "englishName": "宋L DM-i 2026款 200KM卓越型",
+      "detailPath": "/cars/byd-song-l-dmi/2026-200km-75416",
+      "legacyTrimSlug": "ah-song-l-dmi-75416",
+      "semanticSlug": "2026-200km-75416",
+      "bodyType": "中型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c429": {
+      "highlights": [
+        {
+          "dimension": "五连杆",
+          "value": "五连杆后悬架",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7822.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 13.99 万元；披露度 部分披露（5/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "seal-07",
+      "trimSlug": "ah-seal-07-79724",
+      "englishName": "海豹07 2027款 DM-i 1.5T 330KM尊享型",
+      "detailPath": "/cars/byd-seal-07/2027-dm-i-1-5t-330km-79724",
+      "legacyTrimSlug": "ah-seal-07-79724",
+      "semanticSlug": "2027-dm-i-1-5t-330km-79724",
+      "bodyType": "中大型车",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c430": {
+      "highlights": [
+        {
+          "dimension": "五连杆",
+          "value": "五连杆后悬架",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7822.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 14.99 万元；披露度 部分披露（5/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "seal-07",
+      "trimSlug": "ah-seal-07-79725",
+      "englishName": "海豹07 2027款 DM-i 1.5T 330KM尊贵型",
+      "detailPath": "/cars/byd-seal-07/2027-dm-i-1-5t-330km-79725",
+      "legacyTrimSlug": "ah-seal-07-79725",
+      "semanticSlug": "2027-dm-i-1-5t-330km-79725",
+      "bodyType": "中大型车",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c431": {
+      "highlights": [
+        {
+          "dimension": "五连杆",
+          "value": "五连杆后悬架",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7822.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "热泵",
+          "value": "热泵空调",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7822.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "前备箱",
+          "value": "160L 前备箱",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7822.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 14.99 万元；披露度 部分披露（5/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "seal-07",
+      "trimSlug": "ah-seal-07-79722",
+      "englishName": "海豹07 2027款 EV 775KM尊享型",
+      "detailPath": "/cars/byd-seal-07/2027-ev-775km-79722",
+      "legacyTrimSlug": "ah-seal-07-79722",
+      "semanticSlug": "2027-ev-775km-79722",
+      "bodyType": "中大型车",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c432": {
+      "highlights": [
+        {
+          "dimension": "五连杆",
+          "value": "五连杆后悬架",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7822.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "热泵",
+          "value": "热泵空调",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7822.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "前备箱",
+          "value": "160L 前备箱",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7822.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 15.99 万元；披露度 部分披露（5/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "seal-07",
+      "trimSlug": "ah-seal-07-79723",
+      "englishName": "海豹07 2027款 EV 775KM尊贵型",
+      "detailPath": "/cars/byd-seal-07/2027-ev-775km-79723",
+      "legacyTrimSlug": "ah-seal-07-79723",
+      "semanticSlug": "2027-ev-775km-79723",
+      "bodyType": "中大型车",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c433": {
+      "highlights": [
+        {
+          "dimension": "五连杆",
+          "value": "五连杆后悬架",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7822.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "热泵",
+          "value": "热泵空调",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7822.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        },
+        {
+          "dimension": "前备箱",
+          "value": "160L 前备箱",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7822.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 17.29 万元；披露度 部分披露（5/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "seal-07",
+      "trimSlug": "ah-seal-07-78786",
+      "englishName": "海豹07 2027款 EV 775KM旗舰型",
+      "detailPath": "/cars/byd-seal-07/2027-ev-775km-78786",
+      "legacyTrimSlug": "ah-seal-07-78786",
+      "semanticSlug": "2027-ev-775km-78786",
+      "bodyType": "中大型车",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c434": {
+      "highlights": [],
+      "note": "公开配置页逐款转录；指导价 10.18 万元；披露度 部分披露（5/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "galaxy-starship-7",
+      "trimSlug": "ah-galaxy-starship-7-75583",
+      "englishName": "银河星舰7 2026款 EM 130km 启航版",
+      "detailPath": "/cars/geely-galaxy-starship-7/2026-em-130km-75583",
+      "legacyTrimSlug": "ah-galaxy-starship-7-75583",
+      "semanticSlug": "2026-em-130km-75583",
+      "bodyType": "紧凑型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c435": {
+      "highlights": [
+        {
+          "dimension": "城市NOA",
+          "value": "城市导航辅助驾驶",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7864.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 11.28 万元；披露度 部分披露（6/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "galaxy-starship-7",
+      "trimSlug": "ah-galaxy-starship-7-75753",
+      "englishName": "银河星舰7 2026款 EM 135km 智航版",
+      "detailPath": "/cars/geely-galaxy-starship-7/2026-em-135km-75753",
+      "legacyTrimSlug": "ah-galaxy-starship-7-75753",
+      "semanticSlug": "2026-em-135km-75753",
+      "bodyType": "紧凑型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c436": {
+      "highlights": [
+        {
+          "dimension": "城市NOA",
+          "value": "城市导航辅助驾驶",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7864.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 12.18 万元；披露度 部分披露（6/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "galaxy-starship-7",
+      "trimSlug": "ah-galaxy-starship-7-75665",
+      "englishName": "银河星舰7 2026款 EM 135km 领航版",
+      "detailPath": "/cars/geely-galaxy-starship-7/2026-em-135km-75665",
+      "legacyTrimSlug": "ah-galaxy-starship-7-75665",
+      "semanticSlug": "2026-em-135km-75665",
+      "bodyType": "紧凑型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c437": {
+      "highlights": [
+        {
+          "dimension": "城市NOA",
+          "value": "城市导航辅助驾驶",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7864.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 12.98 万元；披露度 部分披露（6/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "galaxy-starship-7",
+      "trimSlug": "ah-galaxy-starship-7-75754",
+      "englishName": "银河星舰7 2026款 EM 135km 星舰版",
+      "detailPath": "/cars/geely-galaxy-starship-7/2026-em-135km-75754",
+      "legacyTrimSlug": "ah-galaxy-starship-7-75754",
+      "semanticSlug": "2026-em-135km-75754",
+      "bodyType": "紧凑型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c438": {
+      "highlights": [],
+      "note": "公开配置页逐款转录；指导价 10.58 万元；披露度 部分披露（5/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "galaxy-starship-7",
+      "trimSlug": "ah-galaxy-starship-7-79569",
+      "englishName": "银河星舰7 2026款 EM 130km 优行版",
+      "detailPath": "/cars/geely-galaxy-starship-7/2026-em-130km-79569",
+      "legacyTrimSlug": "ah-galaxy-starship-7-79569",
+      "semanticSlug": "2026-em-130km-79569",
+      "bodyType": "紧凑型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c439": {
+      "highlights": [
+        {
+          "dimension": "宁德电池",
+          "value": "宁德时代电芯",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7864.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 10.48 万元；披露度 部分披露（5/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "galaxy-starship-7",
+      "trimSlug": "ah-galaxy-starship-7-75157",
+      "englishName": "银河星舰7 2026款 EF 130km 醇净版",
+      "detailPath": "/cars/geely-galaxy-starship-7/2026-ef-130km-75157",
+      "legacyTrimSlug": "ah-galaxy-starship-7-75157",
+      "semanticSlug": "2026-ef-130km-75157",
+      "bodyType": "紧凑型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c440": {
+      "highlights": [
+        {
+          "dimension": "热泵",
+          "value": "热泵空调",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7864.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 10.98 万元；披露度 未披露（4/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "galaxy-starship-7",
+      "trimSlug": "ah-galaxy-starship-7-78128",
+      "englishName": "银河星舰7 2026款 EV 525km 远航",
+      "detailPath": "/cars/geely-galaxy-starship-7/2026-ev-525km-78128",
+      "legacyTrimSlug": "ah-galaxy-starship-7-78128",
+      "semanticSlug": "2026-ev-525km-78128",
+      "bodyType": "紧凑型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c441": {
+      "highlights": [
+        {
+          "dimension": "热泵",
+          "value": "热泵空调",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7864.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 11.98 万元；披露度 未披露（4/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "galaxy-starship-7",
+      "trimSlug": "ah-galaxy-starship-7-77707",
+      "englishName": "银河星舰7 2026款 EV 525km 远航+",
+      "detailPath": "/cars/geely-galaxy-starship-7/2026-ev-525km-77707",
+      "legacyTrimSlug": "ah-galaxy-starship-7-77707",
+      "semanticSlug": "2026-ev-525km-77707",
+      "bodyType": "紧凑型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c442": {
+      "highlights": [
+        {
+          "dimension": "热泵",
+          "value": "热泵空调",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7864.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 11.98 万元；披露度 部分披露（5/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "galaxy-starship-7",
+      "trimSlug": "ah-galaxy-starship-7-78127",
+      "englishName": "银河星舰7 2026款 EV 605km 远航",
+      "detailPath": "/cars/geely-galaxy-starship-7/2026-ev-605km-78127",
+      "legacyTrimSlug": "ah-galaxy-starship-7-78127",
+      "semanticSlug": "2026-ev-605km-78127",
+      "bodyType": "紧凑型SUV",
+      "liftbackFlag": false,
+      "bodyTypeConfidence": "verified"
+    },
+    "c443": {
+      "highlights": [
+        {
+          "dimension": "热泵",
+          "value": "热泵空调",
+          "verified": true,
+          "sourceUrl": "https://car.autohome.com.cn/config/series/7864.html",
+          "note": "汽车之家公开配置页（2027-01-01 抓取）"
+        }
+      ],
+      "note": "公开配置页逐款转录；指导价 12.98 万元；披露度 部分披露（5/8）；未披露项按既有中性/披露义务规则处理",
+      "reportRank": null,
+      "series": "galaxy-starship-7",
+      "trimSlug": "ah-galaxy-starship-7-74697",
+      "englishName": "银河星舰7 2026款 EV 605km 远航+",
+      "detailPath": "/cars/geely-galaxy-starship-7/2026-ev-605km-74697",
+      "legacyTrimSlug": "ah-galaxy-starship-7-74697",
+      "semanticSlug": "2026-ev-605km-74697",
+      "bodyType": "紧凑型SUV",
       "liftbackFlag": false,
       "bodyTypeConfidence": "verified"
     }

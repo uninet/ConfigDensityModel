@@ -17,6 +17,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const args = process.argv.slice(2)
 const distIndex = args.indexOf("--dist")
 const DIST = path.resolve(ROOT, distIndex >= 0 ? args[distIndex + 1] : "dist")
+const catalog = JSON.parse(
+  fs.readFileSync(path.join(ROOT, "src", "data", "site-catalog.json"), "utf8"),
+)
 
 function fail(message) {
   console.error(`❌ generate_security_headers: ${message}`)
@@ -50,8 +53,9 @@ function inlineExecutableScripts(html, file) {
 }
 
 const htmlFiles = walk(DIST).filter((file) => file.endsWith(".html"))
-if (htmlFiles.length !== 447) {
-  fail(`HTML 文件应为 446 可索引页 + 404.html = 447，实际 ${htmlFiles.length}`)
+const expectedHtml = catalog.meta.pageCount + 1
+if (htmlFiles.length !== expectedHtml) {
+  fail(`HTML 文件应为 ${catalog.meta.pageCount} 可索引页 + 404.html = ${expectedHtml}，实际 ${htmlFiles.length}`)
 }
 
 const allHashes = new Set()

@@ -125,6 +125,19 @@ describe("车型详情 · 七维与逐项证据", () => {
   })
 })
 
+describe("车型详情 · 完整车辆参数", () => {
+  it("新增车型可从详情页直接浏览六组完整公开参数与来源", () => {
+    const car = findCar("c401")!
+    const html = renderDetail(car)
+    expect(html).toContain('id="vehicle-specs"')
+    expect(html).toContain("车辆参数")
+    expect(html).toContain("已收录核心参数")
+    expect(html).toContain("汽车之家公开配置页（2027-01-01）")
+    expect(html).toContain('href="#vehicle-specs-energy"')
+    expect(html).toContain("展开全部")
+  })
+})
+
 describe("车型详情 · 空态与原始目录契约", () => {
   it("非法 slug 显示明确空态，不静默回退到第一辆车", () => {
     const html = renderDetail("/cars/nope/nope")

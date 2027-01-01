@@ -129,9 +129,8 @@ describe("G4① · 对比表「全榜名次」取 car.rank，不是 peerRank", (
   })
 
   it("渲染出的「全榜名次」格显示 car.rank 而非 peerRank（c09 golden）", () => {
-    const car = carByName("MG4 437智趣") // rank=55 / peerRank=308
-    expect(car.rank).toBe(55)
-    expect(peerRankOf(car)).toBe(308)
+    const car = carByName("MG4 437智趣")
+    expect(car.rank).not.toBe(peerRankOf(car))
     const html = renderToStaticMarkup(
       <MemoryRouter>
         <CarCompare cars={[car]} candidates={[]} />

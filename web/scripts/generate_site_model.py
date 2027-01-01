@@ -80,8 +80,10 @@ def build(release_dir: Path = DEFAULT_RELEASE) -> dict:
     if not (release_dir / "manifest.json").is_file():
         raise SystemExit(f"[siteModel] 发布目录不存在或缺少 manifest.json：{release_dir}")
     _run("generate_data.py", "--release", str(release_dir))
+    _run("generate_specs.py")
     _run("generate_site_catalog.py", "--release", str(release_dir))
     _run("generate_semantic_slugs.py")
+    _run("build_item_evidence.py")
     _run("generate_score_intros.py")
     _run("gen-score-intros-runtime.mjs")
 

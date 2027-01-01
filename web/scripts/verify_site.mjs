@@ -38,9 +38,10 @@ for (const series of catalog.series) {
 for (const trim of catalog.trims) {
   if (trim.detailPath) expectedPaths.add(canonPath(trim.detailPath))
 }
+const expectedPageCount = STATIC_ENTRY_PATHS.length + catalog.series.length + catalog.trims.length
 
-if (expectedPaths.size !== 446) {
-  fail(`路由期望应为 446（9 静态入口 + 84 车系 + 353 车型），实际 ${expectedPaths.size}`)
+if (expectedPaths.size !== expectedPageCount) {
+  fail(`路由期望应为 ${expectedPageCount}（${STATIC_ENTRY_PATHS.length} 静态入口 + ${catalog.series.length} 车系 + ${catalog.trims.length} 车型），实际 ${expectedPaths.size}`)
 }
 
 const htmlFiles = walk(DIST)
@@ -48,8 +49,8 @@ const htmlFiles = walk(DIST)
   .map((file) => path.relative(DIST, file).split(path.sep).join("/"))
 const indexedHtml = htmlFiles.filter((file) => file !== "404.html")
 
-if (indexedHtml.length !== 446) {
-  fail(`HTML 页面应为 446 个，另加 1 个 404.html；实际页面 ${indexedHtml.length}，404=${htmlFiles.includes("404.html")}`)
+if (indexedHtml.length !== expectedPageCount) {
+  fail(`HTML 页面应为 ${expectedPageCount} 个，另加 1 个 404.html；实际页面 ${indexedHtml.length}，404=${htmlFiles.includes("404.html")}`)
 }
 if (!htmlFiles.includes("404.html")) fail("缺少真实 404.html")
 
@@ -110,7 +111,7 @@ if (!/<title>[^<]+<\/title>/i.test(notFound)) fail("404.html 缺少 title")
 
 const sitemap = fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8")
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
-if (locs.length !== 446) fail(`sitemap 应为 446 条，实际 ${locs.length}`)
+if (locs.length !== expectedPageCount) fail(`sitemap 应为 ${expectedPageCount} 条，实际 ${locs.length}`)
 const locSet = new Set(locs)
 if (locSet.size !== locs.length) fail("sitemap 存在重复 URL")
 for (const loc of canonicalSet) {

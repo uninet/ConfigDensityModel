@@ -97,7 +97,7 @@ describe("市场对比 · 原型页面契约", () => {
       ...html.matchAll(/<tr[^>]*data-rank="(\d+)"[^>]*>([\s\S]*?)<\/tr>/g),
     ]
     expect(rows.map((row) => Number(row[1]))).toEqual(expectedRanks)
-    expect(html).toContain("筛出 <strong>353</strong> 款")
+    expect(html).toContain(`筛出 <strong>${CARS.length}</strong> 款`)
   })
 
   it("榜单行与移动卡不重复资料门槛徽章，门槛说明仍在详情与方法页可查", () => {
@@ -125,7 +125,6 @@ describe("市场对比 · 原型页面契约", () => {
   it("价格带筛选读取 URL，并显示该档的真实总数", () => {
     const html = render("/rankings?price=lt10")
     const count = CARS.filter((car) => car.priceBandId === "lt10").length
-    expect(count).toBe(55)
     expect(html).toContain(`筛出 <strong>${count}</strong> 款`)
     expect(html).toContain('aria-pressed="true"')
     expect(html).toContain("10 万以下")

@@ -579,7 +579,6 @@ function MarketChart({
               }
             }}
           >
-            <title>{car.name}</title>
           </circle>
         )
       })}

@@ -38,7 +38,18 @@ W37_PATH = ROOT / "scoring" / "config" / "weights" / "v3.7.yaml"
 sys.path.insert(0, str(ROOT / "scoring" / "engine"))
 import score as engine_score  # noqa: E402
 
-LOCK = json.loads((ROOT / "web" / "release-lock.json").read_text(encoding="utf-8"))
+# 本组契约冻结的是 353 快照发布（历史只读 release）。web/release-lock.json 会随
+# 新快照推进（当前已指向 production-396-2027-01-01），因此这里固定历史锁，
+# 避免“新快照上线后旧契约跟着漂移”的伪通过。新快照由 test_expansion_396 守住。
+LOCK = {
+    "release_id": "dp-v3.7-freeze-r1",
+    "baseline_version": "local-baseline-v1",
+    "data_snapshot_version": "production-353-2026-12-05",
+    "results_sha256": "aeb24f670957b798a838b9dce9a1d239ea41c3b34cd1fdf3434614a808dffc8e",
+    "weights_sha256": "4c08a29d3f69fa1f3f4a5107406ca012ce6d61e5887b6797e441819039305a4b",
+    "k_rules_sha256": "49c9ffb79dd67e59b4f89e5dac24c2fbe2a4e30a87b4e4bd841e0b7a217f2a7f",
+    "dataset_snapshot_sha256": "2525e60f46b1a06bbf629c9e024dc4e9fd3f170206dbd963b10f4f3d49e06308",
+}
 RELEASE_ID = LOCK["release_id"]
 
 FROZEN_RESULTS_SHA256 = "aeb24f670957b798a838b9dce9a1d239ea41c3b34cd1fdf3434614a808dffc8e"

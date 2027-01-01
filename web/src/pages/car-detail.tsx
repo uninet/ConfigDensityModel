@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { Link, useParams } from "react-router-dom"
 import { AddToCompareButton } from "@/components/compare-dock"
+import { VehicleSpecs } from "@/components/vehicle-specs"
 import { energyOf } from "@/components/filter-bar"
 import { CARS, findCarBySemanticPath } from "@/lib/data"
 import { bandCode, bandStyle, gateInfo, shortCarName } from "@/lib/deck-view"
@@ -261,6 +262,8 @@ export default function CarDetailPage() {
         </div>
       </section>
 
+      <VehicleSpecs trimSlug={car.trimSlug} />
+
       <section className="section" aria-labelledby="items-title">
         <div className="section__head">
           <div>
@@ -340,7 +343,16 @@ export default function CarDetailPage() {
               {" · "}
               <Link to="/method#gate">只评价资料是否达到收录门槛，不代表安全或合规认证 · 查看口径</Link>
             </p>
-            <p><b>逐项依据来源：</b>{trim?.itemBasisSource === "car-items" ? "专项参数底稿" : trim?.itemBasisSource === "batch-yaml" ? "批次参数卡" : "未标注"}</p>
+            <p>
+              <b>逐项依据来源：</b>
+              {trim?.itemBasisSource === "car-items"
+                ? "专项参数底稿"
+                : trim?.itemBasisSource === "batch-yaml"
+                  ? "批次参数卡"
+                  : trim?.itemBasisSource === "autohome-params"
+                    ? "汽车之家公开配置页（2027-01-01）"
+                    : "未标注"}
+            </p>
             <div>
               <b>公开证据文档：</b>
               {trim?.evidenceDocs?.length ? (

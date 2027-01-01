@@ -287,6 +287,13 @@ export default function SeriesDetailPage() {
                         {car.name}
                       </Link>
                       {trim.isNew ? <span className="tag-new">新增</span> : null}
+                      <Link
+                        className="link-inline vehicle-spec-link"
+                        to={`${href}#vehicle-specs`}
+                        aria-label={`查看 ${car.name} 的车辆参数`}
+                      >
+                        参数
+                      </Link>
                     </th>
                     <td className="num">{car.p0.toFixed(2)}</td>
                     <td className="num">{spec?.range ? `${spec.range}km` : "—"}</td>
