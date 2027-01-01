@@ -147,7 +147,8 @@ export default function SearchPage() {
 
   const [draft, setDraft] = useState(queryParam)
   const [brandOpen, setBrandOpen] = useState(brands.length > 0)
-  const [filtersOpen, setFiltersOpen] = useState(true)
+  // 初始折叠筛选面板：SSR 与客户端首帧一致（CLS=0）；≤720px CSS 才响应 .is-collapsed，桌面面板始终展开。
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const [pageSize, setPageSize] = useState(PAGE_DESKTOP)
   const [shown, setShown] = useState(PAGE_DESKTOP)
 
@@ -157,13 +158,6 @@ export default function SearchPage() {
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 720px)")
-    const apply = (matches: boolean) => {
-      const next = matches ? PAGE_MOBILE : PAGE_DESKTOP
-      setPageSize(next)
-      setShown(next)
-      setFiltersOpen(!matches)
-    }
-    apply(mq.matches)
     const onChange = (event: MediaQueryListEvent) => {
       const next = event.matches ? PAGE_MOBILE : PAGE_DESKTOP
       setPageSize(next)

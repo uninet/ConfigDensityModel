@@ -4,52 +4,52 @@
   "largest_single_js_chunk_gzip": 121146,
   "pages": {
     "overview": {
-      "html_gzip": 8593,
-      "js_initial_gzip": 244708,
+      "html_gzip": 8599,
+      "js_initial_gzip": 244707,
       "css_gzip": 52715,
-      "total_initial_gzip": 306016
+      "total_initial_gzip": 306021
     },
     "rankings": {
-      "html_gzip": 25419,
-      "js_initial_gzip": 258228,
+      "html_gzip": 25418,
+      "js_initial_gzip": 258230,
       "css_gzip": 52715,
-      "total_initial_gzip": 336362
+      "total_initial_gzip": 336363
     },
     "car-detail": {
-      "html_gzip": 10986,
-      "js_initial_gzip": 262984,
+      "html_gzip": 10988,
+      "js_initial_gzip": 262988,
       "css_gzip": 52715,
-      "total_initial_gzip": 326685
+      "total_initial_gzip": 326691
     },
     "compare": {
-      "html_gzip": 5285,
-      "js_initial_gzip": 259595,
+      "html_gzip": 5286,
+      "js_initial_gzip": 259597,
       "css_gzip": 52715,
-      "total_initial_gzip": 317595
+      "total_initial_gzip": 317598
     },
     "method": {
-      "html_gzip": 9418,
-      "js_initial_gzip": 250480,
+      "html_gzip": 9419,
+      "js_initial_gzip": 250479,
       "css_gzip": 52715,
       "total_initial_gzip": 312613
     },
     "matrix": {
-      "html_gzip": 11674,
+      "html_gzip": 11676,
       "js_initial_gzip": 246982,
       "css_gzip": 52715,
-      "total_initial_gzip": 311371
+      "total_initial_gzip": 311373
     },
     "search": {
-      "html_gzip": 9285,
-      "js_initial_gzip": 250199,
+      "html_gzip": 9295,
+      "js_initial_gzip": 250185,
       "css_gzip": 52715,
-      "total_initial_gzip": 312199
+      "total_initial_gzip": 312195
     },
     "series-detail": {
       "html_gzip": 14355,
-      "js_initial_gzip": 248173,
+      "js_initial_gzip": 248172,
       "css_gzip": 52715,
-      "total_initial_gzip": 315243
+      "total_initial_gzip": 315242
     }
   }
 }
