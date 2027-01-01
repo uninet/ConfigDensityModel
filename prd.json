@@ -19,7 +19,7 @@
       "id": "US-2",
       "title": "GitHub 上游算法对比脚本与报告",
       "priority": 2,
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-4a",
