@@ -1,0 +1,49 @@
+{
+  "project": "Valuemoto prelaunch closure, algorithm comparison, car updater and English i18n",
+  "branchName": "release/phase2-preflight",
+  "complexity": "complex",
+  "constraints": [
+    "no push",
+    "no production deployment",
+    "no public release",
+    "keep v3.7 frozen scoring unchanged"
+  ],
+  "userStories": [
+    {
+      "id": "US-1",
+      "title": "修复非 golden release 对账与 CI 遍历门禁",
+      "priority": 1,
+      "passes": true
+    },
+    {
+      "id": "US-2",
+      "title": "GitHub 上游算法对比脚本与报告",
+      "priority": 2,
+      "passes": false
+    },
+    {
+      "id": "US-4a",
+      "title": "英文翻译字典生成器与 i18n 纯函数模块",
+      "priority": 3,
+      "passes": false
+    },
+    {
+      "id": "US-4b",
+      "title": "英文页面、/en 路由、hreflang、预渲染与门禁适配",
+      "priority": 4,
+      "passes": false
+    },
+    {
+      "id": "US-3",
+      "title": "多源新车定期更新器 CLI、TDD、定时模板与文档",
+      "priority": 5,
+      "passes": false
+    },
+    {
+      "id": "QA",
+      "title": "全量门禁 1-8、双引擎检查、视觉截图与本地提交",
+      "priority": 6,
+      "passes": false
+    }
+  ]
+}

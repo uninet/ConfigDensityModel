@@ -26,13 +26,16 @@
 import argparse
 import hashlib
 import json
+import subprocess
 import sys
 from pathlib import Path
+import yaml
 
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_GOLDEN = REPO / 'scoring' / 'tests' / 'fixtures' / 'online-production-353.json'
 # 官网 353 款 golden 夹具的固定摘要（夹具或官方 oracle 变更时须随同代码提交一并更新）。
 OFFICIAL_GOLDEN_SHA256 = 'a183c80600810aa99ec6a35adc8a7e38c42597b19047a3cee1784ff77dcd5f99'
+BASELINE_SNAPSHOT = Path(__file__).resolve().parents[1] / 'inputs' / 'production-353.yaml'
 
 TOLERANCE = 1e-6
 # 数值字段（逐车，容差 1e-6）
@@ -174,9 +177,49 @@ def check_release_integrity(rpath: Path, mpath: Path) -> list:
     actual = hashlib.sha256(Path(rpath).read_bytes()).hexdigest()
     if m.get('results_sha256') != actual:
         return ['results.json 哈希与 manifest 不一致（发布产物被改动）']
-    if 'golden_sha256' in m and m.get('golden_sha256') != OFFICIAL_GOLDEN_SHA256:
+    if m.get('golden_sha256') is not None and m.get('golden_sha256') != OFFICIAL_GOLDEN_SHA256:
         return ['manifest 的 golden_sha256 与官方 golden 绑定不一致']
     return []
+
+
+BASELINE_INPUT_FIELDS = ('name', 'p0', 'k', 'k3', 'k_clause', 'gate', 'items', 'dims')
+
+
+def reconcile_non_golden(target: Path) -> list:
+    """非生产快照对账：产物重算完整 + 基线 353 款输入与权重冻结不变（允许新增车改变相对名次）。"""
+    rpath = target / 'results.json'
+    mpath = target / 'manifest.json'
+    errors = check_release_integrity(rpath, mpath) if rpath.is_file() else [f'缺少 results.json：{target}']
+    pub = Path(__file__).resolve().parent / 'publish.py'
+    proc = subprocess.run([sys.executable, str(pub), '--verify', str(target)],
+                          cwd=str(pub.parents[2]), capture_output=True, text=True, timeout=180)
+    if proc.returncode != 0:
+        errors.append('publish --verify 全字段重算失败：' + (proc.stderr or proc.stdout).strip()[:500])
+    if errors:
+        return errors
+    m = json.loads(mpath.read_text(encoding='utf-8'))
+    snap_path = target / 'snapshot.yaml'
+    wpath = target / 'weights.yaml'
+    if not BASELINE_SNAPSHOT.is_file():
+        return [f'缺少冻结基线快照：{BASELINE_SNAPSHOT}']
+    base_cars = yaml.safe_load(BASELINE_SNAPSHOT.read_text(encoding='utf-8'))['cars']
+    cars = yaml.safe_load(snap_path.read_text(encoding='utf-8'))['cars']
+    got_by_id = {c.get('id'): c for c in cars}
+    if len(got_by_id) != len(cars):
+        errors.append('snapshot.yaml 存在重复 id')
+    for bc in base_cars:
+        bid = bc.get('id')
+        gc = got_by_id.get(bid)
+        if gc is None:
+            errors.append(f'非 golden 快照删除了基线车型：{bid} {bc.get("name")}')
+            continue
+        for field in BASELINE_INPUT_FIELDS:
+            if field in bc and gc.get(field) != bc.get(field):
+                errors.append(f'基线车型 {bid} 的 {field} 被改动：{gc.get(field)!r} ≠ {bc.get(field)!r}')
+    base_weights = BASELINE_SNAPSHOT.parent.parent / 'config' / 'weights' / 'v3.7.yaml'
+    if hashlib.sha256(wpath.read_bytes()).hexdigest() != hashlib.sha256(base_weights.read_bytes()).hexdigest():
+        errors.append('非 golden 快照 weights.yaml 与冻结 v3.7 权重不一致')
+    return errors
 
 
 def reconcile_release(target: Path, golden_path: Path) -> list:
@@ -189,6 +232,14 @@ def reconcile_release(target: Path, golden_path: Path) -> list:
     if target.is_dir():
         rpath = target / 'results.json'
         mpath = target / 'manifest.json'
+        mdoc = None
+        if mpath.is_file():
+            try:
+                mdoc = json.loads(mpath.read_text(encoding='utf-8'))
+            except (OSError, ValueError):
+                mdoc = None
+        if isinstance(mdoc, dict) and mdoc.get('golden_sha256') is None and golden_path == DEFAULT_GOLDEN:
+            return reconcile_non_golden(target)
     else:
         rpath = target
         mpath = target.parent / 'manifest.json'
@@ -217,7 +268,12 @@ def main(argv=None) -> int:
         return 1
     golden = json.loads(golden_path.read_text(encoding='utf-8'))
     n = len(golden.get('rows', []))
-    print(f'✅ 对账通过：{n} 款逐车一致（数值容差 {TOLERANCE:g} 与页面显示精度更严者；名次逐车比对）')
+    mfile = (Path(args.release) / 'manifest.json') if Path(args.release).is_dir() else (Path(args.release).parent / 'manifest.json')
+    m = json.loads(mfile.read_text(encoding='utf-8'))
+    if m.get('golden_sha256') is None and golden_path == DEFAULT_GOLDEN:
+        print(f'✅ 非 golden 快照对账通过：{m["car_count"]} 款全字段重算一致，基线 353 款输入与 v3.7 权重冻结未改动')
+    else:
+        print(f'✅ 对账通过：{n} 款逐车一致（数值容差 {TOLERANCE:g} 与页面显示精度更严者；名次逐车比对）')
     return 0
 
 

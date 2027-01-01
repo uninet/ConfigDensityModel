@@ -1,0 +1,2 @@
+2027-01-01 15:20 Orient: baseline ab48749 clean, origin/main=d46ad85, discovered CI reconcile bug for non-golden release.
+2027-01-01 US-1 done: reconcile.py non-golden path uses publish --verify + frozen 353 baseline input lock + frozen weights hash. test_non_golden_reconcile 4/4 OK.
