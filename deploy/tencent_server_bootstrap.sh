@@ -49,7 +49,17 @@ if command -v apt-get >/dev/null 2>&1; then
   apt-get update -y
   apt-get install -y --no-install-recommends nginx python3 sudo ca-certificates openssh-client openssh-server
 elif command -v yum >/dev/null 2>&1; then
-  yum install -y nginx python3 sudo ca-certificates
+  MISSING=""
+  for bin_pkg in "nginx:nginx" "python3:python3" "sudo:sudo" "update-ca-trust:ca-certificates" "sshd:openssh-server" "ssh:openssh-clients"; do
+    b="${bin_pkg%%:*}"
+    p="${bin_pkg##*:}"
+    if ! command -v "$b" >/dev/null 2>&1; then
+      MISSING="$MISSING $p"
+    fi
+  done
+  if [ -n "$MISSING" ]; then
+    yum install -y $MISSING
+  fi
 fi
 
 id valuemoto-deploy >/dev/null 2>&1 || useradd -m -s /bin/bash valuemoto-deploy
@@ -175,8 +185,6 @@ WantedBy=multi-user.target
 UNIT
 
 systemctl daemon-reload
-# 独立实例启用期间禁用发行版默认 nginx 自启，避免未来切到 80/443 时端口冲突
-systemctl disable nginx.service >/dev/null 2>&1 || true
 systemctl enable valuemoto-nginx.service
 systemctl start valuemoto-nginx.service || systemctl restart valuemoto-nginx.service
 systemctl is-active valuemoto-nginx.service
