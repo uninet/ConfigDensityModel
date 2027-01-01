@@ -414,6 +414,21 @@ class DeployContractTest(unittest.TestCase):
         for bad in ("", "rollback", "deploy x", "deploy; rm -rf /", "deploy 'a b'", "deploy && id"):
             self.assertIsNone(forced_deploy.parse_original(bad), bad)
 
+    def test_tencent_server_bootstrap_security_contract(self):
+        script = DEPLOY / "tencent_server_bootstrap.sh"
+        self.assertTrue(script.is_file(), "缺少腾讯云服务器准备脚本")
+        text = script.read_text(encoding="utf-8")
+        proc = subprocess.run(["bash", "-n", str(script)], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn('command="/usr/local/sbin/valuemoto-forced-deploy.sh",restrict', text)
+        self.assertIn('command="/usr/local/sbin/valuemoto-forced-rollback.sh",restrict', text)
+        self.assertIn("chown valuemoto-deploy:valuemoto-deploy /etc/valuemoto/nginx", text)
+        self.assertIn("systemctl disable nginx.service", text)
+        self.assertIn("AmbientCapabilities=CAP_NET_BIND_SERVICE", text)
+        self.assertNotIn("/etc/nginx/sites-enabled", text)
+        self.assertNotIn("systemctl restart nginx.service", text)
+        self.assertNotIn("systemctl stop nginx.service", text)
+
 
 if __name__ == "__main__":
     unittest.main()
